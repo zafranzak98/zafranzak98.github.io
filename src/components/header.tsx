@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { asset, cvFileName, cvUrl, mailto, site } from '#/lib/site'
+import { publications } from '#/lib/publications'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -21,6 +22,7 @@ export default function Header() {
       <nav aria-label="Main" className="nav-desktop">
         <Link to="/about/">About</Link>
         <Link to="/projects/">Projects</Link>
+        {publications.length > 0 && <Link to="/publications/">Publications</Link>}
         {cvUrl && <a href={cvUrl} download={cvFileName}>CV</a>}
         <a href={mailto} className="nav-gap">Email</a>
         {site.instagram && <a href={site.instagram} target="_blank" rel="noreferrer">Instagram</a>}
@@ -35,6 +37,7 @@ export default function Header() {
         <nav id="mobile-menu" aria-label="Menu" className="menu-panel">
           <Link to="/about/" onClick={done}>About</Link>
           <Link to="/projects/" onClick={done}>Projects</Link>
+          {publications.length > 0 && <Link to="/publications/" onClick={done}>Publications</Link>}
           {cvUrl && <a href={cvUrl} download={cvFileName} onClick={done}>Download CV</a>}
           <a href={mailto} className="menu-sep" onClick={done}>Email</a>
           {site.instagram && <a href={site.instagram} target="_blank" rel="noreferrer" onClick={done}>Instagram</a>}

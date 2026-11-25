@@ -140,6 +140,37 @@ const about = defineSingleton({
   }),
 })
 
+// Publications (approved 25 Nov 2026): books shown as flipbooks, made from private original PDFs by
+// scripts/publications.mjs, and links to articles published elsewhere.
+export const PDF_LAYOUTS = ['Automatic', 'Single pages', 'Spreads'] as const
+const publications = defineCollection({
+  name: 'publications',
+  directory: './content/publications',
+  include: '*.md',
+  parser: 'frontmatter-only',
+  schema: z.object({
+    title: z.string().min(1).max(80),
+    status: z.enum(['Draft', 'Published']),
+    kind: z.enum(['Book', 'Article link']).optional(),
+    order: z.number().optional(),
+    description: z.string().max(400).optional(),
+    project: z.string().optional(),
+    year: z.number().int().optional(),
+    original: z.string().optional(),
+    pdf_layout: z.enum(PDF_LAYOUTS).optional(),
+    cover_page: z.number().int().min(1).optional(),
+    url: z.string().optional(),
+    source: z.string().optional(),
+    pages: z
+      .array(z.object({ page: z.number().int().min(1), description: z.string().optional(), text: z.string().optional() }))
+      .optional(),
+  }),
+  transform: (doc, { skip }) => {
+    if (doc.status === 'Draft' && !PREVIEW) return skip('draft')
+    return { ...doc, slug: doc._meta.path, kind: doc.kind ?? 'Book' }
+  },
+})
+
 const site = defineSingleton({
   name: 'site',
   filePath: './content/site.yml',
@@ -150,6 +181,7 @@ const site = defineSingleton({
     home_intro: z.string(),
     areas_of_focus: z.array(z.object({ label: z.string(), category: z.string().optional() })),
     projects_intro: z.string().optional(),
+    publications_intro: z.string().optional(),
     cv: z.string().optional(),
     availability: z.string().optional(),
     clock: z.object({ show: z.boolean().optional(), city: z.string(), time_zone: z.string(), line: z.string().optional(), weather: z.boolean().optional(), latitude: z.number().optional(), longitude: z.number().optional() }).optional(),
@@ -162,5 +194,5 @@ const site = defineSingleton({
 })
 
 export default defineConfig({
-  content: [projects, categories, about, site],
+  content: [projects, categories, about, site, publications],
 })

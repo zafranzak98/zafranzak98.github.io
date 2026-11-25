@@ -269,6 +269,84 @@ collections:
       # Chosen with Zafran's approval only: selects a bespoke page design. Kept as it is when you edit.
       - { name: design, widget: hidden }
 
+  - name: publications
+    label: Publications
+    label_singular: Publication
+    description: >-
+      Books shown as flipbooks, and links to articles published elsewhere. A book's original PDF is
+      kept privately on GitHub (repository portfolio-publications, release "Publications"): upload or
+      replace it there first, then type its file name here and press Save. The website shows the new
+      pages about five minutes later. If anything is wrong with the PDF, nothing changes and you get an
+      email saying why. Drafts appear only on the test website.
+    folder: content/publications
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: '{{title}}'
+    identifier_field: title
+    summary: '{{title}} · {{kind}} · {{status}}'
+    sortable_fields: [title, order, status]
+    fields:
+      - { name: title, label: Title, widget: string, maxlength: 80 }
+      - name: status
+        label: Status
+        widget: select
+        options: [Draft, Published]
+        default: Draft
+        hint: Drafts appear only on the test website.
+      - name: kind
+        label: Type
+        widget: select
+        options: [Book, Article link]
+        default: Book
+        hint: A book is read as a flipbook on this website. An article link opens an article published elsewhere, such as LinkedIn.
+      - { name: order, label: Order, widget: number, value_type: int, required: false, hint: Lower numbers come first. }
+      - { name: description, label: Short description, widget: text, required: false, maxlength: 400, hint: 'One or two sentences. Wrap words in *single asterisks* to make them bold.' }
+      - name: project
+        label: Related project
+        widget: relation
+        collection: projects
+        value_field: '{{slug}}'
+        search_fields: [title]
+        display_fields: [title]
+        required: false
+        hint: Optional. The publication links to this project's page.
+      - { name: year, label: Year, widget: number, value_type: int, required: false }
+      - name: original
+        label: PDF file name (books only)
+        widget: string
+        required: false
+        hint: >-
+          The file's exact name in the private Publications release on GitHub, for example
+          cancel-me-not.pdf. If it does not match, nothing is published and the email lists the names it found.
+      - name: pdf_layout
+        label: PDF layout (books only)
+        widget: select
+        options: [Automatic, Single pages, Spreads]
+        default: Automatic
+        required: false
+        hint: >-
+          Automatic works for most books: a PDF exported as spreads (two pages side by side) is split into
+          single pages. Choose Single pages if a wide page is being split by mistake.
+      - { name: cover_page, label: Cover page (books only), widget: number, value_type: int, required: false, min: 1, hint: The page shown on the Publications page. Leave empty for page 1. }
+      - { name: url, label: Article web address (article links only), widget: string, required: false, hint: 'The full address, starting https://' }
+      - { name: source, label: Published on (article links only), widget: string, required: false, hint: For example LinkedIn. }
+      - name: pages
+        label: Page descriptions and text corrections (books only)
+        label_singular: Page
+        widget: list
+        required: false
+        collapsed: true
+        summary: 'Page {{fields.page}}'
+        hint: >-
+          For Read as text and screen readers. Describe pages that are mostly images. The words on each page
+          are read from the PDF automatically; fill in Corrected text only if they come out wrong.
+        fields:
+          - { name: page, label: Page number, widget: number, value_type: int, min: 1, hint: As shown in the flipbook. }
+          - { name: description, label: Image description, widget: text, required: false, hint: What the images on this page show. }
+          - { name: text, label: Corrected text, widget: text, required: false, hint: Replaces the words read from the PDF for this page. Leave a blank line between paragraphs. }
+
   - name: categories
     label: Categories
     label_singular: Category
@@ -361,6 +439,7 @@ collections:
                 search_fields: [name]
                 display_fields: [name]
           - { name: projects_intro, label: Projects page introduction, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
+          - { name: publications_intro, label: Publications page introduction, widget: text, required: false, hint: 'Shown at the top of the Publications page. Wrap words in *single asterisks* to make them bold.' }
           - { name: availability, label: Availability line, widget: string, required: false, hint: 'Shown under the homepage introduction, before the CV links, for example "Open to junior roles across the UK". Leave empty to hide it.' }
           - name: clock
             label: Homepage clock
