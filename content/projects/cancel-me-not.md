@@ -73,7 +73,7 @@ gallery:
     alt: "Detail: two columns of body text printed in red"
 results:
   - figure: First-Class
-    label: final grade
+    label: Final grade
 outcome_note: A LinkedIn article grew out of the research.
 skills:
   - Audience research
