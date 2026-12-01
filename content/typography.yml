@@ -1,0 +1,16 @@
+# The website's typography: the font library and the three roles. Managed in the visual editor
+# (Fonts); the build turns it into the website's fonts (scripts/fonts.ts).
+# - roles: the font each kind of text uses. instrument-sans is the built-in font, loaded as it
+#   always has been. Text is paragraphs and interface text, Titles the large capitals, Labels the
+#   small terracotta labels.
+# - families: the font library. Each font's files are in content/fonts/<id>/.
+# version is the format of this file. The build stops with a plain message if this file is not valid.
+version: 1
+roles:
+  text:
+    family: instrument-sans
+  titles:
+    family: instrument-sans
+  labels:
+    family: instrument-sans
+families: []
