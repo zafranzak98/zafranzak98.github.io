@@ -133,8 +133,10 @@ type SecProps = { id: string; title: string; children: ReactNode; wide?: boolean
 function Sec({ id, title, children, wide, design, titleProps = { className: 'c' } }: SecProps) {
   const { shown } = useCase()
   const n = String(shown.indexOf(id) + 1).padStart(2, '0')
+  // The first section sits under the section menu, whose own line already separates them.
+  const first = shown.length >= 2 && shown.indexOf(id) === 0
   return (
-    <section id={id} {...designProps(design, wide ? 'cs-sec cs-sec-wide' : 'cs-sec')}>
+    <section id={id} {...designProps(design, `cs-sec${wide ? ' cs-sec-wide' : ''}${first ? ' cs-sec-first' : ''}`)}>
       <div className="cs-label"><span className="lab">{n}</span><h2 {...titleProps}>{title}</h2></div>
       <div className="cs-body">{children}</div>
     </section>
