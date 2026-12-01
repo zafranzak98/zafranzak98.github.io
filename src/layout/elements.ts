@@ -1,5 +1,6 @@
 import { createContext, useContext, type CSSProperties } from 'react'
 import { COLOURS, type Colour } from './design'
+import { axesValue, featuresValue, fontValue } from '#/lib/typography'
 
 // Settings for single elements inside a block (a heading, a figure, a label, an image), chosen in
 // the design editor. Each screen size has its own values; Tablet follows Desktop and Phone follows
@@ -28,7 +29,10 @@ export type ElementLook = {
   below?: number
   align?: 'left' | 'center' | 'right'
   size?: TextSize
-  weight?: 400 | 500 | 600 | 700
+  weight?: number // 100 to 900; the editor offers the weights the element's font has
+  font?: string // a role (text, titles, labels) or a font library family ID; unknown values are ignored
+  axes?: Record<string, number> // variable font settings by axis tag, e.g. { wdth: 80, opsz: 24 }
+  features?: Record<string, boolean> // OpenType features switched on or off, e.g. { ss01: true }
   colour?: Colour
   width?: number // per cent of the space it sits in (images)
   focusX?: number // crop focus in per cent (images)
@@ -66,7 +70,13 @@ function cssFor(look: ElementLook): [string, string][] {
   if (look.below !== undefined) out.push(['below', `${look.below}rem`])
   if (look.align) out.push(['align', look.align])
   if (look.size) out.push(['size', TEXT_SIZES[look.size][1]])
-  if (look.weight) out.push(['weight', String(look.weight)])
+  if (look.weight && Number.isFinite(look.weight)) out.push(['weight', String(Math.min(1000, Math.max(1, Math.round(look.weight))))])
+  const font = look.font ? fontValue(look.font) : null
+  if (font) out.push(['font', font])
+  const axes = look.axes ? axesValue(look.axes) : null
+  if (axes) out.push(['axes', axes])
+  const features = look.features ? featuresValue(look.features) : null
+  if (features) out.push(['features', features])
   if (look.colour && COLOURS.includes(look.colour)) out.push(['colour', COLOUR_VAR[look.colour]])
   if (look.width) out.push(['width', `${look.width}%`])
   if (look.rotate !== undefined && Number.isFinite(look.rotate)) out.push(['rotate', `${look.rotate}deg`])

@@ -10,4 +10,11 @@ declare module 'virtual:image-widths' {
   export default widths
 }
 
+// Made by the fonts plugin in vite.config.ts: the font CSS (empty while every role is on the built-in
+// Instrument Sans) and the font library record.
+declare module 'virtual:fonts' {
+  export const css: string
+  export const typography: import('./lib/typography').Typography
+}
+
 declare const __BUILT_AT__: number

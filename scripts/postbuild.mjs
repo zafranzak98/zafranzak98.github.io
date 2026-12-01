@@ -104,10 +104,17 @@ const esc = (text) => String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;'
 const plain = (text) => text?.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\*([^*\s](?:[^*]*[^*\s])?)\*/g, '$1').replace(/\s+/g, ' ').trim()
 // The page's main typeface (Latin letters) is preloaded, so it is ready before the first paint and
 // text does not reflow when it arrives (a layout shift). Other character sets load only when used.
+// Library fonts (scripts/fonts.ts) for Text and Titles are preloaded too; Instrument Sans only while a
+// role that shows on every page still uses it. Fonts that could not be published are reported.
+const fontsFile = join(DIST, 'fonts.json')
+const fonts = existsSync(fontsFile) ? JSON.parse(readFileSync(fontsFile, 'utf8')) : { preload: [], builtInUsed: true, warnings: [] }
+rmSync(fontsFile, { force: true })
+warnings.push(...fonts.warnings)
 const FONT = readdirSync(join(DIST, 'assets')).find((f) => /^instrument-sans-latin-wdth-normal-.*\.woff2$/.test(f))
-if (!FONT) errors.push('The main font file (instrument-sans-latin-wdth-normal) was not found in the build.')
+if (!FONT && fonts.builtInUsed) errors.push('The main font file (instrument-sans-latin-wdth-normal) was not found in the build.')
+const preloads = [...(FONT && fonts.builtInUsed ? [`/assets/${FONT}`] : []), ...fonts.preload]
 const html = readFileSync(join(DIST, 'index.html'), 'utf8')
-  .replace('  </head>', FONT ? `    <link rel="preload" href="/assets/${FONT}" as="font" type="font/woff2" crossorigin />\n  </head>` : '  </head>')
+  .replace('  </head>', `${preloads.map((href) => `    <link rel="preload" href="${href}" as="font" type="font/${href.split('.').pop()}" crossorigin />\n`).join('')}  </head>`)
   .replace(/\s*<link rel="canonical"[^>]*>/g, '')
   .replace(/<title>.*?<\/title>/, `<title>${esc(site.site_title)}</title>`)
 writeFileSync(join(DIST, '404.html'), html)

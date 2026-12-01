@@ -2,6 +2,7 @@ import { Outlet, createRootRoute } from '@tanstack/react-router'
 
 import '@fontsource-variable/instrument-sans/wdth.css'
 import '../styles.css'
+import '#/lib/site-fonts'
 import Header from '#/components/header'
 import Footer from '#/components/footer'
 import { NotFound, PageError } from '#/components/error-page'

@@ -78,7 +78,17 @@ Everything is in `src/styles.css`, without a framework. The tokens at the top se
 
 Phones (under 900px) have their own values in each section's mobile block. Each original case study keeps its own layout through its `design` field, so not every page is built from the same template.
 
-The typeface is Instrument Sans, bundled with the site rather than loaded from Google.
+The typeface is Instrument Sans, bundled with the site rather than loaded from Google. It stays the built-in default; the font library below can change it per role.
+
+## Fonts (font library)
+
+Groundwork for the font manager in the visual editor (Approach D). In this first stage there are no editor controls yet: the library is empty and the website looks exactly as before.
+
+- **What it does.** `content/typography.yml` holds the font library and three roles: **Text** (paragraphs and interface text), **Titles** (the large capitals, `.c`) and **Labels** (`.lab`). Each role starts on the built-in Instrument Sans. Library font files are kept in `content/fonts/<font id>/`. During the build, every library font in use (by a role, or by an element's Font setting in a layout) is checked, converted to WOFF2, trimmed to a fixed Latin character set and given a file name that changes with its contents (`/assets/fonts/`). Each font gets a size-matched fallback (Arial, Times or Courier) so text does not jump while it loads, and the Text and Titles fonts are preloaded. Fonts nobody uses are not published. A font whose licence reserves its name (`licence.reservedName`) is published exactly as uploaded. Licence details are information only; they never block anything.
+- **Files.** `src/lib/typography.ts` (the file's format, the roles and the CSS they become, shared by the build, the site and the editor), `scripts/fonts.ts` (the build step), the `fonts` plugin in `vite.config.ts`, `src/lib/site-fonts.ts` (adds the CSS to the page), the role variables in `src/styles.css` (each falls back to the designed value), and the preloads in `scripts/postbuild.mjs`. Element settings `font`, `axes` and `features` are in `src/layout/elements.ts`.
+- **How it fails.** A font file that is missing, incomplete, over 10 MB or not a font is left out with a plain warning in the build report, and Instrument Sans shows wherever it was used: the website still publishes. An invalid `content/typography.yml` stops the build with a plain message, and the website stays as it was.
+- **Repair.** Fix or remove the font in the editor, or restore the previous version of `content/typography.yml` and the font's folder from GitHub history. Setting every role back to `instrument-sans` returns the website to its original typography.
+- **Tests.** `bun run test:unit` (the record, the CSS and the build step, with the test fonts in `tests/fixtures/fonts`); `python3 tests/site/fonts.py` (a full build with a test library, checked in a browser and in the editor preview); `tests/site/pixels.py` (every page at six widths against an earlier build); `tests/editor/fontsource_stub.py` (a stand-in for Fontsource, for Discover).
 
 ## Homepage weather
 
@@ -105,7 +115,8 @@ Both builds type-check the code, then finish with a report from `scripts/postbui
 - a project points to a category or file that does not exist;
 - a web address uses anything other than lowercase letters, numbers and hyphens;
 - any draft content is found in a production build;
-- the homepage weather's latitude or longitude is missing or not a real coordinate.
+- the homepage weather's latitude or longitude is missing or not a real coordinate;
+- `content/typography.yml` is not valid (a font that cannot be published is only a warning).
 
 It also prints the size of the published site, the repository and the largest file against GitHub's limits. It warns above 500 MB, and for files over 20 MB or images over 1 MB.
 
