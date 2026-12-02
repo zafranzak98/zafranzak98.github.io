@@ -1,6 +1,7 @@
 # A working replica of the parts of GitHub's API the visual editor uses, kept in memory: branches,
 # commits, file contents, trees and history. The real editor code (not the demo) saves to it, so a
 # test can publish every page, read back exactly what would be committed, and build the website from it.
+# Text files are kept as str, binary files (fonts) as bytes, so a test can always tell them apart.
 import base64, hashlib, json, os, time
 from urllib.parse import urlparse, parse_qs, unquote
 
@@ -10,11 +11,14 @@ class Repo:
         for base, _, names in os.walk(os.path.join(root, 'content')):
             for n in names:
                 full = os.path.join(base, n)
-                files[os.path.relpath(full, root).replace(os.sep, '/')] = open(full, encoding='utf-8').read()
+                raw = open(full, 'rb').read()
+                try: files[os.path.relpath(full, root).replace(os.sep, '/')] = raw.decode('utf-8')
+                except UnicodeDecodeError: files[os.path.relpath(full, root).replace(os.sep, '/')] = raw
         self.prefix = f'/repos/{owner}/{name}'
         self.commits = {}
         self.trees = {}
         self.branches = {}
+        self.blobs = {}  # blob sha -> bytes, from POST /git/blobs and from files read
         self.log = []
         self.branches['main'] = self._commit(files, None, 'start')
 
@@ -46,7 +50,17 @@ class Repo:
         return out
 
     @staticmethod
-    def _blob(text): return hashlib.sha1(text.encode()).hexdigest()
+    def _raw(data): return data if isinstance(data, bytes) else data.encode()
+
+    @staticmethod
+    def _blob(data): return hashlib.sha1(Repo._raw(data)).hexdigest()
+
+    def write_bytes(self, path, data, message='Website editor (/admin) change', branch='main'):
+        """A binary file (a font) added outside the visual editor."""
+        self.write(path, bytes(data), message, branch)
+
+    # GitHub's contents API leaves out the content of files over 1 MB (read them through their blob).
+    LARGE = 1024 * 1024
 
     def handle(self, route):
         req = route.request
@@ -64,8 +78,12 @@ class Repo:
             if req.method == 'GET':
                 files = self.files(q.get('ref', ['main'])[0])
                 if files is None or file not in files: return missing()
-                text = files[file]
-                return ok({'content': base64.b64encode(text.encode()).decode(), 'sha': self._blob(text), 'path': file})
+                data = files[file]
+                raw, sha = self._raw(data), self._blob(data)
+                self.blobs[sha] = raw
+                if len(raw) > self.LARGE:
+                    return ok({'type': 'file', 'encoding': 'none', 'content': '', 'size': len(raw), 'sha': sha, 'path': file})
+                return ok({'type': 'file', 'encoding': 'base64', 'content': base64.b64encode(raw).decode(), 'size': len(raw), 'sha': sha, 'path': file})
             branch = body.get('branch', 'main')
             files = dict(self.files(branch))
             current = files.get(file)
@@ -83,6 +101,15 @@ class Repo:
         if p == '/git/refs' and req.method == 'POST':
             self.branches[body['ref'].replace('refs/heads/', '')] = body['sha']
             return ok({'ref': body['ref']}, 201)
+        if p == '/git/blobs' and req.method == 'POST':
+            raw = base64.b64decode(body['content']) if body.get('encoding') == 'base64' else body['content'].encode()
+            sha = self._blob(raw)
+            self.blobs[sha] = raw
+            return ok({'sha': sha}, 201)
+        if p.startswith('/git/blobs/') and req.method == 'GET':
+            sha = p[len('/git/blobs/'):]
+            if sha not in self.blobs: return missing()
+            return ok({'sha': sha, 'encoding': 'base64', 'content': base64.b64encode(self.blobs[sha]).decode(), 'size': len(self.blobs[sha])})
         if p.startswith('/git/commits/') and req.method == 'GET':
             sha = p[len('/git/commits/'):]
             return ok({'sha': sha, 'tree': {'sha': 'tree:' + sha}})
@@ -90,6 +117,10 @@ class Repo:
             files = dict(self.commits[body['base_tree'][5:]]['files'])
             for t in body['tree']:
                 if 'sha' in t and t['sha'] is None: files.pop(t['path'], None)
+                elif 'sha' in t:
+                    # A blob uploaded with POST /git/blobs (the editor sends only font files this way): kept as bytes.
+                    if t['sha'] not in self.blobs: return ok({'message': 'GitHub could not find the blob'}, 422)
+                    files[t['path']] = self.blobs[t['sha']]
                 else: files[t['path']] = t['content']
             tid = 'built:' + self._id('tree')
             self.trees[tid] = files
@@ -112,9 +143,10 @@ class Repo:
 
     def export(self, root, ref='main'):
         """Write the branch's content files over a checkout, to build the website from them."""
-        for f, text in self.files(ref).items():
+        for f, data in self.files(ref).items():
             full = os.path.join(root, f); os.makedirs(os.path.dirname(full), exist_ok=True)
-            open(full, 'w', encoding='utf-8').write(text)
+            if isinstance(data, bytes): open(full, 'wb').write(data)
+            else: open(full, 'w', encoding='utf-8').write(data)
         for base, _, names in os.walk(os.path.join(root, 'content')):
             for n in names:
                 rel = os.path.relpath(os.path.join(base, n), root).replace(os.sep, '/')
