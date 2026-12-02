@@ -56,3 +56,15 @@ export function fontFormat(bytes: Uint8Array): 'woff2' | 'woff' | 'ttf' | 'otf' 
   if (tag === 0x4f54544f) return 'otf'
   return null
 }
+
+// Reading the bytes of a font file that is already saved (on the website's main branch or in a
+// draft), for previews, merging and replacing. Set by the saving code (./sync.ts) once it knows
+// where the library came from; files in `files` are read from there first.
+let loader: ((path: string) => Promise<Uint8Array>) | null = null
+export const setFontLoader = (load: typeof loader) => { loader = load }
+export async function fontBytes(path: string): Promise<Uint8Array> {
+  const pending = state.files.get(path)
+  if (pending) return pending
+  if (!loader) throw new Error('This font file cannot be read yet. Sign in, or wait for the editor to finish loading.')
+  return loader(path)
+}
