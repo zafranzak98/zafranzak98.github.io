@@ -1,0 +1,83 @@
+/* The Fonts panel (editor only), in the style of the Sections panel beside it (editor.css .sec-*). */
+.fm-panel { display: flex; flex-direction: column; gap: 0.75rem; min-height: 100%; padding: 0.75rem 0.875rem 1rem; container-type: inline-size; color: var(--olive, #484527); font: 14px/1.4 'Instrument Sans Variable', system-ui, sans-serif; }
+.fm-panel h2, .fm-panel h3, .fm-panel h4, .fm-panel p { margin: 0; }
+.fm-title { font-size: 17px; font-weight: 700; }
+.fm-heading, .fm-group h4, .fm-result h3 { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #6b6955; }
+.fm-hint { font-size: 12.5px; line-height: 1.35; color: #6b6955; }
+.fm-pad { padding: 0 0.25rem; }
+.fm-error { font-size: 13px; color: var(--terra, #9a3f24); font-weight: 600; }
+.fm-note { padding: 0.625rem 0.75rem; border-radius: 8px; background: #f4f4f0; font-size: 13px; }
+.fm-note ul { margin: 0.375rem 0; padding-left: 1.1rem; }
+
+/* Controls: at least 24px, most 40px, with the editor's visible focus. */
+.fm-button { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-height: 40px; padding: 0.5rem 0.875rem; border-radius: 8px; background: var(--olive, #484527); color: var(--off, #eef1ed); font-weight: 600; cursor: pointer; text-align: center; }
+.fm-button:hover:not(:disabled) { background: #36341d; }
+.fm-button:disabled { opacity: 0.55; cursor: default; }
+.fm-button.is-quiet { background: #fff; color: var(--olive, #484527); box-shadow: inset 0 0 0 1px #cfd3c3; }
+.fm-button.is-quiet:hover:not(:disabled) { background: #f4f4f0; }
+.fm-button.is-danger { background: var(--terra, #9a3f24); color: #fff; }
+.fm-button.is-danger:hover { background: #7f331d; }
+.fm-button[aria-pressed='true'] { background: var(--terra, #9a3f24); color: #fff; }
+.fm-button svg { width: 16px; height: 16px; }
+.fm-small { all: unset; box-sizing: border-box; min-height: 32px; padding: 0.25rem 0.625rem; border-radius: 6px; box-shadow: inset 0 0 0 1px #cfd3c3; font-size: 13px; font-weight: 600; cursor: pointer; }
+.fm-small:hover { background: #f4f4f0; }
+.fm-link { all: unset; box-sizing: border-box; min-height: 32px; padding: 0.25rem 0; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.fm-panel :is(button, input, textarea, a):focus-visible { outline: 2px solid var(--terra, #9a3f24); outline-offset: 2px; }
+.fm-family-name:focus, .fm-heading:focus { outline: none; }
+
+.fm-field { display: grid; gap: 0.25rem; font-size: 13px; font-weight: 600; }
+.fm-field input, .fm-field textarea { box-sizing: border-box; width: 100%; min-height: 40px; padding: 0.5rem; border: 1px solid #cfd3c3; border-radius: 6px; background: #fff; color: inherit; font: inherit; font-weight: 400; }
+.fm-field textarea { resize: vertical; }
+
+/* Dropping files: the whole area takes them, and the button does the same for keyboard and touch. */
+.fm-drop { display: grid; justify-items: center; gap: 0.375rem; padding: 1rem 0.75rem; border: 1.5px dashed #b9bea8; border-radius: 10px; background: #fafaf7; text-align: center; }
+.fm-drop.is-over { border-color: var(--terra, #9a3f24); background: #f9ece7; }
+.fm-drop-text { font-weight: 600; }
+.fm-drop .fm-button { margin-top: 0.25rem; }
+
+.fm-result { display: grid; gap: 0.375rem; padding: 0.625rem 0.75rem; border-radius: 8px; background: #f4f4f0; font-size: 13px; }
+.fm-result ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.25rem; overflow-wrap: anywhere; }
+
+/* My fonts */
+.fm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+.fm-row.is-built-in { display: grid; gap: 0.125rem; padding: 0.625rem 0.75rem; border: 1px solid #e3e6da; border-radius: 8px; background: #fff; }
+.fm-open { all: unset; box-sizing: border-box; display: grid; gap: 0.125rem; width: 100%; min-height: 44px; padding: 0.625rem 0.75rem; border: 1px solid #e3e6da; border-radius: 8px; background: #fff; cursor: pointer; text-align: left; }
+.fm-open:hover { border-color: var(--olive, #484527); background: #fafaf7; }
+.fm-name { font-size: 20px; line-height: 1.25; overflow-wrap: anywhere; }
+.fm-meta { font-size: 12.5px; line-height: 1.35; color: #5d5b45; overflow-wrap: anywhere; }
+.fm-tag { display: inline-block; margin-right: 0.375rem; padding: 0 0.375rem; border-radius: 4px; background: #e7ebde; color: var(--olive, #484527); font-weight: 600; }
+.fm-tag.is-pending { background: #f9ece7; color: var(--terra, #9a3f24); }
+
+/* One font, opened */
+.fm-family { display: grid; gap: 0.75rem; }
+.fm-back { justify-self: start; }
+.fm-family-name { font-size: 26px; line-height: 1.2; font-weight: 400; overflow-wrap: anywhere; }
+.fm-group { display: grid; gap: 0.5rem; padding-top: 0.75rem; border-top: 1px solid #e6e8df; }
+.fm-group > .fm-button { justify-self: start; }
+.fm-choice { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0; padding: 0; border: 0; }
+.fm-choice label { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 32px; cursor: pointer; }
+.fm-choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--olive, #484527); }
+.fm-previews { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.625rem; }
+.fm-previews li { display: grid; gap: 0.125rem; }
+.fm-sample { font-size: 22px; line-height: 1.25; white-space: pre-wrap; overflow-wrap: anywhere; }
+.fm-files { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.fm-files li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 0.5rem; }
+.fm-files .fm-meta { grid-column: 1; }
+.fm-files .fm-small { grid-column: 2; grid-row: 1 / span 2; }
+.fm-file-name { font-weight: 600; overflow-wrap: anywhere; }
+.fm-licence { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.75rem; margin: 0; font-size: 13px; }
+.fm-licence dt { font-weight: 600; }
+.fm-licence dd { margin: 0; overflow-wrap: anywhere; }
+.fm-licence a { color: inherit; text-underline-offset: 2px; }
+.fm-notes { white-space: pre-line; }
+.fm-form { display: grid; gap: 0.5rem; }
+.fm-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+
+/* A narrow panel (on phones, or a narrow sidebar): everything stacks. */
+@container (max-width: 300px) {
+  .fm-licence { grid-template-columns: 1fr; }
+  .fm-licence dd { margin-bottom: 0.375rem; }
+  .fm-files li { grid-template-columns: 1fr; }
+  .fm-files .fm-small { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 0.25rem; }
+  .fm-actions .fm-button { flex: 1 1 100%; }
+}
