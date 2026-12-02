@@ -1,9 +1,9 @@
 import { parse, stringify } from 'yaml'
 import { typography } from 'virtual:fonts'
-import { EMPTY, TYPOGRAPHY_FILE, parseTypography, typographyProblems, typographySchema, type Typography } from '#/lib/typography'
+import { EMPTY, FONTS_DIR, TYPOGRAPHY_FILE, parseTypography, typographyProblems, typographySchema, type Typography } from '#/lib/typography'
 import * as github from '../github'
 import { fonts, isDirty, setFontLoader, type FontsState } from './library'
-import { demoFontsDraft, keptFontFile, saveDemoFontsDraft } from './persist'
+import { demoFontsDraft, discardPendingFonts, keptFontFile, pendingFonts, restoreFonts, saveDemoFontsDraft, startFontsRecovery } from './persist'
 
 // Loading and saving the font library: content/typography.yml and the font files in content/fonts.
 //
@@ -45,8 +45,9 @@ function githubLoader(token: string, ref: string) {
 }
 
 // The demo can only read font files added in this browser.
+const demoPublished = new Map<string, Uint8Array>() // files "published" in this demo visit
 async function demoLoader(path: string) {
-  const bytes = await keptFontFile(path)
+  const bytes = demoPublished.get(path) ?? await keptFontFile(path)
   if (bytes) return bytes
   throw new Error('The demo can only show fonts added in this browser. Saved fonts show in the real editor on the website.')
 }
@@ -69,13 +70,32 @@ export async function fontsDraftOffer(token: string): Promise<{ date: string } |
   return { date: draft.date }
 }
 
-// Opens the latest fonts draft in place of the website's library.
+// Every font file path a record refers to.
+const recordPaths = (t: Typography) => t.families.flatMap((f) => f.files.map((x) => `${FONTS_DIR}/${x.file}`))
+
+// Opens the latest fonts draft as unsaved changes to the website's library: the files the draft added
+// are read now and held as pending, and the files it removed are marked removed, so publishing a
+// draft publishes everything in it (a draft's files exist only on the drafts branch).
 export async function openFontsDraft(token: string): Promise<string> {
   const draft = await github.latestFontsDraft(token, TYPOGRAPHY_FILE)
   if (!draft) throw new Error('There is no saved fonts draft.')
-  fonts.reset(readRecord(await github.readText(token, TYPOGRAPHY_FILE, draft.sha)), 'draft')
-  setFontLoader(githubLoader(token, draft.sha))
-  return `Opened the fonts draft saved ${new Date(draft.date).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}.`
+  const [base, record] = await Promise.all([
+    github.readText(token, TYPOGRAPHY_FILE, github.MAIN).then(readRecord),
+    github.readText(token, TYPOGRAPHY_FILE, draft.sha).then(readRecord),
+  ])
+  const onWebsite = new Set(recordPaths(base))
+  const inDraft = recordPaths(record)
+  const files = new Map<string, Uint8Array>()
+  for (const path of inDraft.filter((x) => !onWebsite.has(x))) {
+    const bytes = await github.readBytes(token, path, draft.sha)
+    if (!bytes) throw new Error(`The fonts draft is missing ${path}, so it was not opened.`)
+    files.set(path, bytes)
+  }
+  const removed = new Set([...onWebsite].filter((x) => !inDraft.includes(x)))
+  fonts.set({ base, record, files, removed, source: 'draft' })
+  setFontLoader(githubLoader(token, github.MAIN))
+  offers.set({ ...offers.get(), draft: null })
+  return `Opened the fonts draft saved ${new Date(draft.date).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}. Its changes are not published until you choose Publish.`
 }
 
 // The demo's draft, kept in this browser.
@@ -83,6 +103,7 @@ export async function openDemoFontsDraft(): Promise<string> {
   const draft = await demoFontsDraft()
   if (!draft) throw new Error('There is no saved fonts draft in this browser.')
   fonts.set(draft.state)
+  offers.set({ draft: null })
   return 'Opened the fonts draft saved in this browser.'
 }
 
@@ -101,13 +122,17 @@ export function fontChanges(s: FontsState): github.Change[] {
   return changes
 }
 
+// The state as last saved as a draft: any change after it is unsaved again.
+let savedState: FontsState | null = null
+export const fontsUnsaved = (s: FontsState) => isDirty(s) && s !== savedState
+
 // Saves the library as a draft: nothing is published. The unsaved changes stay in the editor (the
 // website has not changed), marked with the time they were saved.
 export async function saveFontsDraft({ token, demo }: { token?: string | null; demo: boolean }): Promise<string> {
   const s = fonts.get()
   if (!isDirty(s)) return 'Nothing to save: the fonts have not changed.'
   const changes = fontChanges(s) // checks the record in the demo too
-  const saved = () => { if (fonts.get() === s) fonts.set({ ...s, savedAt: new Date().toISOString() }) }
+  const saved = () => { if (fonts.get() === s) { savedState = { ...s, savedAt: new Date().toISOString() }; fonts.set(savedState) } }
   if (demo) {
     await saveDemoFontsDraft(s)
     saved()
@@ -118,4 +143,43 @@ export async function saveFontsDraft({ token, demo }: { token?: string | null; d
   saved()
   if (made === false) return 'Already saved: the fonts draft has not changed.'
   return `Fonts draft saved (${stamp()}). Nothing is published until you choose Publish.`
+}
+
+// ---- Starting the library when the editor opens or the sign-in changes.
+
+// What the Fonts panel offers to bring back: a fonts draft saved after the last publish.
+type Offers = { draft: { date: string; open: () => Promise<string> } | null }
+let offerState: Offers = { draft: null }
+const offerListeners = new Set<() => void>()
+export const offers = {
+  get: () => offerState,
+  set(next: Offers) { offerState = next; offerListeners.forEach((l) => l()) },
+  subscribe(l: () => void) { offerListeners.add(l); return () => { offerListeners.delete(l) } },
+}
+
+let stopRecovery: (() => void) | null = null
+
+// Loads the library, brings back unsaved font work from last time (as the editor does for pages),
+// then keeps new work in this browser and looks for a newer fonts draft. `say` shows a message.
+export async function startFonts({ token, demo, say }: { token?: string | null; demo: boolean; say: (m: string) => void }) {
+  stopRecovery?.()
+  stopRecovery = null
+  try { await loadLibrary({ token, demo }) } catch (e) { say(`The font library could not be read from the website: ${(e as Error).message}`) }
+  if (await pendingFonts()) {
+    try { say(await restoreFonts()) } catch { await discardPendingFonts() }
+  }
+  stopRecovery = startFontsRecovery((m) => say(`Unsaved font changes cannot be kept in this browser (${m}). Save a draft before closing the editor.`))
+  offers.set({ draft: null })
+  if (demo) { const d = await demoFontsDraft(); if (d && !isDirty(fonts.get())) offers.set({ draft: { date: d.time, open: openDemoFontsDraft } }); return }
+  if (token) { try { const d = await fontsDraftOffer(token); if (d && !isDirty(fonts.get())) offers.set({ draft: { date: d.date, open: () => openFontsDraft(token) } }) } catch { /* no offer when GitHub cannot be asked */ } }
+}
+
+// The changes to publish with a page, or none when the library has not changed.
+export const pendingFontChanges = () => (isDirty(fonts.get()) ? fontChanges(fonts.get()) : [])
+
+// After a publish: the library as published is now the website's.
+export function fontsPublished() {
+  const s = fonts.get()
+  for (const [path, bytes] of s.files) demoPublished.set(path, bytes)
+  if (isDirty(s)) fonts.set({ base: s.record, record: s.record, files: new Map(), removed: new Set(), source: 'website' })
 }

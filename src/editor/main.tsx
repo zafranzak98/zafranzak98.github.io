@@ -21,6 +21,9 @@ import { LayoutNotes, checkOptions, settled, type Intended } from './notes'
 import { ContextBar, screenFor } from './panel'
 import { SectionsPanel, openSections } from './sections'
 import { emptyImages } from './photos'
+import { FontsIcon, FontsPanel } from './fonts/panel'
+import { fontsPublished, fontsUnsaved, pendingFontChanges, saveFontsDraft, startFonts } from './fonts/sync'
+import { fonts, isDirty, useFonts } from './fonts/library'
 import { EyeIcon, LayersIcon, RedoIcon, SlidersIcon, UndoIcon } from './icons'
 import { PAGES, asProject, pageConfig, pageFor, standardLayout, type PageDef } from './pages'
 import { publishShared, UVE_DEMO } from './shared'
@@ -166,6 +169,9 @@ function EditorApp() {
   }, [p.slug])
   useEffect(() => { if (elsewhere) setNotice('This page was also changed in another tab of this browser. Keep working in one tab: the last tab to change it is the one kept if you reload.') }, [elsewhere])
 
+  // The font library: loaded when the editor opens and again when the sign-in changes.
+  useEffect(() => { void startFonts({ token, demo: DEMO, say: (m) => setNotice(m) }) }, [token])
+
   useEffect(labelPuckControls, [])
   useEffect(keepCanvasClear, [])
 
@@ -223,7 +229,7 @@ type Session = { p: Project; page: PageDef | null; token: string | null; setToke
 // The left-hand tools, named for what they do.
 // Puck's own Blocks and Outline panels are replaced by one Sections panel, which takes the
 // "blocks" slot; the "outline" slot is filled with nothing and its rail button is hidden (editor.css).
-const PLUGINS = [{ name: 'blocks', label: 'Sections', icon: <LayersIcon />, render: SectionsPanel }, { name: 'outline', label: 'Outline', render: () => <></> }, { ...fieldsPlugin(), label: 'Settings', icon: <SlidersIcon /> }]
+const PLUGINS = [{ name: 'blocks', label: 'Sections', icon: <LayersIcon />, render: SectionsPanel }, { name: 'outline', label: 'Outline', render: () => <></> }, { name: 'fonts', label: 'Fonts', icon: <FontsIcon />, render: FontsPanel }, { ...fieldsPlugin(), label: 'Settings', icon: <SlidersIcon /> }]
 
 const SessionContext = createContext<Session | null>(null)
 const OVERRIDES = { header: () => <Actions />, fields: SidePanel }
@@ -507,10 +513,12 @@ function Actions() {
   const json = JSON.stringify(data)
   // Different from the published page (a saved draft still counts), and not yet saved anywhere.
   const unpublished = clean.current !== '' && json !== clean.current
-  const unsaved = unpublished && json !== saved?.json
+  // Font library changes not yet saved count as unsaved work too.
+  const fontsWaiting = fontsUnsaved(useFonts())
+  const unsaved = (unpublished && json !== saved?.json) || fontsWaiting
   // One clear save state: failed, saving, saved (draft or published), not saved yet, or up to date.
   const state: 'failed' | 'busy' | 'saved' | 'unsaved' | 'clean' | 'unkept' =
-    busy ? 'busy' : failed && failed === json ? 'failed' : saved && json === saved.json ? 'saved' : unsaved ? (keptHere ? 'unsaved' : 'unkept') : 'clean'
+    busy ? 'busy' : failed && failed === json ? 'failed' : saved && json === saved.json && !fontsWaiting ? 'saved' : unsaved ? (keptHere ? 'unsaved' : 'unkept') : 'clean'
   const status = {
     failed: 'Not saved: see the message',
     busy: `${busy}…`,
@@ -581,13 +589,24 @@ function Actions() {
     return 'Signed in. Drafts and publishing now save to the website.'
   })
 
+  // Saves the page draft and, when the fonts have changed, the fonts draft (both on the drafts branch).
   const saveDraft = () => run('Saving the draft', async () => {
+    if (!isDirty(fonts.get())) return savePageDraft()
+    const pageUnchanged = !!saved && JSON.stringify(data) === saved.json
+    const fontsMessage = await saveFontsDraft({ token, demo: DEMO })
+    if (pageUnchanged) return fontsMessage
+    await savePageDraft()
+    return DEMO
+      ? `Draft saved in this browser, with your font changes (${stamp()}). In the real editor it is saved to the drafts branch; nothing is published.`
+      : `Draft saved, with your font changes (${stamp()}). Nothing is published until you choose Publish.`
+  })
+  const savePageDraft = async () => {
     if (saved && JSON.stringify(data) === saved.json) return `Already saved: nothing has changed since the ${saved.text.charAt(0).toLowerCase() + saved.text.slice(1)}.`
     if (DEMO) { try { localStorage.setItem(localKey(p.slug, 'draft'), JSON.stringify(data)) } catch { throw new Error('This browser would not keep the draft (its storage is full or blocked).') } setSaved({ json: JSON.stringify(data), text: `Draft saved ${time()}` }); return `Draft saved in this browser (${stamp()}). In the real editor it is saved to the drafts branch; nothing is published.` }
     await github.writeLayout(needToken(), p.slug, data, github.DRAFTS, `Design editor: draft for ${p.slug}`)
     setSaved({ json: JSON.stringify(data), text: `Draft saved ${time()}` })
     return `Draft saved (${stamp()}). Nothing is published until you choose Publish.`
-  })
+  }
 
   // Which content file each changed word belongs to (the files /admin edits too), with the words the
   // editor started from, or their words once Keep mine has set them aside.
@@ -628,6 +647,8 @@ function Actions() {
       const list = readLocal<Version[]>(localKey(p.slug, 'versions'), [])
       writeLocal(localKey(p.slug, 'versions'), [{ id: String(Date.now()), date: new Date().toISOString(), message: 'Published (demo)', layout: data }, ...list].slice(0, 30))
       removeLocal(localKey(p.slug, 'unsaved'))
+      pendingFontChanges() // the demo still refuses a font library that is not valid
+      fontsPublished()
       clean.current = JSON.stringify(data)
       setSaved({ json: clean.current, text: `Published ${time()}` })
       // Someone else's changes to other words are kept as well (they merge); the simulation ends here.
@@ -659,10 +680,12 @@ function Actions() {
       standard = !page && JSON.stringify(data.content) === JSON.stringify(standardCaseLayout().content) && !Object.keys(record).length
       return standard ? null : `${JSON.stringify(layout, null, 2)}\n`
     }
-    const changes = [...fileChanges(edits), { path: github.layoutPath(p.slug), compose: composeLayout }]
+    // Font library changes (the record and font files) go in the same commit, all or nothing.
+    const changes = [...fileChanges(edits), { path: github.layoutPath(p.slug), compose: composeLayout }, ...pendingFontChanges()]
     const savingFrom = Date.now()
     const commit = await github.publishTogether(token, changes, `Design editor: publish ${p.slug}`)
     const savedIn = ((Date.now() - savingFrom) / 1000).toFixed(1)
+    fontsPublished()
     publishedWords = { ...publishedWords, ...edits }
     openedFrom = standard ? undefined : layout
     writeLocal(localKey(p.slug, 'published'), { at: Date.now(), data, layout: openedFrom, words: publishedWords })

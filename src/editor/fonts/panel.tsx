@@ -1,9 +1,10 @@
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import layouts from 'virtual:layouts'
 import { BUILT_IN, BUILT_IN_NAME, ROLES, ROLE_NAMES, roleSettings, typographySchema, type Family, type FontFile } from '#/lib/typography'
 import { categories, projects } from '#/lib/site'
 import { TrashIcon } from '../icons'
 import { fontBytes, fontPath, fonts, useFonts } from './library'
+import { offers } from './sync'
 import { familyBytes, familyStyles, filePaths, mergeIntake, missingStyles, removeFamily, renameFamily, replaceFile, styleName, takeIn, whereUsed, type Refused } from './intake'
 import './fonts.css'
 
@@ -131,6 +132,7 @@ async function tryOnPage(fam: Family, role: Trial['role']) {
 
 export function FontsPanel() {
   const s = useFonts()
+  const offer = useSyncExternalStore(offers.subscribe, offers.get, offers.get).draft
   const [query, setQuery] = useState('')
   const [openId, setOpenId] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -202,6 +204,15 @@ export function FontsPanel() {
         />
       ) : (
         <>
+          {offer && (
+            <div className="fm-result fm-offer">
+              <p>A fonts draft saved {new Date(offer.date).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })} has not been published.</p>
+              <button type="button" className="fm-button" disabled={busy} onClick={async () => {
+                setBusy(true)
+                try { setSaid(await offer.open()) } catch (e) { setSaid(`The fonts draft could not be opened: ${(e as Error).message}`) } finally { setBusy(false) }
+              }}>Open the fonts draft</button>
+            </div>
+          )}
           <div
             className={`fm-drop${over ? ' is-over' : ''}`}
             onDragOver={(e) => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); setOver(true) } }}

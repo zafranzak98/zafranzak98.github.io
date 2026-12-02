@@ -226,15 +226,33 @@ describe('loading the library and fonts drafts', () => {
     expect(calls.filter((c) => c.includes('mono.woff2'))).toHaveLength(1) // read once, then kept
     await expect(fontBytes('content/fonts/none/none.woff2')).rejects.toThrow('was not found on the website')
   })
-  test('a fonts draft is offered only when newer than the website, and opens from the drafts branch', async () => {
+  test('a fonts draft is offered only when newer than the website, and opens as unpublished changes', async () => {
     globalThis.fetch = site('2026-12-01T09:00:00Z', '2026-12-01T10:00:00Z')
     expect(await sync.fontsDraftOffer('t')).toBeNull()
     globalThis.fetch = site('2026-12-01T11:00:00Z', '2026-12-01T10:00:00Z')
     expect(await sync.fontsDraftOffer('t')).toEqual({ date: '2026-12-01T11:00:00Z' })
     await sync.openFontsDraft('t')
-    expect(fonts.get()).toMatchObject({ source: 'draft', base: { families: [{ id: 'mono' }, { id: 'draft' }] } })
+    // base is the website, record is the draft, and the draft's own files are pending, so publishing it
+    // carries everything the draft holds (they exist only on the drafts branch).
+    expect(fonts.get()).toMatchObject({ source: 'draft', base: { families: [{ id: 'mono' }] }, record: { families: [{ id: 'mono' }, { id: 'draft' }] } })
+    expect([...fonts.get().files.keys()]).toEqual(['content/fonts/draft/draft.woff2'])
     expect(await fontBytes('content/fonts/draft/draft.woff2')).toEqual(TTF) // from the draft
     expect(await fontBytes('content/fonts/mono/mono.woff2')).toEqual(WOFF2) // not in the draft: from main
+    const paths = sync.fontChanges(fonts.get()).map((c) => c.path)
+    expect(paths).toEqual(['content/typography.yml', 'content/fonts/draft/draft.woff2'])
+  })
+  test('a fonts draft that removed a font marks that file removed', async () => {
+    globalThis.fetch = mock(async (url) => {
+      const u = new URL(String(url))
+      const path = u.pathname.replace('/repos/zafranzak98/zafranzak98.github.io', '')
+      const ref = u.searchParams.get('ref')
+      if (path === '/commits') return json([{ sha: 'd2', commit: { message: 'Design editor: fonts draft', author: { date: '2026-12-01T11:00:00Z' } } }])
+      if (path === '/contents/content/typography.yml') return json({ type: 'file', sha: 'x', content: Buffer.from(yml(ref === 'd2' ? [] : [mono])).toString('base64') })
+      return json({ message: 'Not Found' }, 404)
+    })
+    await sync.openFontsDraft('t')
+    expect([...fonts.get().removed]).toEqual(['content/fonts/mono/mono.woff2'])
+    expect(sync.fontChanges(fonts.get()).map((c) => [c.path, c.text === null])).toEqual([['content/typography.yml', false], ['content/fonts/mono/mono.woff2', true]])
   })
   test('the demo starts from the build and reads nothing from GitHub', async () => {
     const before = globalThis.fetch
