@@ -5,6 +5,7 @@ import { categories, projects } from '#/lib/site'
 import { TrashIcon } from '../icons'
 import { fontBytes, fontPath, fonts, useFonts } from './library'
 import { offers } from './sync'
+import { TrialBar, TypographyRoles, tryFor } from './roles'
 import { familyBytes, familyStyles, filePaths, mergeIntake, missingStyles, removeFamily, renameFamily, replaceFile, styleName, takeIn, whereUsed, type Refused } from './intake'
 import './fonts.css'
 
@@ -88,46 +89,6 @@ function useFaces(fam: Family | undefined, files: FontFile[]): Faces {
   return faces
 }
 
-// ---- Trying a font on the page (the editor's preview only, never saved)
-
-type Trial = { id: string; role: 'text' | 'titles' }
-let trying: { doc: Document; faces: FontFace[] } | null = null
-let tryRun = 0
-
-function stopTrying() {
-  tryRun++
-  if (!trying) return
-  trying.doc.getElementById('font-try')?.remove()
-  for (const f of trying.faces) try { trying.doc.fonts.delete(f) } catch { /* the preview was already reloaded */ }
-  trying = null
-}
-
-async function tryOnPage(fam: Family, role: Trial['role']) {
-  stopTrying()
-  const run = tryRun
-  const frame = document.getElementById('preview-frame') as HTMLIFrameElement | null
-  const win = frame?.contentWindow as (Window & typeof globalThis) | null | undefined
-  const doc = frame?.contentDocument
-  if (!win || !doc) throw new Error('The page preview is not open.')
-  const name = `fm-try-${++faceCount}`
-  // The preview's own FontFace: a font made in this window cannot be added to the preview's document.
-  const faces = await Promise.all(fam.files.map(async (f) => {
-    const face = new win.FontFace(name, (await bytesFor(pathOf(fam, f))).slice().buffer as ArrayBuffer, descriptors(f))
-    await face.load()
-    return face
-  }))
-  if (run !== tryRun) return // switched off or changed while loading
-  faces.forEach((f) => doc.fonts.add(f))
-  const style = doc.createElement('style')
-  style.id = 'font-try'
-  // Titles: the titles only. Text: the page's text, with titles kept on the built-in font as designed.
-  style.textContent = role === 'titles'
-    ? `.c { font-family: '${name}' !important; }`
-    : `body { font-family: '${name}' !important; } .c { font-family: ${INSTRUMENT_STACK} !important; }`
-  doc.head.append(style)
-  trying = { doc, faces }
-}
-
 // ---- The panel
 
 export function FontsPanel() {
@@ -139,8 +100,6 @@ export function FontsPanel() {
   const [over, setOver] = useState(false)
   const [result, setResult] = useState<{ added: string[]; refused: Refused[] } | null>(null)
   const [said, setSaid] = useState('')
-  const [trial, setTrial] = useState<Trial | null>(null)
-  const [trialError, setTrialError] = useState('')
   const input = useRef<HTMLInputElement>(null)
   const list = useRef<HTMLUListElement>(null)
   const lastOpened = useRef<string | null>(null)
@@ -150,16 +109,6 @@ export function FontsPanel() {
   const families = s.record.families.filter((f) => f.name.toLowerCase().includes(query.trim().toLowerCase()))
   const showBuiltIn = BUILT_IN_NAME.toLowerCase().includes(query.trim().toLowerCase())
   const open = s.record.families.find((f) => f.id === openId)
-  const triedFamily = trial ? s.record.families.find((f) => f.id === trial.id) : undefined
-  const tryKey = triedFamily ? `${trial!.role}|${filePaths(triedFamily).join('|')}` : ''
-
-  // Try on page follows the choice, and is undone when switched off, changed, or the panel closes.
-  useEffect(() => {
-    if (!triedFamily || !trial) { stopTrying(); return }
-    setTrialError('')
-    tryOnPage(triedFamily, trial.role).catch((e: Error) => { setTrialError(e?.message || 'The font could not be shown on the page.'); setTrial(null) })
-  }, [tryKey])
-  useEffect(() => () => stopTrying(), [])
 
   // Back to the list: focus returns to the font that was open.
   useEffect(() => {
@@ -196,9 +145,6 @@ export function FontsPanel() {
           fam={open}
           pending={filePaths(open).some((p) => s.files.has(p))}
           usedBy={used.get(open.id) ?? []}
-          trial={trial?.id === open.id ? trial : null}
-          trialError={trialError}
-          onTry={setTrial}
           onBack={() => { lastOpened.current = open.id; setOpenId(null) }}
           announce={setSaid}
         />
@@ -213,6 +159,7 @@ export function FontsPanel() {
               }}>Open the fonts draft</button>
             </div>
           )}
+          <TypographyRoles say={setSaid} />
           <div
             className={`fm-drop${over ? ' is-over' : ''}`}
             onDragOver={(e) => { if (e.dataTransfer.types.includes('Files')) { e.preventDefault(); setOver(true) } }}
@@ -247,7 +194,7 @@ export function FontsPanel() {
                 <span className="fm-meta">{builtInUse.length ? `Used for ${builtInUse.join(', ')}` : 'Not used at the moment'}</span>
               </li>
             )}
-            {families.map((f) => <FamilyRow key={f.id} fam={f} pending={filePaths(f).some((p) => s.files.has(p))} usedBy={used.get(f.id) ?? []} trying={trial?.id === f.id} onOpen={() => setOpenId(f.id)} />)}
+            {families.map((f) => <FamilyRow key={f.id} fam={f} pending={filePaths(f).some((p) => s.files.has(p))} usedBy={used.get(f.id) ?? []} trying={false} onOpen={() => setOpenId(f.id)} />)}
           </ul>
           {!families.length && (query.trim() ? <p className="fm-hint fm-pad">No font matches “{query.trim()}”.</p> : <p className="fm-hint fm-pad">Fonts you add appear here.</p>)}
         </>
@@ -276,15 +223,13 @@ function FamilyRow({ fam, pending, usedBy, trying, onOpen }: { fam: Family; pend
 
 // ---- One font, opened
 
-function FamilyView({ fam, pending, usedBy, trial, trialError, onTry, onBack, announce }: {
-  fam: Family; pending: boolean; usedBy: string[]; trial: Trial | null; trialError: string
-  onTry: (t: Trial | null) => void; onBack: () => void; announce: (s: string) => void
+function FamilyView({ fam, pending, usedBy, onBack, announce }: {
+  fam: Family; pending: boolean; usedBy: string[]; onBack: () => void; announce: (s: string) => void
 }) {
   const s = useFonts()
   const id = useId()
   const faces = useFaces(fam, fam.files)
   const [sample, setSample] = useState(SAMPLE)
-  const [role, setRole] = useState<Trial['role']>(trial?.role ?? 'titles')
   const [name, setName] = useState(fam.name)
   const [renameError, setRenameError] = useState('')
   const [confirming, setConfirming] = useState(false)
@@ -313,7 +258,6 @@ function FamilyView({ fam, pending, usedBy, trial, trialError, onTry, onBack, an
   const remove = () => {
     const r = removeFamily(fonts.get(), fam.id, LAYOUTS, PAGE_NAMES)
     if ('usedBy' in r) { setBlocked(r.usedBy); setConfirming(false); return }
-    if (trial) onTry(null)
     fonts.set(r.state)
     announce(`${fam.name} removed. It leaves your website when you next save.`)
     onBack()
@@ -352,21 +296,12 @@ function FamilyView({ fam, pending, usedBy, trial, trialError, onTry, onBack, an
         {usedBy.length ? `Used in ${usedBy.join(', ')}` : 'Not used yet'}
       </p>
 
-      <Group title="Try on page">
-        <p className="fm-hint">Only you see this, in the page preview. Nothing on your website changes. Choosing it for real comes in the next step.</p>
-        <fieldset className="fm-choice">
-          <legend className="sr-only">Show it for</legend>
-          {(['titles', 'text'] as const).map((r) => (
-            <label key={r}>
-              <input type="radio" name={`${id}-role`} checked={role === r} onChange={() => { setRole(r); if (trial) onTry({ id: fam.id, role: r }) }} />
-              {ROLE_NAMES[r]}
-            </label>
-          ))}
-        </fieldset>
-        <button type="button" className="fm-button" aria-pressed={!!trial} onClick={() => onTry(trial ? null : { id: fam.id, role })}>
-          {trial ? 'Stop trying it' : `Try it for ${ROLE_NAMES[role]}`}
-        </button>
-        {trialError && <p className="fm-error">{trialError}</p>}
+      <Group title="Use on the website">
+        <p className="fm-hint">Try it for one kind of text. It shows in the page preview first, with the pages it would change; nothing changes until you choose Apply.</p>
+        <div className="fm-actions">
+          {ROLES.map((r) => <button key={r} type="button" className="fm-button" onClick={() => { void tryFor(r, fam.id).catch((e: Error) => announce(`It could not be tried: ${e.message}`)) }}>Try for {ROLE_NAMES[r]}</button>)}
+        </div>
+        <TrialBar say={announce} />
       </Group>
 
       <Group title="Preview">

@@ -3,6 +3,9 @@ import { ClockSettings, PORTRAIT_WIDTH, PortraitContent } from './page-settings'
 import { useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { createUsePuck } from '@puckeditor/core'
+import { BUILT_IN, BUILT_IN_NAME, ROLES, ROLE_NAMES, roleSettings, type Role, type Typography } from '#/lib/typography'
+import { useFonts } from './fonts/library'
+import { familyName, familyWeights, weightName } from './fonts/roles'
 import { COLOURS, contrast, type Colour } from '#/layout/design'
 import { COVER_NAMES, COVER_SIZES, TEXT_SIZES, lookAt, type ElementLook, type ElementStyle, type Elements, type Screen, type TextSize } from '#/layout/elements'
 import { photoSize, type Project } from '#/lib/site'
@@ -28,14 +31,27 @@ const SWATCH: Record<Colour, string> = { Olive: 'var(--olive)', Sage: 'var(--sag
 const WEIGHTS: [number, string][] = [[400, 'Regular'], [500, 'Medium'], [600, 'Semibold'], [700, 'Bold']]
 // Why Bold, Italic and Underline are greyed for some text. They stay in place, so the tools never change shape.
 const WHOLE = 'Titles, headings, labels and names are styled as a whole. Use Size and Weight.'
-// The weight the text shows now, as one of the four named weights.
-const weightNow = (el: HTMLElement | null, set?: number) => {
-  if (set) return set
-  const w = el ? Number(getComputedStyle(el).fontWeight) || 400 : 400
-  return WEIGHTS.reduce((best, [v]) => (Math.abs(v - w) < Math.abs(best - w) ? v : best), 400)
+// The weight the text shows now, as one of the weights offered.
+const weightNow = (el: HTMLElement | null, set?: number, offered: [number, string][] = WEIGHTS) => {
+  const w = set ?? (el ? Number(getComputedStyle(el).fontWeight) || 400 : 400)
+  return offered.reduce((best, [v]) => (Math.abs(v - w) < Math.abs(best - w) ? v : best), offered[0]?.[0] ?? 400)
+}
+// The role the selected text takes its font from: titles (the large capitals), labels, or text.
+const roleOf = (el: HTMLElement | null): Role => (el?.closest('.c') ? 'titles' : el?.closest('.lab') ? 'labels' : 'text')
+// Font choices for an element (decision A1.7): its role's font (the default), or one font from the
+// library; and the weights that font has. With an empty library this is the built-in font only.
+function fontChoice(t: Typography, el: HTMLElement | null, look: ElementLook) {
+  const role = roleOf(el)
+  const roleFamily = roleSettings(t, role).family
+  const family = !look.font ? roleFamily : (ROLES as readonly string[]).includes(look.font) ? roleSettings(t, look.font as Role).family : look.font
+  const options: [string, string][] = [['', `As the page: ${ROLE_NAMES[role]} (${familyName(t, roleFamily)})`], [BUILT_IN, BUILT_IN_NAME], ...t.families.map((f): [string, string] => [f.id, f.name])]
+  // A font no longer in the library still shows as chosen, so it can be changed back.
+  if (look.font && !options.some(([v]) => v === look.font)) options.push([look.font, `${look.font} (not in the library)`])
+  const weights: [number, string][] = familyWeights(t, family).map((w) => [w, weightName(w)])
+  return { options, weights: weights.length ? weights : WEIGHTS, value: look.font ?? '' }
 }
 const ALIGN: [NonNullable<ElementLook['align']>, string, () => ReactNode][] = [['left', 'Left', AlignLeftIcon], ['center', 'Centre', AlignCentreIcon], ['right', 'Right', AlignRightIcon]]
-const LOOKS: (keyof ElementLook)[] = ['place', 'hidden', 'cover', 'x', 'y', 'size', 'weight', 'colour', 'align', 'width', 'focusX', 'focusY', 'rotate', 'above', 'below']
+const LOOKS: (keyof ElementLook)[] = ['place', 'hidden', 'cover', 'x', 'y', 'size', 'weight', 'font', 'colour', 'align', 'width', 'focusX', 'focusY', 'rotate', 'above', 'below']
 const BOX: [NonNullable<ElementLook['place']>, string, () => ReactNode][] = [['start', 'Left', BoxStartIcon], ['center', 'Centre', BoxCentreIcon], ['end', 'Right', BoxEndIcon]]
 // A box can only be placed when it is a block narrower than its area could make it (not words inside a sentence).
 const placeable = () => { const el = selectedEl(); return !!el && !['inline', 'contents'].includes(getComputedStyle(el).display) }
@@ -254,6 +270,7 @@ const tipsWanted = () => { try { return localStorage.getItem(TIPS_KEY) !== 'hidd
 
 export function ContextBar() {
   const { key, item, selected, screen, own, shown, setLook, from, resetAll } = useLook()
+  const typography = useFonts().record
   // The text's step on the size scale: its set size, or measured on the page. The page may still show
   // the previous part while this bar draws, so it is measured again once the chosen part is drawn,
   // and redrawn only if that gives a different step.
@@ -454,6 +471,7 @@ export function ContextBar() {
   // An element is selected: the settings used most, one click away.
   const isImage = IMAGES.test(key)
   const el = elFor(selected?.blockId, key)
+  const choice = fontChoice(typography, el, shown)
   const width = shown.width ?? (el ? widthNow(el) : 100)
   const angle = shown.rotate ?? (el && isImage ? angleOf(el) : 0)
   const startTyping = () => {
@@ -475,12 +493,20 @@ export function ContextBar() {
     </span>
   )
   const textWeight = (
-    <label className="ctx-group ctx-weight">
-      <span className="ctx-label ctx-label-plain">Weight</span>
-      <select className="ctx-select" aria-label="Weight" value={weightNow(el, shown.weight)} onChange={(e) => setLook({ weight: Number(e.target.value) as ElementLook['weight'] })}>
-        {WEIGHTS.map(([v, name]) => <option key={v} value={v}>{name}</option>)}
-      </select>
-    </label>
+    <>
+      <label className="ctx-group ctx-font">
+        <span className="ctx-label ctx-label-plain">Font</span>
+        <select className="ctx-select" aria-label="Font" value={choice.value} onChange={(e) => setLook({ font: e.target.value || undefined })}>
+          {choice.options.map(([v, name]) => <option key={v} value={v}>{name}</option>)}
+        </select>
+      </label>
+      <label className="ctx-group ctx-weight">
+        <span className="ctx-label ctx-label-plain">Weight</span>
+        <select className="ctx-select" aria-label="Weight" value={weightNow(el, shown.weight, choice.weights)} onChange={(e) => setLook({ weight: Number(e.target.value) as ElementLook['weight'] })}>
+          {choice.weights.map(([v, name]) => <option key={v} value={v}>{name}</option>)}
+        </select>
+      </label>
+    </>
   )
   const textColour = (
     <span className="ctx-group" role="group" aria-label="Colour">
@@ -726,6 +752,7 @@ function Crumbs({ part }: { part?: string }) {
 
 export function ElementPanel({ p }: { value?: Elements; onChange?: (v: Elements) => void; p: Project }) {
   const { key, item, selected, screen, own, shown, style, setLook, setLookFor, setProps, from, resetAll, background } = useLook()
+  const typography = useFonts().record
   const words = useWords(p)
   const [snapping, setSnapping] = useState(snapOn)
   const { group } = useContext(Selection)
@@ -774,6 +801,7 @@ export function ElementPanel({ p }: { value?: Elements; onChange?: (v: Elements)
 
   const isImage = IMAGES.test(key)
   const el = elFor(selected?.blockId, key)
+  const choice = fontChoice(typography, el, shown)
   const width = shown.width ?? (el ? widthNow(el) : 100)
   const angle = shown.rotate ?? (el && isImage ? angleOf(el) : 0)
   const angleRow = (
@@ -862,8 +890,15 @@ export function ElementPanel({ p }: { value?: Elements; onChange?: (v: Elements)
           <Row label="Size" from={from('size')} onReset={() => reset('size')}>
             <Step label="Size" text={sizeName(shown)} onLess={() => setLook({ size: SIZES[Math.max(0, currentSize(shown) - 1)] })} onMore={() => setLook({ size: SIZES[Math.min(SIZES.length - 1, currentSize(shown) + 1)] })} />
           </Row>
+          <Row label="Font" hint="Each kind of text uses the font set in Fonts, Website typography. Choose another for this part only." from={from('font')} onReset={() => reset('font')}>
+            <select className="el-select" aria-label="Font" value={choice.value} onChange={(e) => setLook({ font: e.target.value || undefined })}>
+              {choice.options.map(([v, name]) => <option key={v} value={v}>{name}</option>)}
+            </select>
+          </Row>
           <Row label="Weight" from={from('weight')} onReset={() => reset('weight')}>
-            <Segments label="Weight" value={weightNow(el, shown.weight)} options={WEIGHTS} onChange={(weight) => setLook({ weight: weight as ElementLook['weight'] })} />
+            {choice.weights.length <= 4
+              ? <Segments label="Weight" value={weightNow(el, shown.weight, choice.weights)} options={choice.weights} onChange={(weight) => setLook({ weight: weight as ElementLook['weight'] })} />
+              : <select className="el-select" aria-label="Weight" value={weightNow(el, shown.weight, choice.weights)} onChange={(e) => setLook({ weight: Number(e.target.value) as ElementLook['weight'] })}>{choice.weights.map(([v, name]) => <option key={v} value={v}>{name}</option>)}</select>}
           </Row>
           <Row label="Colour" from={from('colour')} onReset={() => reset('colour')}>
             <Swatches value={shown.colour} onChange={(colour) => setLook({ colour })} />

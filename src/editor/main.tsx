@@ -22,7 +22,8 @@ import { ContextBar, screenFor } from './panel'
 import { SectionsPanel, openSections } from './sections'
 import { emptyImages } from './photos'
 import { FontsIcon, FontsPanel } from './fonts/panel'
-import { fontsPublished, fontsUnsaved, pendingFontChanges, saveFontsDraft, startFonts } from './fonts/sync'
+import { fontsPublished, fontsUnsaved, pendingFontChanges, restoreFontsFor, saveFontsDraft, startFonts } from './fonts/sync'
+import { startLivePreview } from './fonts/live'
 import { fonts, isDirty, useFonts } from './fonts/library'
 import { EyeIcon, LayersIcon, RedoIcon, SlidersIcon, UndoIcon } from './icons'
 import { PAGES, asProject, pageConfig, pageFor, standardLayout, type PageDef } from './pages'
@@ -171,6 +172,8 @@ function EditorApp() {
 
   // The font library: loaded when the editor opens and again when the sign-in changes.
   useEffect(() => { void startFonts({ token, demo: DEMO, say: (m) => setNotice(m) }) }, [token])
+  // The page preview shows the typography as it is in the editor (fonts and roles not yet published too).
+  useEffect(() => startLivePreview(), [])
 
   useEffect(labelPuckControls, [])
   useEffect(keepCanvasClear, [])
@@ -735,9 +738,11 @@ function Actions() {
     // A published version keeps the words published with it: they come back as changes to publish.
     const { words, edits: kept, ...rest } = ((read as Data).root?.props ?? {}) as { words?: Edits; edits?: Edits }
     const layout = { ...(read as Data), root: { ...(read as Data).root, props: { ...rest, ...((kept ?? words) ? { edits: { ...(words ?? {}), ...(kept ?? {}) } } : {}) } } }
+    // Fonts that version uses and the library no longer has come back with it (before the page changes).
+    const fontsBack = DEMO ? [] : await restoreFontsFor(needToken(), v.id, read)
     dispatch({ type: 'setData', recordHistory: true, data: layout as Data })
     setPanel('')
-    return `Loaded the version from ${new Date(v.date).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}. Nothing is published until you choose Publish; Undo takes you back.`
+    return `Loaded the version from ${new Date(v.date).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}.${fontsBack.length ? ` The fonts it uses are back in your library too: ${fontsBack.join(', ')}.` : ''} Nothing is published until you choose Publish; Undo takes you back.`
   })
 
   const loadStandard = () => {

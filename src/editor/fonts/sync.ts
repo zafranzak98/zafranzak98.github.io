@@ -1,6 +1,6 @@
 import { parse, stringify } from 'yaml'
 import { typography } from 'virtual:fonts'
-import { EMPTY, FONTS_DIR, TYPOGRAPHY_FILE, parseTypography, typographyProblems, typographySchema, type Typography } from '#/lib/typography'
+import { EMPTY, FONTS_DIR, TYPOGRAPHY_FILE, familiesInLayouts, parseTypography, typographyProblems, typographySchema, type Typography } from '#/lib/typography'
 import * as github from '../github'
 import { fonts, isDirty, setFontLoader, type FontsState } from './library'
 import { demoFontsDraft, discardPendingFonts, keptFontFile, pendingFonts, restoreFonts, saveDemoFontsDraft, startFontsRecovery } from './persist'
@@ -182,4 +182,28 @@ export function fontsPublished() {
   const s = fonts.get()
   for (const [path, bytes] of s.files) demoPublished.set(path, bytes)
   if (isDirty(s)) fonts.set({ base: s.record, record: s.record, files: new Map(), removed: new Set(), source: 'website' })
+}
+
+// Bringing back an earlier version of a page (Versions): any library font its layout names that has
+// since been removed from the library is brought back too, with its files from that version, as
+// unpublished changes, so the page looks as it did. The website typography (the roles) is shared by
+// every page, so it is not changed by bringing back one page. Returns the fonts brought back.
+export async function restoreFontsFor(token: string, sha: string, layout: unknown): Promise<string[]> {
+  const s = fonts.get()
+  const missing = [...familiesInLayouts(layout)].filter((id) => !s.record.families.some((f) => f.id === id))
+  if (!missing.length) return []
+  const text = await github.readText(token, TYPOGRAPHY_FILE, sha)
+  if (text === null) return []
+  const then = readRecord(text)
+  const back = then.families.filter((f) => missing.includes(f.id))
+  const files = new Map(s.files)
+  for (const fam of back) for (const f of fam.files) {
+    const path = `${FONTS_DIR}/${f.file}`
+    const bytes = await github.readBytes(token, path, sha)
+    if (!bytes) throw new Error(`The font file ${path} is missing from that version, so the version was not loaded.`)
+    files.set(path, bytes)
+  }
+  const removed = new Set([...s.removed].filter((x) => !files.has(x)))
+  fonts.set({ ...s, record: { ...s.record, families: [...s.record.families, ...back] }, files, removed })
+  return back.map((f) => f.name)
 }

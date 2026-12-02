@@ -342,3 +342,30 @@ describe('keeping unsaved fonts in this browser', () => {
     expect(kept.has('demo-draft')).toBe(true)
   })
 })
+
+describe('bringing back an earlier version of a page (phase 3)', () => {
+  const yml = (families) => `version: 1\nfamilies: ${JSON.stringify(families)}\n`
+  const mono = { id: 'mono', name: 'Mono', files: [{ file: 'mono/mono.woff2', weight: 400, style: 'normal' }] }
+  const then = (u) => {
+    const url = new URL(String(u)); const path = url.pathname.replace('/repos/zafranzak98/zafranzak98.github.io', ''); const ref = url.searchParams.get('ref')
+    if (path === '/contents/content/typography.yml' && ref === 'v1') return json({ type: 'file', sha: 'x', content: Buffer.from(yml([mono])).toString('base64') })
+    if (path === '/contents/content/fonts/mono/mono.woff2' && ref === 'v1') return json({ type: 'file', sha: 'y', content: Buffer.from(WOFF2).toString('base64') })
+    return json({ message: 'Not Found' }, 404)
+  }
+  test('a font the old layout uses, since removed, comes back with its file as an unpublished change', async () => {
+    fonts.reset({ version: 1, families: [] })
+    globalThis.fetch = mock(async (u) => then(u))
+    const back = await sync.restoreFontsFor('t', 'v1', { content: [{ props: { look: { desktop: { font: 'mono' } } } }] })
+    expect(back).toEqual(['Mono'])
+    expect(fonts.get().record.families.map((f) => f.id)).toEqual(['mono'])
+    expect(fonts.get().files.get('content/fonts/mono/mono.woff2')).toEqual(WOFF2)
+    expect(sync.fontChanges(fonts.get()).map((c) => c.path)).toEqual(['content/typography.yml', 'content/fonts/mono/mono.woff2'])
+  })
+  test('nothing is read when the layout uses no missing font, and the roles are never changed', async () => {
+    fonts.reset({ version: 1, roles: { titles: { family: 'instrument-sans' } }, families: [mono] })
+    globalThis.fetch = mock(async (u) => then(u))
+    expect(await sync.restoreFontsFor('t', 'v1', { content: [{ props: { look: { desktop: { font: 'mono' } } } }] })).toEqual([])
+    expect(globalThis.fetch.mock.calls).toHaveLength(0)
+    expect(fonts.get().record.roles).toEqual({ titles: { family: 'instrument-sans' } })
+  })
+})
