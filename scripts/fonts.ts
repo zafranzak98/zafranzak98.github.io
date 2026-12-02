@@ -20,6 +20,8 @@ import {
   FONTS_DIR, TYPOGRAPHY_FILE, familiesInUse, faceName, fallbackName, familyStack, familyVar, latinText, parseTypography, roleCss, roleSettings,
   type Family, type FontFile, type Typography,
 } from '../src/lib/typography'
+import { intact } from '../src/lib/font-check'
+export { intact }
 
 export const MAX_FONT_BYTES = 10 * 1024 * 1024
 
@@ -47,23 +49,6 @@ export function readTypography(root = '.'): Typography {
   let raw: unknown
   try { raw = parse(readFileSync(path, 'utf8')) } catch (e) { throw new Error(`content/typography.yml could not be read, so nothing was published: ${(e as Error).message}`) }
   return parseTypography(raw)
-}
-
-// The table directory of a TrueType or OpenType file must point inside the file. Catches files cut off
-// part-way through an upload or a download, which the font reader would otherwise accept.
-export function intact(buf: Uint8Array): boolean {
-  const v = new DataView(buf.buffer, buf.byteOffset, buf.byteLength)
-  if (buf.byteLength < 12) return false
-  const tag = v.getUint32(0)
-  if (tag === 0x774f4632 || tag === 0x774f4646) return v.getUint32(8) === buf.byteLength // WOFF2, WOFF: declared length
-  if (tag !== 0x00010000 && tag !== 0x4f54544f && tag !== 0x74727565) return false // TrueType, 'OTTO', 'true'
-  const tables = v.getUint16(4)
-  if (12 + tables * 16 > buf.byteLength) return false
-  for (let i = 0; i < tables; i++) {
-    const offset = v.getUint32(12 + i * 16 + 8), length = v.getUint32(12 + i * 16 + 12)
-    if (offset + length > buf.byteLength) return false
-  }
-  return true
 }
 
 const fileLabel = (f: FontFile) => {
