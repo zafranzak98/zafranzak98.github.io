@@ -749,5 +749,5 @@ html[data-preview] [data-edit]:empty { display: none; }
 @media (pointer: coarse) {
   body.design-editor :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color']), textarea, select, .el-words) { font-size: 16px; }
 }
-/* The Font choice beside Weight: long font names are cut short in the bar (the full name is in Settings). */
-.ctx-font .ctx-select { max-width: 11rem; text-overflow: ellipsis; }
+/* The Font choice beside Weight: kept narrow in the bar (the full names are in Settings). */
+.ctx-font .ctx-select { max-width: 7rem; text-overflow: ellipsis; }

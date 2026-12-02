@@ -110,7 +110,8 @@ def flow(pg, real):
     font = pg.locator(".ctx select[aria-label='Font']")
     check(f'[{tag}] the Font control sits beside Weight for the selected text', font.count() == 1 and pg.locator(".ctx select[aria-label='Weight']").count() == 1)
     if font.count():
-        check(f'[{tag}] it starts on the page font, named', font.input_value() == '' and 'As the page: Text (Instrument Sans)' in font.locator('option').first.inner_text(), font.locator('option').first.inner_text())
+        check(f'[{tag}] it starts on the page font, named in its tooltip', font.input_value() == '' and font.locator('option').first.inner_text() == 'Page font' and 'Text in Instrument Sans' in (font.get_attribute('title') or ''), (font.locator('option').first.inner_text(), font.get_attribute('title')))
+        check(f'[{tag}] with a font in the library, the bar still fits at 1440 px (no scroll arrows)', pg.locator('.ctx-scroll').count() == 0 and pg.evaluate("(() => { const c = document.querySelector('.editor-bar-ctx .ctx'); return c.scrollWidth <= c.clientWidth + 1 })()"))
         before_w = pg.locator(".ctx select[aria-label='Weight']").locator('option').all_inner_texts()
         check(f'[{tag}] on Instrument Sans the weights are the four named ones', before_w == ['Regular', 'Medium', 'Semibold', 'Bold'], before_w)
         font.select_option(fid); pg.wait_for_timeout(900)

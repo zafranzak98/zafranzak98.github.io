@@ -48,7 +48,10 @@ function fontChoice(t: Typography, el: HTMLElement | null, look: ElementLook) {
   // A font no longer in the library still shows as chosen, so it can be changed back.
   if (look.font && !options.some(([v]) => v === look.font)) options.push([look.font, `${look.font} (not in the library)`])
   const weights: [number, string][] = familyWeights(t, family).map((w) => [w, weightName(w)])
-  return { options, weights: weights.length ? weights : WEIGHTS, value: look.font ?? '' }
+  // The bar has little room: short names there, with the full explanation as its tooltip.
+  const short = options.map(([v, name]): [string, string] => [v, v === '' ? 'Page font' : name])
+  const hint = `Font. Page font: ${ROLE_NAMES[role]} in ${familyName(t, roleFamily)}`
+  return { options, short, hint, library: t.families.length > 0, weights: weights.length ? weights : WEIGHTS, value: look.font ?? '' }
 }
 const ALIGN: [NonNullable<ElementLook['align']>, string, () => ReactNode][] = [['left', 'Left', AlignLeftIcon], ['center', 'Centre', AlignCentreIcon], ['right', 'Right', AlignRightIcon]]
 const LOOKS: (keyof ElementLook)[] = ['place', 'hidden', 'cover', 'x', 'y', 'size', 'weight', 'font', 'colour', 'align', 'width', 'focusX', 'focusY', 'rotate', 'above', 'below']
@@ -494,12 +497,14 @@ export function ContextBar() {
   )
   const textWeight = (
     <>
-      <label className="ctx-group ctx-font">
-        <span className="ctx-label ctx-label-plain">Font</span>
-        <select className="ctx-select" aria-label="Font" value={choice.value} onChange={(e) => setLook({ font: e.target.value || undefined })}>
-          {choice.options.map(([v, name]) => <option key={v} value={v}>{name}</option>)}
-        </select>
-      </label>
+      {/* Shown once the library has a font: with only the built-in font there is nothing to choose. */}
+      {(choice.library || choice.value) && (
+        <span className="ctx-group ctx-font">
+          <select className="ctx-select" aria-label="Font" title={choice.hint} value={choice.value} onChange={(e) => setLook({ font: e.target.value || undefined })}>
+            {choice.short.map(([v, name]) => <option key={v} value={v}>{name}</option>)}
+          </select>
+        </span>
+      )}
       <label className="ctx-group ctx-weight">
         <span className="ctx-label ctx-label-plain">Weight</span>
         <select className="ctx-select" aria-label="Weight" value={weightNow(el, shown.weight, choice.weights)} onChange={(e) => setLook({ weight: Number(e.target.value) as ElementLook['weight'] })}>
