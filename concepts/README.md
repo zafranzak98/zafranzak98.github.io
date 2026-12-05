@@ -594,3 +594,86 @@ These were studied for method, not look. Only the principles that change a decis
 | Taylor Swift, *folklore* and *evermore* | Sister records: continuity with room to evolve; restraint; atmosphere | **Sister projects are presented as pairs.** Beyond Binary (trend research) and AF-Binary (the brand proposal that came out of it) are both from the same 2024 module. Evoke and Gadis Semasa were the same consultancy module at two institutions |
 | Taylor Swift, *reputation* | Reclaiming a public narrative with strong contrast | Cancel Me, Not! is the cover story and the strongest contrast on the site |
 | Taylor Swift, *Taylor's Version* | Ownership made visible | The liner notes separate "my work" from "the team's work", using the credits Zafran published himself (for example "Photography and art direction: Zafran Zakaria" on the FC Yeah! images) |
+
+---
+
+## 16. Design system: one portfolio, many worlds (5 December 2026)
+
+### 16.1 The identity in one sentence
+
+**A calm, precisely typeset frame that holds loud, distinct project worlds.** The frame is the author: always the same voice, structure and quality. The worlds are the work: each one is built from its own material. The site must work for a visitor who never notices the "record" idea. The metaphor shapes decisions; it is never a theme the visitor has to decode.
+
+### 16.2 Fixed everywhere (the frame)
+
+- **Header:** existing structure, mark, name and navigation, on off-white; 84 px on desktop, 64 px on phones.
+- **Palette:** off-white `#EEF1ED`, olive `#484527`, sage `#A3B18A`, light sage `#CDD5BE`, terracotta `#9A3F24`. No other colours in the interface. Colour beyond these comes only from Zafran's images.
+- **Two typefaces** (both free, open-source licence): Instrument Serif and Instrument Sans.
+- **Liner notes:** the same credits block on every project page.
+- **Grid, spacing scale, easing and durations** (below).
+- **The live clock and weather:** on the homepage only, as one designed element.
+
+### 16.3 Variable per project (the world)
+
+- The opening composition.
+- Which palette colour is the ground (one per project, like houses in a story).
+- The transition from opening to content: the tear for Cancel Me, Not!, a hard cut for FC Yeah!, others to be decided from their material.
+- Image arrangement.
+- At most one display treatment drawn from the project's own type, only inside its opening (for example the condensed shout for FC Yeah!).
+
+**Every variable must trace back to the project's own research, subject or material. If it cannot, it is removed.**
+
+### 16.4 Typography
+
+| Role | Face | Size (desktop / phone) | Rules |
+|---|---|---|---|
+| Statement | Instrument Serif, roman | 64 / 40 | Homepage statement and one closing quote per project. Tracking −2% |
+| Page and section title | Instrument Serif, roman | 48 / 34 | One per section |
+| Project title in lists | Instrument Serif, roman | 34 / 28 | |
+| Credit value | Instrument Serif, roman | 24 / 22 | Only inside liner notes |
+| Caption title | Instrument Serif, italic | 20 / 19 | Italic marks a voice (caption, attribution), never emphasis |
+| Lead text | Instrument Sans | 20 / 18 | Measure 30 to 46 characters |
+| Body | Instrument Sans | 17 / 17 | Measure up to 62 characters, line height 1.55 |
+| Interface and credits label | Instrument Sans 600 | 13 to 15 | Sentence case; no tracked capitals |
+| Object labels | Instrument Sans condensed 700, capitals | 14 | Only the header name and the homepage spines |
+
+That is three display sizes instead of the nine different sizes used in the round 1 proofs.
+
+### 16.5 Layout
+
+- **Grid:** 12 columns, 24 px gutter. Margins scale from 20 px on phones to 48 px on wide screens. Content is left-aligned; nothing is centred except single objects shown on a mount.
+- **Spacing scale:** 8, 16, 24, 40, 64, 96 and 128 px. Use 128 between sections and 64 within a section on desktop; 72 and 40 on phones.
+- **Rules:** hairlines (olive at 25 per cent) only where they separate items in a list or credits. Never decorative.
+
+### 16.6 Images
+
+- **Natural proportions** for every piece of artwork, cover and photograph. Crops are allowed only for spines and for details clearly marked as details.
+- **Printed matter** is shown as an object on a mount, with one standard shadow. Photographs and campaign images are shown flat with no shadow, full-bleed or on the grid.
+- **No filters, rounded corners, overlays or duotones** applied by the site. The work's own treatments stay untouched.
+- **Resolution:** the source must be at least twice the displayed width. Anything smaller is used only small.
+- **Credits:** every image carries its credit where Zafran is not the sole author.
+
+### 16.7 Interaction
+
+- **One easing curve** (a quick start and a soft landing). Three durations: 150 ms for colour, 300 ms for fades and 550 ms for anything that moves in space.
+- **Hover and keyboard focus are always identical.** Touch gets an explicit equivalent: the first tap selects, and the visible "View project" link opens it.
+- **No scroll-triggered entrance animations.** Content is there when you arrive. Motion appears only where a person caused it, or in Zafran's own films.
+- **Page changes:** a 250 ms crossfade where the browser supports it; otherwise an instant change.
+- **Reduced motion:** nothing moves.
+
+### 16.8 Information design
+
+- **Liner-note fields:** Role · My work · Team · Client or brief · Made · Research · Tools · When · Result. Only fields with real content appear.
+- **Dates:** months written out in prose ("September to December 2024"); years in indexes.
+- **Credits:** Zafran's published wording is reused exactly where it exists.
+- **Never:** placeholder text, invented figures, or "big number, small label" statistic tiles.
+
+### 16.9 The homepage clock and weather: one element
+
+The clock and weather become one **dateline** under the statement:
+- the time in Instrument Serif at title size, with lining figures;
+- the seconds as a small terracotta tick that does not shift the layout;
+- next to it, in Instrument Sans, the day and date, "Harrogate", and the live weather (line icon, condition in words, temperature).
+
+It works as a set of facts about now, not a widget. On phones it keeps the same two-part structure at a smaller size.
+
+Live behaviour is unchanged from the current site: Open-Meteo, cached for 15 minutes, hidden quietly if unavailable, never shown if the observation is stale. Screen readers hear the time once a minute, not every second.
