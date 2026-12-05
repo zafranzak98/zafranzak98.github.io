@@ -270,3 +270,33 @@ Fifteen live sites were read as text and structure (layout, hover and mobile beh
 **Principles:** the index must be complete as text (title, one-line descriptor, category, role, year); hierarchy through the amount of detail; one 3:4 frame where images exist, natural ratio where cropping would damage the work; four categories and nothing more; no empty filters; no placeholders.
 
 **Effect on the recommendation.** The researcher independently recommended a contents-page index (close to Projects A), because three of seven projects have no images. That is a fair challenge to Projects C. Revised recommendation: **C's featured panel for Cancel Me, Not!, followed by a contents-style index where every project is complete as text and the image is an optional layer** (a cover preview on hover or focus, a thumbnail on phones). It keeps a clear featured-and-supporting hierarchy without depending on images that do not exist yet, and projects move up to an image-led treatment as their material arrives. Category labels stay plain text, not pill shapes, because boxed tags were rejected earlier as templated.
+
+---
+
+## 9. Research findings: homepage first impressions (added 5 December 2026)
+
+Eighteen live sites were read as text and markup (not rendered, so type sizes, colour and motion were not seen). Awwwards, studio-feixen.com, theface.com and several JavaScript-only studio sites did not load and are not counted.
+
+| Reference | What it does | What transfers |
+|---|---|---|
+| MoMu Antwerp (momu.be) | "Today at MoMu: open until 6:00 PM", a live sentence tied to the time | The clock can sit inside a sentence rather than act as a widget |
+| Derek Sivers (sive.rs/now) | A dated, located "now" statement in prose | Time and place written in a human voice |
+| Koto (koto.com) | City code beside each time; "--:--" before the script runs | Pair place and time in one face; never ship an empty fallback |
+| Laurel Schwulst (laurelschwulst.com) | "Today is [date]", captured as "Today is ." when the script had not run | Warning: the clock needs meaningful static text without JavaScript |
+| Paco Coursey (paco.me) | Emphasis by italics, not a highlight | A replacement for the highlighted phrase |
+| Robin Sloan (robinsloan.com) | Publication after each work title; "last updated" date | Client or publication after each project title |
+| Vestoj, 032c (vestoj.com, 032c.com) | Category label, then title, then context | Label, title and context on every project |
+| Buffalo Zine (buffalozine.com) | Season code in the navigation ("AW'26") | Fashion season codes as datelines, only where a project genuinely has one |
+| NTS Radio, ICA (nts.live, ica.art) | "Live now" and "Next"; Today / Next 7 days | A now-to-next transition from the clock into the work |
+| OK-RM, Experimental Jetset | Near-empty pages, quiet counters | Restraint, but these omit navigation and context recruiters need |
+| System Magazine (system-magazine.com) | Disables zoom in its viewport tag | Warning: never block zoom |
+
+**Principles for Direction B:**
+1. The clock reads as part of the introduction: same left edge, the introduction directly beneath, so the line continues into a sentence.
+2. Place and time share one face (condensed), so they read as a dateline.
+3. Static fallback text in the HTML ("Harrogate, North Yorkshire"), tabular figures so the seconds do not shift the layout, no per-second screen reader announcements, reduced motion respected. These already match how the clock is built; they become acceptance checks.
+4. Replace the highlighted phrase with a change of typeface or terracotta as type colour (not a background). This is the refinement of B already in section 3, now with precedent.
+5. Every project shows category, title and client or publication.
+6. A now-to-next transition ("Selected work" following the clock) gives the homepage a reason to move from the moment to the work.
+
+**Effect on the recommendation.** The research supports Direction B as approved and adds no new direction. The researcher's three sketches ("Dateline", "One Sentence", "Now / Next") are variations of B, not alternatives to it. The useful additions are principles 1, 4 and 6. Season codes are attractive but would be invented for most projects, so they are only used where a project has a real season (for example the Spring/Summer 2025 trend forecast).
