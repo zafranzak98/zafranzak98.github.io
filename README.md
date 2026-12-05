@@ -91,7 +91,7 @@ The homepage clock can show the current weather after the time, for example "It 
 
 ## Publications
 
-Books are read on the website as flipbooks at `/projects/publications/`, which is reached from the category links on the Projects page. Visitors see page images only: there is no download, and the original print-ready PDFs never leave a private repository.
+Books are read on the website as flipbooks at `/publications/`. Visitors see page images only: there is no download, and the original print-ready PDFs never leave a private repository.
 
 **Where things are**
 - Originals: private repository `zafranzak98/portfolio-publications`, release **Publications** (tag `publications`), one PDF per book, up to 2 GB each.
