@@ -154,3 +154,74 @@ Version 2 contains one sentence of motivation ("because I wanted to understand h
 3. About: does A feel personal enough without a portrait? Is the three-place route worth adding?
 4. Across the three pages, do the recommended concepts (Home B, Projects C, About A) feel like one portfolio with different levels of expression?
 5. What still looks generic or templated?
+
+---
+
+## 4. Proposed design system (applies to every page)
+
+Nothing new is added: no fonts, colours or libraries. The system is a set of rules for using what the site already has.
+
+**Typography: one family, two widths, three treatments**
+- Display: Instrument Sans condensed (75% width), bold, capitals. Used for the clock, page titles and project titles only.
+- Statement: regular width, medium weight, sentence case, large (the homepage and About openings). This replaces the highlighted phrase; emphasis is a terracotta underline.
+- Label: 13 to 14 px, semibold, terracotta, sentence case. Used for section labels, figure numbers and the active state.
+- Body: 18 px, line height 1.45, one reading column of about 60 to 70 characters. Meta lines 14 px.
+- The clock is the largest type on the site. No other page uses type at that size.
+
+**Colour: each colour has one job**
+- Off-white: the ground of every page.
+- Olive: text, rules and the footer. A full olive block appears only for the featured project.
+- Terracotta: the single accent (labels, hover and focus, emphasis, active category).
+- Sage: quiet secondary marks only (the clock's seconds, separators). Never body text.
+- Light sage: backing for images and for image slots that are not filled yet.
+- Consequence: the seven coloured bands on the Projects page go. Colour stops decorating and starts meaning "featured" or "active".
+
+**Layout**
+- The existing 12-column grid, margins and gutter. Text starts on column 1, 5 or 6.
+- A 2 px olive rule opens a section; 1 px rules separate rows.
+- At most one deliberate grid break per page.
+- Images at their natural proportions. Covers sit in a 3:4 slot without cropping.
+- No empty frames: a project without an image is set as a text row.
+
+**Navigation**
+- Header unchanged: About, Projects, Publications, CV, Contact, with the current page underlined.
+- The four project categories keep their existing index and counts.
+- Inner pages may carry a thin running line (where you are, position in the set). Optional.
+
+**Interactions: four, all lightweight**
+1. Hover or keyboard focus turns a title terracotta.
+2. A project's cover appears in a fixed slot on hover or focus; on touch screens each row has its own thumbnail.
+3. The arrow on outside links moves slightly.
+4. The flipbook page turn (existing).
+No animation on page load or scroll. All motion stops when reduced motion is set.
+
+**Level of expression by page**
+Home (loudest: the clock) > Projects (featured panel and images) > Publications (the covers) > Contact > About (quietest: text).
+
+## 5. Publications and Contact: is a redesign needed?
+
+**Publications: no redesign.** The page already uses the shared title style and lets the cover carry it; the reader (flipbook, Read as text) stays exactly as built. Two small consistency changes only: the same label and meta styles as Projects, and covers on the light-sage backing.
+
+![Publications on staging](https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/concepts/publications-current-staging.png)
+
+**Contact: one adjustment.** The page built on staging today sets Email, Instagram and LinkedIn as one fitted block of type. The idea is simple and has no decoration, but at its current size it rivals the homepage clock, which should be the largest type on the site. Recommendation: keep the idea and reduce the block to about seven columns.
+
+![Contact on staging](https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/concepts/contact-current-staging.png)
+
+## 6. Cohesion: the recommended directions side by side
+
+Homepage B beside Projects C:
+
+![Homepage B and Projects C](https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/concepts/cohesion-home-projects.png)
+
+Homepage B beside About A:
+
+![Homepage B and About A](https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/concepts/cohesion-home-about.png)
+
+What connects them: the same header, the condensed display face for titles, terracotta labels, olive rules, text starting on the same columns. What changes: the amount of display type and imagery, from the clock on Home down to plain text on About.
+
+## Further questions for the critique
+
+6. Is "each colour has one job" the right rule, given that it removes the coloured project bands?
+7. Should Contact's type block be reduced so the clock stays the largest type on the site?
+8. Is the order of expression (Home, Projects, Publications, Contact, About) right?
