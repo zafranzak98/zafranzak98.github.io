@@ -578,3 +578,19 @@ The proofs are private: images were sent directly to Zafran and are not publishe
 - **FC Yeah! has no work sequence.** Only one image exists; the 32 campaign visuals are needed.
 - **Three projects** (Evoke, BERSIH Malaysia, We Matter Too) have no images, so their spines are plain colour.
 - **Not yet designed:** About, Publications, Contact.
+
+---
+
+## 15. Added eras: what they change (5 December 2026)
+
+These were studied for method, not look. Only the principles that change a decision are recorded.
+
+| Era | Method | Decision it changes |
+|---|---|---|
+| Halsey, *Badlands* | A place as the metaphor for a state of mind; the whole record lives in one invented world | Each project world comes from the place its work was made or shown (Neepsend Social Club and Kommune for FC Yeah!, the zine's torn-paper wall for Cancel Me, Not!) |
+| Halsey, *hopeless fountain kingdom* | Two houses, each with its own colour and symbols, inside one story | The palette is the "house" system: each project is assigned one palette colour as its ground, so worlds differ but stay in one family |
+| Halsey, *Manic* | Deliberately varied languages held together by one author's voice | Nine projects can look different; the liner notes, type and frame are the constant voice |
+| Halsey, *If I Can't Have Love, I Want Power*; *The Great Impersonator* | Staged imagery; authorship through reinterpretation | Project openings are staged scenes made from the project's own images |
+| Taylor Swift, *folklore* and *evermore* | Sister records: continuity with room to evolve; restraint; atmosphere | **Sister projects are presented as pairs.** Beyond Binary (trend research) and AF-Binary (the brand proposal that came out of it) are both from the same 2024 module. Evoke and Gadis Semasa were the same consultancy module at two institutions |
+| Taylor Swift, *reputation* | Reclaiming a public narrative with strong contrast | Cancel Me, Not! is the cover story and the strongest contrast on the site |
+| Taylor Swift, *Taylor's Version* | Ownership made visible | The liner notes separate "my work" from "the team's work", using the credits Zafran published himself (for example "Photography and art direction: Zafran Zakaria" on the FC Yeah! images) |
