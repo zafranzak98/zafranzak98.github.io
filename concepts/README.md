@@ -247,3 +247,26 @@ Fourteen live About pages were loaded and read (text and structure; type sizes a
 **Principles:** order is now, belief, origin, proof, contact; 150 to 300 words of prose; first person and plain; education and roles inside sentences, once; one personal detail instead of a personality section; let facts carry praise; a portrait helps if it is single, small and captioned, placed beside or after the text; one heading, one column, no bullets.
 
 **Effect on the recommendation:** the research supports About A. Its "reading column plus margin facts" is the structure the researcher independently recommended. Three refinements follow: keep the prose to about 200 words; add a small captioned portrait in the margin column rather than leaving it out; drop the three-row background table in favour of sentences plus the margin lines.
+
+---
+
+## 8. Research findings: project indexes (added 5 December 2026)
+
+Fifteen live sites were read as text and structure (layout, hover and mobile behaviour could not be seen). Several others did not load and are not counted.
+
+| Reference | What it does | What transfers |
+|---|---|---|
+| Experimental Jetset (experimentaljetset.nl/archive) | One text list: date, title / partner, deliverable types; an Image / Text toggle | The index is complete as text; images are an optional layer |
+| Frédéric Lord (fredericlord.com) | A table: number, name, industry, type, year | A scannable table a recruiter can read in seconds |
+| Kellenberger-White (kellenberger-white.com) | Titles say deliverable and client ("Campaign for …") | A one-line descriptor under each project title |
+| Studio Yukiko (y-u-k-i-k-o.com) | Entries with and without thumbnails in the same list | Projects without images can sit in the list without looking missing |
+| AnOther Magazine (anothermag.com) | Only lead items get a standfirst; the rest are label and title | Hierarchy through the amount of text, not the size of the image box |
+| Apartamento (apartamentomagazine.com) | Dateline and credits on every entry | Role and team credits as visible content |
+| MoMu Antwerp (momu.be/en/exhibitions) | One 3:4 portrait frame throughout; detail reduces for older items | Confirms the 3:4 cover frame as a fashion convention |
+| Alicia Dubuis (aliciadubuis.com) | Image count per project; mixed ratios allowed | Honest signals of depth instead of placeholders |
+| The Pudding (pudding.cool) | Numbered stories; an "Our Faves" filter beside the categories | Optional "Selected" view beside the four categories |
+| Martin Foucaut (martinfoucaut.com) | Filter links that go nowhere | Warning: never show a filter that does nothing |
+
+**Principles:** the index must be complete as text (title, one-line descriptor, category, role, year); hierarchy through the amount of detail; one 3:4 frame where images exist, natural ratio where cropping would damage the work; four categories and nothing more; no empty filters; no placeholders.
+
+**Effect on the recommendation.** The researcher independently recommended a contents-page index (close to Projects A), because three of seven projects have no images. That is a fair challenge to Projects C. Revised recommendation: **C's featured panel for Cancel Me, Not!, followed by a contents-style index where every project is complete as text and the image is an optional layer** (a cover preview on hover or focus, a thumbnail on phones). It keeps a clear featured-and-supporting hierarchy without depending on images that do not exist yet, and projects move up to an image-led treatment as their material arrives. Category labels stay plain text, not pill shapes, because boxed tags were rejected earlier as templated.
