@@ -547,3 +547,34 @@ The panel is studied for **method**, not look. Nothing from any of them is to be
 - **Constant (the author):** header, palette, Instrument Sans and Instrument Serif, the liner-notes credits format, the clock as timestamp, page rhythm and spacing.
 - **Variable (each world):** opening composition, image treatment, transition into the liner notes, and which of the project's own colours and textures lead. All of it comes from that project's material.
 - **Test for every device:** can it be traced to the project's own research, subject or material? If not, it is decoration and is removed.
+
+---
+
+## 14. On the Record: first visual proofs (5 December 2026)
+
+The proofs are private: images were sent directly to Zafran and are not published here, because they show the private booklet pages. They were built with real content and assets only, and checked at 1440 x 900 and at phone width (390 px). Pages covered: Home (two hover states), Projects (two hover states), Cancel Me, Not! (complete page) and FC Yeah! (flexibility test).
+
+### What the proofs establish
+
+- **Home: the shelf.** The seven projects stand as record spines. The open one shows its full sleeve at natural ratio, and hovering or keyboard focus pulls another forward. The work supplies all the colour; the frame stays calm. The live clock is set in the serif as the record's timestamp, next to the statement.
+- **Projects: a running order.** A typeset list with a sleeve preview that changes on hover and focus. Cancel Me, Not! leads as the cover story. On phones every project is complete as text, with thumbnails only where images exist.
+- **Cancel Me, Not!: its own world.** A terracotta opening with the cover as a printed object and the booklet's own line, "Cancel culture fades but creativity lasts". A tear (on this project only) leads into the liner notes, followed by the booklet spread, the chapters, the research with Zafran's own note on how the research was handled, the Instagram campaign, and his closing statement.
+- **FC Yeah!: a different world.** Olive ground, a condensed shout and the inked mouth, ending with a hard straight cut instead of a tear. The liner notes credit the team accurately: five teams, with Zafran's image-making work identified.
+
+### Self-critique, fixed before sharing
+
+- The Cancel Me, Not! title had been repeated beside the cover's own title; it was removed so the booklet's line leads.
+- A margin note overclaimed ("every spread"); it now says "the visual chapters".
+- The Instagram section composition was weak; it was rebalanced.
+- A bug made every preview image show at once on the Projects page; fixed.
+- Coloured placeholder swatches on phones were removed.
+- A non-palette pink was removed from FC Yeah!
+- "Worked alongside" was repeated four times in the team roster; removed.
+
+### Remaining weaknesses, stated honestly
+
+- **The Projects page is the most conventional of the three.** It is a well-made list; the record idea lives only in the preview.
+- **The tear edge is generated, not scanned.** It needs a real edge from Zafran's own paper before it can be final.
+- **FC Yeah! has no work sequence.** Only one image exists; the 32 campaign visuals are needed.
+- **Three projects** (Evoke, BERSIH Malaysia, We Matter Too) have no images, so their spines are plain colour.
+- **Not yet designed:** About, Publications, Contact.
