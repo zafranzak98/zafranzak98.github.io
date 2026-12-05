@@ -439,3 +439,69 @@ How it is built: a CSS mask using his scanned edge as an image, with no WebGL an
 - **Printed pieces** exist only as flat files and digital mock-ups. Flat pages on a sage mount work for now, with no fake shadows. Photographs of the real booklet being handled would lift the direction most, but they are not a prerequisite.
 - **About text:** the personal paragraph is still a placeholder, and the skills entries are lorem ipsum.
 - **Credits:** the team credit on FC Yeah! (CV versus site) and on the Evoke competitor analysis needs confirming before credits become a design feature.
+
+---
+
+## 12. Torn and Set, reassessed; proposed concept: On the Record (5 December 2026)
+
+### Verdict on Torn and Set: not strong enough. Do not proceed.
+
+1. **Distinctive?** No. Torn paper is a widely used template texture. Using Zafran's own scans makes it better made, not more original.
+2. **Memorable?** For one page. The second tear is predictable, and the fifth is wallpaper.
+3. **Sophisticated?** It relies on one device. Take the tear away and what is left (a typeset page, a serif, an invitation metaphor) is conventional.
+4. **Original across the whole site?** No. Worse, it forces the look of one project (Cancel Me, Not!) onto all of them. FC Yeah!, AF-Binary and BERSIH have nothing to do with torn paper.
+5. **Would I present it to a demanding client?** No. It is a moodboard idea, not a direction.
+
+**The root mistake:** it borrowed the surface of one project instead of finding the idea that runs through the whole body of work.
+
+### The idea that runs through the work
+
+| Project | What it is about |
+|---|---|
+| Cancel Me, Not! | Reputation: who is cancelled, and who is allowed back |
+| We Matter Too | Visibility: LGBTQ+ voices in fashion |
+| BERSIH Malaysia | Voice: young and first-time voters |
+| AF-Binary, Beyond Binary | Identity beyond binaries |
+| FC Yeah! | A literal mouth, shouting |
+| Evoke | A second life for clothes, and for a shop's identity |
+| His discipline (PR, communications) | The professional management of public voice and reputation |
+
+**The through-line is public voice: who gets heard, who is silenced, who gets a second chance, and who speaks for whom.** This is not decoration. It is what Zafran's work is about, and it is exactly what PR and communications employers hire for.
+
+### Proposed concept: On the Record
+
+"On the record" means two things, and the site uses both without spelling either out:
+- a **statement made publicly, attributed and dated**, which is the language of PR and journalism;
+- a **record**, as in an album, a body of work with its own sleeve, world and era.
+
+What the thinking behind the artists contributes (method, not look):
+- **reputation:** a body of work about public narrative and cancellation, reclaimed by the artist. This is the same subject as Cancel Me, Not!
+- **Taylor's Version:** authorship and ownership made visible.
+- **The Great Impersonator:** speaking in other people's voices. Communications work is exactly that: writing in a brand's voice.
+- **Album eras generally:** each record has its own visual world, and the discography is held together by an idea, not by one texture.
+
+How it shapes the site:
+1. **Each project is a record with its own world.** It opens in the project's own visual language, built only from its own material: Cancel Me, Not! in torn paper and red, FC Yeah! in black ink and red, AF-Binary in violet halftone, Beyond Binary in glitch. The tear survives here, but only on Cancel Me, Not!, where it belongs. The site's own palette stays as the frame, and the colour comes from the work.
+2. **Every record has liner notes.** After the opening, each project switches to one shared, beautifully typeset credits format: concept, research, art direction, photography, team, deliverables, year. The opening speaks in the project's or brand's voice (impersonation); the liner notes say plainly what Zafran did (authorship). Collaborative work is credited accurately, and that honesty becomes the design.
+3. **The clock becomes the timestamp.** Anything said on the record is dated and timed. The homepage opens with a live timestamped statement (time, Harrogate, then his line). On the other pages the clock is a small constant, like the time on a record. This is a reason for the clock that comes from the concept.
+4. **On the record and off the record.** Two typographic voices. On the record (finished work, credits, facts) is set in Instrument Sans. Off the record (process, research findings, opinion, such as the closing page of his booklet) is set in a second voice and appears as margin notes, revealed on hover or focus and always visible on phones. These are the hidden details, and each one carries real content, such as 8 interviews, 50+ respondents, or who the experts were. They are never decoration.
+5. **The retained elements gain meaning.**
+   - The paperclip photograph is a photo clipped to a press file, so About becomes his file.
+   - The header is the masthead of every record.
+   - Terracotta marks what is live: the clock, links and focus.
+   - Contact borrows the press-release convention ("For further information"), in plain words.
+6. **Rhythm.** The pacing alternates between loud and calm: an immersive record opening, then calm liner notes. The drama is in the openings; the authority is in the notes.
+
+**Explicitly banned:** typewriter fonts, redaction bars, rubber stamps, vinyl or record-player imagery, a press-release homepage, and torn paper outside Cancel Me, Not!
+
+### Weaknesses, honestly
+
+- **The idea depends on Zafran's own words.** The off-the-record notes and the homepage statement must be his. I will not invent opinions. The only stated view on file is the closing page of the booklet.
+- **Three projects have no images,** so they cannot have a record opening. They become records with liner notes only. That is honest, but visually quieter.
+- **The double meaning may go unnoticed.** That is acceptable: the surface still reads as a clean, well-credited portfolio, and the depth rewards people who notice.
+- **The openings have to be genuinely art-directed per project.** That is more design work than a single template. It is the price of individuality.
+- **It is unproven until seen.** Its visual strength depends on the execution of the openings and the typographic craft of the liner notes.
+
+### Decision needed
+
+Whether Zafran wants his portfolio framed around public voice and reputation. That framing defines his professional positioning, so it is his decision before any proofs are made.
