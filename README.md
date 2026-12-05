@@ -50,7 +50,7 @@ Weather data by Open-Meteo.com
 
 Mobile menu open:
 
-![Mobile menu open](pages/menu-open-mobile.jpg)
+![Mobile menu open](https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/menu-open-mobile.jpg)
 
 ---
 
@@ -60,11 +60,11 @@ Live address: https://zafranzakaria.com/
 
 **Desktop (1440 px)**
 
-![Homepage, desktop](pages/home-desktop.jpg)
+![Homepage, desktop](https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/home-desktop.jpg)
 
 **Mobile (390 px)**
 
-<img src="pages/home-mobile.jpg" alt="Homepage, mobile" width="390">
+<img src="https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/home-mobile.jpg" alt="Homepage, mobile" width="390">
 
 <details><summary>Visible text on this page</summary>
 
@@ -111,11 +111,11 @@ Live address: https://zafranzakaria.com/about/
 
 **Desktop (1440 px)**
 
-![About, desktop](pages/about-desktop.jpg)
+![About, desktop](https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/about-desktop.jpg)
 
 **Mobile (390 px)**
 
-<img src="pages/about-mobile.jpg" alt="About, mobile" width="390">
+<img src="https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/about-mobile.jpg" alt="About, mobile" width="390">
 
 <details><summary>Visible text on this page</summary>
 
@@ -195,11 +195,11 @@ Live address: https://zafranzakaria.com/projects/
 
 **Desktop (1440 px)**
 
-![Projects (all), desktop](pages/projects-desktop.jpg)
+![Projects (all), desktop](https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/projects-desktop.jpg)
 
 **Mobile (390 px)**
 
-<img src="pages/projects-mobile.jpg" alt="Projects (all), mobile" width="390">
+<img src="https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/projects-mobile.jpg" alt="Projects (all), mobile" width="390">
 
 <details><summary>Visible text on this page</summary>
 
@@ -296,11 +296,11 @@ Live address: https://zafranzakaria.com/projects/brand-communications/
 
 **Desktop (1440 px)**
 
-![Category: Brand Communications, desktop](pages/brand-communications-desktop.jpg)
+![Category: Brand Communications, desktop](https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/brand-communications-desktop.jpg)
 
 **Mobile (390 px)**
 
-<img src="pages/brand-communications-mobile.jpg" alt="Category: Brand Communications, mobile" width="390">
+<img src="https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/brand-communications-mobile.jpg" alt="Category: Brand Communications, mobile" width="390">
 
 <details><summary>Visible text on this page</summary>
 
@@ -365,11 +365,11 @@ Live address: https://zafranzakaria.com/projects/brand-identity/
 
 **Desktop (1440 px)**
 
-![Category: Brand Identity, desktop](pages/brand-identity-desktop.jpg)
+![Category: Brand Identity, desktop](https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/brand-identity-desktop.jpg)
 
 **Mobile (390 px)**
 
-<img src="pages/brand-identity-mobile.jpg" alt="Category: Brand Identity, mobile" width="390">
+<img src="https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/brand-identity-mobile.jpg" alt="Category: Brand Identity, mobile" width="390">
 
 <details><summary>Visible text on this page</summary>
 
@@ -421,11 +421,11 @@ Live address: https://zafranzakaria.com/projects/editorial/
 
 **Desktop (1440 px)**
 
-![Category: Editorial, desktop](pages/editorial-desktop.jpg)
+![Category: Editorial, desktop](https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/editorial-desktop.jpg)
 
 **Mobile (390 px)**
 
-<img src="pages/editorial-mobile.jpg" alt="Category: Editorial, mobile" width="390">
+<img src="https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/editorial-mobile.jpg" alt="Category: Editorial, mobile" width="390">
 
 <details><summary>Visible text on this page</summary>
 
@@ -484,11 +484,11 @@ Live address: https://zafranzakaria.com/projects/trend-research/
 
 **Desktop (1440 px)**
 
-![Category: Trend Research, desktop](pages/trend-research-desktop.jpg)
+![Category: Trend Research, desktop](https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/trend-research-desktop.jpg)
 
 **Mobile (390 px)**
 
-<img src="pages/trend-research-mobile.jpg" alt="Category: Trend Research, mobile" width="390">
+<img src="https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/trend-research-mobile.jpg" alt="Category: Trend Research, mobile" width="390">
 
 <details><summary>Visible text on this page</summary>
 
@@ -536,11 +536,11 @@ Live address: https://zafranzakaria.com/projects/brand-communications/af-binary/
 
 **Desktop (1440 px)**
 
-![Project: af-binary, desktop](pages/af-binary-desktop.jpg)
+![Project: af-binary, desktop](https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/af-binary-desktop.jpg)
 
 **Mobile (390 px)**
 
-<img src="pages/af-binary-mobile.jpg" alt="Project: af-binary, mobile" width="390">
+<img src="https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/af-binary-mobile.jpg" alt="Project: af-binary, mobile" width="390">
 
 <details><summary>Visible text on this page</summary>
 
@@ -643,11 +643,11 @@ Live address: https://zafranzakaria.com/projects/brand-communications/bersihmala
 
 **Desktop (1440 px)**
 
-![Project: bersihmalaysia, desktop](pages/bersihmalaysia-desktop.jpg)
+![Project: bersihmalaysia, desktop](https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/bersihmalaysia-desktop.jpg)
 
 **Mobile (390 px)**
 
-<img src="pages/bersihmalaysia-mobile.jpg" alt="Project: bersihmalaysia, mobile" width="390">
+<img src="https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/bersihmalaysia-mobile.jpg" alt="Project: bersihmalaysia, mobile" width="390">
 
 <details><summary>Visible text on this page</summary>
 
@@ -749,11 +749,11 @@ Live address: https://zafranzakaria.com/projects/brand-communications/fc-yeah/
 
 **Desktop (1440 px)**
 
-![Project: fc-yeah, desktop](pages/fc-yeah-desktop.jpg)
+![Project: fc-yeah, desktop](https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/fc-yeah-desktop.jpg)
 
 **Mobile (390 px)**
 
-<img src="pages/fc-yeah-mobile.jpg" alt="Project: fc-yeah, mobile" width="390">
+<img src="https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/fc-yeah-mobile.jpg" alt="Project: fc-yeah, mobile" width="390">
 
 <details><summary>Visible text on this page</summary>
 
@@ -864,11 +864,11 @@ Live address: https://zafranzakaria.com/projects/brand-identity/evoke/
 
 **Desktop (1440 px)**
 
-![Project: evoke, desktop](pages/evoke-desktop.jpg)
+![Project: evoke, desktop](https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/evoke-desktop.jpg)
 
 **Mobile (390 px)**
 
-<img src="pages/evoke-mobile.jpg" alt="Project: evoke, mobile" width="390">
+<img src="https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/evoke-mobile.jpg" alt="Project: evoke, mobile" width="390">
 
 <details><summary>Visible text on this page</summary>
 
@@ -971,11 +971,11 @@ Live address: https://zafranzakaria.com/projects/editorial/cancel-me-not/
 
 **Desktop (1440 px)**
 
-![Project: cancel-me-not, desktop](pages/cancel-me-not-desktop.jpg)
+![Project: cancel-me-not, desktop](https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/cancel-me-not-desktop.jpg)
 
 **Mobile (390 px)**
 
-<img src="pages/cancel-me-not-mobile.jpg" alt="Project: cancel-me-not, mobile" width="390">
+<img src="https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/cancel-me-not-mobile.jpg" alt="Project: cancel-me-not, mobile" width="390">
 
 <details><summary>Visible text on this page</summary>
 
@@ -1082,11 +1082,11 @@ Live address: https://zafranzakaria.com/projects/editorial/we-matter-too-the-han
 
 **Desktop (1440 px)**
 
-![Project: we-matter-too-the-handbook-of-lgbtq, desktop](pages/we-matter-too-the-handbook-of-lgbtq-desktop.jpg)
+![Project: we-matter-too-the-handbook-of-lgbtq, desktop](https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/we-matter-too-the-handbook-of-lgbtq-desktop.jpg)
 
 **Mobile (390 px)**
 
-<img src="pages/we-matter-too-the-handbook-of-lgbtq-mobile.jpg" alt="Project: we-matter-too-the-handbook-of-lgbtq, mobile" width="390">
+<img src="https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/we-matter-too-the-handbook-of-lgbtq-mobile.jpg" alt="Project: we-matter-too-the-handbook-of-lgbtq, mobile" width="390">
 
 <details><summary>Visible text on this page</summary>
 
@@ -1146,11 +1146,11 @@ Live address: https://zafranzakaria.com/projects/trend-research/beyondbinary/
 
 **Desktop (1440 px)**
 
-![Project: beyondbinary, desktop](pages/beyondbinary-desktop.jpg)
+![Project: beyondbinary, desktop](https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/beyondbinary-desktop.jpg)
 
 **Mobile (390 px)**
 
-<img src="pages/beyondbinary-mobile.jpg" alt="Project: beyondbinary, mobile" width="390">
+<img src="https://raw.githubusercontent.com/zafranzak98/zafranzak98.github.io/design-audit/pages/beyondbinary-mobile.jpg" alt="Project: beyondbinary, mobile" width="390">
 
 <details><summary>Visible text on this page</summary>
 
