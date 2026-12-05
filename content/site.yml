@@ -3,26 +3,25 @@ name: Zafran Zakaria
 home_intro: I turn **cultural conversations** into campaigns, content and stories.
 home_byline: Zafran Zakaria, Creative Communications Graduate
 areas_of_focus:
-  - label: Editorial & Content
+  - label: Editorial Design
     category: editorial
   - label: Brand Communications
     category: brand-communications
-  - label: Creative Campaigns
-  - label: Trend Research
+  - label: Trend Forecasting
     category: trend-research
-  - label: Brand Identity
+  - label: Marketing Strategy
     category: brand-identity
-projects_intro: Editorial, brand communications, brand identity and trend research, from solo and team university projects to freelance work.
+projects_intro: A collection of editorial design, brand communications, marketing strategy and trend forecasting projects, spanning independent and collaborative university work to freelance experience.
+availability: Open to junior roles across the UK
+clock:
+  show: true
+  city: Harrogate
+  time_zone: Europe/London
+  line: A mind full of ideas, always.
+  weather: true
+  latitude: 53.9921
+  longitude: -1.5418
 cv: /files/zafran-zakaria-cv.pdf
 email: hello@zafranzakaria.com
 instagram: https://www.instagram.com/zafxhiswork/
 linkedin: https://www.linkedin.com/in/zafranzakaria
-availability: Open to junior roles across the UK
-clock:
-  city: Harrogate
-  latitude: 53.9921
-  line: A mind full of ideas, always.
-  longitude: -1.5418
-  show: true
-  time_zone: Europe/London
-  weather: true
