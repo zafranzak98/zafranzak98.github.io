@@ -802,29 +802,29 @@ h3.free-heading { font-size: var(--h3); }
 .pub-empty { color: var(--olive); opacity: 0.8; }
 
 
-/* ---- Contact page: the title on the left, three links set as headlines on the right.
-   Narrower than 1200 px the address sits under each name; narrower than 900 px the list sits under the title. */
-.contact { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); align-items: start; padding: 4.5rem var(--m) var(--section); }
-.contact-title { grid-column: 1 / span 5; margin: 0 0 0 var(--optical); font-size: var(--d2); line-height: .82; letter-spacing: -0.02em; }
-.contact-ways { grid-column: 6 / -1; list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--sage); }
-.contact-ways a { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; padding: 1.875rem 0 1.625rem; border-top: 1px solid var(--sage); text-decoration: none; }
-.contact-ways li:first-child a { border-top-color: var(--terra); }
-.contact-name { margin-left: var(--optical); font-size: min(4.4vw, 106px); line-height: .9; }
-.contact-detail { font-size: var(--t-lead); font-weight: 600; white-space: nowrap; }
+/* ---- Contact page: the three names form one block of type. Each is sized (in contact.tsx) to
+   span the block exactly, so the shortest name is the largest. From 1200 px the address sits in a
+   column to the right, on its name's baseline; narrower, it sits under the name. */
+.contact { padding: 3rem var(--m) var(--section); }
+.contact-ways { list-style: none; margin: 0; padding: 0; display: grid; row-gap: min(1.6vw, 2rem); }
+.contact-ways a { display: grid; grid-template-columns: minmax(0, min(62%, (100svh - 9.5rem) * 1.2)) minmax(0, 1fr); column-gap: var(--gut); align-items: baseline; text-decoration: none; }
+.contact-word { display: block; font-size: 12vw; line-height: .74; letter-spacing: -0.02em; white-space: nowrap; }
+.contact-word > span { display: inline-block; margin-left: -0.046em; }
+.contact-detail { justify-self: end; font-size: var(--t-lead); font-weight: 600; white-space: nowrap; }
 .contact-arrow { display: inline-block; margin-left: 0.25em; transition: transform .15s ease-out; }
-.contact-ways a:focus-visible { color: var(--terra); }
+.contact-ways a:focus-visible { color: var(--terra); outline-offset: 0.5rem; }
 @media (hover: hover) {
   .contact-ways a:hover { color: var(--terra); }
   .contact-ways a:hover .contact-arrow { transform: translate(0.125rem, -0.125rem); }
 }
 @media (prefers-reduced-motion: reduce) { .contact-arrow { transition: none; } }
 @media (max-width: 1199px) {
-  .contact-ways a { flex-direction: column; padding: 1.375rem 0 1.25rem; }
-  .contact-name { font-size: 3.5rem; }
+  .contact-ways { row-gap: 2.25rem; }
+  .contact-ways a { grid-template-columns: minmax(0, 1fr); row-gap: 0.875rem; }
+  .contact-detail { justify-self: start; }
 }
 @media (max-width: 899px) {
-  .contact { display: block; padding: 3.5rem 1.5rem var(--section); }
-  .contact-title { font-size: 5.25rem; letter-spacing: -0.01em; }
-  .contact-ways { margin-top: 2.5rem; }
-  .contact-name { font-size: 3rem; }
+  .contact { padding: 2.5rem 1.5rem var(--section); }
+  .contact-ways { row-gap: 1.75rem; }
+  .contact-ways a { row-gap: 0.625rem; }
 }
