@@ -728,3 +728,87 @@ Both files are Zafran's individual October 2022 report and carry the same conten
 - Vans needs its year and Zafran's role.
 - Publications and Contact are not redesigned yet.
 - Round 2 includes material not yet public, so it has not been added to the public review page without Zafran's agreement.
+
+## 18. Round 3: creative audit, three directions and evaluation (5 December 2026)
+
+Private proofs only. Nothing implemented, merged or deployed. Proof images contain unpublished booklet pages, so they are shared privately and are not stored on this branch.
+
+### 18.1 Creative audit of round 2 and the live site
+
+- **Diagnosis.** The site has no authorship. Zafran's work is loud and handmade; the site around it is a neutral frame. It looks pleasant because it is quiet, and it is forgettable for the same reason.
+- **Predictable:** statement on the left and object on the right; a services sentence as the headline; a condensed serif at medium size; small labels and thin rules on every page.
+- **Formulaic:** every page uses the same label, serif heading, paragraph and image sequence.
+- **Underused:** the palette only appears as background and link colour; the clock is still a widget beside the headline; interaction stops at hover reveals.
+- **Overloaded:** the shelf is the one idea and carries the whole identity.
+- **Rule set for round 3:** the site needs its own idea, independent of the projects. Torn paper, halftone and distressed type stay inside Cancel Me, Not! and are never used as site decoration.
+
+### 18.2 The three directions
+
+| | A. The Archive | B. The Show | C. Open Question |
+|---|---|---|---|
+| Thinking borrowed | Curator, collector (Simons archive, Knight's object studies) | Staging and sequence (McQueen, Galliano, Wintour's running order, Taylor and Halsey eras) | Enquiry and argument (Gaga manifestos, Halsey's framing, Wintour's editor's letter) |
+| Idea | Every project is an object with a record | The portfolio is a show: opening time, running order, looks, interludes, credits | Every project starts as a question about culture and ends as an answer |
+| Type | Instrument Serif and Sans | Bodoni Moda (OFL) for titles and numerals, Instrument Sans for text | Archivo variable (OFL), each line fitted to the measure by its width axis; Instrument Serif for answers |
+| Ground | Off-white, light sage | Dark olive; each project page has its own ground | Off-white; each question takes its project colour when opened |
+| Home | Redrawn shelf with the clock as a bookend and a record card on the shelf | Giant Didone clock as the opening card, a running order, nine looks | Index of nine fitted questions; the answer image appears on hover or focus |
+| Projects | Filed by format (publications, campaigns, digital, identity) | Programme by season (year), with a preview stage | Ledger of brief, answer, role and image |
+| About | Life filed as four records | Programme note and previous seasons | Interview: four questions, factual answers |
+| Evoke and BERSIH | The record card is the object | Designed interludes in the running order | Questions carry the page; no image is needed |
+
+Fonts checked: Bodoni Moda, Archivo, Instrument Serif and Instrument Sans are all under the SIL Open Font License 1.1 (OFL.txt in google/fonts), so they are free for commercial use.
+
+### 18.3 Evaluation (1 to 5, same ten criteria)
+
+| Criterion | A | B | C |
+|---|---|---|---|
+| Creative identity | 3 | 5 | 4 |
+| Sophistication | 4 | 5 | 3 |
+| Originality | 3 | 4 | 3 |
+| Art direction | 3 | 5 | 3 |
+| Professional credibility | 4 | 4 | 5 |
+| Project presentation | 3 | 4 | 4 |
+| Cohesion without repetition | 4 | 4 | 5 |
+| Usability | 4 | 3 | 4 |
+| Accessibility | 4 | 3 | 4 |
+| Performance | 4 | 3 | 4 |
+| **Total** | **36** | **40** | **39** |
+
+**Recommendation: B, The Show.** It gives the strongest visual confidence and fashion literacy, it turns the clock into the opening moment, and it allows each project to have its own composition.
+
+Its known risks need these conditions:
+- Didone typefaces are a fashion-magazine default, so Bodoni Moda is only used at 28 px and above.
+- The running order must stay one click away for recruiters.
+- Full-bleed images need lazy loading.
+- No scroll-jacking.
+
+Zafran asked at 22:12 to keep the shelf as the homepage signature, so the next iteration combines B's world with a redeveloped shelf (18.5).
+
+### 18.4 Necessary, optional and unnecessary (for B)
+
+- **Necessary:**
+  - live clock and weather card;
+  - running order or shelf as the index;
+  - four or five composition types, art-directed per project;
+  - interludes for projects without images;
+  - facts first and credits last on project pages;
+  - reduced motion support;
+  - lazy images.
+- **Optional:**
+  - the sideways reel on Cancel Me, Not!;
+  - native View Transitions between pages (free, no library);
+  - J and K keys to step between looks.
+- **Unnecessary complexity:** scroll-jacking or snap, cursor followers, WebGL, autoplay video, sound.
+
+### 18.5 Material gaps (real material only)
+
+Still needed from Zafran:
+- Evoke identity files (on the Mac, not staged);
+- the Beyond Binary trend book;
+- the BERSIH posters (none found);
+- the Vans year and role;
+- approval of all proposed copy, including the Open Question questions.
+
+Unused but available:
+- H&M spreads (recommended master);
+- We Matter Too interior spreads;
+- FC Yeah! event photographs with credits (graduate portfolio pp33 to 36).
