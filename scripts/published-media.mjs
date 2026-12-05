@@ -37,3 +37,14 @@ export function publishedMedia(preview) {
   const siteText = readFileSync('content/site.yml', 'utf8')
   return new Set([...live.flatMap((p) => [...mediaIn(p)]), ...mediaIn(publishedLayouts(preview)), ...mediaIn(about), ...(siteText.match(/\/(media|files)\/[^\s"']+/g) ?? [])])
 }
+
+// Publications being published: books (not article links) and, in production, not drafts.
+// Returns their file names (the book's permanent ID). PUBLICATIONS_CONTENT is changed only by the tests.
+export function publishedBooks(preview) {
+  const dir = process.env.PUBLICATIONS_CONTENT || 'content/publications'
+  if (!existsSync(dir)) return []
+  return readdirSync(dir).filter((f) => f.endsWith('.md'))
+    .map((f) => ({ slug: f.replace(/\.md$/, ''), ...matter(readFileSync(join(dir, f), 'utf8')).data }))
+    .filter((p) => (p.kind ?? 'Book') === 'Book' && (preview || p.status !== 'Draft'))
+    .map((p) => p.slug)
+}
