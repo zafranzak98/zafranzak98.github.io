@@ -333,3 +333,109 @@ The existing palette, Instrument Sans, the 12-column grid and the clock are asse
 **Key finding:** the work itself is loud and handmade: torn-paper collage, halftone portraits, red and orange inks, glitch type. The current site's calm olive and sage sits against it rather than with it. Each direction has to decide how the site relates to the energy of the work.
 
 **Physical pieces that would need new photography (The atelier):** the printed booklet, postcards, the research file, any garments or samples. None of these is photographed as an object yet, apart from the three booklet mock-ups, which are digital renders.
+
+---
+
+## 11. Reference study and creative direction (5 December 2026)
+
+Fourteen references were opened and studied as rendered pages at 1440 x 900 and at phone width (375 px), not read as text. Velvetyne currently redirects every page to a strike statement, so its fonts could not be reviewed. Some phone views were blocked by intro screens or pop-ups; this is noted where it matters.
+
+### 11.1 What each reference does well, and why it works
+
+**Bureau Borsche** (bureauborsche.com). A wall of edge-to-edge images in two columns, with labels in translucent grey tabs floating over them. On a project page, a hand flipping through the printed magazine sits beside a flat page detail. *Why it works:* the studio's own identity is almost absent, so twenty different clients still read as one body of work. *Lesson:* printed matter is shown being handled, not as a flat file. *Not for us:* the edge-to-edge crop cuts into covers, and it needs a very large archive of photography.
+
+**Zak Group** (zak.group). On the homepage, one paragraph of plain sans text names the studio and underlines its clients as links. Below it, full-screen photographs of objects carry one sentence each, in a black box. The project index is a dense table beside an image grid; every object is photographed on the same grey studio surface. *Why it works:* one consistent way of photographing objects makes books, invitations and installations look like one practice. *Lesson:* a consistent image treatment unifies mixed work better than identical crops do.
+
+**OK-RM** (ok-rm.co.uk). A black intro screen with one serif sentence, then a full-screen slideshow with tiny corner text and a counter. *Why it works:* the near-total silence gives the work authority. *Not for us:* the intro blocks the content (on a phone it stayed black), and the tiny text fails both accessibility and recruiters.
+
+**Apartamento** (apartamentomagazine.com). Each issue is photographed as a physical object, spine included, on a flat field of colour. Products are photographed on tabletops. *Lesson:* the cover of a publication is the hero image, shown as an object. *Not for us:* shop furniture and pop-ups.
+
+**MacGuffin** (macguffinmagazine.com). A single magazine sits off-centre on a grey surface with a real shadow, then hands leaf through it. The navigation is six small bold words, top left. *Why it works:* real light and real hands make print feel valuable. This is the closest reference to how Cancel Me, Not! deserves to be shown. *On a phone:* the object is cropped hard at the screen edge, which is less successful.
+
+**AnOther** (anothermag.com). The headline in a high-contrast serif sits beside a landscape image on a 50/50 split. Behind that are ads and cookie walls. *Lesson:* a serif headline at about 40 px is enough authority; size is not needed.
+
+**SSENSE Editorial** (ssense.com/en-gb/editorial). A sans headline in capitals sits directly above a serif standfirst at almost the same size, with a full-height portrait beside them. In the body, paragraphs are indented with no space between them, as in a book. *Why it works:* two voices at one size create tension without hierarchy tricks. *Lesson:* pairing type at equal size is more sophisticated than making it big.
+
+**Eckhaus Latta** (eckhauslatta.com). A full-bleed close-up of material, and the same garment shown twice at two scales. *Lesson:* a detail crop beside the whole piece. *Not for us:* on a phone, pop-ups covered the page.
+
+**Vestoj** (vestoj.com). A heavy black wordmark, default Times, centred text, archive engravings. *Why it works for them:* the rawness reads as intellectual confidence from an established journal. *Not for us:* on a graduate portfolio it would read as unfinished.
+
+**The Pudding** (pudding.cool). Each story has its own flat colour mat behind a screenshot, under a hand-drawn wordmark. Stories open with one conversational sentence. *Lesson:* each piece can carry its own colour while the site stays consistent.
+
+**Kellenberger-White** (kellenberger-white.com). The first screen is almost empty. Work is shown in situ (posters at bus stops, exhibitions) at natural ratios, in a loose, uneven grid. *Lesson:* work shown in the world is more convincing than a mock-up.
+
+**HAS.WORKS** (has.works). A light, high-contrast display serif at 126 px with tracking of minus 5 per cent, used for four words only. Everything else is 12 px monospace. A small live clock sits top right with the studio hours. Hand-drawn doodles annotate the homepage. Services are rows with strips of thumbnails, and each row opens in place to show a project with credits and a carousel of mixed-height images. *Why it works:* the contrast of scale is extreme but used once; the doodles and the clock make a technically polished site feel human. *Lesson:* the clock as a small, constant studio detail; one dramatic type moment per page; work grouped and opened in place. *Not for us:* the monospace (now a template tell), the letter-by-letter animations, and the PP Migra typeface itself (a paid font).
+
+**Alex Hazel** (alex-hazel.com). A header of name, index, a live local clock, information and agency. The homepage is a horizontal strip of photographs at equal widths and natural heights, top-aligned, with three-line captions. The index is a plain alphabetical list of every work, with an image preview on hover. Project pages pair the first image with credit columns (Work, Team, Summary), then a sequence of images at natural ratio. On a phone, a single column keeps the clock in the header. *Why it works:* the website has almost no design of its own, so each shoot keeps its own colour and mood; curation happens in two tiers (selected images, then a complete list as text). *Lesson:* two-tier curation; credits as content. *Not for us:* scroll that moves the page sideways (disorienting and poor for accessibility).
+
+### 11.2 Principles that recur
+
+1. **The work carries the colour; the site carries the order.** Every strong reference keeps its own chrome quiet and lets the imagery supply colour. The earlier concepts did the opposite: sage and olive bands competed with work that is loud red and orange collage.
+2. **Few type sizes, far apart.** HAS, Alex Hazel and SSENSE use two or three sizes with a large gap between them. A graded scale of many middle sizes looks templated.
+3. **Natural proportions, consistent treatment.** Images keep their ratio; consistency comes from how they are shown (the same surface, light and spacing), not from the same crop.
+4. **Print is shown as an object, handled.** MacGuffin, Bureau Borsche, Zak Group and Apartamento all do this.
+5. **Two tiers of curation.** A small image-led selection plus a complete index as text, with previews on hover and focus. This also solves the three projects that have no images.
+6. **Credits are content.** Role, team and deliverables are set as a designed block. For a graduate whose work is partly team-based, this turns honesty into credibility.
+7. **One human detail.** The doodles, the handmade wordmark and the clock. The two references Zafran chose himself (HAS and Alex Hazel) both put a live clock in the header. That supports keeping the clock, and suggests it belongs as a constant detail rather than as the hero.
+8. **Interaction serves looking.** Hover and focus previews, and opening in place, help. Intro gates, sideways scroll, letter scrambles and pop-ups do not.
+
+### 11.3 Honest critique of the paused board drafts
+
+- **Printed matter:** competent and safe. It reads like a well-run publisher's shop, and the half-page sage panels are the same colour-blocking that was rejected before.
+- **The atelier:** the weakest. Drop-shadowed piles of digital files read as a mock-up template or a moodboard, not a studio. Without real photographs it cannot be credible.
+- **The campaign:** generic dark agency mode, and the image wall crops the covers.
+- **Point of view:** the strongest typographically (the research question set as the opening statement), but it is text-heavy and does not yet give the work its drama.
+
+The four were useful for separating ideas, but none is good enough on its own. The research points to one direction that combines the best of each.
+
+### 11.4 Proposed direction: Torn and Set
+
+**The idea.** Zafran's most important work is torn paper, reassembled: faces ripped apart and pasted back, about reputations torn down and rebuilt. The website should be built from the same tension. It is a precisely typeset page (the set), opened in a few deliberate places by a real tear (the torn) through which the work appears. McQueen's precision is in the setting; the drama is in the tear. The idea comes from his own work, so it cannot be mistaken for another portfolio.
+
+**The tear.** The edges come from Zafran's own scanned booklet pages (the torn red paper on page 15, for example), not from stock, so the device is his own material. The rules for using it:
+- once per page at most;
+- it frames the work and never covers it;
+- on a project page, it reveals that project's own key image, so each project gets its own personality inside one shared device;
+- where a project has no image, the tear reveals sage paper with the title, which is honest rather than an empty placeholder.
+
+How it is built: a CSS mask using his scanned edge as an image, with no WebGL and no animation library, at £0. On the homepage it opens once as the page loads or scrolls (the single orchestrated moment); with reduced motion it is simply open.
+
+**The invitation (homepage and clock).** A fashion show invitation states three things: who, when and where. The homepage is Zafran's invitation: his name, the live time, and Harrogate. This gives the clock a fashion-native reason to exist, instead of being a widget we are protecting. On the homepage it is set as the invitation line at reading size. On every other page it becomes a small constant in the header zone, as at HAS and Alex Hazel (this changes the header's contents, so it needs approval).
+
+**Typography.** Instrument Sans stays as the precise voice for navigation, credits and reading, and the header keeps its condensed name. The second voice is **Instrument Serif**, mainly in italic, used for very few words at display sizes: statements, project titles, the invitation. It is free (OFL licence), drawn as a companion to Instrument Sans, and narrow and theatrical enough to carry the drama.
+- **My challenge to this choice:** Instrument Serif has become fashionable since 2024. It would only read as fresh if it is used sparingly and set with care (tight tracking, at about 56 to 80 px, never in body text).
+- **The alternative to test against it:** Newsreader, which is more bookish and safer.
+
+**Colour, retained and redistributed.**
+- **Off-white:** the paper, about 85 per cent of every screen.
+- **Olive:** the ink, used for type.
+- **Sage:** only the underlayer, seen inside a tear and as the mount behind printed objects. It is never used as decorative bands.
+- **Terracotta:** reserved for things that are live (links, focus, the clock's seconds). It deliberately echoes the red of the work, so it becomes the thread between the site and the collage.
+
+**How the pages work as one collection.**
+- **Home (the invitation):** the invitation line and live time, one sentence of introduction, then the tear opens on Cancel Me, Not! Below it, a short selection of three or four pieces at natural ratio, with credits.
+- **Projects (the running order):** every project complete as text, set like a show's running order: title in serif italic, a one-line descriptor, and role. A small torn preview appears on hover or keyboard focus, and is shown inline on phones. The categories stay. The three projects without images are as complete as the others.
+- **Project page (one look):** a tear reveals the project's key image, followed by the credits block (role, team, deliverables, year) and the work in sequence at natural ratio, with printed pieces shown on a sage mount.
+- **About (the designer's notes):** a typeset page with the paperclip photograph as the one physical object clipped to it. The paperclip and the tear speak the same paper language, so the retained element belongs to the concept rather than sitting beside it.
+- **Publications:** the booklet as an object, opening into the existing flipbook.
+- **Contact:** closes the invitation logic, set as the reply card. *Risk:* this can become fancy dress. The words stay plain ("Contact", the address); only the composition carries the idea.
+
+**Interaction rules.**
+- One tear moment per page.
+- Previews on hover and focus.
+- A quiet crossfade between pages.
+- No sideways scroll, no intro screen, no letter animations, no cursor effects.
+
+**Where it could fail, and the mitigation.**
+- **Torn paper is a common template trope.** Mitigation: his own scans only, precise placement, once per page. If it starts to look like a template, that is the signal to remove it, not to add more.
+- **Serif italic statements can feel affected.** Mitigation: they are limited to titles and the invitation.
+- **Weak imagery breaks it.** Mitigation: the index works fully without images.
+
+### 11.5 Limitations in the imagery and content
+
+- **Cancel Me, Not! carries the direction.** Its booklet pages are high quality; the five detail crops are small (330 to 470 px wide) and only suit thumbnails.
+- **One image each** for FC Yeah!, AF-Binary and Beyond Binary. The Beyond Binary file is named "test-image-cover" and needs confirming.
+- **Evoke, BERSIH and We Matter Too** have no images on the site. The index handles this, but their project pages will be text-led until images are available.
+- **Printed pieces** exist only as flat files and digital mock-ups. Flat pages on a sage mount work for now, with no fake shadows. Photographs of the real booklet being handled would lift the direction most, but they are not a prerequisite.
+- **About text:** the personal paragraph is still a placeholder, and the skills entries are lorem ipsum.
+- **Credits:** the team credit on FC Yeah! (CV versus site) and on the Evoke competitor analysis needs confirming before credits become a design feature.
