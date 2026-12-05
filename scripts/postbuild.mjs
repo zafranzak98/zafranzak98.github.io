@@ -185,6 +185,7 @@ const page = (path, meta, isDraft = false) => {
 }
 writeFileSync(join(DIST, 'index.html'), withHead(''))
 page('about', { title: 'About' })
+page('contact', { title: 'Contact' })
 page('projects', { title: 'Projects', preload: await coverPreload(allOrder(live)[0], true) })
 const usedCats = new Set(live.map((p) => p.category))
 const draftOnly = (slug) => !live.some((p) => p.category === slug && p.status !== 'Draft')
