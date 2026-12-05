@@ -677,3 +677,54 @@ The clock and weather become one **dateline** under the statement:
 It works as a set of facts about now, not a widget. On phones it keeps the same two-part structure at a smaller size.
 
 Live behaviour is unchanged from the current site: Open-Meteo, cached for 15 minutes, hidden quietly if unavailable, never shown if the observation is stale. Screen readers hear the time once a minute, not every second.
+
+---
+
+## 17. Asset audit (Zafran's own files) and round 2 proofs (5 December 2026)
+
+### 17.1 What was found on Zafran's computer (read-only; nothing was changed)
+
+| Project | Material found | Use |
+|---|---|---|
+| FC Yeah! | Graduate portfolio pages 28 to 37: Neepsend Social Club shoot (credited "Photography and art direction: Zafran Zakaria"), the red campaign image, moodboards, Kommune event photography (credited "Photography: Zafran Zakaria") and Zafran's own account of his role | The FC Yeah! page is now complete with real material |
+| AF-Binary | AR filter screens, campaign portrait, Instagram mock-up and the project text (graduate portfolio pp. 25 to 27); logo files | Projects page; ready for its own page |
+| Beyond Binary | Trend book, research file, brand proposal, summative and **trend film** (FC2 module) | Confirms AF-Binary is the brand proposal of the same module: a sister pair |
+| Evoke | Consultancy report, team branding package, research file, slides | Not yet extracted; enough for its own page |
+| Vans | Event poster (5400 × 7200), creative strategy manual mock-up, logo | Now on the shelf and Projects page. Year and role still to confirm |
+| H&M | Two versions of the October 2022 report (below) | Cover on the shelf and Projects page |
+| We Matter Too | 56-page zine | Cover on the shelf and Projects page |
+| BERSIH Malaysia | Nothing found | Stays text-led until material is supplied |
+| About | Graduate portfolio "About me" text, a course-leader quote (Paul Luke, Sheffield Hallam) | Used as proposed copy, marked for approval |
+
+**Not used:** "Wall torn.jpg" looks like a sourced texture, not Zafran's own material, so it is not used for the Cancel Me, Not! tear. The authentic edge should come from the torn paper in the booklet itself.
+
+### 17.2 Which H&M report to use
+
+Both files are Zafran's individual October 2022 report and carry the same content.
+- **(Spreads) H&M Marketing Report.pdf** is the original 2022 InDesign export: 48 pages laid out as A3 spreads, 167 MB, with the higher-resolution images.
+- **(Soft-copy) H&M Marketing Report.pdf** is a November 2026 Canva re-export: 94 single A4 pages, 58 MB. It looks the same.
+
+**Recommendation:** use the **Spreads** version as the master, because it is the work as designed and has the better images. Keep the soft copy as a lighter backup. The flipbook pipeline already splits spreads into pages.
+
+**Flag:** much of the report's imagery is H&M and competitor campaign photography. Show it as Zafran's report design, with that context, rather than as his imagery.
+
+### 17.3 Round 2 proofs, judged against the design system
+
+- **Home:** the shelf is kept and now holds all nine projects. Clock and weather are one dateline: the time in Instrument Serif at statement size, a terracotta seconds tick, then the day, Harrogate and the live weather. On touch, the first tap pulls a project forward and the second tap opens it (tested); hover and keyboard focus do the same.
+- **Projects:** rebuilt as a curated, image-led page:
+  - Cancel Me, Not! as the cover story;
+  - FC Yeah! at large scale with a smaller offset image;
+  - Beyond Binary and AF-Binary as a sister pair;
+  - the INTI work (H&M, Vans, We Matter Too) as a trio at a smaller scale;
+  - Evoke and BERSIH as text entries.
+- **About:** statement, the paperclip photograph and a four-stop route (Kuala Lumpur, Subang, Sheffield, Harrogate), the course-leader quote, then tools, languages and outside work. The copy is marked "proposed" for approval.
+- **Cancel Me, Not!:** consolidated to the three display sizes and the 128 / 64 spacing.
+- **FC Yeah!:** completed with the Neepsend shoot, the campaign image, the Kommune event and a five-team roster.
+
+**Remaining weaknesses:**
+- The top of About is still close to "statement beside portrait"; the route is the distinctive part.
+- The tear is still generated.
+- Evoke has material that has not yet been used.
+- Vans needs its year and Zafran's role.
+- Publications and Contact are not redesigned yet.
+- Round 2 includes material not yet public, so it has not been added to the public review page without Zafran's agreement.
