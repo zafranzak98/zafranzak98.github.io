@@ -300,3 +300,36 @@ Eighteen live sites were read as text and markup (not rendered, so type sizes, c
 6. A now-to-next transition ("Selected work" following the clock) gives the homepage a reason to move from the moment to the work.
 
 **Effect on the recommendation.** The research supports Direction B as approved and adds no new direction. The researcher's three sketches ("Dateline", "One Sentence", "Now / Next") are variations of B, not alternatives to it. The useful additions are principles 1, 4 and 6. Season codes are attractive but would be invented for most projects, so they are only used where a project has a real season (for example the Spring/Summer 2025 trend forecast).
+
+---
+
+## 10. Art direction reset (5 December 2026)
+
+**Status:** the nine concepts in sections 1 to 9 are kept for reference only. None is approved and none is the foundation for what follows. Nothing is being implemented.
+
+**Why they missed:** they were designed from rules (one grid, colour roles, one typeface family) rather than from a visual idea; the references were read as text, never seen rendered; images were treated as optional; "editorial" became newspaper furniture (labels, rules, datelines); and existing elements such as the clock were protected rather than questioned.
+
+**Four directions to be developed as visual boards** (all four, independently, each across Home, Projects index, a project page, About, Publications, Contact and mobile):
+1. Printed matter: the site composed like a publication.
+2. The atelier: the work shown as made, physical things, with process beside outcome.
+3. The campaign: the site recedes and each project's own identity leads.
+4. Point of view: led by Zafran's voice on fashion and culture.
+
+The existing palette, Instrument Sans, the 12-column grid and the clock are assets to test, not rules. A second free, open-source typeface is allowed.
+
+### Asset audit (from the repository)
+
+| Project | Images on the site | Quality |
+|---|---|---|
+| Cancel Me, Not! | 44-page booklet (high resolution, private flipbook), cover artwork, 3 spread mock-ups, 5 detail crops | Strongest material by far. Detail crops are small (330 to 470 px wide) and only suit small use; the booklet pages and cover are full quality |
+| FC Yeah! | Logo artwork (mouth illustration) | High resolution, but one image for 32 campaign visuals |
+| AF-Binary (About-Face Beauty) | Brand proposal cover art | High resolution, one image; no AR filter captures |
+| Beyond Binary S/S25 | One cover, filename "test-image-cover" | Needs confirming as final |
+| Evoke | None (43 images exist off-site) | Missing |
+| BERSIH Malaysia | None | Missing |
+| We Matter Too | None | Missing |
+| About | One portrait | High resolution, casual |
+
+**Key finding:** the work itself is loud and handmade: torn-paper collage, halftone portraits, red and orange inks, glitch type. The current site's calm olive and sage sits against it rather than with it. Each direction has to decide how the site relates to the energy of the work.
+
+**Physical pieces that would need new photography (The atelier):** the printed booklet, postcards, the research file, any garments or samples. None of these is photographed as an object yet, apart from the three booklet mock-ups, which are digital renders.
