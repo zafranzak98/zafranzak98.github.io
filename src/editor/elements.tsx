@@ -125,7 +125,6 @@ const NAMES: [RegExp, string][] = [
   [/^name$/, 'Site name'],
   [/^nav-about$/, 'Menu: About'],
   [/^nav-projects$/, 'Menu: Projects'],
-  [/^nav-publications$/, 'Menu: Publications'],
   [/^nav-cv$/, 'Menu: CV'],
   [/^nav-email$/, 'Menu: Email'],
   [/^nav-instagram$/, 'Menu: Instagram'],

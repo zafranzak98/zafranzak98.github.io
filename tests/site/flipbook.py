@@ -7,7 +7,7 @@ import os, sys, json, time
 from playwright.sync_api import sync_playwright
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:4330"
 SLUG = sys.argv[2] if len(sys.argv) > 2 else "cancel-me-not"
-READER, TEXT = f"{BASE}/publications/{SLUG}/", f"{BASE}/publications/{SLUG}/text/"
+READER, TEXT = f"{BASE}/projects/publications/{SLUG}/", f"{BASE}/projects/publications/{SLUG}/text/"
 AXE = next((p for p in ["node_modules/axe-core/axe.min.js", "/tmp/axe/node_modules/axe-core/axe.min.js"] if os.path.exists(p)), None)
 SHOTS = os.environ.get("FB_SHOTS")
 passed = failed = 0
@@ -200,12 +200,12 @@ with sync_playwright() as p:
     ctx.close()
 
     # ---- 9. Publications page, direct addresses, and no PDF links
-    ctx, pg, errs, reqs = open_page(br, f"{BASE}/publications/")
-    check("Publications page lists the book", pg.locator(f"a[href='/publications/{SLUG}/']").count() >= 1)
+    ctx, pg, errs, reqs = open_page(br, f"{BASE}/projects/publications/")
+    check("Publications page lists the book", pg.locator(f"a[href='/projects/publications/{SLUG}/']").count() >= 1)
     pdf_links = pg.evaluate("[...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')).filter(h => /\\.pdf/i.test(h) && !h.startsWith('/files/'))")
     check("no PDF links on the Publications page (the CV in /files is separate)", not pdf_links, pdf_links)
     if AXE: axe(pg, "Publications page")
-    for url in [f"{BASE}/publications/", READER, TEXT]:
+    for url in [f"{BASE}/projects/publications/", READER, TEXT]:
         r = pg.request.get(url)
         check(f"direct address answers 200: {url.replace(BASE, '')}", r.status == 200, r.status)
     ctx.close()

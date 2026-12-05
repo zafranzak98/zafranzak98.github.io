@@ -29,6 +29,8 @@ const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (
 
 const projects = read('content/projects')
 const categories = read('content/categories')
+// /projects/publications/ is the Publications page, so no category may take that address.
+if (categories.some((c) => c.slug === 'publications')) errors.push('Category "publications": that name is used by the Publications page (Projects, Publications). Give the category file another name.')
 const about = matter(readFileSync('content/about.md', 'utf8')).data
 const siteText = readFileSync('content/site.yml', 'utf8')
 const site = matter(`---\n${siteText}\n---\n`).data
@@ -200,11 +202,11 @@ for (const p of live) if (p.page_type === 'Full case study')
 
 // Publications pages. A book's sharing image is its cover page.
 const liveBooks = livePubs.filter((p) => p.kind === 'Book' && bookIndex[p.slug]?.version)
-if (livePubs.length) page('publications', { title: 'Publications' }, !livePubs.some((p) => p.status !== 'Draft'))
+if (livePubs.length) page('projects/publications', { title: 'Publications' }, !livePubs.some((p) => p.status !== 'Draft'))
 for (const p of liveBooks) {
   const cover = `/books/${p.slug}/${bookIndex[p.slug].version}/p${String(p.cover_page ?? 1).padStart(3, '0')}-phone.webp`
-  page(`publications/${p.slug}`, { title: p.title, description: plain(p.description), image: cover }, p.status === 'Draft')
-  page(`publications/${p.slug}/text`, { title: `${p.title}: text`, description: plain(p.description) }, p.status === 'Draft')
+  page(`projects/publications/${p.slug}`, { title: p.title, description: plain(p.description), image: cover }, p.status === 'Draft')
+  page(`projects/publications/${p.slug}/text`, { title: `${p.title}: text`, description: plain(p.description) }, p.status === 'Draft')
 }
 
 // Old addresses: a small page at each one that sends visitors and search engines to the current
@@ -290,7 +292,7 @@ if (!PREVIEW) {
   for (const d of draftPubs) {
     // The title only counts when nothing published shares it (a book often has its project's name).
     const shared = [...live.map((p) => p.title), ...livePubs.map((p) => p.title)].includes(d.title)
-    for (const needle of [shared ? '' : d.title, d.description, `publications/${d.slug}`, `/books/${d.slug}`].filter(Boolean)) {
+    for (const needle of [shared ? '' : d.title, d.description, `projects/publications/${d.slug}`, `/books/${d.slug}`].filter(Boolean)) {
       const hit = built.find(([, text]) => text.includes(needle))
       if (hit) errors.push(`Draft publication "${d.slug}" was found in the production build (${relative(DIST, hit[0])}: "${needle}").`)
     }

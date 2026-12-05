@@ -3,7 +3,6 @@ import { PageLink } from '#/components/page-link'
 import { Editing, lookAt, useElement, type Elements } from '#/layout/elements'
 import { useHeaderWords } from '#/lib/page-words'
 import { asset, cvFileName, cvUrl, mailto, site } from '#/lib/site'
-import { publications } from '#/lib/publications'
 
 // Shown on every page. Its words come from one place (src/lib/page-words.tsx), so a change in the
 // visual editor shows on every page at once.
@@ -33,7 +32,6 @@ export default function Header({ elements, menuOpen }: { elements?: Elements; me
       <nav aria-label="Main" className="nav-desktop">
         {show(w.nav.about) && <PageLink to="/about/"><span {...el('nav-about', { field: 'nav:about' })}>{w.nav.about}</span></PageLink>}
         {show(w.nav.projects) && <PageLink to="/projects/"><span {...el('nav-projects', { field: 'nav:projects' })}>{w.nav.projects}</span></PageLink>}
-        {publications.length > 0 && show(w.nav.publications) && <PageLink to="/publications/"><span {...el('nav-publications', { field: 'nav:publications' })}>{w.nav.publications}</span></PageLink>}
         {cvUrl && show(w.nav.cv) && <a href={cvUrl} download={cvFileName}><span {...el('nav-cv', { field: 'nav:cv' })}>{w.nav.cv}</span></a>}
         {show(w.nav.email) && <a href={mailto} className="nav-gap"><span {...el('nav-email', { field: 'nav:email' })}>{w.nav.email}</span></a>}
         {site.instagram && show(w.nav.instagram) && <a href={site.instagram} target="_blank" rel="noreferrer"><span {...el('nav-instagram', { field: 'nav:instagram' })}>{w.nav.instagram}</span></a>}
@@ -48,7 +46,6 @@ export default function Header({ elements, menuOpen }: { elements?: Elements; me
         <nav id="mobile-menu" aria-label="Menu" className="menu-panel">
           {onPhone('nav-about', w.nav.about) && <PageLink to="/about/" onClick={done}>{w.nav.about}</PageLink>}
           {onPhone('nav-projects', w.nav.projects) && <PageLink to="/projects/" onClick={done}>{w.nav.projects}</PageLink>}
-          {publications.length > 0 && onPhone('nav-publications', w.nav.publications) && <PageLink to="/publications/" onClick={done}>{w.nav.publications}</PageLink>}
           {cvUrl && onPhone('nav-cv', w.nav.menu_cv) && <a href={cvUrl} download={cvFileName} onClick={done}>{w.nav.menu_cv}</a>}
           {onPhone('nav-email', w.nav.email) && <a href={mailto} className="menu-sep" onClick={done}>{w.nav.email}</a>}
           {site.instagram && onPhone('nav-instagram', w.nav.instagram) && <a href={site.instagram} target="_blank" rel="noreferrer" onClick={done}>{w.nav.instagram}</a>}
