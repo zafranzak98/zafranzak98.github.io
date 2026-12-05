@@ -225,3 +225,25 @@ What connects them: the same header, the condensed display face for titles, terr
 6. Is "each colour has one job" the right rule, given that it removes the coloured project bands?
 7. Should Contact's type block be reduced so the clock stays the largest type on the site?
 8. Is the order of expression (Home, Projects, Publications, Contact, About) right?
+
+---
+
+## 7. Research findings: About pages (added 5 December 2026)
+
+Fourteen live About pages were loaded and read (text and structure; type sizes and spacing could not be measured). Most useful:
+
+| Reference | What it does | What transfers |
+|---|---|---|
+| Frank Chimero (frankchimero.com/about) | About 200 words of first-person prose, then lists below as an appendix | Narrative first, one small "selected experience" list after it |
+| Studio Frith (studiofrith.com/about) | About 240 words, one personal aside, portrait placed after the text | Length, one precise personal detail, portrait last |
+| The Gentlewoman (thegentlewoman.co.uk/about) | One paragraph of about 95 words stating what it stands for; credits kept elsewhere | A short position statement; full history stays on the CV |
+| Vestoj (vestoj.com/about) | Credentials as plain lines: name, then role in italic | "Role, organisation, year" lines without bullets |
+| Robin Sloan (robinsloan.com/about) | Education and employers folded into sentences; small captioned portrait; dated sign-off | Background inside sentences; a "last updated, Harrogate" line |
+| Marina Willer at Pentagram (pentagram.com/about/marina-willer) | Name and city as the only header; degree stated once in a sentence | Degree stated once, not in a block |
+| Serpentine (serpentinegalleries.org/about) | History in a single sentence, then purpose | One sentence of origin (Kuala Lumpur to Sheffield), then what the work is for |
+| Jessica Hische (jessicahische.is/anoversharer) | One paragraph then about ten headed lists | Counter-example: this is the "CV in blocks" pattern |
+| Ian Durkin (iandurkin.com/about) | A photograph and contact links only | Restraint; but a graduate needs words, and the portrait needs alt text |
+
+**Principles:** order is now, belief, origin, proof, contact; 150 to 300 words of prose; first person and plain; education and roles inside sentences, once; one personal detail instead of a personality section; let facts carry praise; a portrait helps if it is single, small and captioned, placed beside or after the text; one heading, one column, no bullets.
+
+**Effect on the recommendation:** the research supports About A. Its "reading column plus margin facts" is the structure the researcher independently recommended. Three refinements follow: keep the prose to about 200 words; add a small captioned portrait in the margin column rather than leaving it out; drop the three-row background table in favour of sentences plus the margin lines.
