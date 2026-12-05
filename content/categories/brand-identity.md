@@ -1,5 +1,5 @@
 ---
-name: Research & Strategy
+name: Marketing Strategy
 intro: Reworking how a business looks, from its visual identity to its photography.
 order: 4
 ---
