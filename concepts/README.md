@@ -505,3 +505,45 @@ How it shapes the site:
 ### Decision needed
 
 Whether Zafran wants his portfolio framed around public voice and reputation. That framing defines his professional positioning, so it is his decision before any proofs are made.
+
+---
+
+## 13. Creative reference panel: methods, tensions and decisions (5 December 2026)
+
+The panel is studied for **method**, not look. Nothing from any of them is to be imitated: not imagery, typefaces or signature styles.
+
+### 13.1 What each contributes
+
+| Reference | Method worth taking | What it means for this portfolio |
+|---|---|---|
+| Anna Wintour | The edit: deciding what leads, what is cut, what the cover story is | Cancel Me, Not! is the cover story. Fewer things compete at the top. Every page has one lead element |
+| Alexander McQueen | Craftsmanship serving an idea; precision inside drama | The frame (type, spacing, credits) is executed with tailoring precision, so the drama in the project worlds reads as intended, not messy |
+| John Galliano | Theatre and narrative; each show is a story with a world | Each project opening is staged as a scene, not a thumbnail |
+| Halsey | Each album is a complete universe (story, image, type) | A project page is a universe built from its own material, not a template with a new image |
+| Taylor Swift | Continuity across eras; meaning planted in details; reclaiming authorship (*reputation*, *Taylor's Version*) | Liner-note credits state exactly what Zafran did; the details reward attention but are never the only route to key information |
+| Lady Gaga | Every era reinvents the look, yet the authorship stays recognisable: *The Fame Monster* (dark glamour), *Born This Way* (identity and symbolism), *ARTPOP* (art meets pop), *Chromatica* (a world held together by colour), *Mayhem* (2025: monochrome, gothic, a face seen through shattered glass) | Individual worlds inside one identity. What stays constant is the author's voice and frame; what changes is the world |
+| Raf Simons | Youth culture, music and subculture turned into concepts with real meaning; a label that began as a youth-culture line in 1995; intellectual depth with visual impact | Every visual device in a project world must come from that project's research or subject, never from decoration |
+| Nick Knight | Image-making beyond still photography; fashion best seen in motion (SHOWstudio, founded 2000; the first live-streamed show, McQueen's Plato's Atlantis, 2009) | Zafran's imagery and films are primary content, not illustration. Movement comes from his real films (the Cancel Me, Not! and FC Yeah! short films), not from interface effects |
+| Cho Gi-Seok | Surreal precision: flowers, orchids, nature and technology in unexpected but exact relationships; "the harmony of opposites"; graphic design training behind the photographs | Calm frame, loud work: the opposition is the harmony. At most one unexpected juxtaposition per project, made only from real material |
+
+### 13.2 Where they contradict, and the decision taken
+
+1. **Wintour's restraint and edit versus Galliano's and Gaga's excess.** *Decision:* edit the frame, dress the worlds. Excess is allowed only inside a project world. The header, typography, spacing and liner notes stay disciplined everywhere.
+2. **Raf's intellectual depth versus pop spectacle.** *Decision:* depth wins. Spectacle is allowed only when it carries meaning from the project's research.
+3. **Knight's motion versus Cho's stillness (and performance and accessibility).** *Decision:* stillness by default. Motion comes only from Zafran's real films. No decorative interface animation, and reduced motion is respected.
+4. **Swift's hidden details versus recruiter clarity.** *Decision:* key facts (role, team, deliverables, year) are always visible. Hidden layers only add.
+5. **Halsey's and Gaga's reinvention versus a consistent professional identity.** *Decision:* reinvention happens at project level, never at site level. The site itself does not change eras.
+
+### 13.3 Not appropriate for this portfolio
+
+- Celebrity-scale spectacle, such as video backgrounds and loading screens.
+- Imagery that has to be fabricated or generated to fill a world.
+- Surrealism for its own sake.
+- Any echo of these artists' recognisable visuals.
+- Easter eggs that hide essential information.
+
+### 13.4 The resulting rule set for On the Record
+
+- **Constant (the author):** header, palette, Instrument Sans and Instrument Serif, the liner-notes credits format, the clock as timestamp, page rhythm and spacing.
+- **Variable (each world):** opening composition, image treatment, transition into the liner notes, and which of the project's own colours and textures lead. All of it comes from that project's material.
+- **Test for every device:** can it be traced to the project's own research, subject or material? If not, it is decoration and is removed.
