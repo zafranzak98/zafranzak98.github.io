@@ -93,8 +93,7 @@
 .page-window-body .case > .cs-index { margin: 0; padding: 6px var(--pw-pad) 8px; border-bottom: 1px solid var(--win-divider); }
 
 /* The head: the cover as the thumbnail, the bold name and a meta line, then the summary in a white field.
-   The project's own colour (an inline style) survives only as the pale tint behind its cover: the head keeps
-   the colour underneath a layer of the window grey, and the cover's panel inherits it under a white veil. */
+   Every cover sits on the same neutral field (a project's colour tint looked muddy behind olive artwork). */
 .page-window-body .cs-open {
   margin-top: 0; margin-bottom: 0; padding: clamp(16px, 3cqi, 28px) 0 16px; border-bottom: 1px solid var(--win-divider);
   background-image: linear-gradient(rgb(240, 240, 242), rgb(240, 240, 242)) !important; color: var(--win-text) !important;
@@ -109,7 +108,7 @@
   grid-column: 1 !important; grid-row: 1; justify-self: stretch; width: 100%; max-width: none !important;
   display: grid; place-items: center; padding: clamp(12px, 2cqi, 18px);
   border-radius: var(--win-radius-s); background-color: inherit; box-shadow: var(--win-inset);
-  background-image: linear-gradient(rgba(255, 255, 255, .74), rgba(255, 255, 255, .74));
+  background: var(--pw-cover-field) !important; /* one neutral field for every cover: no project tint */
 }
 .page-window-body .cs-open-visual .media { box-shadow: 0 1px 3px rgba(48, 46, 24, .35); }
 .page-window-body .cs-open-visual .pair { gap: 8px; }
@@ -256,7 +255,7 @@
   order: -1; position: relative; top: auto; right: auto; width: 100%; margin: 0 0 6px; z-index: auto;
   display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; min-height: 0; overflow: hidden; padding: 14px;
   border-radius: var(--win-radius-s); background-color: inherit; box-shadow: var(--win-inset);
-  background-image: linear-gradient(rgba(255, 255, 255, .74), rgba(255, 255, 255, .74));
+  background: var(--pw-cover-field) !important; /* one neutral field for every cover: no project tint */
 }
 .page-window-body .band-evoke .band-visual { width: 100%; }
 .page-window-body .band-visual > * { height: 100%; max-width: 100%; display: flex; align-items: center; justify-content: center; }
@@ -454,3 +453,21 @@
 @media (prefers-reduced-motion: no-preference) {
   .page-window-body :is(.pn-prev, .pn-next, .chev, .cat-index a, .secnav a, .contact-ways a) { transition: background-color .15s; }
 }
+
+/* Shared values for the fixes below. */
+.page-window-body { --pw-cover-field: #e9e9eb; }
+
+/* Long reading: case studies and About use a larger body size than the windows' 13px base, so running
+   text is comfortable to read; labels, captions and meta stay on the small sizes of the scale. */
+.page-window-body:is([data-page='project'], [data-page='about']) :is(.body-text, .cs-sec p, .cs-sec li, .about p) {
+  font-size: var(--type-l); line-height: 1.6;
+}
+
+/* Contact: the approved Contacts card (src/components/desktop/window-bodies.tsx ContactBody), the same as the
+   Contacts window, with its profile, tagline and three rows; the window is as tall as the card. */
+.page-window-body[data-page='contact'] { padding: 0 12px 12px; background: rgba(236, 236, 234, .96); }
+.page-window-body[data-page='contact'] .contacts { margin-top: 12px; }
+
+/* The section tabs stay at the top while scrolling on a full-width strip of the window grey, so the
+   text scrolling underneath never shows around them. */
+.page-window-body .case .secnav { top: 0; padding: 6px 0; box-shadow: 0 0 0 100vmax rgb(240, 240, 242); clip-path: inset(0 -100vmax); }

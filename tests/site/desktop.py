@@ -423,8 +423,12 @@ with sync_playwright() as p:
             check(f"Direct load of {path}: window title is the page title", s["title"] and s["doc"].startswith(s["title"] + " · "), [s["title"], s["doc"]])
             check(f"Direct load of {path}: no old header or footer, exactly one h1", s["old"] == 0 and s["h1"] == 1, s)
             b = s["box"]
-            check(f"Direct load of {path}: large window between the menu bar and the Dock",
-                  b and b["width"] >= 980 and b["y"] >= 28 and b["y"] + b["height"] <= 900 - 90, b)
+            if kind in ("contact", "notfound"):  # short pages: the window is as tall as its content
+                check(f"Direct load of {path}: window fits its content, below the menu bar and above the Dock",
+                      b and b["y"] >= 28 and b["height"] < 500 and b["y"] + b["height"] <= 900 - 90, b)
+            else:
+                check(f"Direct load of {path}: large window between the menu bar and the Dock",
+                      b and b["width"] >= 980 and b["y"] >= 28 and b["y"] + b["height"] <= 900 - 90, b)
             if path == "/about/":
                 button(q, "page", "Close").click(); settle(q)
                 s = page_state(q)

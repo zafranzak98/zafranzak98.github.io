@@ -55,8 +55,11 @@ function usePageTitle() {
 
 // The page window opens large: about 80% of the screen wide (at least 980 px when there is room), from just
 // below the menu bar to just above the Dock. Phones show every window full screen (desktop.css).
-function pageSize(): WindowSize {
+function pageSize(kind?: string): WindowSize {
   const vw = window.innerWidth
+  // Short pages are as tall as their content: Contact is the Contacts card, Not found a small dialog.
+  const own = kind === 'contact' ? 720 : kind === 'notfound' ? 420 : 0
+  if (own) { const w = Math.min(vw - 24, own); return { w, h: null, at: { x: Math.round((vw - w) / 2), y: 80 } } }
   const w = Math.min(vw - 24, Math.max(980, Math.round(vw * 0.8)))
   return { w, h: window.innerHeight - 144, at: { x: Math.round((vw - w) / 2), y: 40 } }
 }
@@ -113,7 +116,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
 
   const openWindow = (id: string, variant: Variant, opener?: HTMLElement) => {
     if (opener) openers.current.set(id, opener)
-    const size = id === 'page' ? pageSize() : OWN_SIZE[id] ?? (id === 'photos' && !settings.photos.length ? { w: 460, h: null } : SIZES[variant])
+    const size = id === 'page' ? pageSize(page?.kind) : OWN_SIZE[id] ?? (id === 'photos' && !settings.photos.length ? { w: 460, h: null } : SIZES[variant])
     open(id, { ...size, centre: id === 'error' })
     pendingFocus.current = id
   }
@@ -136,8 +139,13 @@ export function Desktop({ page }: { page: ShellPage | null }) {
 
   // The page window follows the address: a page opens it (or brings it forward), the homepage closes it.
   const pagePath = page?.path ?? null
+  const lastKind = useRef<string | undefined>(undefined)
   useEffect(() => {
     if (pagePath) {
+      // Moving between a short page (Contact, Not found) and a long one: reopen at the right size.
+      const short = (k?: string) => k === 'contact' || k === 'notfound'
+      if (windows.some((w) => w.id === 'page') && short(page?.kind) !== short(lastKind.current)) close('page')
+      lastKind.current = page?.kind
       openWindow('page', 'info')
     } else if (windows.some((w) => w.id === 'page')) {
       close('page')
