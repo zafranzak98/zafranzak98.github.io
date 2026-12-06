@@ -436,6 +436,16 @@ export function ContextBar() {
     const [lo, standard, hi] = PORTRAIT_WIDTH[screen]
     // Phones have their own designed size: a width set for larger screens does not carry to them.
     const width = (screen === 'phone' ? own.width : shown.width) ?? portraitWidth(elFor(selected?.blockId, key), standard)
+    // In the About window the portrait is a fixed round photo, so width and position do not apply there.
+    if (elFor(selected?.blockId, key)?.closest('.page-window-body')) return (
+      <div className="ctx" role="toolbar" aria-label="Portrait tools">
+        <span className="ctx-name">Portrait</span>
+        <span className="ctx-hint ctx-long">A fixed round photo in the About window. Photo, description and crop focus: Settings.</span>
+        <span className="ctx-gap" />
+        {where}
+        {more}
+      </div>
+    )
     return (
       <div className="ctx" role="toolbar" aria-label="Portrait tools">
         <span className="ctx-name">Portrait</span>
@@ -753,23 +763,25 @@ export function ElementPanel({ p }: { value?: Elements; onChange?: (v: Elements)
     // Phones have their own designed size: a width set for larger screens does not carry to them.
     const width = (screen === 'phone' ? own.width : shown.width) ?? portraitWidth(elFor(selected?.blockId, key), standard)
     const undoLook = (...keys: (keyof ElementLook)[]) => setLook(Object.fromEntries(keys.map((k) => [k, undefined])))
+    // In the About window the portrait is a fixed round photo: only the photo, its description and the crop focus apply.
+    const windowed = !!elFor(selected?.blockId, key)?.closest('.page-window-body')
     return (
       <div className="el-panel">
         <Crumbs part="Portrait" />
         <div className="el-head">
           <p className="el-name">Portrait</p>
-          <p className="el-note">The photo and its description are the same on every screen. Width and crop focus apply to <b>{SCREEN_LABEL[screen]}</b>{screen === 'desktop' ? '; Tablet and Phone follow.' : ' only.'}</p>
+          <p className="el-note">The photo and its description are the same on every screen. {windowed ? 'Crop focus applies' : 'Width and crop focus apply'} to <b>{SCREEN_LABEL[screen]}</b>{screen === 'desktop' ? '; Tablet and Phone follow.' : ' only.'}</p>
         </div>
         <PortraitContent p={p} />
         <Group title="Look" detail="Portrait">
-          <Row label="Width" hint={`Share of the page width. As designed: ${standard}%.`} from={screen === 'phone' && own.width === undefined ? 'design' : from('width')} onReset={() => undoLook('width')}>
+          {!windowed && <Row label="Width" hint={`Share of the page width. As designed: ${standard}%.`} from={screen === 'phone' && own.width === undefined ? 'design' : from('width')} onReset={() => undoLook('width')}>
             <input type="range" min={lo} max={hi} step={0.5} value={width} aria-label="Width" aria-valuetext={`${width}% of the page`} onChange={(e) => setLook({ width: Number(e.target.value) })} />
             <NumberField label="Width in per cent of the page" value={width} unit="%" step={0.5} min={lo} max={hi} onCommit={(w) => setLook({ width: w })} />
-          </Row>
+          </Row>}
           <Row label="Crop focus" hint="The part of the photo kept in view in the portrait's frame." from={from('focusX', 'focusY')} onReset={() => undoLook('focusX', 'focusY')}>
             <FocusGrid x={shown.focusX ?? 50} y={shown.focusY ?? 50} onChange={(focusX, focusY) => setLook({ focusX, focusY })} />
           </Row>
-          <p className="el-note">The slight tilt and the paperclip are part of the approved design and stay as they are.</p>
+          <p className="el-note">{windowed ? 'In the About window the portrait is a fixed round photo, as in the approved desktop design. Its size and place are set by the window.' : 'The slight tilt and the paperclip are part of the approved design and stay as they are.'}</p>
         </Group>
       </div>
     )

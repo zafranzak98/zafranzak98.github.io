@@ -36,7 +36,14 @@ def fresh(ctx, key, w, h, clear=True):
 def close_sections(pg):
     if pg.locator(".sec-panel:visible").count() and pg.viewport_size["width"] < 638: pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
 def box(pg, sel):
-    el = frame(pg).locator(sel).first; el.scroll_into_view_if_needed(); pg.wait_for_timeout(300); return el.bounding_box()
+    el = frame(pg).locator(sel).first; el.scroll_into_view_if_needed(); pg.wait_for_timeout(300)
+    b = el.bounding_box()
+    if b: return b
+    # A part laid out through its children (display: contents, as About's portrait in its window): the area they cover.
+    fb = pg.locator("iframe").first.bounding_box()
+    r = el.evaluate("e => { const rs = [...e.children].map(c => c.getBoundingClientRect()).filter(r => r.width && r.height); const l = Math.min(...rs.map(r => r.left)), t = Math.min(...rs.map(r => r.top)); return { x: l, y: t, width: Math.max(...rs.map(r => r.right)) - l, height: Math.max(...rs.map(r => r.bottom)) - t } }")
+    k = fb["width"] / el.evaluate("e => e.ownerDocument.documentElement.clientWidth")
+    return {"x": fb["x"] + r["x"] * k, "y": fb["y"] + r["y"] * k, "width": r["width"] * k, "height": r["height"] * k}
 def tap(pg, sel, double=False):
     b = box(pg, sel); (pg.mouse.dblclick if double else pg.mouse.click)(b["x"] + min(6, b["width"] / 2), b["y"] + b["height"] / 2); pg.wait_for_timeout(700)
 def type_on_page(pg, sel, words):
@@ -182,17 +189,33 @@ with sync_playwright() as p:
 
     # ---- 3. About portrait.
     ctx = br.new_context(bypass_csp=True); pg = fresh(ctx, "about", 1440, 1000)
+    # In the About window the portrait is a fixed round photo (approved desktop design): photo, description and crop focus apply, width and place do not.
+    win = frame(pg).locator(".page-window-body [data-el='portrait']").count() == 1
+    photo_box = lambda: frame(pg).locator(".about-photo").evaluate("e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round) }")
     tap(pg, "[data-el='portrait']")
     bar = pg.locator(".editor-bar-ctx .ctx").first
-    check("Portrait: choosing it shows Portrait tools with Width, and no angle", bar.get_attribute("aria-label") == "Portrait tools" and bar.locator("input[type=range]").count() == 1 and "Angle" not in bar.inner_text())
-    check("Portrait: the approved tilt and paperclip are there", frame(pg).locator(".about-photo .paper-clip").count() == 2 and "matrix" in frame(pg).locator(".about-photo").evaluate("e => getComputedStyle(e).transform"))
+    if win:
+        check("Portrait: choosing it in the window shows Portrait tools without Width or angle, saying it is a fixed round photo", bar.get_attribute("aria-label") == "Portrait tools" and bar.locator("input[type=range]").count() == 0 and "Angle" not in bar.inner_text() and "fixed round photo" in bar.inner_text(), bar.inner_text()[:120])
+        fb = frame(pg).locator(".el-frame").evaluate("e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height] }"); pb = photo_box()
+        check("Portrait: its frame is drawn around the photo and caption", fb[0] <= pb[0] + 1 and fb[1] <= pb[1] + 1 and fb[0] + fb[2] >= pb[0] + pb[2] - 1 and fb[3] > pb[3], f"{fb} {pb}")
+        check("Portrait: drawn as the window's round photo", frame(pg).locator(".about-photo").evaluate("e => getComputedStyle(e).borderRadius") == "50%")
+        before = photo_box()
+        for _ in range(3): pg.keyboard.press("Shift+ArrowRight")
+        pg.wait_for_timeout(800)
+        check("Portrait: arrow keys do not move it in the window (its place is set by the window)", photo_box() == before, f"{before} -> {photo_box()}")
+    else:
+        check("Portrait: choosing it shows Portrait tools with Width, and no angle", bar.get_attribute("aria-label") == "Portrait tools" and bar.locator("input[type=range]").count() == 1 and "Angle" not in bar.inner_text())
+        check("Portrait: the approved tilt and paperclip are there", frame(pg).locator(".about-photo .paper-clip").count() == 2 and "matrix" in frame(pg).locator(".about-photo").evaluate("e => getComputedStyle(e).transform"))
     settings(pg)
     photos = vis(pg, ".ps-photo")
     check("Portrait: Settings offers the photos already on the site, the current one marked", photos.count() >= 5 and vis(pg, ".ps-photo[aria-checked=true]").count() == 1, str(photos.count()))
-    nf = vis(pg, ".el-panel input[aria-label='Width in per cent of the page']").first
-    nf.fill("23"); nf.press("Enter"); pg.wait_for_timeout(800)
-    ratio = frame(pg).locator("[data-el='portrait']").evaluate("e => e.getBoundingClientRect().width / e.parentElement.getBoundingClientRect().width * 100")
-    check("Portrait: Width changes its size on the page (23% of the page)", abs(ratio - 23) < 0.6, f"{ratio:.1f}")
+    if win:
+        check("Portrait: Settings has no Width in the window, and says why", vis(pg, ".el-panel input[aria-label='Width in per cent of the page']").count() == 0 and "fixed round photo" in vis(pg, ".el-panel").first.inner_text())
+    else:
+        nf = vis(pg, ".el-panel input[aria-label='Width in per cent of the page']").first
+        nf.fill("23"); nf.press("Enter"); pg.wait_for_timeout(800)
+        ratio = frame(pg).locator("[data-el='portrait']").evaluate("e => e.getBoundingClientRect().width / e.parentElement.getBoundingClientRect().width * 100")
+        check("Portrait: Width changes its size on the page (23% of the page)", abs(ratio - 23) < 0.6, f"{ratio:.1f}")
     vis(pg, ".el-panel [aria-label='Focus top left']").first.click(); pg.wait_for_timeout(700)
     pos = frame(pg).locator("[data-el='portrait'] img").first.evaluate("e => getComputedStyle(e).objectPosition")
     check("Portrait: Crop focus moves the part kept in view", pos == "0% 0%", pos)
@@ -216,8 +239,11 @@ with sync_playwright() as p:
     pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
     pg.locator(".editor-bar-start ~ * .editor-screens button, .editor-screens button", has_text="Phone").first.click(); pg.wait_for_timeout(1500)
     tap(pg, "[data-el='portrait']"); settings(pg)
-    v = vis(pg, ".el-panel input[aria-label='Width in per cent of the page']").first.input_value()
-    check("Portrait: Phone has its own width (as designed, about 36%)", 34 <= float(v) <= 38, v)
+    if win:
+        check("Portrait: on Phone too the window's round photo has no Width", vis(pg, ".el-panel input[aria-label='Width in per cent of the page']").count() == 0)
+    else:
+        v = vis(pg, ".el-panel input[aria-label='Width in per cent of the page']").first.input_value()
+        check("Portrait: Phone has its own width (as designed, about 36%)", 34 <= float(v) <= 38, v)
     pg.screenshot(path=f"{SHOTS}/portrait-phone.png")
     pg.keyboard.press("ControlOrMeta+z"); pg.wait_for_timeout(700)
     check("Portrait: Undo takes the description back out", frame(pg).locator("[data-el='portrait'] img").first.get_attribute("alt") == "")

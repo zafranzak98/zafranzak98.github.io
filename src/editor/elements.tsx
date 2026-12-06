@@ -306,7 +306,17 @@ export function useCanvasEditing(p: Project, edits: Edits) {
     const rootSize = () => parseFloat(view.getComputedStyle(html).fontSize) || 16
 
     // Words are framed tightly; a heading that spans the column is outlined around its words only.
-    const visualBox = (el: HTMLElement) => {
+    const visualBox = (el: HTMLElement): { left: number; top: number; width: number; height: number; bottom: number; right: number } => {
+      // A part the window lays out through its children (display: contents, like About's portrait) has no
+      // box of its own: it is framed around what its children draw.
+      if (view.getComputedStyle(el).display === 'contents') {
+        const rs = [...el.children].map((c) => visualBox(c as HTMLElement)).filter((r) => r.width && r.height)
+        if (rs.length) {
+          const left = Math.min(...rs.map((r) => r.left)), top = Math.min(...rs.map((r) => r.top))
+          const right = Math.max(...rs.map((r) => r.right)), bottom = Math.max(...rs.map((r) => r.bottom))
+          return { left, top, right, bottom, width: right - left, height: bottom - top }
+        }
+      }
       const box = el.getBoundingClientRect()
       if (!el.dataset.edit || [...el.children].some((c) => view.getComputedStyle(c).display !== 'inline')) return box
       // Text drawn in its own box (the desktop's field-style lines) is framed by that box.
@@ -336,7 +346,8 @@ export function useCanvasEditing(p: Project, edits: Edits) {
     const pickOf = (el: HTMLElement): Picked => ({ key: el.dataset.el!, blockId: blockOf(el), field: el.dataset.edit })
     // The group's elements on the page; shared names never move, so they are left out of moves.
     const elOf = (m: Picked) => [...doc.querySelectorAll<HTMLElement>('[data-el]')].find((n) => n.dataset.el === m.key && blockOf(n) === m.blockId)
-    const movable = () => latest.current.group.map((m) => ({ m, el: elOf(m) })).filter((x): x is { m: Picked; el: HTMLElement } => !!x.el && !x.el.hasAttribute('data-shared'))
+    // A part with no box of its own (display: contents, About's portrait in its window) has nothing an offset could move.
+    const movable = () => latest.current.group.map((m) => ({ m, el: elOf(m) })).filter((x): x is { m: Picked; el: HTMLElement } => !!x.el && !x.el.hasAttribute('data-shared') && view.getComputedStyle(x.el).display !== 'contents')
     const grouped = () => latest.current.group.length > 1
 
     // Marks drawn over the page: a light outline on hover, a frame on the selected element.
