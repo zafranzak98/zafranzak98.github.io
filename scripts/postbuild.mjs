@@ -231,6 +231,8 @@ for (const p of liveBooks) {
 // is the standard static alternative: an instant refresh, a script for browsers that ignore it, a
 // canonical link to the new address and a plain link. Search engines treat an instant refresh like
 // a permanent redirect, but more slowly and less certainly than a 301. Drafts get none in production.
+// Hosts such as Cloudflare Pages download only the latest version; fetch the rest of the history first.
+if (historyIsShallow()) try { execSync('git fetch --unshallow --quiet', { stdio: 'ignore', timeout: 120000 }) } catch { /* reported below */ }
 if (historyIsShallow()) errors.push('The save history is incomplete (a shallow copy), so old project addresses cannot be redirected. The build needs the full history.')
 const { redirects, conflicts } = redirectRegistry(live.filter((p) => p.page_type === 'Full case study'), published)
 for (const c of conflicts) warnings.push(`Old address shared by two projects: ${c}`)
