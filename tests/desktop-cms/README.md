@@ -9,22 +9,26 @@ Where the desktop gets its data: `src/lib/desktop.ts` reads `content/projects/*.
 | Test | Automated locally (no real GitHub) | Needs Zafran |
 |---|---|---|
 | S1 Add a published project | Yes: `s1_new_project.mjs` (data and build). Browser check of the icon and window once the desktop UI exists | Final look in Chrome on the test site |
-| S2 Edits show everywhere | Yes, same method as S1 (edit a temporary copy, rebuild, compare) | One real edit on the test site |
-| S3 Draft only in the preview build | Yes, same method (both builds) | No |
-| S4 Delete a project | Yes, same method | No |
-| S5 About, CV and desktop settings | Yes, same method | One real edit on the test site |
+| S2 Edits show everywhere | Yes: `s2_edits_everywhere.mjs` (three preview builds: edit, desktop icon fields filled, emptied) | One real edit on the test site |
+| S3 Draft only in the preview build | Yes: `s3_draft_preview_only.mjs` (preview and production builds) | No |
+| S4 Delete a project | Yes: `s4_delete_project.mjs` (three preview builds, old address checked with `tests/editor/serve.py`) | No |
+| S5 About, CV and desktop settings | Yes: `s5_about_cv_settings.mjs` (three preview builds; includes the Contacts assets and their fallback) | One real edit on the test site |
 | S6 Sign-in, saving, uploads | Partly: `tests/editor/signin.py` with the pretend GitHub | Yes: real sign-in, save and upload |
 | U1 to U7 (U.V.E) | Yes, with `tests/editor/ghreplica.py` and the demo, once the desktop blocks exist | U2 and U3 on the test site |
 
-"Same method" means: copy the repository to a temporary folder, change the content there as Sveltia would save it, run the build, check the result, delete the copy. The real `content/` folder is never changed and nothing reaches GitHub. `s1_new_project.mjs` is the model for the others.
+"Same method" means: copy the repository to a temporary folder, change the content there as Sveltia would save it, run the build, check the result, delete the copy. The real `content/` folder is never changed and nothing reaches GitHub. `s1_new_project.mjs` is the model for the others; S2 to S5 share its steps through `harness.mjs`.
 
-## Running the automated test
+## Running the automated tests
 
 ```bash
 node tests/desktop-cms/s1_new_project.mjs
+node tests/desktop-cms/s2_edits_everywhere.mjs
+node tests/desktop-cms/s3_draft_preview_only.mjs
+node tests/desktop-cms/s4_delete_project.mjs
+node tests/desktop-cms/s5_about_cv_settings.mjs
 ```
 
-It prints PASS or FAIL per check and "S1 PASSED" at the end. It takes about a minute (one preview build). It removes its temporary copy itself, also when a check fails.
+Each prints PASS or FAIL per check and "Sn PASSED" at the end. Each takes under a minute (one to three builds). Each removes its temporary copy itself, also when a check fails, and S2 to S5 also check that nothing under `content/` or `public/` in the repository changed. Windows (Notes, Photos, Error, Bin, Contacts) are drawn from the website's own components with React, at data level; the final look is still checked in Chrome.
 
 ## Website editor (Sveltia) tests
 
