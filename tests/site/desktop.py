@@ -1,4 +1,4 @@
-# Desktop homepage: icons, windows, Dock, clock and phone layout.
+# The desktop: icons, windows, Dock, clock, phone layout, and every page shown in its page window.
 # Run against a built site:  python3 tests/site/desktop.py [base url, default http://localhost:4310]
 # Prints one PASS or FAIL line per check and "N of N passed". Exit code 1 if anything failed.
 # If the desktop is not on the page yet, every check fails with a clear reason instead of crashing.
@@ -117,7 +117,7 @@ with sync_playwright() as p:
     if not present:
         print("The desktop is not on this build, so the remaining checks fail without running.")
         for n in ["Wallpaper", "Icons", "No overlaps", "Open", "Stacking", "Drag", "Resize", "Minimise", "Zoom", "Close and Escape",
-                  "Dock", "Instagram and LinkedIn", "Clock", "Case study links", "Phone 390", "Phone 360", "No console errors"]:
+                  "Dock", "Instagram and LinkedIn", "Clock", "Case study links", "Window addresses", "Pages in the page window", "Phone 390", "Phone 360", "No console errors"]:
             check(n, False, "desktop not found")
         print(f"{passed} of {passed + failed} passed"); br.close(); sys.exit(1)
 
@@ -348,45 +348,99 @@ with sync_playwright() as p:
             close_all(pg)
     run("Case study links", t_case)
 
+    def page_state(q):
+        return q.evaluate("""() => { const w = document.querySelector("[data-window='page']"), b = w && w.querySelector('.page-window-body');
+          const r = w && !w.hidden ? w.getBoundingClientRect() : null;
+          return { path: location.pathname, open: !!w && !w.hidden, focused: !!w && w.classList.contains('focus'),
+            title: w ? w.querySelector('.window-title').textContent : null, doc: document.title, app: document.querySelector('.menubar-app')?.textContent,
+            kind: b ? b.dataset.page : null, h1: document.querySelectorAll('h1').length, desktops: document.querySelectorAll("[data-testid='desktop']").length,
+            old: document.querySelectorAll('.site-header, footer').length, box: r && { x: r.x, y: r.y, width: r.width, height: r.height } } }""")
+
     def t_address():
-        # Project windows put their project's page address in the address bar; Back closes them.
-        def link(slug):
+        # Project windows leave the address alone; their "Open the full project" link opens the case study,
+        # a real page, in the page window. Back, Forward, Close and Escape return to the desktop.
+        found = None
+        for slug in PROJECTS:
             open_icon(pg, slug); w = win(pg, f"project:{slug}")
             h = w.first.evaluate("w => w.querySelector('a.info-link')?.getAttribute('href') || null") if w.count() else None
-            return h
-        found = []
-        for slug in PROJECTS:
-            h = link(slug); close_all(pg)
-            if h: found.append((slug, h))
-            if len(found) == 2: break
+            if h: found = (slug, h); break
+            close_all(pg)
         if not check("A project window has an 'Open the full project' link", found): return
-        slug, href = found[0]; wid = f"project:{slug}"
-        home_title = pg.title()
-        open_icon(pg, slug)
-        check("Opening a project window shows its address", pg.evaluate("location.pathname") == href, pg.evaluate("location.pathname"))
-        check("Opening a project window does not leave the desktop", pg.locator(ROOT).count() == 1)
-        check("Document title follows the project window", pg.title() != home_title and " · " in pg.title(), pg.title())
-        dock(pg, "notes").first.click(); settle(pg)
-        check("A utility window leaves the address alone", pg.evaluate("location.pathname") == href, pg.evaluate("location.pathname"))
-        if len(found) > 1:
-            slug2, href2 = found[1]; icon(pg, slug2).first.evaluate("e => e.click()"); settle(pg)  # may sit under a window
-            check("A second project window takes the address", pg.evaluate("location.pathname") == href2, pg.evaluate("location.pathname"))
-            win(pg, wid).first.evaluate("w => w.focus()"); settle(pg)  # may sit under the second window
-            check("Focusing the first project window gives back its address", pg.evaluate("location.pathname") == href, pg.evaluate("location.pathname"))
+        slug, href = found; wid = f"project:{slug}"
+        check("D5: opening a project window shows its project's address", pg.evaluate("location.pathname") == href, pg.evaluate("location.pathname"))
+        win(pg, wid).first.locator("a.info-link").click(); settle(pg, 700)
+        s = page_state(pg)
+        check("'Open the full project' opens the case study in the page window, focused", s["path"] == href and s["open"] and s["focused"] and s["kind"] == "project", s)
+        check("The desktop stays: one desktop, the project window still open", s["desktops"] == 1 and is_open(pg, wid))
+        check("Page window title, document title and menu bar name agree", s["title"] and s["doc"].startswith(s["title"]) and s["app"] == s["title"], s)
+        dock(pg, "cv").first.click(); settle(pg)
+        check("The Dock still works while a page window is open", is_focused(pg, "cv"))
+        button(pg, "cv", "Close").click(); settle(pg)
+        free = [i for i in PROJECTS + FOLDERS if clickable(pg, i)]
+        if check("Some desktop icons stay uncovered beside the page window", free, "every icon is under a window"):
+            other = next((i for i in free if i != slug), free[0]); open_icon(pg, other)
+            check("Clicking a desktop icon while a page window is open opens its window", is_focused(pg, f"project:{other}" if other in PROJECTS else other))
+            close_all_but_page = [w for w in pg.locator("[data-window]").all() if w.get_attribute("data-window") not in ("page", wid)]
+            for w in close_all_but_page: w.locator("button[aria-label^='Close']").first.click(); settle(pg, 250)
         pg.go_back(); settle(pg)
-        check("Back returns the address to the homepage", pg.evaluate("location.pathname") == "/", pg.evaluate("location.pathname"))
-        check("Back closes the project window", not is_open(pg, wid))
-        check("Back keeps the desktop and utility windows", pg.locator(ROOT).count() == 1 and is_open(pg, "about"))
-        check("Title returns to the homepage title", pg.title() == home_title, pg.title())
+        s = page_state(pg)
+        check("Back returns to the homepage desktop with the page window closed", s["path"] == "/" and not s["open"] and s["desktops"] == 1, s)
+        check("D5: Back also closes the project window that lent its address", not is_open(pg, wid))
+        pg.go_forward(); settle(pg)
+        check("Forward opens the case study again", page_state(pg)["path"] == href and page_state(pg)["open"])
+        pg.go_back(); settle(pg)
+        s = page_state(pg)
+        check("The red button closes the page window and returns to the homepage", s["path"] == "/" and not s["open"], s)
         close_all(pg)
-        open_icon(pg, slug); button(pg, wid, "Close").click(); settle(pg)
-        check("Closing the project window returns the address to the homepage", pg.evaluate("location.pathname") == "/", pg.evaluate("location.pathname"))
-        check("Focus returns to the icon after closing", focused_icon(pg) == slug, focused_icon(pg))
-        q = new_page(br, 1440, 900); q.goto(BASE + href, wait_until="networkidle"); settle(q)
-        check("Loading the address directly shows the case-study page, not the desktop",
-              q.locator(ROOT).count() == 0 and q.locator("h1").count() > 0, q.evaluate("location.pathname"))
-        q.context.close()
+        # Go menu: About opens in the page window; Escape closes it; Minimise hides it and the Window menu restores it.
+        pg.locator(".menubar-menu button", has_text="Go").first.click(); pg.locator(".menu-list [role='menuitem']", has_text="About").first.click(); settle(pg, 700)
+        s = page_state(pg)
+        check("Go > About opens About in the page window", s["path"] == "/about/" and s["open"] and s["kind"] == "about" and s["desktops"] == 1, s)
+        button(pg, "page", "Minimise").click(); settle(pg)
+        check("Minimise hides the page window and keeps the address", not page_state(pg)["open"] and page_state(pg)["path"] == "/about/")
+        pg.locator(".menubar-menu button", has_text="Window").first.click(); pg.locator(".menu-list [role='menuitemcheckbox']", has_text="About").first.click(); settle(pg)
+        check("The Window menu brings the page window back", page_state(pg)["open"])
+        win(pg, "page").first.focus(); pg.keyboard.press("Escape"); settle(pg)
+        s = page_state(pg)
+        check("Escape closes the page window and returns to the homepage", s["path"] == "/" and not s["open"], s)
+        close_all(pg)
     run("Window addresses", t_address)
+
+    def t_direct():
+        # Loading a page's address directly shows the desktop with that page open in the page window.
+        case = None
+        for slug in PROJECTS:
+            open_icon(pg, slug); w = win(pg, f"project:{slug}")
+            case = w.first.evaluate("w => w.querySelector('a.info-link')?.getAttribute('href') || null") if w.count() else None
+            close_all(pg)
+            if case: break
+        for path, kind in [("/about/", "about"), (case, "project"), ("/publications/", "publications"), ("/contact/", "contact"), ("/projects/", "projects"), ("/no-such-page", "notfound")]:
+            if not path: check("Direct load of a case study", False, "no case study link found"); continue
+            q = new_page(br, 1440, 900); n = len(errors); q.goto(BASE + path, wait_until="networkidle"); settle(q, 600)
+            if kind == "notfound": errors[n:] = [e for e in errors[n:] if "status of 404" not in e]  # the 404 page's own status
+            s = page_state(q)
+            check(f"Direct load of {path}: desktop with the page window open and focused", s["desktops"] == 1 and s["open"] and s["focused"] and s["kind"] == kind, s)
+            check(f"Direct load of {path}: window title is the page title", s["title"] and s["doc"].startswith(s["title"] + " · "), [s["title"], s["doc"]])
+            check(f"Direct load of {path}: no old header or footer, exactly one h1", s["old"] == 0 and s["h1"] == 1, s)
+            b = s["box"]
+            if kind in ("contact", "notfound"):  # short pages: the window is as tall as its content
+                check(f"Direct load of {path}: window fits its content, below the menu bar and above the Dock",
+                      b and b["y"] >= 28 and b["height"] < 500 and b["y"] + b["height"] <= 900 - 90, b)
+            else:
+                check(f"Direct load of {path}: large window between the menu bar and the Dock",
+                      b and b["width"] >= 980 and b["y"] >= 28 and b["y"] + b["height"] <= 900 - 90, b)
+            if path == "/about/":
+                button(q, "page", "Close").click(); settle(q)
+                s = page_state(q)
+                check("Closing a directly loaded page goes to the homepage desktop", s["path"] == "/" and not s["open"] and s["desktops"] == 1 and s["h1"] == 1, s)
+            q.context.close()
+        q = new_page(br, 390, 844); q.goto(BASE + "/about/", wait_until="networkidle"); settle(q, 600)
+        s = page_state(q); b = s["box"]
+        check("Phone 390: the page window fills the screen", s["open"] and b and inside_viewport(b, 390, 844) and b["width"] >= 360 and b["height"] >= 760, b)
+        sw = q.evaluate("Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth")
+        check("Phone 390: no sideways scroll with a page open", sw <= 1, f"{sw}px too wide")
+        q.context.close()
+    run("Pages in the page window", t_direct)
 
     for w, h in [(390, 844), (360, 780)]:
         def t_phone(w=w, h=h):

@@ -56,9 +56,12 @@ export function CaseFrame({ p, content, children }: { p: Project; content: Item[
   const [active, setActive] = useState<string>(shown[0] ?? '')
   useEffect(() => {
     const els = SECTIONS.map(([id]) => document.getElementById(id)).filter(Boolean) as HTMLElement[]
+    // Inside the desktop the case study scrolls in its page window, so that is what the sections are measured
+    // against, with a band just below the section tabs; elsewhere (the editor) the browser window, as before.
+    const pageWindow = document.getElementById('page-content')
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: '-30% 0px -60% 0px' },
+      pageWindow ? { root: pageWindow, rootMargin: '-12% 0px -80% 0px' } : { rootMargin: '-30% 0px -60% 0px' },
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()

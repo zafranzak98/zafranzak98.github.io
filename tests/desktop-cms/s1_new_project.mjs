@@ -5,6 +5,7 @@
 //
 // Works in a temporary copy of the repository, so the real content folder is never touched. The copy
 // is deleted at the end, whether the test passes or fails. No GitHub, no CMS, nothing published.
+import { removeDir } from './harness.mjs'
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, relative, resolve } from 'node:path'
@@ -71,7 +72,7 @@ try {
   failures++
 } finally {
   process.chdir(repo)
-  rmSync(tmp, { recursive: true, force: true })
+  removeDir(tmp)
   check(!existsSync(tmp) && !existsSync(join(repo, 'content/projects', `${SLUG}.md`)), 'test copy removed, no test project left in the repository')
 }
 console.log(failures ? `\nS1 FAILED (${failures})` : '\nS1 PASSED')

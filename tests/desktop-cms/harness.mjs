@@ -11,6 +11,22 @@ export const repo = resolve(import.meta.dirname, '../..')
 const SKIP = new Set(['node_modules', 'dist', '.content-collections', '.tanstack', '.git'])
 
 let failures = 0
+// Deletes a test copy. The content tool's file watcher can go on writing into the copy for a few
+// seconds after the test server closes, so a single delete can fail with "directory not empty".
+// Retry for up to 15 seconds; any other error is a real problem and is thrown.
+export function removeDir(dir) {
+  for (let i = 0; i < 30; i++) {
+    try {
+      rmSync(dir, { recursive: true, force: true })
+      if (!existsSync(dir)) return true
+    } catch (error) {
+      if (!['ENOTEMPTY', 'EBUSY', 'EPERM'].includes(error.code)) throw error
+    }
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500)
+  }
+  return !existsSync(dir)
+}
+
 export const check = (ok, text) => {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${text}`)
   if (!ok) failures++
@@ -30,7 +46,7 @@ export async function run(name, body) {
     failures++
   } finally {
     process.chdir(repo)
-    rmSync(tmp, { recursive: true, force: true })
+    removeDir(tmp)
     check(!existsSync(tmp) && contentSnapshot() === before, 'test copy removed, the repository content is unchanged')
   }
   console.log(failures ? `\n${name} FAILED (${failures})` : `\n${name} PASSED`)

@@ -12,9 +12,34 @@
   font: 13px/1.35 var(--ui);
   color: #1d1d1f;
 }
-.desktop p { font-weight: inherit; }
-.desktop a:hover { color: inherit; }
-.desktop button { cursor: default; }
+/* Shared window tokens: the values the desktop's windows use, named once so the page window's
+   content (page-window.css) speaks the same visual language. */
+.desktop {
+  --win-bg: rgba(240, 240, 242, .94);  /* window body */
+  --win-panel: #f8f8f6;                /* Contacts card */
+  --win-field: #fff;                   /* Information summary, Notes page, Bin files */
+  --win-side: rgba(0, 0, 0, .035);     /* Notes sidebar */
+  --win-text: #1d1d1f;
+  --win-text-2: #636366;               /* secondary text, 4.5:1 or more on every window surface */
+  --win-divider: rgba(0, 0, 0, .1);
+  --win-row-alt: rgba(0, 0, 0, .035);  /* All projects striped rows */
+  --win-hover: rgba(0, 0, 0, .04);
+  --win-on: rgba(0, 0, 0, .09);        /* Notes tab chosen */
+  --win-inset: inset 0 0 0 .5px rgba(0, 0, 0, .15);
+  --win-radius: 10px;
+  --win-radius-s: 8px;
+  --win-link: #1f5ccc;                 /* var(--select), darkened for small text on grey */
+  /* The one type scale, in the desktop's font (--ui). */
+  --type-xs: 11px;  /* credits, small print */
+  --type-s: 12px;   /* labels, captions, list headings */
+  --type-m: 13px;   /* the base: window text, rows, buttons */
+  --type-l: 15px;   /* names in lists, opening lines */
+  --type-xl: 17px;  /* a card's or page's title (Contacts name) */
+}
+/* Desktop-wide rules leave the page window's content alone: it keeps the site's own styles. */
+.desktop p:not(.page-window-body *) { font-weight: inherit; }
+.desktop a:hover:not(.page-window-body *) { color: inherit; }
+.desktop button:not(.page-window-body *) { cursor: default; }
 .desktop :focus-visible { outline: 2px solid var(--select); outline-offset: 2px; }
 
 .desktop-wall {
@@ -168,6 +193,10 @@
 .window-title { overflow: hidden; font: 500 13px/1 var(--ui); white-space: nowrap; text-overflow: ellipsis; }
 .window:not(.focus) .window-title { opacity: .5; }
 .window-body { flex: 1; overflow: auto; padding: 4px 14px 16px; scrollbar-width: thin; }
+/* The page window: a page of the site (About, Projects, a case study...) in a large window. Its body keeps
+   the site's own type and colours; [data-page] says which page it holds, for page-specific styles. */
+.window-page { background: var(--off); }
+.page-window-body { padding: 0; background: var(--off); color: var(--olive); font: 1rem/1.5 'Instrument Sans Variable', system-ui, sans-serif; overscroll-behavior: contain; scrollbar-width: auto; }
 .window-resize { position: absolute; right: 0; bottom: 0; width: 14px; height: 14px; cursor: nwse-resize; touch-action: none; }
 
 /* information windows */
@@ -177,11 +206,11 @@
 .info-thumb.contain { object-fit: contain; }
 .info-thumb.round { width: 44px; height: 44px; border-radius: 50%; object-position: 50% 25%; }
 .info-summary { margin: 8px 0 10px; padding: 6px 8px; background: #fff; color: #55555a; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .15); }
-.window details { margin: 2px 0 6px; }
-.window summary { display: flex; align-items: center; gap: 6px; padding: 4px 0; font-weight: 600; list-style: none; }
-.window summary::-webkit-details-marker { display: none; }
-.window summary::before { content: ''; border: 4px solid transparent; border-top: 5px solid rgba(72, 69, 39, .6); border-bottom: 0; transition: transform .15s; }
-.window details:not([open]) summary::before { transform: rotate(-90deg); }
+.window:not(.window-page) details { margin: 2px 0 6px; }
+.window:not(.window-page) summary { display: flex; align-items: center; gap: 6px; padding: 4px 0; font-weight: 600; list-style: none; }
+.window:not(.window-page) summary::-webkit-details-marker { display: none; }
+.window:not(.window-page) summary::before { content: ''; border: 4px solid transparent; border-top: 5px solid rgba(72, 69, 39, .6); border-bottom: 0; transition: transform .15s; }
+.window:not(.window-page) details:not([open]) summary::before { transform: rotate(-90deg); }
 .info-row { display: grid; grid-template-columns: auto 1fr; gap: 6px; padding: 2px 0 2px 16px; }
 .info-row > span:first-child { font-weight: 600; white-space: nowrap; }
 .info-link, .info-row a { color: var(--select); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
@@ -312,16 +341,16 @@
 .bin-empty { flex: 1; display: grid; place-items: center; margin: 0; padding: 40px 12px; background: #fff; color: #8e8e93; font-size: 15px; }
 
 /* ---------- Contacts (Zafran's mock-up) ---------- */
-.window[data-window='contact'] { background: rgba(236, 236, 234, .96); }
-.window[data-window='contact'] .window-bar { height: 44px; }
-.window[data-window='contact'] .window-title { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 600; font-size: 15px; }
-.window[data-window='contact'] .window-bar::after {
+:is(.window[data-window='contact'], .window[data-kind='contact']) { background: rgba(236, 236, 234, .96); }
+:is(.window[data-window='contact'], .window[data-kind='contact']) .window-bar { height: 44px; }
+:is(.window[data-window='contact'], .window[data-kind='contact']) .window-title { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 600; font-size: 15px; }
+:is(.window[data-window='contact'], .window[data-kind='contact']) .window-bar::after {
   content: '';
   margin-left: auto;
   width: 16px; height: 16px;
   background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='7' cy='7' r='5' fill='none' stroke='%233a3a3c' stroke-width='1.4'/%3E%3Cpath d='M10.8 10.8 14 14' stroke='%233a3a3c' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
 }
-.window[data-window='contact'] .window-body { padding: 0 12px 12px; }
+:is(.window[data-window='contact'], .window[data-kind='contact']) .window-body { padding: 0 12px 12px; }
 .contacts { display: grid; grid-template-columns: minmax(180px, 34%) 1fr; gap: 0; min-height: 300px; }
 .contacts-side { display: flex; flex-direction: column; padding: 14px 8px; border-radius: 8px 0 0 8px; background: rgba(0, 0, 0, .06); }
 .contacts-heading { margin: 0 0 18px; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #6e6e73; }
@@ -354,3 +383,9 @@ a.contacts-row:hover { background: rgba(0, 0, 0, .04); }
   .contacts-side { display: none; }
   .contacts-card { border-radius: 8px; }
 }
+
+/* /contact/ and Go > Contact open the same Contacts frame as the Dock: no keyboard ring on the card when it
+   opens (the window is focused by the page, not by the keyboard). */
+.window[data-kind='contact'] .page-window-body:focus:not(:focus-visible),
+.window[data-kind='contact'] .page-window-body:focus { outline: none; }
+.window[data-kind='contact']:focus { outline: none; }

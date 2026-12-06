@@ -1,4 +1,4 @@
-# Desktop homepage accessibility: axe, keyboard-only use, reduced motion and icon label contrast.
+# Desktop accessibility: axe, keyboard-only use, reduced motion, icon label contrast, and pages in the page window.
 # Run against a built site:  python3 tests/site/desktop_a11y.py [base url, default http://localhost:4310]
 # axe comes from node_modules/axe-core or /tmp/axe (set AXE=/path/to/axe.min.js to choose another).
 # Label contrast is reported as a WARN line only; it does not fail the run.
@@ -59,7 +59,7 @@ with sync_playwright() as p:
     if not check("Desktop is on the homepage (data-testid=desktop)", pg.locator("[data-testid='desktop']").count() == 1,
                  "no element with data-testid='desktop' on " + BASE + "/"):
         print("The desktop is not on this build, so the remaining checks fail without running.")
-        for n in ["axe 1440", "axe 390", "Keyboard", "Reduced motion", "Label contrast"]: check(n, False, "desktop not found")
+        for n in ["axe 1440", "axe 390", "Keyboard", "Reduced motion", "Label contrast", "Pages"]: check(n, False, "desktop not found")
         print(f"{passed} of {passed + failed} passed"); br.close(); sys.exit(1)
 
     # 1. axe in three states at two widths
@@ -153,6 +153,33 @@ with sync_playwright() as p:
             for sh, pl, i in worst[1:4]: print(f"     next: '{i}' {sh:.2f}:1 ({pl:.2f}:1 without shadow)")
         q.context.close()
     run("Label contrast", t_contrast)
+
+    # 5. Pages in the page window: axe, focus, one h1, one main, and the skip link
+    def t_pages():
+        case = pg.evaluate("(() => { const a = [...document.querySelectorAll('a')].find(a => /^\\/projects\\/[^/]+\\/[^/]+\\/$/.test(a.getAttribute('href') || '')); return a && a.getAttribute('href') })()")
+        if not case:
+            q0 = page(br, 1440, 900); q0.locator(f"[data-desktop-icon='{SLUG}']").first.click(); q0.wait_for_timeout(450)
+            case = q0.evaluate("document.querySelector('a.info-link')?.getAttribute('href') || null"); q0.context.close()
+        for path in ["/about/", case, "/contact/", "/publications/"]:
+            for w, h in [(1440, 900), (390, 844)]:
+                q = page(br, w, h); q.goto(BASE + path, wait_until="networkidle"); q.wait_for_timeout(600)
+                v = axe(q)
+                # Colours inside a page are the page's own design (the same on the old pages), so they are a warning here.
+                own = [x for x in v if x[0] == "color-contrast" and all(".cs-" in t or "page-window-body" in t for t in x[2])]
+                if own: print(f"WARN {w} {path}: colour contrast inside the page content: {own}")
+                v = [x for x in v if x not in own]
+                check(f"axe {w} {path}: page window (no serious or critical issues)", not v, v)
+                st = q.evaluate("""() => ({ focus: document.activeElement?.dataset?.window, h1: document.querySelectorAll('h1').length,
+                  main: document.querySelectorAll('main, [role=main]').length, inWin: !!document.querySelector("[data-window='page'] #main"),
+                  label: (() => { const w = document.querySelector("[data-window='page']"); const l = w && document.getElementById(w.getAttribute('aria-labelledby')); return l && l.textContent })() })""")
+                check(f"{w} {path}: focus is in the page window, one h1, one main inside the window, labelled",
+                      st["focus"] == "page" and st["h1"] == 1 and st["main"] == 1 and st["inWin"] and st["label"], st)
+                if w == 1440 and path == "/about/":
+                    q.evaluate("document.querySelector('a.skip').focus()"); q.keyboard.press("Enter"); q.wait_for_timeout(300)
+                    inside = q.evaluate("!!document.activeElement?.closest(\"[data-window='page'] .page-window-body\")")
+                    check("Skip link leads into the page window's content", inside, q.evaluate("document.activeElement?.outerHTML?.slice(0, 120)"))
+                q.context.close()
+    run("Pages", t_pages)
     br.close()
 print(f"{passed} of {passed + failed} passed")
 sys.exit(1 if failed else 0)

@@ -158,7 +158,7 @@ export async function contactsInventory(settingsFile = 'content/desktop.yml', pu
   const line = (cells) => cells.map((c, i) => c.padEnd(widths[i])).join('  ').trimEnd()
   const installed = rows.filter((r) => r.status === 'Installed').length
   console.log('\n' + [
-    'Contacts assets (Site settings > Desktop and Dock > Contacts assets)',
+    'Contacts assets (About and site settings > Desktop and Dock > Contacts assets)',
     line(headings),
     line(widths.map((w) => '-'.repeat(w))),
     ...table.map(line),

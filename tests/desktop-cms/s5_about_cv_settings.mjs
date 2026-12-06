@@ -100,7 +100,9 @@ await run('S5', async (tmp) => {
   build(tmp, 'preview')
   const js = builtJs(tmp)
   const index = readFileSync(join(tmp, 'dist/index.html'), 'utf8')
-  check(index.includes(`href="${NEW.wallDesktop}" media="(min-width: 600px)"`) && index.includes(`href="${NEW.wallPhone}" media="(max-width: 599px)"`), 'the homepage loads the new computer and phone wallpapers')
+  // One preload tag per wallpaper; its attributes (srcset, sizes) may sit between href and media.
+  const preload = (href, media) => (index.match(/<link [^>]*rel="preload"[^>]*>/g) ?? []).some((t) => t.includes(`href="${href}"`) && t.includes(`media="${media}"`))
+  check(preload(NEW.wallDesktop, '(min-width: 600px)') && preload(NEW.wallPhone, '(max-width: 599px)'), 'the homepage loads the new computer and phone wallpapers')
   const published = [NEW.cv, NEW.dockIcon, NEW.folderIcon, NEW.wallDesktop, NEW.wallPhone, NEW.photo.image, ...Object.values(CONTACT)]
   check(published.every((p) => existsSync(join(tmp, 'dist', p))), 'every new upload is published in dist/')
   check(!existsSync(join(tmp, 'dist', oldCv)), `the old CV (${oldCv}) is no longer published`)

@@ -9,7 +9,8 @@ const MIN_H = 220
 type Props = {
   state: WindowState
   title: string
-  variant: 'info' | 'notes' | 'list' | 'dialog'
+  variant: 'info' | 'notes' | 'list' | 'dialog' | 'page'
+  page?: string // the page window only: which kind of page its body holds (data-page, for styling)
   focused: boolean
   movable: boolean // dragging by the title bar (not on phones)
   resizable: boolean // corner resizing (desktop widths only)
@@ -39,7 +40,7 @@ function track(e: ReactPointerEvent<HTMLElement>, move: (dx: number, dy: number)
 }
 
 // One window: title bar with the three buttons, a scrolling body and a resize corner.
-export function WindowFrame({ state, title, variant, focused, movable, resizable, register, onFocus, onClose, onMinimise, onChange, children }: Props) {
+export function WindowFrame({ state, title, variant, page, focused, movable, resizable, register, onFocus, onClose, onMinimise, onChange, children }: Props) {
   const titleId = useId()
   const { id, x, y, w, h, z, minimised, zoomed } = state
 
@@ -64,7 +65,7 @@ export function WindowFrame({ state, title, variant, focused, movable, resizable
     track(e, (dx, dy) => {
       onChange({
         w: Math.min(Math.max(MIN_W, width + dx), window.innerWidth - x),
-        h: Math.min(Math.max(MIN_H, height + dy), window.innerHeight - y),
+        h: Math.min(Math.max(MIN_H, height + dy), window.innerHeight - y - 94), // stops above the Dock, like zoom
       })
     })
   }
@@ -79,6 +80,7 @@ export function WindowFrame({ state, title, variant, focused, movable, resizable
       aria-modal="false"
       aria-labelledby={titleId}
       data-window={id}
+      data-kind={page} // a page window says which page it holds; Contact takes the Contacts window's frame
       tabIndex={-1}
       hidden={minimised}
       style={style}
@@ -93,7 +95,12 @@ export function WindowFrame({ state, title, variant, focused, movable, resizable
         </span>
         <h2 className="window-title" id={titleId}>{title}</h2>
       </header>
-      <div className="window-body">{children}</div>
+      {page ? (
+        // The page's content: the skip link's target, and focusable so it can be scrolled from the keyboard.
+        <div className="window-body page-window-body" data-page={page} id="page-content" data-scroll-restoration-id="page-window" tabIndex={0}>{children}</div>
+      ) : (
+        <div className="window-body">{children}</div>
+      )}
       {resizable && !zoomed && <span className="window-resize" aria-hidden="true" onPointerDown={startResize} />}
     </section>
   )
