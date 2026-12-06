@@ -1,4 +1,4 @@
-import { Outlet, createRootRoute } from '@tanstack/react-router'
+import { Outlet, createRootRoute, useRouterState } from '@tanstack/react-router'
 
 import '@fontsource-variable/instrument-sans/wdth.css'
 import '../styles.css'
@@ -14,12 +14,14 @@ export const Route = createRootRoute({
 })
 
 function RootComponent() {
+  // The homepage is a full-screen desktop with its own Dock, so it has no site header or footer.
+  const home = useRouterState({ select: (s) => s.location.pathname === '/' })
   return (
     <div className="page" id="top">
       <a href="#main" className="skip">Skip to content</a>
-      <Header elements={sharedElements('header')} />
+      {!home && <Header elements={sharedElements('header')} />}
       <Outlet />
-      <Footer elements={sharedElements('footer')} />
+      {!home && <Footer elements={sharedElements('footer')} />}
     </div>
   )
 }
