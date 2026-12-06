@@ -362,12 +362,13 @@ function ContactGlyph({ kind }: { kind: string }) {
 
 // Publications (Zafran, 6 Dec 17:54): the books, each shown by its real cover, opening its flipbook. A book
 // appears only once its pages have been made from its PDF (scripts/publications.mjs); there are no stand-ins.
-export function PublicationsBody({ icon }: { icon?: string }) {
+export function PublicationsBody() {
   const books = publications.filter((p) => p.kind === 'Book')
   const articles = publications.filter((p) => p.kind === 'Article link')
   return (
     <>
-      <Header image={icon} title="Publications" subtitle={books.length ? `${books.length} ${books.length === 1 ? 'book' : 'books'}` : undefined} contain />
+      {/* No folder icon in the window (Zafran, 6 Dec 2026): the title and book count only. */}
+      <Header title="Publications" subtitle={books.length ? `${books.length} ${books.length === 1 ? 'book' : 'books'}` : undefined} contain />
       {books.length > 0 && (
         <ul className="pubs-shelf">
           {books.map((p) => {

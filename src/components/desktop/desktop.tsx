@@ -274,7 +274,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
       case 'contact':
         return { title: 'Contacts', variant: 'info', body: <ContactBody /> }
       case 'publications':
-        return { title: 'Information about: Publications', variant: 'info', body: <PublicationsBody icon={settings.folderIcon} /> }
+        return { title: 'Information about: Publications', variant: 'info', body: <PublicationsBody /> }
       case 'all-projects':
         return { title: 'All projects', variant: 'list', body: <AllProjectsBody icons={projects} onOpen={openProject} /> }
       case 'error':
