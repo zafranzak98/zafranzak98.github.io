@@ -13,7 +13,7 @@ dock:
     opens: cv
     group: 1
     label: CV
-    icon: /media/desktop/dock/dock-cv.png
+    icon: /media/desktop/dock/textedit.webp
   - key: error
     opens: error
     group: 1
@@ -23,12 +23,12 @@ dock:
     opens: about
     group: 2
     label: Notes
-    icon: /media/desktop/dock/dock-notes.png
+    icon: /media/desktop/dock/notes.webp
   - key: calendar
     opens: calendar
     group: 2
     label: Calendar
-    icon: /media/desktop/dock/dock-calendar.png
+    icon: /media/desktop/dock/calendrier.webp
   - key: stickies
     opens: stickies
     group: 2
@@ -38,12 +38,12 @@ dock:
     opens: photos
     group: 2
     label: Photos
-    icon: /media/desktop/dock/dock-photos.png
+    icon: /media/desktop/dock/photos.webp
   - key: mail
     opens: contact
     group: 3
     label: Contact
-    icon: /media/desktop/dock/dock-mail.png
+    icon: /media/desktop/dock/contacts.webp
 bin:
   label: Bin
   icon_full: /media/desktop/dock/s-trashfull-2x.webp
@@ -70,7 +70,7 @@ error:
   button: Make a coffee and try again
 bin_text: The Bin is empty.
 contact:
-  email_icon: /media/desktop/contacts/png.webp
+  email_icon: /media/desktop/contacts/mail.webp
   instagram_icon: /media/desktop/contacts/modern-new-instagram-gradient-icon-vector.webp
   linkedin_icon: /media/desktop/contacts/li-in-bug.webp
   photo: /media/desktop/contacts/dsc_2325.webp
