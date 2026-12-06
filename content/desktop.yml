@@ -13,3 +13,22 @@ dock:
   - { key: bin, label: Bin, opens: bin, icon: /media/desktop/dock/dock-9-bin.png }
 folder_icon: /media/desktop/dock/desktop-folder.png
 document_icon: /media/desktop/dock/desktop-document.png
+wallpaper:
+  desktop: /media/desktop/wallpaper-desktop.webp
+  phone: /media/desktop/wallpaper-phone.webp
+  alt: Zafran sitting on a hill above Sheffield, looking out over the city
+interests:
+  - 'New music: Halsey, Hozier, NIKI, FKA twigs'
+  - Festivals
+  - Cinema and exhibitions
+  - Architecture and interiors
+  - Beauty brands, creators and publications
+  - Independent fashion brands, such as Lucy & Yak
+  - Politics and pop culture
+  - Gaming
+  - The gym
+error:
+  title: Studio Error
+  text: '"final-FINAL-v7.indd" could not be found. It was renamed "final-FINAL-v8.indd" at 2 a.m.'
+  button: Make a coffee and try again
+bin_text: The bin is empty. Every idea in it was rescued and turned into a project on this desktop.

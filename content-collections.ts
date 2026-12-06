@@ -83,6 +83,16 @@ const projects = defineCollection({
     seo: z
       .object({ title: z.string().max(60).optional(), description: z.string().max(160).optional(), image: z.string().optional() })
       .optional(),
+    // Desktop homepage (desktop-redesign). All optional: the icon falls back to the cover and the title,
+    // and the position to automatic placement, so a new project appears on the desktop with no code.
+    desktop: z
+      .object({
+        label: z.string().max(32).optional(),
+        icon: z.string().optional(),
+        x: z.number().min(0).max(100).optional(),
+        y: z.number().min(0).max(100).optional(),
+      })
+      .optional(),
   }),
   transform: (doc, { skip }) => {
     if (doc.status === 'Draft' && !PREVIEW) return skip('draft')
@@ -172,6 +182,11 @@ const desktop = defineSingleton({
     dock: z.array(z.object({ key: z.string(), label: z.string().min(1).max(24), opens: dockOpens, icon: z.string().startsWith('/media/') })).max(12),
     folder_icon: z.string().startsWith('/media/'),
     document_icon: z.string().startsWith('/media/'),
+    wallpaper: z.object({ desktop: z.string().startsWith('/media/'), phone: z.string().startsWith('/media/'), alt: z.string().optional() }),
+    photos: z.array(z.object({ image: z.string(), alt: z.string(), credit: z.string().optional() })).optional(),
+    interests: z.array(z.string()).optional(),
+    error: z.object({ title: z.string(), text: z.string(), button: z.string() }),
+    bin_text: z.string(),
   }),
 })
 

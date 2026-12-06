@@ -266,6 +266,19 @@ collections:
           - { name: description, label: Description in search results, widget: text, required: false, maxlength: 160, hint: Defaults to the summary. }
           - { name: image, label: Image when shared, widget: image, required: false, hint: 'Defaults to the cover image. Shown when the page is shared on LinkedIn, WhatsApp and similar.' }
 
+      # ---- Desktop homepage
+      - name: desktop
+        label: Desktop icon (optional)
+        widget: object
+        required: false
+        collapsed: true
+        hint: Leave empty and the project appears on the desktop automatically, using its title and cover image.
+        fields:
+          - { name: label, label: Name under the icon, widget: string, required: false, maxlength: 32, hint: Defaults to the project title. }
+          - { name: icon, label: Icon image, widget: image, required: false, hint: Defaults to the cover image. }
+          - { name: x, label: Position across (0 to 100), widget: number, value_type: float, min: 0, max: 100, required: false, hint: Percentage from the left of the screen. Leave empty for automatic placement. }
+          - { name: y, label: Position down (0 to 100), widget: number, value_type: float, min: 0, max: 100, required: false, hint: Percentage from the top of the screen. Leave empty for automatic placement. }
+
       # Chosen with Zafran's approval only: selects a bespoke page design. Kept as it is when you edit.
       - { name: design, widget: hidden }
 
@@ -415,3 +428,28 @@ collections:
               - { name: icon, label: Icon image, widget: image, choose_url: false }
           - { name: folder_icon, label: Desktop folder icon (Publications and Photos), widget: image, choose_url: false, hint: 'PNG with a transparent background, about 296 by 240 pixels.' }
           - { name: document_icon, label: Desktop document icon (projects without an image), widget: image, choose_url: false, hint: 'PNG with a transparent background, about 200 by 250 pixels.' }
+          - name: wallpaper
+            label: Wallpaper
+            widget: object
+            fields:
+              - { name: desktop, label: Wallpaper for computers, widget: image, hint: 'Landscape photograph, at least 2880 by 1800 pixels.' }
+              - { name: phone, label: Wallpaper for phones, widget: image, hint: 'Upright photograph, at least 1170 by 2532 pixels.' }
+              - { name: alt, label: Description, widget: string, required: false }
+          - name: photos
+            label: Photos window
+            widget: list
+            required: false
+            summary: '{{fields.alt}}'
+            fields:
+              - { name: image, label: Photo, widget: image }
+              - { name: alt, label: Description, widget: string }
+              - { name: credit, label: Credit, widget: string, required: false }
+          - { name: interests, label: Interests (Notes window), widget: list, required: false, hint: One per line. }
+          - name: error
+            label: Joke error message
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Message, widget: text }
+              - { name: button, label: Button, widget: string }
+          - { name: bin_text, label: Bin window text, widget: text }
