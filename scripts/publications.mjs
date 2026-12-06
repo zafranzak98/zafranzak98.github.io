@@ -291,7 +291,8 @@ export async function main() {
   try {
     for (const entry of source ? entries : []) {
       const label = `"${entry.title ?? entry.slug}" (${entry.slug}.md)`
-      if (!entry.original) { errors.push(`${label}: no PDF file name is filled in.`); continue }
+      // A Draft may wait for its PDF: skip it with a note rather than fail the whole build.
+      if (!entry.original) { if (entry.status === 'Draft') log(`${label}: draft with no PDF file name yet, skipped.`); else errors.push(`${label}: no PDF file name is filled in.`); continue }
       if (!source.names().includes(entry.original)) {
         errors.push(`${label}: no file called "${entry.original}" was found. Files available: ${source.names().join(', ') || 'none'}. The name must match exactly, including .pdf.`)
         continue
