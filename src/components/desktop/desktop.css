@@ -12,6 +12,30 @@
   font: 13px/1.35 var(--ui);
   color: #1d1d1f;
 }
+/* Shared window tokens: the values the desktop's windows use, named once so the page window's
+   content (page-window.css) speaks the same visual language. */
+.desktop {
+  --win-bg: rgba(240, 240, 242, .94);  /* window body */
+  --win-panel: #f8f8f6;                /* Contacts card */
+  --win-field: #fff;                   /* Information summary, Notes page, Bin files */
+  --win-side: rgba(0, 0, 0, .035);     /* Notes sidebar */
+  --win-text: #1d1d1f;
+  --win-text-2: #636366;               /* secondary text, 4.5:1 or more on every window surface */
+  --win-divider: rgba(0, 0, 0, .1);
+  --win-row-alt: rgba(0, 0, 0, .035);  /* All projects striped rows */
+  --win-hover: rgba(0, 0, 0, .04);
+  --win-on: rgba(0, 0, 0, .09);        /* Notes tab chosen */
+  --win-inset: inset 0 0 0 .5px rgba(0, 0, 0, .15);
+  --win-radius: 10px;
+  --win-radius-s: 8px;
+  --win-link: #1f5ccc;                 /* var(--select), darkened for small text on grey */
+  /* The one type scale, in the desktop's font (--ui). */
+  --type-xs: 11px;  /* credits, small print */
+  --type-s: 12px;   /* labels, captions, list headings */
+  --type-m: 13px;   /* the base: window text, rows, buttons */
+  --type-l: 15px;   /* names in lists, opening lines */
+  --type-xl: 17px;  /* a card's or page's title (Contacts name) */
+}
 /* Desktop-wide rules leave the page window's content alone: it keeps the site's own styles. */
 .desktop p:not(.page-window-body *) { font-weight: inherit; }
 .desktop a:hover:not(.page-window-body *) { color: inherit; }

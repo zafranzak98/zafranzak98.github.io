@@ -10,6 +10,7 @@ import { useWindows, type WindowSize } from './use-windows'
 import { WindowFrame } from './window-frame'
 import { AllProjectsBody, BinBody, ContactBody, ErrorBody, HelpBody, NotesBody, ProjectBody, PhotosBody, PublicationsBody } from './window-bodies'
 import './desktop.css'
+import './page-window.css'
 
 // The desktop with icons, windows and a Dock (approved concept, round 5). It is the shell of the whole
 // public site: src/routes/__root.tsx keeps one desktop on screen for every page, and every page other than
