@@ -1,4 +1,4 @@
-import { Fragment, createContext, useContext } from 'react'
+import { Fragment, createContext, useContext, useEffect, useRef } from 'react'
 import { Editing } from '#/layout/elements'
 import { PageLink } from '#/components/page-link'
 import { categories, projects } from '#/lib/site'
@@ -19,8 +19,27 @@ export default function CategoryIndex({ current }: { current?: string }) {
     { key: 'all', name: 'All', n: count() },
     ...categories.filter((c) => used.has(c.slug)).map((c) => ({ key: c.slug, name: c.name, n: count(c.slug) })),
   ]
+  // Where the names don't fit and the strip scrolls sideways (phones), bring the current category into
+  // view and mark the strip so its edge fades, a hint that more names are there.
+  const nav = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const el = nav.current
+    if (!el) return
+    const fit = () => {
+      const scrolls = el.scrollWidth > el.clientWidth + 1
+      el.toggleAttribute('data-scrolls', scrolls)
+      const on = el.querySelector<HTMLElement>('[aria-current="page"]')
+      if (scrolls && on) el.scrollLeft = on.offsetLeft - el.offsetLeft - (el.clientWidth - on.offsetWidth) / 2
+    }
+    const end = () => el.toggleAttribute('data-end', el.scrollLeft + el.clientWidth >= el.scrollWidth - 2)
+    fit(); end()
+    const ro = new ResizeObserver(() => { fit(); end() })
+    ro.observe(el)
+    el.addEventListener('scroll', end, { passive: true })
+    return () => { ro.disconnect(); el.removeEventListener('scroll', end) }
+  }, [current])
   return (
-    <nav aria-label="Filter by category" className="cat-index c">
+    <nav ref={nav} aria-label="Filter by category" className="cat-index c">
       {items.map((item, i) => (
         <Fragment key={item.key}>
           {i > 0 && <><span className="cat-index-sep" aria-hidden="true">/</span><wbr /></>}

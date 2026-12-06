@@ -17,7 +17,7 @@ body.design-editor:has(#preview-frame) { background: #fff; }
 .editor-warning { position: relative; z-index: 5; margin: 0 var(--m); padding: 0.5rem 0.75rem; background: var(--terra); color: var(--off); font-size: var(--t-meta); line-height: 1.4; }
 .editor-warning p { margin: 0; }
 /* Single elements on the page. Puck blocks pointer events inside sections, so hover and
-   selection are drawn as separate marks over the page. --ui is one on-screen pixel at the
+   selection are drawn as separate marks over the page. --uve-px is one on-screen pixel at the
    preview's current zoom, so marks and labels stay the same size whatever the zoom. */
 html[data-el-over] [data-puck-component] { cursor: pointer; }
 html[data-el-over] [class*='DraggableComponent--hover'] > [class*='DraggableComponent-overlayWrapper'] { display: none; }
@@ -25,17 +25,17 @@ html[data-el-active] [class*='DraggableComponent--isSelected'] > [class*='Dragga
 html[data-el-active] [class*='DraggableComponent--isSelected'] [class*='DraggableComponent-actionsOverlay'] { display: none; }
 [data-el][data-el-editing] { visibility: hidden; }
 .el-hover, .el-frame, .el-gframe { position: absolute; display: none; box-sizing: border-box; }
-.el-hover { z-index: 18; pointer-events: none; outline: calc(var(--ui, 1px) * 1.5) dashed var(--terra); outline-offset: calc(var(--ui, 1px) * 3); }
-.el-frame { z-index: 20; outline: calc(var(--ui, 1px) * 2) solid var(--terra); outline-offset: calc(var(--ui, 1px) * 3); cursor: move; touch-action: none; }
+.el-hover { z-index: 18; pointer-events: none; outline: calc(var(--uve-px, 1px) * 1.5) dashed var(--terra); outline-offset: calc(var(--uve-px, 1px) * 3); }
+.el-frame { z-index: 20; outline: calc(var(--uve-px, 1px) * 2) solid var(--terra); outline-offset: calc(var(--uve-px, 1px) * 3); cursor: move; touch-action: none; }
 .el-frame[data-moving] { cursor: grabbing; }
 /* Other members of a Shift-click group: the same colour, a thinner line, and they drag the group too. */
-.el-gframe { z-index: 19; outline: calc(var(--ui, 1px) * 1.5) solid var(--terra); outline-offset: calc(var(--ui, 1px) * 3); cursor: move; touch-action: none; }
+.el-gframe { z-index: 19; outline: calc(var(--uve-px, 1px) * 1.5) solid var(--terra); outline-offset: calc(var(--uve-px, 1px) * 3); cursor: move; touch-action: none; }
 .el-gframe[data-moving] { cursor: grabbing; }
-.el-tag { position: absolute; left: calc(var(--ui, 1px) * -3); bottom: calc(100% + var(--ui, 1px) * 6); padding: calc(var(--ui, 1px) * 3) calc(var(--ui, 1px) * 7); border-radius: calc(var(--ui, 1px) * 3); background: var(--terra); color: var(--off); font: 600 calc(var(--ui, 1px) * 12) / 1.3 'Instrument Sans Variable', system-ui, sans-serif; letter-spacing: 0; text-transform: none; white-space: nowrap; pointer-events: none; }
-.el-hover .el-tag { background: var(--off); color: var(--terra); box-shadow: 0 0 0 calc(var(--ui, 1px) * 1) var(--terra); }
-.el-tag-help { bottom: auto; z-index: 21; margin-top: calc(var(--ui, 1px) * 8); background: var(--olive); }
-.el-handle { position: absolute; top: 50%; right: calc(var(--ui, 1px) * -10); width: calc(var(--ui, 1px) * 12); height: calc(var(--ui, 1px) * 32); transform: translateY(-50%); border: calc(var(--ui, 1px) * 2) solid var(--terra); border-radius: calc(var(--ui, 1px) * 4); background: var(--off); cursor: ew-resize; }
-.el-typing { position: absolute; z-index: 22; outline: calc(var(--ui, 1px) * 2) solid var(--terra); outline-offset: calc(var(--ui, 1px) * 4); border-radius: calc(var(--ui, 1px) * 2); background: transparent; caret-color: var(--terra); cursor: text; white-space: pre-wrap; }
+.el-tag { position: absolute; left: calc(var(--uve-px, 1px) * -3); bottom: calc(100% + var(--uve-px, 1px) * 6); padding: calc(var(--uve-px, 1px) * 3) calc(var(--uve-px, 1px) * 7); border-radius: calc(var(--uve-px, 1px) * 3); background: var(--terra); color: var(--off); font: 600 calc(var(--uve-px, 1px) * 12) / 1.3 'Instrument Sans Variable', system-ui, sans-serif; letter-spacing: 0; text-transform: none; white-space: nowrap; pointer-events: none; }
+.el-hover .el-tag { background: var(--off); color: var(--terra); box-shadow: 0 0 0 calc(var(--uve-px, 1px) * 1) var(--terra); }
+.el-tag-help { bottom: auto; z-index: 21; margin-top: calc(var(--uve-px, 1px) * 8); background: var(--olive); }
+.el-handle { position: absolute; top: 50%; right: calc(var(--uve-px, 1px) * -10); width: calc(var(--uve-px, 1px) * 12); height: calc(var(--uve-px, 1px) * 32); transform: translateY(-50%); border: calc(var(--uve-px, 1px) * 2) solid var(--terra); border-radius: calc(var(--uve-px, 1px) * 4); background: var(--off); cursor: ew-resize; }
+.el-typing { position: absolute; z-index: 22; outline: calc(var(--uve-px, 1px) * 2) solid var(--terra); outline-offset: calc(var(--uve-px, 1px) * 4); border-radius: calc(var(--uve-px, 1px) * 2); background: transparent; caret-color: var(--terra); cursor: text; white-space: pre-wrap; }
 .el-typing::selection { background: rgba(154, 63, 36, 0.18); }
 /* The side panel and the floating toolbar: plain controls in the site's palette and type. */
 .el-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1rem; color: var(--olive); font-size: 14px; line-height: 1.45; container-type: inline-size; }
@@ -96,7 +96,7 @@ html[data-el-active] [class*='DraggableComponent--isSelected'] [class*='Draggabl
 @media (max-width: 1023px) { [class*='PuckHeader-title'] { display: none; } }
 /* Alignment guides while moving (editor only). */
 .el-guides { position: absolute; inset: 0 auto auto 0; z-index: 19; pointer-events: none; }
-.el-guide { position: absolute; border-left: var(--ui, 1px) solid var(--terra); border-top: var(--ui, 1px) solid var(--terra); }
+.el-guide { position: absolute; border-left: var(--uve-px, 1px) solid var(--terra); border-top: var(--uve-px, 1px) solid var(--terra); }
 .el-switch { display: flex; gap: 0.5rem; align-items: center; margin: 0; }
 .el-live { min-height: 1.2em; margin: 0; font-size: 13px; color: var(--olive); }
 .editor-findings { margin: 0 0 1rem; padding-left: 1.1rem; }
@@ -367,13 +367,13 @@ html[data-preview] [data-puck-component] { cursor: default !important; }
 .editor-impact p { margin: 0 0 0.375rem; }
 .editor-impact ul { margin: 0; padding-left: 1.1rem; }
 /* Rotate handle: a round knob on a short stem above the selected image (as in Canva and Figma). */
-.el-rotate { position: absolute; left: 50%; top: calc(var(--ui, 1px) * -34); width: calc(var(--ui, 1px) * 16); height: calc(var(--ui, 1px) * 16); margin-left: calc(var(--ui, 1px) * -8); border: calc(var(--ui, 1px) * 2) solid var(--terra); border-radius: 50%; background: var(--off); cursor: grab; touch-action: none; }
-.el-rotate::after { content: ''; position: absolute; left: 50%; top: 100%; width: calc(var(--ui, 1px) * 2); height: calc(var(--ui, 1px) * 18); margin-left: calc(var(--ui, 1px) * -1); background: var(--terra); }
-.el-rotate::before { content: ''; position: absolute; inset: calc(var(--ui, 1px) * -14); } /* a 44px area to grab, for touch */
-.el-frame[data-rotate-below] .el-rotate { top: auto; bottom: calc(var(--ui, 1px) * -34); }
+.el-rotate { position: absolute; left: 50%; top: calc(var(--uve-px, 1px) * -34); width: calc(var(--uve-px, 1px) * 16); height: calc(var(--uve-px, 1px) * 16); margin-left: calc(var(--uve-px, 1px) * -8); border: calc(var(--uve-px, 1px) * 2) solid var(--terra); border-radius: 50%; background: var(--off); cursor: grab; touch-action: none; }
+.el-rotate::after { content: ''; position: absolute; left: 50%; top: 100%; width: calc(var(--uve-px, 1px) * 2); height: calc(var(--uve-px, 1px) * 18); margin-left: calc(var(--uve-px, 1px) * -1); background: var(--terra); }
+.el-rotate::before { content: ''; position: absolute; inset: calc(var(--uve-px, 1px) * -14); } /* a 44px area to grab, for touch */
+.el-frame[data-rotate-below] .el-rotate { top: auto; bottom: calc(var(--uve-px, 1px) * -34); }
 .el-frame[data-rotate-below] .el-rotate::after { top: auto; bottom: 100%; }
 .el-frame[data-moving] .el-rotate { cursor: grabbing; }
-.el-frame[data-cover] .el-handle { right: auto; left: calc(var(--ui, 1px) * -10); }
+.el-frame[data-cover] .el-handle { right: auto; left: calc(var(--uve-px, 1px) * -10); }
 /* Hidden parts stay visible in the editor, faded, so they can be found and shown again. */
 @media (min-width: 1280px) { [data-el-hidden~='d'] { opacity: 0.3; } }
 @media (min-width: 900px) and (max-width: 1279px) { [data-el-hidden~='t'] { opacity: 0.3; } }
@@ -464,9 +464,9 @@ html[data-preview] [data-el-note] { outline: none; }
 /* Suggestion preview on the page: where the fix would put the part, and what it lines up with. */
 .el-preview { position: absolute; inset: 0 auto auto 0; z-index: 21; pointer-events: none; }
 .el-preview > div { position: absolute; box-sizing: border-box; }
-.el-preview-ghost { border: calc(var(--ui, 1px) * 2) dashed var(--terra); background: rgb(154 63 36 / 0.06); }
-.el-preview-line { border-left: calc(var(--ui, 1px) * 2) dashed var(--terra); }
-.el-preview-gap { background: rgb(154 63 36 / 0.16); border-block: calc(var(--ui, 1px) * 1) solid var(--terra); }
+.el-preview-ghost { border: calc(var(--uve-px, 1px) * 2) dashed var(--terra); background: rgb(154 63 36 / 0.06); }
+.el-preview-line { border-left: calc(var(--uve-px, 1px) * 2) dashed var(--terra); }
+.el-preview-gap { background: rgb(154 63 36 / 0.16); border-block: calc(var(--uve-px, 1px) * 1) solid var(--terra); }
 
 /* The Sections panel on the left: two tabs, a numbered list of the page's sections, and the
    choices for adding one. Large, plain targets; the selected section is filled, not just outlined. */

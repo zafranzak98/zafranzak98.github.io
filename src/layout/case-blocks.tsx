@@ -5,6 +5,7 @@ import Gallery from '#/components/gallery'
 import { Media } from '#/components/media'
 import OpeningVisual from '#/components/opening-visual'
 import { Rich } from '#/components/rich'
+import { allOrder } from '#/lib/project-colours.js'
 import { caseStudies, categoryName, highlightOnSage, openingOf, yearOf, type Img, type Project } from '#/lib/site'
 import { designProps, type Design } from './design'
 import { useElement, type Elements } from './elements'
@@ -54,11 +55,15 @@ export function CategoryNav({ design }: BlockProps) {
   return <div {...designProps(design, 'cs-index')}><CategoryIndex current={p.category} /></div>
 }
 
+// Case studies in the order of the All projects list (newest first), so a case study's "Project 3 of 7"
+// and its Previous and Next match the list's numbers.
+const listed = () => allOrder(caseStudies)
+
 export function Opening({ design, elements }: BlockProps) {
   const { p } = useCase()
   const el = useElement(elements)
   const o = openingOf(p)
-  const idx = caseStudies.findIndex((x) => x.slug === p.slug)
+  const idx = listed().findIndex((x) => x.slug === p.slug)
   return (
     <section {...designProps(design, highlightOnSage(p) ? 'cs-open on-sage' : 'cs-open', { background: o.bg, color: o.fg })}>
       <div className="cs-open-grid">
@@ -339,9 +344,9 @@ export function AlsoIn({ design, elements }: BlockProps) {
 export function PrevNext({ design }: BlockProps) {
   const { p } = useCase()
   if (caseStudies.length < 2) return null
-  const idx = caseStudies.findIndex((x) => x.slug === p.slug)
-  const prev = caseStudies[(idx - 1 + caseStudies.length) % caseStudies.length]
-  const next = caseStudies[(idx + 1) % caseStudies.length]
+  const idx = listed().findIndex((x) => x.slug === p.slug)
+  const prev = listed()[(idx - 1 + caseStudies.length) % caseStudies.length]
+  const next = listed()[(idx + 1) % caseStudies.length]
   return (
     <nav aria-label="More projects" {...designProps(design, 'pn')}>
       <PageLink to={`/projects/${prev.category}/${prev.address}/`} className="pn-prev d-only">

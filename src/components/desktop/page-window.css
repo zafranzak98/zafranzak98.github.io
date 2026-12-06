@@ -4,8 +4,8 @@
    that already exists: Projects the Bin and All projects Finder views, About the Notes window, Contact
    the Contacts window, a case study an enlarged "Information about" window, the 404 the Error dialog.
 
-   Every rule is scoped to .page-window-body, so the design editor (/admin/design/), which shows the
-   same blocks without the desktop, keeps the site's original styles.
+   Every rule is scoped to .page-window-body. The design editor (/admin/design/) draws the same blocks
+   inside the same window (editor/shared.tsx), so it shows pages as visitors see them.
 
    Sizes follow the WINDOW, not the screen: the body is a size container named "page", spacing uses cqi
    (a share of the window's width) or px, and layout changes use @container queries. !important is used
@@ -209,7 +209,7 @@
 
 /* ---------- Projects and category pages: the Finder view (sidebar and icons) ---------- */
 .page-window-body[data-page='projects'] .listing {
-  --pw-side: 180px;
+  --pw-side: 200px;
   display: grid; grid-template-columns: var(--pw-side) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; align-content: start;
   min-height: 100%;
   background: linear-gradient(to right, transparent calc(var(--pw-side) - 1px), var(--win-divider) calc(var(--pw-side) - 1px), var(--win-divider) var(--pw-side), var(--win-field) var(--pw-side));
@@ -409,6 +409,14 @@
 .page-window-body .not-found .text-link { justify-self: end; padding: 6px 12px; border-radius: 6px; background: var(--select); color: #fff; font-size: var(--type-m); font-weight: 500; text-decoration: none; }
 .page-window-body .not-found .text-link:hover { background: #2762c8; color: #fff; }
 
+/* About keeps its sidebar while the window is 720 px or wider, whatever the screen: the name and place
+   stay in the sidebar card (the screen-size .d-only / .m-only switch would move them out of it on a
+   tablet and leave the sidebar in bands with a gap above the text). */
+@container page (width >= 720px) {
+  .page-window-body .about-portrait figcaption.d-only { display: flex !important; }
+  .page-window-body .about > .about-caption.m-only { display: none; }
+}
+
 /* ---------- narrower windows (and phones, where the window is the whole screen) ---------- */
 @container page (width < 720px) {
   .page-window-body[data-page='projects'] .listing { display: block; background: var(--win-field); }
@@ -477,3 +485,17 @@
 /* The Contacts card keeps the Contacts window's own line height and its capitalised sidebar heading. */
 .page-window-body[data-page='contact'] { line-height: 1.35; }
 .page-window-body[data-page='contact'] .contacts-heading { text-transform: uppercase; letter-spacing: .04em; }
+
+/* A category strip that scrolls sideways fades at its right edge, so it is clear more names follow. */
+.page-window-body .cat-index[data-scrolls]:not([data-end]) { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+
+/* Narrow windows (phones): the project cards switch from Finder's icon view to its list view, one project
+   per row with the cover beside the words, so nothing is squeezed into two narrow columns. */
+@container page (width < 480px) {
+  .page-window-body .bands { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .page-window-body .band { display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 12px; align-items: start; align-content: start; padding: 12px 0; text-align: left; border-bottom: 1px solid var(--win-divider); border-radius: 0; }
+  .page-window-body .band > * { grid-column: 2; }
+  .page-window-body .band-visual { grid-column: 1; grid-row: 1 / span 5; margin: 0; aspect-ratio: 1; padding: 6px; }
+  .page-window-body .band-title { justify-self: start; padding-inline: 0; }
+  .page-window-body a.band:is(:hover, :focus-visible) .band-title { padding-inline: 5px; margin-left: -5px; }
+}

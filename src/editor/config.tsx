@@ -168,7 +168,7 @@ function EditorFrame({ p, edits, children }: { p: Project; edits: Edits; childre
     <Editing.Provider value={true}>
       <CategoryNames.Provider value={Object.fromEntries(categoryEdits(edits).map(([field, words]) => [field.match(CATEGORY_FIELD)![1], words]))}>
         <span ref={anchor} hidden />
-        <SharedAround>
+        <SharedAround window={{ kind: 'project', title: applyEdits(p, edits).title }}>
           <CaseFrame p={applyEdits(p, edits)} content={content}>{children}</CaseFrame>
         </SharedAround>
       </CategoryNames.Provider>

@@ -119,7 +119,8 @@ with sync_playwright() as p:
     check("Focus is clearly visible", pg.evaluate("getComputedStyle(document.activeElement).outlineStyle")!="none")
     # ---- 4 One visual language
     fonts=pg.evaluate("[...new Set([...document.querySelectorAll('.editor-bar, .ctx, [class*=PuckLayout] button, [class*=Puck] h2')].map(e=>getComputedStyle(e).fontFamily.split(',')[0]))]")
-    check("One typeface across the editor", all("Instrument" in x for x in fonts), str(fonts))
+    # The editor follows the desktop redesign's font (--ui: the Mac system font, Instrument Sans elsewhere).
+    check("One typeface across the editor (the desktop's)", len(fonts)==1 and fonts[0].strip('"') in ("-apple-system","Instrument Sans Variable"), str(fonts))
     blue=pg.evaluate("[...document.querySelectorAll('body *')].filter(e=>e.offsetParent&&/rgb\\(\\s*0?\\s*,?\\s*(9[0-9]|1[0-2][0-9])\\s*,\\s*2[0-9][0-9]\\)|rgb\\(4[0-9], 1[0-4][0-9], 2[0-9][0-9]\\)/.test(getComputedStyle(e).color)).length")
     check("No leftover library blue", blue==0, str(blue))
     ctx.close()

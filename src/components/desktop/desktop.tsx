@@ -131,9 +131,20 @@ export function Desktop({ page }: { page: ShellPage | null }) {
     if (!target) return
     pendingFocus.current = null
     const el = typeof target === 'string' ? elements.current.get(target) : target
-    if (el?.isConnected) el.focus({ preventScroll: true })
-    else if (focusedId) elements.current.get(focusedId)?.focus({ preventScroll: true })
+    // A window that opens from a page load or a click shows no blue ring around its frame (a Mac shows
+    // the front window by its coloured buttons); opened from the keyboard, the ring stays.
+    const how = { preventScroll: true, focusVisible: keyboard.current } as FocusOptions
+    if (el?.isConnected) el.focus(how)
+    else if (focusedId) elements.current.get(focusedId)?.focus(how)
   })
+  const keyboard = useRef(false)
+  useEffect(() => {
+    const onKey = () => { keyboard.current = true }
+    const onPointer = () => { keyboard.current = false }
+    window.addEventListener('keydown', onKey, true)
+    window.addEventListener('pointerdown', onPointer, true)
+    return () => { window.removeEventListener('keydown', onKey, true); window.removeEventListener('pointerdown', onPointer, true) }
+  }, [])
 
   const dockIcon = (opens: string) => dock.find((d) => d.opens === opens)?.icon
   const projects = icons.filter((i) => i.window)

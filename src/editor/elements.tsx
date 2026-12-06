@@ -773,7 +773,7 @@ export function useCanvasEditing(p: Project, edits: Edits) {
     let ui = ''
     const sync = () => {
       const size = `${1 / scale()}px`
-      if (size !== ui) { ui = size; html.style.setProperty('--ui', size) }
+      if (size !== ui) { ui = size; html.style.setProperty('--uve-px', size) }
       const el = selectedEl()
       const frame = doc.querySelector<HTMLElement>('.el-frame')
       if (frame) {
