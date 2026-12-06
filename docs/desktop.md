@@ -88,7 +88,7 @@ Then run any of these:
 
 | Script | What it checks |
 | --- | --- |
-| `python3 tests/site/desktop.py http://localhost:4310` | The desktop itself, and every page opening in the page window (direct addresses, Back and Forward, closing, phone): wallpaper, one icon per published project plus the two folders, no overlapping icons at three screen sizes, opening, stacking, moving, resizing, minimising, zooming and closing windows, the Dock, the Instagram and LinkedIn links, the clock, every case study link, and the phone layout at two sizes. |
+| `python3 tests/site/desktop.py http://localhost:4310` | The desktop itself, and every page opening in the page window (direct addresses, Back and Forward, closing, phone): wallpaper, one icon per published project plus the two folders, no overlapping icons at three screen sizes, opening, stacking, moving, resizing, minimising, zooming and closing windows, the Dock, the CV PDF link, Calendar, Stickies, Photos and Publications, the clock, every case study link, and the phone layout at two sizes. |
 | `python3 tests/site/desktop_a11y.py http://localhost:4310` | Accessibility: an automatic accessibility scan (axe) with and without windows open and on pages in the page window, use by keyboard alone, the reduced motion setting, and how readable the icon names are against the wallpaper. |
 | `python3 tests/site/regression.py http://localhost:4310 --baseline old.json --save new.json` | Every page of the site at three screen widths: that it loads, has no errors, no broken images and no sideways scrolling. With `--baseline`, it compares against an earlier run and lists anything that got worse. |
 

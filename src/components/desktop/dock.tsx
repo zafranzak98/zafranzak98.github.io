@@ -1,9 +1,10 @@
 import { Fragment, type MouseEvent } from 'react'
 import type { DockItem } from '#/lib/desktop'
-import { imageProps, site } from '#/lib/site'
+import { cvUrl, imageProps } from '#/lib/site'
 
-// Dock items that link out instead of opening a window.
-const LINKS: Record<string, string | undefined> = { instagram: site.instagram, linkedin: site.linkedin }
+// Dock items that open a file instead of a window: the CV opens the CV PDF (Zafran, 6 Dec). Without a
+// CV file the CV item is left out.
+const LINKS: Record<string, string | undefined> = { cv: cvUrl }
 
 type Props = {
   items: DockItem[]
@@ -32,7 +33,7 @@ export function Dock({ items, isOpen, onOpen, binEmpty }: Props) {
           <Fragment key={item.key}>
             {divider && <span className="dock-divider" aria-hidden="true" />}
             {link ? (
-              <a className="dock-item" href={link} target="_blank" rel="noopener noreferrer" data-dock={item.key} aria-label={`${item.label} (opens in a new tab)`}>
+              <a className="dock-item" href={link} target="_blank" rel="noopener noreferrer" data-dock={item.key} aria-label={`${item.label} (PDF, opens in a new tab)`}>
                 {inner}
               </a>
             ) : (

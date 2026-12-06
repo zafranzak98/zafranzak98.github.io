@@ -389,3 +389,115 @@ a.contacts-row:hover { background: rgba(0, 0, 0, .04); }
 .window[data-kind='contact'] .page-window-body:focus:not(:focus-visible),
 .window[data-kind='contact'] .page-window-body:focus { outline: none; }
 .window[data-kind='contact']:focus { outline: none; }
+
+/* ---------- Photos: an archive of work, like the Mac Photos app (Zafran, 6 Dec) ---------- */
+.window[data-window='photos'] .window-body { padding: 0; }
+.photos-app { display: grid; grid-template-columns: 180px 1fr; min-height: 100%; }
+.photos-side { padding: 10px 8px; background: var(--win-side); border-right: 1px solid var(--win-divider); }
+.photos-side-heading { margin: 0 0 6px 8px; font-size: var(--type-xs); font-weight: 600; color: var(--win-text-2); }
+.photos-album { display: flex; justify-content: space-between; gap: 8px; width: 100%; padding: 6px 8px; border-radius: 6px; font-size: var(--type-m); text-align: left; }
+.photos-album:hover { background: var(--win-hover); }
+.photos-album[aria-pressed='true'] { background: var(--win-on); font-weight: 600; }
+.photos-count { color: var(--win-text-2); font-weight: 400; }
+.photos-main { min-width: 0; padding: 10px 14px 16px; background: var(--win-field); }
+.photos-heading { margin: 2px 0 10px; font-size: var(--type-xl); font-weight: 700; }
+.photos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 4px; }
+.photos-thumb { display: block; aspect-ratio: 1; padding: 0; overflow: hidden; border-radius: 2px; background: #e6e6e3; }
+.photos-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity .15s; }
+.photos-thumb:hover img { opacity: .88; }
+.photos-thumb:focus-visible { outline: 3px solid var(--select); outline-offset: 1px; }
+.photos-viewer { display: flex; flex-direction: column; gap: 10px; height: 100%; }
+.photos-viewer-bar { display: flex; align-items: center; gap: 10px; }
+.photos-viewer-count { color: var(--win-text-2); font-size: var(--type-s); }
+.photos-viewer-steps { display: flex; gap: 6px; margin-left: auto; }
+.photos-large { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.photos-large img { display: block; max-width: 100%; max-height: min(64vh, 560px); width: auto; height: auto; margin: 0 auto; object-fit: contain; border-radius: 3px; }
+.photos-large figcaption { display: flex; flex-direction: column; gap: 2px; text-align: center; font-size: var(--type-s); color: var(--win-text-2); }
+.photos-large figcaption b { color: var(--win-text); font-size: var(--type-m); }
+.photos-large .info-link { color: var(--win-link); text-decoration: underline; }
+.photos-empty { padding: 20px 16px; }
+
+/* ---------- Publications: the books on a shelf ---------- */
+.pubs-shelf { display: flex; flex-wrap: wrap; gap: 18px; margin: 0; padding: 14px 16px 4px; list-style: none; }
+.pubs-shelf-book { display: flex; flex-direction: column; gap: 3px; width: 140px; color: inherit; text-decoration: none; }
+.pubs-shelf-book img { width: 140px; height: auto; margin-bottom: 6px; box-shadow: 0 1px 2px rgba(0, 0, 0, .2), 0 6px 16px -6px rgba(0, 0, 0, .35); transition: transform .15s; }
+.pubs-shelf-book:hover img { transform: translateY(-2px); }
+.pubs-shelf-title { font-weight: 600; }
+.pubs-shelf-meta { font-size: var(--type-s); color: var(--win-text-2); }
+
+/* ---------- Calendar: month view, like the Mac Calendar app (Zafran, 6 Dec) ---------- */
+.window[data-window='calendar'] .window-body { display: flex; padding: 0; background: var(--win-field); }
+.calendar { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.calendar-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px 8px; }
+.calendar-title { margin: 0; font-size: 22px; font-weight: 400; }
+.calendar-title strong { font-weight: 700; }
+.calendar-nav { display: flex; align-items: center; border-radius: 6px; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .25); background: #fff; }
+.calendar-nav button { min-width: 32px; height: 26px; padding: 0 10px; font: 500 var(--type-m)/1 var(--ui); color: var(--win-text); }
+.calendar-arrow { font-size: 18px !important; }
+.calendar-today { border-inline: 1px solid rgba(0, 0, 0, .12) !important; }
+.calendar-nav button:hover:not(:disabled) { background: var(--win-hover); }
+.calendar-nav button:disabled { color: var(--win-text-2); }
+.calendar-grid { flex: 1; width: 100%; border-collapse: collapse; table-layout: fixed; }
+.calendar-grid th { padding: 0 8px 6px; font-size: var(--type-s); font-weight: 500; text-align: right; color: var(--win-text-2); border-bottom: 1px solid var(--win-divider); }
+.calendar-day { height: 16.6%; padding: 4px 6px; vertical-align: top; text-align: right; border: 1px solid var(--win-divider); border-width: 0 1px 1px 0; }
+.calendar-day:last-child { border-right: 0; }
+.calendar-day.weekend { background: rgba(0, 0, 0, .025); }
+.calendar-date { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 4px; border-radius: 12px; font-size: var(--type-m); }
+.calendar-day.outside .calendar-date { color: #767679; }
+.calendar-day.today .calendar-date { background: #e0352b; color: #fff; font-weight: 600; }
+@media (max-width: 599px) {
+  .photos-app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .photos-side { display: flex; gap: 4px; overflow-x: auto; padding: 6px; border-right: 0; border-bottom: 1px solid var(--win-divider); }
+  .photos-side-heading { display: none; }
+  .photos-album { flex: none; width: auto; }
+  .photos-grid { grid-template-columns: repeat(3, 1fr); gap: 2px; }
+  .pubs-shelf-book, .pubs-shelf-book img { width: 120px; }
+  .calendar-title { font-size: 18px; }
+  .calendar-grid th { padding: 0 2px 6px; text-align: center; }
+  .calendar-day { padding: 4px 0; text-align: center; }
+  .calendar-date { min-width: 28px; height: 28px; border-radius: 14px; }
+}
+
+/* ---------- Stickies: notes on the desktop, kept until the page is refreshed (Zafran, 6 Dec) ---------- */
+.stickies { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+.sticky {
+  --paper: #fef49c; --bar: #f6e776;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  background: var(--paper);
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .2), 0 8px 22px -8px rgba(0, 0, 0, .4);
+}
+.sticky-yellow { --paper: #fef49c; --bar: #f6e776; }
+.sticky-blue { --paper: #c9e9fb; --bar: #a9d8f3; }
+.sticky-green { --paper: #d3f4c1; --bar: #b6e6a0; }
+.sticky-pink { --paper: #fbd0e0; --bar: #f5b4cc; }
+.sticky-purple { --paper: #e1d4fb; --bar: #ccbaf3; }
+.sticky-grey { --paper: #ececec; --bar: #d8d8d8; }
+.sticky-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 6px; height: 26px; padding: 0 4px; background: var(--bar); cursor: grab; touch-action: none; user-select: none; }
+.sticky-bar:active { cursor: grabbing; }
+.sticky-bar:focus-visible { outline: 2px solid var(--select); outline-offset: -2px; }
+.sticky-delete { position: relative; width: 24px; height: 24px; padding: 0; }
+.sticky-delete::before { content: '×'; position: absolute; inset: 5px; display: grid; place-items: center; border-radius: 2px; font: 600 13px/1 Helvetica, Arial, sans-serif; color: rgba(0, 0, 0, .55); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .3); }
+.sticky-delete:hover::before { background: rgba(0, 0, 0, .08); }
+.sticky-colours { display: flex; gap: 0; opacity: .25; transition: opacity .15s; }
+.sticky:hover .sticky-colours, .sticky:focus-within .sticky-colours { opacity: 1; }
+.sticky-swatch { position: relative; width: 20px; height: 24px; padding: 0; }
+.sticky-swatch::before { content: ''; position: absolute; left: 4px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .3); }
+.sticky-swatch[aria-checked='true']::before { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .3), 0 0 0 2px rgba(0, 0, 0, .55); }
+.sticky-text { flex: 1; width: 100%; padding: 8px 10px; border: 0; resize: none; background: transparent; font: 14px/1.4 'Marker Felt', 'Noteworthy', var(--ui); color: #1d1d1f; outline: none; }
+.sticky-text::placeholder { color: rgba(0, 0, 0, .55); }
+.sticky:focus-within { box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .35), 0 10px 26px -8px rgba(0, 0, 0, .45); }
+.sticky-resize { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; touch-action: none; background: linear-gradient(135deg, transparent 50%, rgba(0, 0, 0, .18) 50%, rgba(0, 0, 0, .18) 60%, transparent 60%, transparent 72%, rgba(0, 0, 0, .18) 72%, rgba(0, 0, 0, .18) 82%, transparent 82%); }
+@media (prefers-reduced-motion: reduce) { .sticky-colours { transition: none; } }
+@media (max-width: 599px) {
+  .stickies { z-index: 6; }
+  .sticky-colours { opacity: 1; }
+  .sticky-swatch { width: 24px; height: 32px; }
+  .sticky-swatch::before { left: 5px; top: 9px; width: 14px; height: 14px; }
+  .sticky-bar { height: 34px; }
+  .sticky-delete { width: 32px; height: 32px; }
+  .sticky-delete::before { inset: 8px; }
+  .sticky-resize { width: 24px; height: 24px; }
+}

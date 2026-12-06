@@ -29,9 +29,9 @@ def published_projects():
 
 PROJECTS = published_projects()
 FOLDERS = ["publications", "photos"]
-DOCK_WINDOWS = {"publications": "publications", "all-projects": "all-projects", "cv": "cv", "error": "error",
-                "notes": "about", "photos": "photos", "mail": "contact", "bin": "bin"}
-DOCK_LINKS = {"instagram": "instagram.com", "linkedin": "linkedin.com"}
+DOCK_WINDOWS = {"publications": "publications", "all-projects": "all-projects", "error": "error",
+                "notes": "about", "calendar": "calendar", "photos": "photos", "mail": "contact", "bin": "bin"}
+DOCK_GONE = ["instagram", "linkedin"]  # removed from the Dock 6 Dec (both are in Contacts)
 
 ROOT = "[data-testid='desktop']"
 def win(pg, wid): return pg.locator(f"[data-window='{wid}']")
@@ -117,7 +117,7 @@ with sync_playwright() as p:
     if not present:
         print("The desktop is not on this build, so the remaining checks fail without running.")
         for n in ["Wallpaper", "Icons", "No overlaps", "Open", "Stacking", "Drag", "Resize", "Minimise", "Zoom", "Close and Escape",
-                  "Dock", "Instagram and LinkedIn", "Clock", "Case study links", "Window addresses", "Pages in the page window", "Phone 390", "Phone 360", "No console errors"]:
+                  "Dock", "CV link and removed icons", "Clock", "Case study links", "Window addresses", "Pages in the page window", "Phone 390", "Phone 360", "No console errors"]:
             check(n, False, "desktop not found")
         print(f"{passed} of {passed + failed} passed"); br.close(); sys.exit(1)
 
@@ -226,16 +226,16 @@ with sync_playwright() as p:
     run("Resize", t_resize)
 
     def t_minimise():
-        dock(pg, "cv").first.click(); settle(pg)
-        if not check("CV opens from the Dock", is_focused(pg, "cv")): close_all(pg); return
-        button(pg, "cv", "Minimise").click(); settle(pg)
-        check("Minimise hides the window", not is_open(pg, "cv"))
-        dot = dock(pg, "cv").first.evaluate("""d => [...d.querySelectorAll('[data-dock-dot], .dot, .run, [class*=dot]')].some(e => {
+        dock(pg, "notes").first.click(); settle(pg)
+        if not check("Notes opens from the Dock", is_focused(pg, "about")): close_all(pg); return
+        button(pg, "about", "Minimise").click(); settle(pg)
+        check("Minimise hides the window", not is_open(pg, "about"))
+        dot = dock(pg, "notes").first.evaluate("""d => [...d.querySelectorAll('[data-dock-dot], .dot, .run, [class*=dot]')].some(e => {
             const s = getComputedStyle(e), r = e.getBoundingClientRect();
             return s.display !== 'none' && s.visibility !== 'hidden' && +s.opacity > 0.1 && r.width > 0 && r.height > 0 })""")
-        check("The Dock shows a dot under CV while it is minimised", dot)
-        dock(pg, "cv").first.click(); settle(pg)
-        check("Clicking CV in the Dock brings the window back, focused", is_focused(pg, "cv"))
+        check("The Dock shows a dot under Notes while it is minimised", dot)
+        dock(pg, "notes").first.click(); settle(pg)
+        check("Clicking Notes in the Dock brings the window back, focused", is_focused(pg, "about"))
         close_all(pg)
     run("Minimise", t_minimise)
 
@@ -270,12 +270,14 @@ with sync_playwright() as p:
     run("Dock", t_dock)
 
     def t_links():
-        for key, host in DOCK_LINKS.items():
-            if not dock(pg, key).count():
-                check(f"Dock {key} opens a new tab", False, f"no [data-dock='{key}']"); continue
-            a = dock(pg, key).first.evaluate("e => { const a = e.closest('a') || e.querySelector('a'); return a ? [a.href, a.target, a.rel] : null }")
-            check(f"Dock {key} is a link to {host} opening in a new tab", a and host in a[0] and a[1] == "_blank" and "noopener" in (a[2] or ""), a)
-    run("Instagram and LinkedIn", t_links)
+        for key in DOCK_GONE:
+            check(f"Dock has no {key} icon (it is in Contacts)", dock(pg, key).count() == 0)
+        a = dock(pg, "cv").first.evaluate("e => e.tagName === 'A' ? [e.getAttribute('href'), e.target, e.rel] : null") if dock(pg, "cv").count() else None
+        check("Dock CV is a link to the CV PDF, opening in a new tab", a and a[0].endswith(".pdf") and a[1] == "_blank" and "noopener" in (a[2] or ""), a)
+        if a:
+            r = pg.request.get(BASE + a[0] if a[0].startswith("/") else a[0])
+            check("The CV PDF exists", r.ok and "pdf" in r.headers.get("content-type", ""), f"{r.status} {r.headers.get('content-type')}")
+    run("CV link and removed icons", t_links)
 
     def t_clock():
         # Other test pages may have covered this one; a hidden page's timers pause, and the clock catches up as soon
@@ -373,9 +375,9 @@ with sync_playwright() as p:
         check("'Open the full project' opens the case study in the page window, focused", s["path"] == href and s["open"] and s["focused"] and s["kind"] == "project", s)
         check("The desktop stays: one desktop, the project window still open", s["desktops"] == 1 and is_open(pg, wid))
         check("Page window title, document title and menu bar name agree", s["title"] and s["doc"].startswith(s["title"]) and s["app"] == s["title"], s)
-        dock(pg, "cv").first.click(); settle(pg)
-        check("The Dock still works while a page window is open", is_focused(pg, "cv"))
-        button(pg, "cv", "Close").click(); settle(pg)
+        dock(pg, "notes").first.click(); settle(pg)
+        check("The Dock still works while a page window is open", is_focused(pg, "about"))
+        button(pg, "about", "Close").click(); settle(pg)
         free = [i for i in PROJECTS + FOLDERS if clickable(pg, i)]
         if check("Some desktop icons stay uncovered beside the page window", free, "every icon is under a window"):
             other = next((i for i in free if i != slug), free[0]); open_icon(pg, other)

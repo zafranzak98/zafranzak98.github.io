@@ -68,8 +68,8 @@ await run('S5', async (tmp) => {
   copyFileSync(path('/media/desktop/wallpaper-phone.webp'), path(NEW.photo.image))
   copyFileSync(path('/media/desktop/dock/dock-notes.png'), path(CONTACT.photo))
   copyFileSync(path('/media/desktop/dock/dock-mail.png'), path(CONTACT.email_icon))
-  copyFileSync(path('/media/desktop/dock/dock-instagram.png'), path(CONTACT.instagram_icon))
-  copyFileSync(path('/media/desktop/dock/dock-linkedin.png'), path(CONTACT.linkedin_icon))
+  copyFileSync(path('/media/desktop/dock/dock-error.png'), path(CONTACT.instagram_icon))
+  copyFileSync(path('/media/desktop/dock/dock-publications.png'), path(CONTACT.linkedin_icon))
 
   // About: the intro and the first experience line.
   const aboutFile = join(tmp, 'content/about.md')

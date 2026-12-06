@@ -1,8 +1,9 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { DesktopIcon, WindowInfo } from '#/lib/desktop'
-import { desktopSettings } from '#/lib/desktop'
+import { PHOTO_ALBUMS, desktopSettings, photoProject } from '#/lib/desktop'
+import { bookOf, pageImage, pageSize, publications } from '#/lib/publications'
 import { PageLink } from '#/components/page-link'
-import { Rich } from '#/components/rich'
+import { Rich, plainText } from '#/components/rich'
 import { useFooterWords } from '#/lib/page-words'
 import { about, cvFileName, cvUrl, imageProps, mailto, site } from '#/lib/site'
 
@@ -155,24 +156,95 @@ export function NotesBody({ start }: { start: NotesTab }) {
   )
 }
 
-export function PhotosBody({ icon }: { icon?: string }) {
+// Photos (Zafran, 6 Dec 17:54): an archive of visual material from Zafran's work, laid out like the Mac
+// Photos app. A sidebar lists the albums that have photos; the grid shows square thumbnails; a photo opens
+// large inside the window, never cropped, with its title, year and project. Order is the editor's order.
+export function PhotosBody() {
   const { photos } = desktopSettings()
+  const albums = PHOTO_ALBUMS.filter((a) => photos.some((p) => (p.album ?? 'Other creative work') === a))
+  const [album, setAlbum] = useState<string>('All photos')
+  const [open, setOpen] = useState<number | null>(null) // index in the shown list
+  const shown = album === 'All photos' ? photos : photos.filter((p) => (p.album ?? 'Other creative work') === album)
+  const lastThumb = useRef<number | null>(null)
+  const grid = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    // Back to the grid: focus returns to the photo that was open.
+    if (open === null && lastThumb.current !== null) {
+      grid.current?.querySelectorAll<HTMLButtonElement>('.photos-thumb')[lastThumb.current]?.focus()
+      lastThumb.current = null
+    }
+  }, [open])
+
+  if (!photos.length) return <p className="info-empty photos-empty">Photos will appear here.</p>
+
+  const photo = open !== null ? shown[open] : undefined
+  const project = photo && photoProject(photo.project)
+  const step = (d: number) => setOpen((i) => (i === null ? i : (i + d + shown.length) % shown.length))
+
   return (
-    <>
-      <Header image={icon} title="Photos" contain />
-      {photos.length ? (
-        <div className="photos">
-          {photos.map((p, i) => (
-            <figure key={i}>
-              <img {...imageProps(p.image, '(max-width: 599px) 100vw, 280px')} alt={p.alt} loading="lazy" decoding="async" />
-              {p.credit && <figcaption>{p.credit}</figcaption>}
+    <div className="photos-app">
+      <nav className="photos-side" aria-label="Albums">
+        <p className="photos-side-heading">Library</p>
+        {['All photos', ...albums].map((a) => {
+          const count = a === 'All photos' ? photos.length : photos.filter((p) => (p.album ?? 'Other creative work') === a).length
+          return (
+            <button key={a} type="button" className="photos-album" aria-pressed={album === a} onClick={() => { setAlbum(a); setOpen(null) }}>
+              <span>{a}</span><span className="photos-count">{count}</span>
+            </button>
+          )
+        })}
+      </nav>
+      <div className="photos-main">
+        {photo ? (
+          <div
+            className="photos-viewer"
+            role="group"
+            aria-label={`Photo ${open! + 1} of ${shown.length}`}
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowRight') { e.preventDefault(); step(1) }
+              if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1) }
+            }}
+          >
+            <div className="photos-viewer-bar">
+              <button type="button" className="btn" autoFocus onClick={() => setOpen(null)}>‹ {album}</button>
+              <span className="photos-viewer-count" aria-hidden="true">{open! + 1} of {shown.length}</span>
+              {shown.length > 1 && (
+                <span className="photos-viewer-steps">
+                  <button type="button" className="btn" aria-label="Previous photo" onClick={() => step(-1)}>‹</button>
+                  <button type="button" className="btn" aria-label="Next photo" onClick={() => step(1)}>›</button>
+                </span>
+              )}
+            </div>
+            <figure className="photos-large">
+              <img {...imageProps(photo.image, '(max-width: 599px) 100vw, 900px')} alt={photo.alt} decoding="async" />
+              <figcaption>
+                {photo.title && <b><Rich text={photo.title} /></b>}
+                <span>{[photo.album ?? 'Other creative work', photo.year].filter(Boolean).join(' · ')}</span>
+                {photo.credit && <span>{photo.credit}</span>}
+                {project && <PageLink to={project.href} className="info-link">Open the project: {plainText(project.title)}</PageLink>}
+              </figcaption>
             </figure>
-          ))}
-        </div>
-      ) : (
-        <p className="info-empty">Photos will appear here.</p>
-      )}
-    </>
+          </div>
+        ) : (
+          <>
+            <h3 className="photos-heading">{album}</h3>
+            <div className="photos-grid" ref={grid}>
+              {shown.map((p, i) => (
+                <button
+                  key={`${album}-${i}`}
+                  type="button"
+                  className="photos-thumb"
+                  aria-label={`${p.title ? plainText(p.title) + ': ' : ''}${p.alt}`}
+                  onClick={() => { lastThumb.current = i; setOpen(i) }}
+                >
+                  <img {...imageProps(p.image, '(max-width: 599px) 33vw, 180px')} alt="" loading="lazy" decoding="async" />
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </div>
   )
 }
 
@@ -288,12 +360,35 @@ function ContactGlyph({ kind }: { kind: string }) {
   )
 }
 
+// Publications (Zafran, 6 Dec 17:54): the books, each shown by its real cover, opening its flipbook. A book
+// appears only once its pages have been made from its PDF (scripts/publications.mjs); there are no stand-ins.
 export function PublicationsBody({ icon }: { icon?: string }) {
+  const books = publications.filter((p) => p.kind === 'Book')
+  const articles = publications.filter((p) => p.kind === 'Article link')
   return (
     <>
-      <Header image={icon} title="Publications" contain />
+      <Header image={icon} title="Publications" subtitle={books.length ? `${books.length} ${books.length === 1 ? 'book' : 'books'}` : undefined} contain />
+      {books.length > 0 && (
+        <ul className="pubs-shelf">
+          {books.map((p) => {
+            const book = bookOf(p.slug)!
+            const cover = p.cover_page && p.cover_page <= book.pages.length ? p.cover_page : 1
+            const size = pageSize(book, cover, 'thumb')
+            return (
+              <li key={p.slug}>
+                <PageLink to={`/publications/${p.slug}/`} className="pubs-shelf-book">
+                  <img src={pageImage(p.slug, book, cover, 'thumb')} width={size.width} height={size.height} alt="" loading="lazy" decoding="async" />
+                  <span className="pubs-shelf-title">{p.title}</span>
+                  <span className="pubs-shelf-meta">{book.pages.length} pages{p.year ? ` · ${p.year}` : ''}</span>
+                </PageLink>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+      {articles.length > 0 && <p className="info-empty">{articles.length} {articles.length === 1 ? 'article' : 'articles'} published elsewhere.</p>}
       <div className="window-buttons">
-        <PageLink to="/publications/" className="btn btn-primary">Open Publications</PageLink>
+        <PageLink to="/publications/" className={`btn${books.length ? '' : ' btn-primary'}`}>Open Publications</PageLink>
       </div>
     </>
   )

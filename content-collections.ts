@@ -205,17 +205,35 @@ const site = defineSingleton({
 })
 
 // Desktop homepage (desktop-redesign): one image file per Dock slot, so each icon can be replaced on its own.
-const dockOpens = z.enum(['publications', 'all-projects', 'cv', 'error', 'about', 'photos', 'instagram', 'linkedin', 'contact', 'bin'])
+// Photos window albums, in the order the window lists them (also in public/admin/config.yml and src/lib/desktop.ts).
+const PHOTO_ALBUMS = ['University projects', 'Campaigns', 'Photoshoots', 'Events', 'Other creative work'] as const
+const dockOpens = z.enum(['publications', 'all-projects', 'cv', 'error', 'about', 'calendar', 'stickies', 'photos', 'contact'])
+const dockImage = z.string().refine((v) => v === '' || v.startsWith('/media/'), 'must be an image in /media/').nullable().optional()
 const desktop = defineSingleton({
   name: 'desktop',
   filePath: './content/desktop.yml',
   parser: 'yaml',
   schema: z.object({
-    dock: z.array(z.object({ key: z.string(), label: z.string().min(1).max(24), opens: dockOpens, group: z.number().int().min(1), icon: z.string().startsWith('/media/'), icon_empty: z.string().startsWith('/media/').optional() })).max(12),
+    dock: z.array(z.object({ key: z.string(), label: z.string().min(1).max(24), opens: dockOpens, group: z.number().int().min(1), icon: dockImage })).max(12),
+    // The Bin has its own section in the editor (its full and empty images are only ever the Bin's).
+    bin: z.object({ label: z.string().min(1).max(24).optional(), icon_full: dockImage, icon_empty: dockImage }).optional(),
     folder_icon: z.string().startsWith('/media/'),
     document_icon: z.string().startsWith('/media/'),
     wallpaper: z.object({ desktop: z.string().startsWith('/media/'), phone: z.string().startsWith('/media/'), alt: z.string().optional() }),
-    photos: z.array(z.object({ image: z.string(), alt: z.string(), credit: z.string().optional() })).optional(),
+    // Photos window: an archive of visual material from Zafran's work, grouped into albums (Zafran, 6 Dec 17:54).
+    photos: z
+      .array(
+        z.object({
+          image: z.string(),
+          alt: z.string(),
+          title: z.string().optional(),
+          album: z.enum(PHOTO_ALBUMS).optional(),
+          year: z.union([z.string(), z.number()]).optional(),
+          project: z.string().optional(),
+          credit: z.string().optional(),
+        }),
+      )
+      .optional(),
     interests: z.array(z.string()).optional(),
     error: z.object({ title: z.string(), text: z.string(), button: z.string() }),
     bin_text: z.string(),

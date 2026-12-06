@@ -29,6 +29,9 @@ export type DesktopIcon = {
   opens?: 'publications' | 'photos'
   window?: WindowInfo
 }
+// Photos window albums, in the order the window lists them (the same list as content-collections.ts and the editor).
+export const PHOTO_ALBUMS = ['University projects', 'Campaigns', 'Photoshoots', 'Events', 'Other creative work'] as const
+export type Photo = { image: string; alt: string; title?: string; album?: string; year?: string | number; project?: string; credit?: string }
 export type DockItem = { key: string; label: string; opens: string; icon: string; iconEmpty?: string; group: number }
 
 // Icon centres as a percentage of the screen, given to projects in the site's project order.
@@ -144,15 +147,28 @@ export function desktopIcons(): DesktopIcon[] {
 }
 
 // The Dock, left to right in the order of content/desktop.yml. Icons with the same group sit
-// together, with a divider between groups.
+// together, with a divider between groups. An icon left empty in the editor shows its built-in default,
+// public/media/desktop/dock/dock-<key>.png.
+export const defaultDockIcon = (key: string) => `/media/desktop/dock/dock-${key}.png`
+// The Bin comes last, after a divider, with its full and empty images from its own settings.
 export function dockItems(): DockItem[] {
-  return desktop.dock.map(({ key, label, opens, icon, icon_empty, group }) => ({ key, label, opens, icon, iconEmpty: icon_empty, group }))
+  const items: DockItem[] = desktop.dock.map(({ key, label, opens, icon, group }) => ({ key, label, opens, icon: icon || defaultDockIcon(key), group }))
+  const group = Math.max(0, ...items.map((i) => i.group)) + 1
+  const bin = desktop.bin
+  items.push({ key: 'bin', label: bin?.label || 'Bin', opens: 'bin', icon: bin?.icon_full || defaultDockIcon('bin'), iconEmpty: bin?.icon_empty || defaultDockIcon('bin-empty'), group })
+  return items
+}
+
+// The case study a photo belongs to (its "Related project" in the editor), when that project has a page.
+export function photoProject(slug?: string): { title: string; href: string } | undefined {
+  const p = slug ? projects.find((x) => x.slug === slug) : undefined
+  return p && p.page_type === 'Full case study' ? { title: p.title, href: `/${pagePath(p.category, p.address)}/` } : undefined
 }
 
 export function desktopSettings() {
   return {
     wallpaper: desktop.wallpaper as { desktop: string; phone: string; alt?: string },
-    photos: (desktop.photos ?? []) as { image: string; alt: string; credit?: string }[],
+    photos: (desktop.photos ?? []) as Photo[],
     interests: desktop.interests ?? [],
     error: desktop.error as { title: string; text: string; button: string },
     binText: desktop.bin_text,

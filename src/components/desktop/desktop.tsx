@@ -8,6 +8,8 @@ import { DesktopIconButton } from './desktop-icon'
 import { Dock } from './dock'
 import { useWindows, type WindowSize } from './use-windows'
 import { WindowFrame } from './window-frame'
+import { CalendarBody } from './calendar'
+import { Stickies, newSticky, type Sticky } from './stickies'
 import { AllProjectsBody, BinBody, ContactBody, ErrorBody, HelpBody, NotesBody, ProjectBody, PhotosBody, PublicationsBody } from './window-bodies'
 import './desktop.css'
 import './page-window.css'
@@ -77,8 +79,11 @@ const SIZES: Record<Variant, WindowSize> = {
 // Windows with little in them are as tall as their content.
 const OWN_SIZE: Record<string, WindowSize> = {
   contact: { w: 720, h: null },
-  publications: { w: 460, h: null },
+  publications: { w: 520, h: null },
+  calendar: { w: 680, h: 520 },
+  photos: { w: 900, h: 620 }, // the archive opens large; it never covers the menu bar or the Dock
 }
+const fit = ({ w, h }: WindowSize): WindowSize => ({ w: Math.min(w, window.innerWidth - 24), h: h === null ? null : Math.min(h, window.innerHeight - 144) })
 
 export function Desktop({ page }: { page: ShellPage | null }) {
   const phone = useMedia('(max-width: 599px)')
@@ -90,6 +95,23 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   const [selected, setSelected] = useState<string | null>(null)
   const [binEmpty, setBinEmpty] = useState(() => !desktopSettings().binItems.length) // resets on reload
   const [moved, setMoved] = useState<Record<string, { x: number; y: number }>>({})
+  // Stickies: kept in memory only, so a refresh clears them (Zafran, 6 Dec).
+  const [notes, setNotes] = useState<Sticky[]>([])
+  const [newNote, setNewNote] = useState<number | null>(null)
+  const addNote = () => {
+    const note = newSticky(notes, phone)
+    setNotes((n) => [...n, note])
+    setNewNote(note.id)
+  }
+  const changeNote = (id: number, change: Partial<Sticky>) => setNotes((n) => n.map((s) => (s.id === id ? { ...s, ...change } : s)))
+  const frontNote = (id: number) => setNotes((n) => {
+    const top = Math.max(...n.map((s) => s.z))
+    return n.map((s) => (s.id === id && s.z !== top ? { ...s, z: top + 1 } : s))
+  })
+  const deleteNote = (id: number) => {
+    setNotes((n) => n.filter((s) => s.id !== id))
+    pendingFocus.current = document.querySelector<HTMLElement>('[data-dock="stickies"]')
+  }
   const navigate = useNavigate()
   const pageTitle = usePageTitle()
 
@@ -116,7 +138,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
 
   const openWindow = (id: string, variant: Variant, opener?: HTMLElement) => {
     if (opener) openers.current.set(id, opener)
-    const size = id === 'page' ? pageSize(page?.kind) : OWN_SIZE[id] ?? (id === 'photos' && !settings.photos.length ? { w: 460, h: null } : SIZES[variant])
+    const size = id === 'page' ? pageSize(page?.kind) : (id === 'photos' && !settings.photos.length ? { w: 460, h: null } : OWN_SIZE[id] ? fit(OWN_SIZE[id]) : SIZES[variant])
     open(id, { ...size, centre: id === 'error' })
     pendingFocus.current = id
   }
@@ -133,6 +155,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
 
   const openProject = (icon: DesktopIcon, opener?: HTMLElement) => openWindow(`project:${icon.id}`, 'info', opener)
   const openNamed = (name: string, opener?: HTMLElement) => {
+    if (name === 'stickies') return addNote() // each click on Stickies adds a note
     const variant: Variant = name === 'about' || name === 'cv' ? 'notes' : name === 'all-projects' ? 'list' : name === 'bin' ? 'list' : name === 'error' || name === 'help' ? 'dialog' : 'info'
     openWindow(name, variant, opener)
   }
@@ -245,7 +268,9 @@ export function Desktop({ page }: { page: ShellPage | null }) {
       case 'cv':
         return { title: `Information about: ${site.name}, ${site.email}`, variant: 'notes', body: <NotesBody start={id} /> }
       case 'photos':
-        return { title: 'Information about: Photos', variant: 'info', body: <PhotosBody icon={dockIcon('photos') ?? settings.folderIcon} /> }
+        return { title: 'Photos', variant: 'info', body: <PhotosBody /> }
+      case 'calendar':
+        return { title: 'Calendar', variant: 'info', body: <CalendarBody /> }
       case 'contact':
         return { title: 'Contacts', variant: 'info', body: <ContactBody /> }
       case 'publications':
@@ -265,7 +290,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   // ---------- menu bar ----------
   const shown = windows.filter((w) => !w.minimised)
   // Names for the menu bar: the front window's app, and each open window in the Window menu.
-  const APP_NAMES: Record<string, string> = { about: 'Notes', cv: 'Notes', photos: 'Photos', contact: 'Contact', publications: 'Publications', 'all-projects': 'All projects', error: settings.error.title, bin: 'Bin', help: 'Help' }
+  const APP_NAMES: Record<string, string> = { about: 'Notes', cv: 'Notes', photos: 'Photos', calendar: 'Calendar', contact: 'Contact', publications: 'Publications', 'all-projects': 'All projects', error: settings.error.title, bin: 'Bin', help: 'Help' }
   const windowName = (id: string) =>
     id === 'page' ? pageTitle : id.startsWith('project:') ? plainText(icons.find((i) => `project:${i.id}` === id)?.window?.title ?? id) : id === 'about' ? 'Notes: About me' : id === 'cv' ? 'Notes: CV' : (APP_NAMES[id] ?? id)
   const appName = !focusedId ? site.name : focusedId === 'page' || focusedId.startsWith('project:') ? windowName(focusedId) : (APP_NAMES[focusedId] ?? site.name)
@@ -383,7 +408,9 @@ export function Desktop({ page }: { page: ShellPage | null }) {
         })}
       </div>
 
-      <Dock items={dock} isOpen={(opens) => windows.some((w) => w.id === opens)} onOpen={(opens, opener) => openNamed(opens, opener)} binEmpty={binEmpty} />
+      <Stickies notes={notes} focusId={newNote} onChange={changeNote} onFront={frontNote} onDelete={deleteNote} />
+
+      <Dock items={dock} isOpen={(opens) => (opens === 'stickies' ? notes.length > 0 : windows.some((w) => w.id === opens))} onOpen={(opens, opener) => openNamed(opens, opener)} binEmpty={binEmpty} />
     </div>
   )
 }

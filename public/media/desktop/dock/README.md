@@ -10,17 +10,21 @@ Replacing a file changes only that one icon. The desktop layout, the order of th
 | --- | --- | --- | --- |
 | dock-publications.png | Publications | Dock. Opens the Publications flipbook. | 512 x 512 px |
 | dock-all-projects.png | All projects | Dock. Opens the list of all projects. | 512 x 512 px |
-| dock-cv.png | CV | Dock. Opens the CV in Notes. | 512 x 512 px |
+| dock-cv.png | CV | Dock. Opens the CV PDF in a new tab. | 512 x 512 px |
 | dock-error.png | Error | Dock. Opens the joke error message. | 512 x 512 px |
 | dock-notes.png | Notes | Dock. Opens Notes (About me, CV and Interests). | 512 x 512 px |
-| dock-photos.png | Photos | Dock. Opens the Photos gallery. | 512 x 512 px |
-| dock-instagram.png | Instagram | Dock. Opens the Instagram profile. | 512 x 512 px |
-| dock-linkedin.png | LinkedIn | Dock. Opens the LinkedIn profile. Its place in the Dock is still to be confirmed. | 512 x 512 px |
+| dock-calendar.png | Calendar | Dock. Opens the Calendar (month view). | 512 x 512 px |
+| dock-stickies.png | Stickies | Dock. Adds a sticky note to the desktop. | 512 x 512 px |
+| dock-photos.png | Photos | Dock. Opens the Photos archive of work. | 512 x 512 px |
 | dock-mail.png | Mail | Dock. Opens Contact. | 512 x 512 px |
 | dock-bin.png | Bin, full | Dock. Opens the Bin. Shown while the Bin has files in it. | 512 x 512 px |
 | dock-bin-empty.png | Bin, empty | Dock. Shown after a visitor empties the Bin. | 512 x 512 px |
 | desktop-folder.png | Folder | Desktop. Used for the Publications and Photos folders. | About 296 x 240 px |
 | desktop-document.png | Document | Desktop. Used for a project that has no image of its own. | About 200 x 250 px |
+
+## Going back to the default icon
+
+In the website editor (About and site settings > Desktop and Dock > Dock icons, or the Bin section for the Bin's full and empty images), click Remove on an icon and save. The Dock then shows the built-in default for that slot, the dock-<key>.png file in this folder listed above. Your uploaded file stays in the media library, so you can choose it again later.
 
 ## What a new image must be
 
@@ -85,8 +89,8 @@ Each time the website is built, it prints an "Icon inventory". It shows which ic
 | Error | dock-error.png | Around Sketch, 49 Apple App Icons | Placeholder |
 | Notes | dock-notes.png | Around Sketch, 49 Apple App Icons | Placeholder |
 | Photos | dock-photos.png | Around Sketch, 49 Apple App Icons | Placeholder |
-| Instagram | dock-instagram.png | Sourced separately by Zafran | Placeholder |
-| LinkedIn | dock-linkedin.png | Sourced separately by Zafran | Placeholder |
+| Calendar | dock-calendar.png | Around Sketch, 49 Apple App Icons | Placeholder |
+| Stickies | dock-stickies.png | Around Sketch, 49 Apple App Icons, or sourced separately | Placeholder |
 | Mail | dock-mail.png | Around Sketch, 49 Apple App Icons | Placeholder |
 | Bin (full) | dock-bin.png | Sourced separately by Zafran (Trash, full) | Placeholder |
 | Bin (empty) | dock-bin-empty.png | Sourced separately by Zafran (Trash, empty) | Placeholder |
@@ -100,7 +104,7 @@ Zafran chooses and sources the artwork. Every icon is an ordinary image file in 
 | Artwork | Source | Licence note |
 | --- | --- | --- |
 | Around Sketch, 49 Apple App Icons | aroundsketch.com, via Freebie Supply | The pack's README says it is free to download and use for personal projects. It names no other licence. Icons that recreate Apple's own app icons remain Apple's designs. |
-| Instagram, LinkedIn and Trash icons | Sourced by Zafran (add the link here when uploaded) | To be recorded when uploaded. Instagram and LinkedIn publish brand rules for their logos. |
+| Trash icons | Sourced by Zafran (add the link here when uploaded) | To be recorded when uploaded. |
 
 Icons replaced in the website editor are saved as WebP (the editor converts every uploaded image); the transparent background is kept and the website shows them the same way. Icons uploaded on GitHub stay PNG.
 
