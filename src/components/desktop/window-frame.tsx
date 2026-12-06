@@ -96,7 +96,7 @@ export function WindowFrame({ state, title, variant, page, focused, movable, res
       </header>
       {page ? (
         // The page's content: the skip link's target, and focusable so it can be scrolled from the keyboard.
-        <div className="window-body page-window-body" data-page={page} id="page-content" tabIndex={0}>{children}</div>
+        <div className="window-body page-window-body" data-page={page} id="page-content" data-scroll-restoration-id="page-window" tabIndex={0}>{children}</div>
       ) : (
         <div className="window-body">{children}</div>
       )}

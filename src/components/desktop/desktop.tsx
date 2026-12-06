@@ -137,6 +137,21 @@ export function Desktop({ page }: { page: ShellPage | null }) {
     openWindow(name, variant, opener)
   }
 
+  // Back to the homepage address closes the project windows that lent it. One listener for the desktop's
+  // lifetime, reading the latest state through a ref, so it is never missing while the router re-renders.
+  const onHome = useRef(() => {})
+  onHome.current = () => {
+    lenders.current.forEach((id) => { if (windows.some((w) => w.id === id)) closeWindow(id) })
+    lenders.current.clear()
+    lent.current = false
+    addressId.current = null
+  }
+  useEffect(() => {
+    const onPop = () => { if (location.pathname === homeAddress) onHome.current() }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
   // The page window follows the address: a page opens it (or brings it forward), the homepage closes it.
   const pagePath = page?.path ?? null
   const lastKind = useRef<string | undefined>(undefined)
@@ -150,12 +165,9 @@ export function Desktop({ page }: { page: ShellPage | null }) {
     } else if (windows.some((w) => w.id === 'page')) {
       close('page')
       pendingFocus.current = 'page' // the next window takes focus
+      onHome.current() // leaving a page for the homepage also closes the project windows that lent their address
     }
   }, [pagePath]) // eslint-disable-line react-hooks/exhaustive-deps
-  // A new page starts at its top.
-  useLayoutEffect(() => {
-    elements.current.get('page')?.querySelector('.page-window-body')?.scrollTo(0, 0)
-  }, [pagePath])
 
   // Closing the page window returns to the homepage. When the entry before this one in the browser's history
   // is the homepage, it goes Back, so Back and Forward still make sense; otherwise it opens the homepage.
@@ -168,6 +180,30 @@ export function Desktop({ page }: { page: ShellPage | null }) {
     else navigate({ to: '/' })
   }
 
+  // D5: on the homepage, project windows give the address bar their project's page address (the same one as
+  // "Open the full project") without changing page. One history entry covers all open project windows: the
+  // first one adds it, focusing another replaces it, closing the last one goes Back. The browser's own history
+  // methods are used because the router watches the patched ones. While a page is open nothing changes here.
+  const homeAddress = asset('/') ?? '/'
+  const addressOf = (id: string | null) => (id?.startsWith('project:') ? icons.find((i) => `project:${i.id}` === id)?.window?.caseStudyHref : undefined)
+  const lent = useRef(false) // true while the current history entry is one this desktop added
+  const addressId = useRef<string | null>(null)
+  const lenders = useRef(new Set<string>()) // project windows that lent the address; Back to the homepage closes them
+  useEffect(() => {
+    if (pagePath) { lent.current = false; addressId.current = null; return } // the router owns the address now
+    const withAddress = windows.filter((w) => addressOf(w.id))
+    let id = addressOf(focusedId) ? focusedId : addressId.current
+    if (!withAddress.some((w) => w.id === id)) id = withAddress.sort((a, b) => b.z - a.z)[0]?.id ?? null
+    if (id === addressId.current) return
+    addressId.current = id
+    const href = id ? asset(addressOf(id)) : undefined
+    if (href && !lent.current) History.prototype.pushState.call(history, { ...history.state, desktopWindow: id }, '', href)
+    else if (href) History.prototype.replaceState.call(history, { ...history.state, desktopWindow: id }, '', href)
+    else if (lent.current) history.back()
+    lent.current = lent.current || !!href
+    if (id) lenders.current.add(id)
+    document.title = id ? `${windowName(id)} · ${site.name}` : site.site_title
+  })
   // Escape closes the focused window.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -186,7 +222,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
     if (id.startsWith('project:')) {
       const icon = icons.find((i) => `project:${i.id}` === id)
       if (!icon?.window) return null
-      return { title: `Information about: ${plainText(icon.window.title)}`, variant: 'info', body: <ProjectBody icon={icon} image={iconImage(icon)} info={icon.window} /> }
+      return { title: `Information about: ${plainText(icon.window.title)}`, variant: 'info', body: <ProjectBody icon={icon} image={iconImage(icon)} info={icon.window} replace={lent.current} /> }
     }
     switch (id) {
       case 'about':

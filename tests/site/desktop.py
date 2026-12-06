@@ -367,7 +367,7 @@ with sync_playwright() as p:
             close_all(pg)
         if not check("A project window has an 'Open the full project' link", found): return
         slug, href = found; wid = f"project:{slug}"
-        check("Opening a project window leaves the address on the homepage", pg.evaluate("location.pathname") == "/", pg.evaluate("location.pathname"))
+        check("D5: opening a project window shows its project's address", pg.evaluate("location.pathname") == href, pg.evaluate("location.pathname"))
         win(pg, wid).first.locator("a.info-link").click(); settle(pg, 700)
         s = page_state(pg)
         check("'Open the full project' opens the case study in the page window, focused", s["path"] == href and s["open"] and s["focused"] and s["kind"] == "project", s)
@@ -384,11 +384,11 @@ with sync_playwright() as p:
             for w in close_all_but_page: w.locator("button[aria-label^='Close']").first.click(); settle(pg, 250)
         pg.go_back(); settle(pg)
         s = page_state(pg)
-        check("Back returns to the desktop with the page window closed", s["path"] == "/" and not s["open"] and s["desktops"] == 1, s)
-        check("Back keeps the project window open", is_open(pg, wid))
+        check("Back returns to the homepage desktop with the page window closed", s["path"] == "/" and not s["open"] and s["desktops"] == 1, s)
+        check("D5: Back also closes the project window that lent its address", not is_open(pg, wid))
         pg.go_forward(); settle(pg)
         check("Forward opens the case study again", page_state(pg)["path"] == href and page_state(pg)["open"])
-        button(pg, "page", "Close").click(); settle(pg)
+        pg.go_back(); settle(pg)
         s = page_state(pg)
         check("The red button closes the page window and returns to the homepage", s["path"] == "/" and not s["open"], s)
         close_all(pg)

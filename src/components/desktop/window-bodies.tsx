@@ -48,7 +48,7 @@ function Preview({ images }: { images: { src: string; alt: string }[] }) {
   )
 }
 
-export function ProjectBody({ icon, image, info }: { icon: DesktopIcon; image: string; info: WindowInfo }) {
+export function ProjectBody({ icon, image, info, replace }: { icon: DesktopIcon; image: string; info: WindowInfo; replace?: boolean }) {
   return (
     <>
       <Header image={image} title={info.title} subtitle={info.subtitle} contain={icon.kind !== 'project'} />
@@ -58,7 +58,7 @@ export function ProjectBody({ icon, image, info }: { icon: DesktopIcon; image: s
         {info.rows.map((r) => <Row key={r.label} label={r.label}><Rich text={r.value} /></Row>)}
         {info.caseStudyHref && (
           <Row label="Case study">
-            <PageLink to={info.caseStudyHref} className="info-link">Open the full project</PageLink>
+            <PageLink to={info.caseStudyHref} replace={replace} className="info-link">Open the full project</PageLink>
           </Row>
         )}
       </Section>
