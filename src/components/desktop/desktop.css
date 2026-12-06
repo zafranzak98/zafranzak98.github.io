@@ -57,6 +57,7 @@
 .desktop-icon-folder .desktop-icon-thumb img,
 .desktop-icon-document .desktop-icon-thumb img { height: 60px; box-shadow: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .25)); }
 .desktop-icon-label {
+  width: fit-content;
   max-width: 150px;
   padding: 1px 4px;
   border-radius: 3px;
@@ -65,9 +66,14 @@
   text-transform: uppercase;
   color: var(--off);
   text-shadow: var(--label-shadow);
+  background: rgba(20, 22, 26, .58);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 .desktop-icon.selected .desktop-icon-thumb { background: rgba(0, 0, 0, .2); outline: 1px solid rgba(255, 255, 255, .45); }
 .desktop-icon.selected .desktop-icon-label { background: var(--select); color: #fff; text-shadow: none; }
+/* narrower labels on smaller screens, so neighbouring icons never overlap */
+@media (max-width: 1279px) { .desktop-icon { width: 112px; } .desktop-icon-label { max-width: 112px; font-size: 12px; } }
 
 /* ---------- windows ---------- */
 .desktop-windows { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
@@ -86,24 +92,27 @@
 .window:focus-visible { outline: 2px solid var(--select); outline-offset: 0; }
 .window.zoomed { inset: 0; max-height: none; border-radius: 0; }
 .window-bar { flex: none; display: flex; align-items: center; gap: 10px; height: 28px; padding: 0 10px; user-select: none; touch-action: none; }
-.lights { display: flex; gap: 7px; }
-.lights button {
-  width: 12px;
-  height: 12px;
+/* Window buttons: 12 px circles as on a Mac, each inside a 24 px target so they are easy to hit. */
+.lights { display: flex; gap: 0; margin-left: -6px; }
+.lights button { position: relative; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: transparent; }
+.lights button::before {
+  content: '';
+  position: absolute;
+  left: 6px; top: 6px;
+  width: 12px; height: 12px;
   border-radius: 50%;
+  background: var(--light);
   box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .18);
-  font: 700 9px/12px Helvetica, Arial, sans-serif;
-  text-align: center;
-  color: transparent;
 }
-.light-close { background: #ff5f57; }
-.light-min { background: #febc2e; }
-.light-zoom { background: #28c840; }
+.lights button::after { position: absolute; inset: 0; font: 700 9px/24px Helvetica, Arial, sans-serif; text-align: center; }
+.light-close { --light: #ff5f57; }
+.light-min { --light: #febc2e; }
+.light-zoom { --light: #28c840; }
 .light-close::after { content: '×'; }
 .light-min::after { content: '−'; }
 .light-zoom::after { content: '+'; }
 .lights:hover button, .lights:focus-within button { color: rgba(0, 0, 0, .55); }
-.window:not(.focus) .lights button { background: #d3d6d2; box-shadow: inset 0 0 0 .5px #b9bcb8; }
+.window:not(.focus) .lights button { --light: #d3d6d2; }
 .window-title { overflow: hidden; font: 500 13px/1 var(--ui); white-space: nowrap; text-overflow: ellipsis; }
 .window:not(.focus) .window-title { opacity: .5; }
 .window-body { flex: 1; overflow: auto; padding: 4px 14px 16px; scrollbar-width: thin; }

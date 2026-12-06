@@ -51,7 +51,7 @@ def titlebar(pg, wid):
     return None
 def resizer(pg, wid):
     return win(pg, wid).first.locator("[data-resize], .rz, [class*='resize']")
-def button(pg, wid, label): return win(pg, wid).first.locator(f"button[aria-label='{label}']").first
+def button(pg, wid, label): return win(pg, wid).first.locator(f"button[aria-label^='{label}']").first  # labels may name the window: "Close FC Yeah!"
 def settle(pg, ms=WAIT): pg.wait_for_timeout(ms)
 def clickable(pg, iid):
     # True if the middle of the icon is not covered by a window or the Dock.
@@ -67,8 +67,8 @@ def close_all(pg):
         if not pg.locator("[data-window].focus").count(): break
         pg.keyboard.press("Escape"); settle(pg, 250)
     for w in pg.locator("[data-window]").all():
-        if w.is_visible() and w.locator("button[aria-label='Close']").count():
-            w.locator("button[aria-label='Close']").first.click(); settle(pg, 250)
+        if w.is_visible() and w.locator("button[aria-label^='Close']").count():
+            w.locator("button[aria-label^='Close']").first.click(); settle(pg, 250)
 
 def overlaps(boxes):
     bad = []
@@ -282,7 +282,7 @@ with sync_playwright() as p:
         if not check("Clock is shown", c.count() and c.first.is_visible()): return
         # Text as written in the page (textContent), so a CSS capitals style does not matter; spacing is normalised.
         txt = " ".join(c.first.evaluate("e => e.textContent").split())
-        txt = re.sub(r"(\D)(\d{2}:\d{2})$", r"\1 \2", txt)
+        txt = re.sub(r"([A-Za-z])(\d{2}:\d{2})$", r"\1 \2", txt)
         check("Clock format like 'Sun 6 Dec 13:02'", re.fullmatch(r"(Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{2}:\d{2}", txt, re.I), txt)
         now = datetime.now(ZoneInfo("Europe/London"))
         ok = [f"{d:%a} {d.day} {d:%b} {d:%H:%M}".lower() for d in (now - timedelta(minutes=1), now, now + timedelta(minutes=1))]

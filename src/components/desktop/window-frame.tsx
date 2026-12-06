@@ -87,7 +87,7 @@ export function WindowFrame({ state, title, variant, focused, movable, resizable
         <span className="lights">
           <button type="button" className="light-close" aria-label={`Close ${title}`} onClick={onClose} />
           <button type="button" className="light-min" aria-label={`Minimise ${title}`} onClick={onMinimise} />
-          <button type="button" className="light-zoom" aria-label={zoomed ? `Restore ${title}` : `Zoom ${title}`} aria-pressed={zoomed} onClick={() => onChange({ zoomed: !zoomed })} />
+          <button type="button" className="light-zoom" aria-label={`Zoom ${title}`} aria-pressed={zoomed} onClick={() => onChange({ zoomed: !zoomed })} />
         </span>
         <h2 className="window-title" id={titleId}>{title}</h2>
       </header>

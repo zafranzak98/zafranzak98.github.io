@@ -31,7 +31,7 @@ export function Dock({ items, isOpen, onOpen }: Props) {
           <Fragment key={item.key}>
             {divider && <span className="dock-divider" aria-hidden="true" />}
             {link ? (
-              <a className="dock-item" href={link} target="_blank" rel="noreferrer" data-dock={item.key} aria-label={`${item.label} (opens in a new tab)`}>
+              <a className="dock-item" href={link} target="_blank" rel="noopener noreferrer" data-dock={item.key} aria-label={`${item.label} (opens in a new tab)`}>
                 {inner}
               </a>
             ) : (
