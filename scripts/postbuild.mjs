@@ -470,4 +470,5 @@ const report = [
 console.log('\n' + report.join('\n') + '\n')
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### Site check\n\n' + report.map((r) => `- ${r}`).join('\n') + '\n')
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `warnings<<EOF\n${warnings.join('\n')}\nEOF\n`)
+await import('./icon-inventory.mjs').then((m) => m.iconInventory()).catch((e) => console.warn(`Icon inventory could not run: ${e.message}`)) // desktop and Dock icons: placeholder or installed (warnings only)
 if (errors.length) process.exit(1)
