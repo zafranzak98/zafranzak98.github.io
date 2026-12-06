@@ -27,9 +27,8 @@ Replacing a file changes only that one icon. The desktop layout, the order of th
 - A PNG file.
 - A transparent background.
 - Dock icons must be square. 512 x 512 px is best. The smallest allowed is 256 x 256 px.
-- desktop-folder.png should be about 296 x 240 px. A larger image is fine if it keeps the same proportions.
-- desktop-document.png should be about 200 x 250 px. A larger image is fine if it keeps the same proportions.
-- No bigger than 300 KB for each file.
+- desktop-folder.png and desktop-document.png: either the shape of the icon itself (about 296 x 240 and 200 x 250 px) or a square 512 x 512 px canvas exported from macOS. Both display correctly.
+- No bigger than 1 MB for each file. The website shows a small copy, so the size of the original does not slow the page.
 - sRGB colour. This is the normal setting when you export for the web.
 - The exact file name from the table above, all in lower case. A different name will not be used by the website.
 

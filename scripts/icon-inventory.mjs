@@ -20,7 +20,7 @@ export const EXPECTED = [
   'desktop-folder.png', 'desktop-document.png',
 ]
 const ALLOWED_EXTRAS = ['README.md']
-const MAX_BYTES = 300 * 1024
+const MAX_BYTES = 1024 * 1024 // the website shows a 128 px copy, so the original only needs to stay a sensible size
 const MIN_SIDE = 256
 const SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
 
