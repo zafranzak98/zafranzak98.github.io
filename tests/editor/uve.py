@@ -107,8 +107,8 @@ with sync_playwright() as p:
             pg.reload(wait_until="networkidle"); pg.wait_for_timeout(2500); close_sections(pg)
             check(f"{label}: after a reload the page opens as published here", words in canvas_text(pg) and "Your changes from last time" not in notice(pg))
             if key == "header":
-                hp = fresh(ctx, "about", w, h, clear=False)
-                check(f"{label}: the published header shows on another page (About)", words in words_of(hp, ".shared-header"), words_of(hp, ".shared-header")[:80]); hp.close()
+                hp = fresh(ctx, "home", w, h, clear=False)  # About now opens in its window, without the site header
+                check(f"{label}: the published header shows on another page (Homepage)", words in words_of(hp, ".shared-header"), words_of(hp, ".shared-header")[:80]); hp.close()
             if w == 1440:
                 bad = axe(pg); check(f"{label}: axe finds no serious or critical problems in the editor", not bad, json.dumps(bad)[:300])
                 canvas_axe[name] = axe(pg, "canvas")
