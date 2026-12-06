@@ -1,25 +1,49 @@
-# Desktop homepage settings (desktop-redesign). Each icon is its own image file in
-# public/media/desktop/dock/. Replace a file with one of the same name, or choose a new
-# image here, and only that icon changes.
-# An icon left empty shows its built-in default, the file dock-<key>.png in that folder.
-# The Dock, left to right in this order. To move an icon, move its line. "group" sets the
-# dividers: icons with the same group number sit together, with a divider between groups.
 dock:
-  - { key: publications, label: Publications, opens: publications, group: 1, icon: /media/desktop/dock/dock-publications.png }
-  - { key: all-projects, label: All projects, opens: all-projects, group: 1, icon: /media/desktop/dock/dock-all-projects.png }
-  - { key: cv, label: CV, opens: cv, group: 1, icon: /media/desktop/dock/dock-cv.png } # opens the CV PDF
-  - { key: error, label: Error, opens: error, group: 1, icon: /media/desktop/dock/dock-error.png }
-  - { key: notes, label: Notes, opens: about, group: 2, icon: /media/desktop/dock/dock-notes.png }
-  - { key: calendar, label: Calendar, opens: calendar, group: 2, icon: /media/desktop/dock/dock-calendar.png }
-  - { key: stickies, label: Stickies, opens: stickies, group: 2, icon: /media/desktop/dock/dock-stickies.png }
-  - { key: photos, label: Photos, opens: photos, group: 2, icon: /media/desktop/dock/dock-photos.png }
-  - { key: mail, label: Contacts, opens: contact, group: 3, icon: /media/desktop/dock/dock-mail.png }
-# The Bin, always last in the Dock after a divider. It has two images: full (while the Bin has
-# files in it) and empty (after a visitor empties it). Leave one empty for the built-in default.
-bin:
-  label: Bin
-  icon_full: /media/desktop/dock/s-trashfull-2x.webp
-  icon_empty: /media/desktop/dock/s-trashempty-2x.webp
+  - key: publications
+    opens: publications
+    group: 1
+    label: Publications
+    icon: /media/desktop/dock/dock-publications.png
+  - key: all-projects
+    opens: all-projects
+    group: 1
+    label: All projects
+    icon: /media/desktop/dock/dock-all-projects.png
+  - key: cv
+    opens: cv
+    group: 1
+    label: CV
+    icon: /media/desktop/dock/dock-cv.png
+  - key: error
+    opens: error
+    group: 1
+    label: Error
+    icon: /media/desktop/dock/dock-error.png
+  - key: notes
+    opens: about
+    group: 2
+    label: Notes
+    icon: /media/desktop/dock/dock-notes.png
+  - key: calendar
+    opens: calendar
+    group: 2
+    label: Calendar
+    icon: /media/desktop/dock/dock-calendar.png
+  - key: stickies
+    opens: stickies
+    group: 2
+    label: Stickies
+    icon: /media/desktop/dock/dock-stickies.png
+  - key: photos
+    opens: photos
+    group: 2
+    label: Photos
+    icon: /media/desktop/dock/dock-photos.png
+  - key: mail
+    opens: contact
+    group: 3
+    label: Contact
+    icon: /media/desktop/dock/dock-mail.png
 folder_icon: /media/desktop/dock/desktop-folder.png
 document_icon: /media/desktop/dock/desktop-document.png
 wallpaper:
@@ -41,7 +65,9 @@ error:
   text: '"final-FINAL-v7.indd" could not be found. It was renamed "final-FINAL-v8.indd" at 2 a.m.'
   button: Make a coffee and try again
 bin_text: The Bin is empty.
-# Pretend files shown in the Bin. Decorative names only: no real files are attached.
+contact:
+  photo: /media/desktop/contacts/dsc_2325.webp
+  descriptor: Marketing · Creative · Communications
 bin_items:
   - final_FINAL_v7.pdf
   - untitled-folder
@@ -51,9 +77,7 @@ bin_items:
   - new-folder (3)
   - website-redesign-old.fig
   - draft-never-sent.docx
-# Contacts window (Site settings > Desktop and Dock > Contacts assets). The descriptor is the line
-# under the name. email_icon, instagram_icon, linkedin_icon and photo are optional images in
-# /media/desktop/contacts/: leave one out and the window shows its built-in drawn icon, or the
-# first letter of the name in a grey circle instead of the photo.
-contact:
-  descriptor: Marketing · Creative · Communications
+bin:
+  icon_empty: /media/desktop/dock/s-trashempty-2x.webp
+  icon_full: /media/desktop/dock/s-trashfull-2x.webp
+  label: Bin
