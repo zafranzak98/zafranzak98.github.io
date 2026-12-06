@@ -66,6 +66,7 @@ export default function Flipbook({ pub, book }: { pub: Publication; book: Book }
   const widest = Math.max(...views.map((v) => v.reduce((s, n) => s + ratio(n), 0)))
   const height = box.w ? Math.floor(Math.min(box.h, box.w / widest)) : 0
   const widthOf = (n: number) => Math.round(height * ratio(n))
+  const sizesOf = (n: number) => `${widthOf(n)}px`
 
   const label = (v: number[]) => (v.length > 1 ? `Pages ${v[0]} and ${v[1]} of ${count}` : `Page ${v[0]} of ${count}`)
 
@@ -112,11 +113,20 @@ export default function Flipbook({ pub, book }: { pub: Publication; book: Book }
     return () => window.removeEventListener('keydown', onKey)
   })
 
-  // The next and previous views load in the background, so turning shows them at once.
+  // The next and previous views load in the background, so turning shows them at once. They wait until
+  // the pages on screen have arrived (so they never compete with them on a slow connection) and until the
+  // page size is known (before that the browser would pick the wrong image size and fetch a page twice).
   useEffect(() => {
-    for (const v of [views[at + 1], views[at - 1]]) for (const n of v ?? []) {
-      const img = new Image(); img.sizes = `${widthOf(n)}px`; img.srcset = pageSrcSet(slug, book, n)
-    }
+    if (!height) return
+    let cancelled = false
+    const shown = [...(stageRef.current?.querySelectorAll('img') ?? [])]
+    Promise.all(shown.map((i) => (i.complete ? Promise.resolve() : new Promise((r) => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }) })))).then(() => {
+      if (cancelled) return
+      for (const v of [views[at + 1], views[at - 1]]) for (const n of v ?? []) {
+        const img = new Image(); img.sizes = sizesOf(n); img.srcset = pageSrcSet(slug, book, n)
+      }
+    })
+    return () => { cancelled = true }
   }, [at, views, height]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Swiping on touch screens.
@@ -134,7 +144,7 @@ export default function Flipbook({ pub, book }: { pub: Publication; book: Book }
     const { width, height: h } = { width: widthOf(n), height }
     return (
       <img
-        src={pageImage(slug, book, n, 'read')} srcSet={pageSrcSet(slug, book, n)} sizes={`${width}px`}
+        src={pageImage(slug, book, n, 'read')} srcSet={pageSrcSet(slug, book, n)} sizes={sizesOf(n)}
         width={width} height={h} alt={alt(n)} draggable={false}
         loading={eager ? 'eager' : 'lazy'} decoding="async"
         fetchPriority={eager && n === view[0] ? 'high' : undefined}

@@ -223,7 +223,15 @@ const liveBooks = livePubs.filter((p) => p.kind === 'Book' && bookIndex[p.slug]?
 if (livePubs.length) page('publications', { title: 'Publications' }, !livePubs.some((p) => p.status !== 'Draft'))
 for (const p of liveBooks) {
   const cover = `/books/${p.slug}/${bookIndex[p.slug].version}/p${String(p.cover_page ?? 1).padStart(3, '0')}-phone.webp`
-  page(`publications/${p.slug}`, { title: p.title, description: plain(p.description), image: cover }, p.status === 'Draft')
+  // On phones the flipbook opens on page 1, one page as wide as the screen less 68 px of margins
+  // (src/components/flipbook.tsx). The same image choices and width as the page itself, so the browser
+  // picks the same file, and it starts downloading with the page instead of after the scripts have run.
+  const pageFile = (s) => `/books/${p.slug}/${bookIndex[p.slug].version}/p001-${s}.webp`
+  const bookJson = join(process.env.PUBLICATIONS_CACHE || '.publications', p.slug, bookIndex[p.slug].version, 'book.json')
+  const { w: pw, h: ph } = existsSync(bookJson) ? JSON.parse(readFileSync(bookJson, 'utf8')).pages?.[0] ?? {} : {}
+  const wOf = (px) => Math.round(pw * Math.min(1, px / Math.max(pw, ph)))
+  const preload = pw ? `<link rel="preload" as="image" href="${encodeURI(pageFile('read'))}" imagesrcset="${encodeURI(pageFile('phone'))} ${wOf(1000)}w, ${encodeURI(pageFile('read'))} ${wOf(1600)}w" imagesizes="calc(100vw - 68px)" media="(max-width: 599px)" fetchpriority="high" />` : undefined
+  page(`publications/${p.slug}`, { title: p.title, description: plain(p.description), image: cover, preload }, p.status === 'Draft')
   page(`publications/${p.slug}/text`, { title: `${p.title}: text`, description: plain(p.description) }, p.status === 'Draft')
 }
 
