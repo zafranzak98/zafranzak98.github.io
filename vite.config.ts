@@ -72,10 +72,16 @@ function publications(): Plugin {
   }
 }
 
+// The branch the design editor (U.V.E) saves to. Always main, except in a staging (preview) build of
+// another branch, whose editor saves to that branch only (Zafran, 6 Dec: staging edits go to
+// desktop-redesign, never main). The same rule as the website editor's copy in scripts/postbuild.mjs.
+const stagingBranch = process.env.VITE_SITE_MODE === 'preview' && process.env.CMS_BRANCH && process.env.CMS_BRANCH !== 'main' ? process.env.CMS_BRANCH : null
+if (stagingBranch && !/^[\w./-]+$/.test(stagingBranch)) throw new Error(`CMS_BRANCH "${stagingBranch}" is not a branch name`)
+
 const config = defineConfig({
   // When this copy of the site was built: the editor uses it to tell whether a page it published has
   // reached the website yet.
-  define: { __BUILT_AT__: JSON.stringify(Date.now()) },
+  define: { __BUILT_AT__: JSON.stringify(Date.now()), __EDITOR_BRANCH__: JSON.stringify(stagingBranch ?? 'main') },
   resolve: { tsconfigPaths: true },
   plugins: [
     tanstackRouter({ target: 'react', autoCodeSplitting: true }),

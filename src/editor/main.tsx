@@ -684,7 +684,7 @@ function Actions() {
       setUpdate(u)
       if (u.state === 'live') {
         setSaved({ json, text: `Live ${time()}` })
-        setNotice(`Live on your website now. Saving took ${savedIn} seconds; the website update took ${u.seconds} seconds.`)
+        setNotice(`${github.STAGING ? 'Live on staging now (the live website is unchanged)' : 'Live on your website now'}. Saving took ${savedIn} seconds; the website update took ${u.seconds} seconds.`)
       } else if (u.state === 'failed') {
         setNotice('Saved to GitHub, but the website update failed, so your website still shows the previous version. GitHub sends the usual email with the reason, and the change goes live with the next successful update.')
       } else if (u.state === 'slow') {

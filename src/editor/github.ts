@@ -14,8 +14,11 @@ import { wordsAt, writesFor, type Edits } from './elements'
 const OWNER = 'zafranzak98'
 const REPO = 'zafranzak98.github.io'
 const AUTH = 'https://sveltia-cms-auth.zafranzak98.workers.dev'
-export const MAIN = 'main'
-export const DRAFTS = 'design-drafts'
+// main on the live site. On staging, the branch staging is built from (desktop-redesign): publishing
+// there updates staging only, and drafts go to their own drafts branch made from it.
+export const MAIN = __EDITOR_BRANCH__
+export const STAGING = MAIN !== 'main'
+export const DRAFTS = STAGING ? `design-drafts-${MAIN}` : 'design-drafts'
 export const layoutPath = (slug: string) => `content/layouts/${slug}.json`
 
 // Opens the sign-in window and waits for the authenticator's reply. The authenticator only

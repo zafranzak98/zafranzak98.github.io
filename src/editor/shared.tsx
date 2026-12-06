@@ -11,7 +11,8 @@ import { applyEdits, type Edits } from './elements'
 // (Demo: "published" means published in this browser.)
 
 // The one list of real addresses: everywhere else the editor is a demo (no sign-in, nothing saved to GitHub).
-export const SIGN_IN_HOSTS = ['zafranzak98.github.io', 'zafranzakaria.com']
+// A staging build also signs in on the staging address; its editor saves to the staging branch only.
+export const SIGN_IN_HOSTS = __EDITOR_BRANCH__ === 'main' ? ['zafranzak98.github.io', 'zafranzakaria.com'] : ['zafran-desktop-staging.pages.dev']
 export const UVE_DEMO = !SIGN_IN_HOSTS.includes(location.hostname)
 
 export const SHARED_KEY = (part: 'header' | 'footer') => `uve-demo:shared:${part}`
