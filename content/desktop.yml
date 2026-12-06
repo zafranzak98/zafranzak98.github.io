@@ -48,6 +48,8 @@ bin:
   label: Bin
   icon_full: /media/desktop/dock/s-trashfull-2x.webp
   icon_empty: /media/desktop/dock/s-trashempty-2x.webp
+publications_icon: /media/desktop/dock/livres.webp
+photos_icon: /media/desktop/dock/photos.webp
 document_icon: /media/desktop/dock/desktop-document.png
 wallpaper:
   desktop: /media/desktop/wallpaper-desktop.webp
