@@ -34,7 +34,6 @@ dock:
     group: 3
     label: Instagram
     icon: /media/desktop/dock/s-trashfull-2x.webp
-    icon_empty: /media/desktop/dock/s-trashempty-2x.webp
   - key: linkedin
     opens: linkedin
     group: 3
@@ -49,8 +48,8 @@ dock:
     opens: bin
     group: 4
     label: Bin
-    icon: /media/desktop/dock/dock-bin.png
-    icon_empty: /media/desktop/dock/dock-bin-empty.png
+    icon: /media/desktop/dock/s-trashfull-2x.webp
+    icon_empty: /media/desktop/dock/s-trashempty-2x.webp
 folder_icon: /media/desktop/dock/desktop-folder.png
 document_icon: /media/desktop/dock/desktop-document.png
 wallpaper:
