@@ -1,7 +1,7 @@
 # Desktop accessibility: axe, keyboard-only use, reduced motion, icon label contrast, and pages in the page window.
 # Run against a built site:  python3 tests/site/desktop_a11y.py [base url, default http://localhost:4310]
 # axe comes from node_modules/axe-core or /tmp/axe (set AXE=/path/to/axe.min.js to choose another).
-# Label contrast is reported as a WARN line only; it does not fail the run.
+# Icon label contrast is checked at 1440, 1024 and 390 px, inside each label's backing, without its text shadow.
 import io, os, re, sys, glob
 import yaml
 from playwright.sync_api import sync_playwright
@@ -119,9 +119,9 @@ with sync_playwright() as p:
         q.context.close()
     run("Reduced motion", t_motion)
 
-    # 4. Label contrast against the wallpaper (warning only)
-    def t_contrast():
-        q = page(br, 1440, 900)
+    # 4. Label contrast against the wallpaper, at three screen sizes: every label must reach 4.5:1.
+    def t_contrast(w=1440, h=900):
+        q = page(br, w, h)
         labels = q.evaluate("""() => [...document.querySelectorAll('[data-desktop-icon]')].map(ic => {
             const lb = ic.querySelector('[data-icon-label]') || [...ic.querySelectorAll('*')].reverse().find(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
             if (!lb) return null; lb.setAttribute('data-contrast-probe', '');
@@ -135,8 +135,10 @@ with sync_playwright() as p:
         worst = []
         for l in labels:
             fg = rgba(l["color"]); b = l["box"]
-            x0, y0 = max(0, int(b["x"])), max(0, int(b["y"]))
-            x1, y1 = min(shot.width, int(b["x"] + b["width"])), min(shot.height, int(b["y"] + b["height"]))
+            # Sample inside the label's backing, clear of its rounded, anti-aliased edge (3 px), which would
+            # otherwise count bare wallpaper that sits outside the label.
+            x0, y0 = max(0, int(b["x"]) + 3), max(0, int(b["y"]) + 3)
+            x1, y1 = min(shot.width, int(b["x"] + b["width"]) - 3), min(shot.height, int(b["y"] + b["height"]) - 3)
             px = [shot.getpixel((x, y)) for x in range(x0, x1, 2) for y in range(y0, y1, 2)]
             if not px: continue
             # The strongest shadow colour, at half its opacity to allow for blur, darkens (or lightens) the background.
@@ -148,11 +150,12 @@ with sync_playwright() as p:
         worst.sort()
         if worst:
             sh, pl, i = worst[0]
-            level = "OK  " if sh >= 4.5 else "WARN"
-            print(f"{level} Label contrast: worst is '{i}' at {sh:.2f}:1 counting the text shadow ({pl:.2f}:1 without). Target 4.5:1.")
-            for sh, pl, i in worst[1:4]: print(f"     next: '{i}' {sh:.2f}:1 ({pl:.2f}:1 without shadow)")
+            # Judged without the text shadow, so the label's own backing has to carry it.
+            check(f"Label contrast {w}: every icon label at least 4.5:1 (worst '{i}' {pl:.2f}:1, {sh:.2f}:1 with its shadow)", pl >= 4.5)
+            for sh, pl, i in worst[1:4]: print(f"     next: '{i}' {pl:.2f}:1 ({sh:.2f}:1 with shadow)")
         q.context.close()
-    run("Label contrast", t_contrast)
+    for w, h in [(1440, 900), (1024, 768), (390, 844)]:
+        run(f"Label contrast {w}", t_contrast, w, h)
 
     # 5. Pages in the page window: axe, focus, one h1, one main, and the skip link
     def t_pages():
