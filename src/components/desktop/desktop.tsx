@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 import { desktopIcons, desktopSettings, dockItems, type DesktopIcon } from '#/lib/desktop'
-import { asset, site } from '#/lib/site'
+import { asset, imageProps, site } from '#/lib/site'
 import { plainText } from '#/components/rich'
 import { MenuBar, type Menu } from './menu-bar'
 import { DesktopIconButton } from './desktop-icon'
@@ -216,7 +216,7 @@ export function Desktop() {
         : [{ label: 'No windows open', disabled: true, onSelect: () => {} }]),
       { separator: true },
       { label: 'Minimise', disabled: !focusedId, onSelect: () => focusedId && minimiseWindow(focusedId) },
-      { label: 'Close all', disabled: !windows.length, onSelect: () => windows.forEach((w) => close(w.id)) },
+      { label: 'Close all', disabled: !windows.length, onSelect: () => windows.forEach((w) => closeWindow(w.id)) },
     ] },
     { name: 'Help', items: [{ label: 'How to use this desktop', onSelect: () => openNamed('help') }] },
   ]
@@ -229,15 +229,18 @@ export function Desktop() {
   const iconImage = (icon: DesktopIcon) => (icon.kind === 'folder' ? settings.folderIcon : icon.kind === 'document' ? settings.documentIcon : icon.image)
   const phoneHeight = phonePosition(icons.length - 1).top + 200
 
-  const wallpaper = {
-    '--wall-desktop': `url("${asset(settings.wallpaper.desktop)}")`,
-    '--wall-phone': `url("${asset(settings.wallpaper.phone)}")`,
-  } as CSSProperties
+  // The wallpaper is an <img> with a srcset, so each screen downloads the smallest copy that stays sharp
+  // (480, 960 and 1600 px wide copies are made by the build); phones get the portrait picture.
+  const wallDesktop = imageProps(settings.wallpaper.desktop, '100vw')
+  const wallPhone = imageProps(settings.wallpaper.phone, '100vw')
 
   return (
-    <main className="desktop" data-testid="desktop" id="main" style={wallpaper}>
+    <main className="desktop" data-testid="desktop" id="main">
       <h1 className="visually-hidden">{site.name}, portfolio</h1>
-      <div className="desktop-wall" role="img" aria-label={settings.wallpaper.alt ?? ''} aria-hidden={settings.wallpaper.alt ? undefined : true} />
+      <picture className="desktop-wall">
+        <source media="(max-width: 599px)" srcSet={wallPhone.srcSet ?? wallPhone.src} sizes={wallPhone.sizes} />
+        <img {...wallDesktop} alt={settings.wallpaper.alt ?? ''} decoding="async" fetchPriority="high" />
+      </picture>
 
       <MenuBar appName={appName} menus={menus} compact={phone} />
 

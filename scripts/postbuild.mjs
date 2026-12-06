@@ -184,14 +184,22 @@ const page = (path, meta, isDraft = false) => {
   writeFileSync(join(DIST, path, 'index.html'), withHead(path, meta, isDraft))
   if (!isDraft) expected.set(join(path, 'index.html'), canonical(path))
 }
-// The desktop homepage's wallpaper is a CSS background, which the browser would only find after
-// the page's script has run. Naming it in the head starts the download at once (the computer or
-// the phone wallpaper, by screen width, matching src/components/desktop/desktop.css).
+// The desktop homepage's wallpaper is an <img> with a srcset (src/components/desktop/desktop.tsx), which the
+// browser would only find after the page's script has run. Naming it in the head starts the download at once:
+// the computer or the phone wallpaper by screen width, with the same copies and sizes as the page, so the
+// browser picks the same file and nothing loads twice.
 const desktopYml = existsSync('content/desktop.yml') ? parseYaml(readFileSync('content/desktop.yml', 'utf8')) : {}
 const wall = desktopYml?.wallpaper ?? {}
-const wallPreload = [[wall.desktop, '(min-width: 600px)'], [wall.phone, '(max-width: 599px)']]
+const wallLink = async ([path, media]) => {
+  const file = join('public', path)
+  if (!isPhoto(path)) return `<link rel="preload" as="image" href="${encodeURI(path)}" media="${media}" fetchpriority="high" />`
+  const { width } = await sharp(file).metadata()
+  const srcset = [...widthsFor(width).map((w) => `${encodeURI(variantPath(path, w))} ${w}w`), `${encodeURI(path)} ${width}w`].join(', ')
+  return `<link rel="preload" as="image" href="${encodeURI(path)}" imagesrcset="${srcset}" imagesizes="100vw" media="${media}" fetchpriority="high" />`
+}
+const wallPreload = (await Promise.all([[wall.desktop, '(min-width: 600px)'], [wall.phone, '(max-width: 599px)']]
   .filter(([path]) => path && existsSync(join('public', path)))
-  .map(([path, media]) => `<link rel="preload" as="image" href="${encodeURI(path)}" media="${media}" fetchpriority="high" />`)
+  .map(wallLink)))
   .join('\n    ')
 writeFileSync(join(DIST, 'index.html'), withHead('', { preload: wallPreload || undefined }))
 page('about', { title: 'About' })

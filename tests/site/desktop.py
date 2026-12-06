@@ -90,7 +90,7 @@ def inside_viewport(r, vw, vh, tol=1):
 
 errors = []
 def watch(pg):
-    pg.on("console", lambda m: m.type == "error" and not re.search(r"ERR_TUNNEL|ERR_NAME|ERR_CONNECTION|ERR_PROXY", m.text) and errors.append(m.text[:200]))
+    pg.on("console", lambda m: m.type == "error" and not re.search(r"ERR_TUNNEL|ERR_NAME|ERR_CONNECTION|ERR_PROXY|ERR_SOCKET_NOT_CONNECTED", m.text) and errors.append(m.text[:200]))
     pg.on("pageerror", lambda e: errors.append("uncaught: " + str(e)[:200]))
 
 def new_page(br, w, h, **kw):
@@ -288,6 +288,20 @@ with sync_playwright() as p:
         ok = [f"{d:%a} {d.day} {d:%b} {d:%H:%M}".lower() for d in (now - timedelta(minutes=1), now, now + timedelta(minutes=1))]
         check("Clock shows Europe/London time within a minute", txt.lower() in ok, f"{txt} vs {ok[1]}")
     run("Clock", t_clock)
+
+    def t_clock_live():
+        # A fake clock set to 10:59:58 London time: two seconds later the menu bar must show 11:00.
+        ctx = br.new_context(viewport={"width": 1440, "height": 900})
+        q = ctx.new_page(); q.set_default_timeout(4000)
+        q.clock.install(time=datetime(2026, 12, 7, 10, 59, 58, tzinfo=ZoneInfo("Europe/London")))
+        q.goto(BASE + "/", wait_until="domcontentloaded"); q.wait_for_selector("[data-testid='clock']")
+        a = " ".join(q.locator("[data-testid='clock']").first.evaluate("e => e.textContent").split())
+        q.clock.run_for(3000)
+        b = " ".join(q.locator("[data-testid='clock']").first.evaluate("e => e.textContent").split())
+        check("Clock is live: the minute changes on time (10:59 then 11:00)", a.endswith("10:59") and b.endswith("11:00"), f"{a} then {b}")
+        ctx.close()
+    run("Clock is live", t_clock_live)
+
 
     def t_case():
         for slug in PROJECTS:

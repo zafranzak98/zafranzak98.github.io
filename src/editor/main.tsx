@@ -746,7 +746,10 @@ function Actions() {
         {DEMO && <span className="editor-chip" title="This is the demo: Save draft and Publish are simulated here and stay in this browser. In the editor on your website they save and publish for real.">Demo<span className="editor-chip-more"> · saving simulated</span></span>}
         <label className="editor-field"><span className="sr-only">Page</span>
           <select className="editor-project" value={page ? `page:${page.key}` : `case:${p.slug}`} onChange={(e) => { const v = e.target.value; location.search = v.startsWith('case:') ? `?project=${v.slice(5)}` : `?page=${v.slice(5)}` }}>
-            {(['Pages', 'Categories'] as const).map((g) => <optgroup key={g} label={g}>{PAGES.filter((x) => x.group === g).map((x) => <option key={x.key} value={`page:${x.key}`}>{x.label}</option>)}</optgroup>)}
+            {/* The homepage is the desktop now (src/components/desktop), so its old layout is not offered here; it still opens
+                from a direct address, so saved layouts and settings are kept. */}
+            {page?.key === 'home' && <option value="page:home">Homepage (old layout, not shown on the website)</option>}
+            {(['Pages', 'Categories'] as const).map((g) => <optgroup key={g} label={g}>{PAGES.filter((x) => x.group === g && x.key !== 'home').map((x) => <option key={x.key} value={`page:${x.key}`}>{x.label}</option>)}</optgroup>)}
             <optgroup label="Case studies">{caseStudies.map((x) => <option key={x.slug} value={`case:${x.slug}`}>{x.title}</option>)}</optgroup>
             <optgroup label="Shared on every page">{PAGES.filter((x) => x.group === 'Shared').map((x) => <option key={x.key} value={`page:${x.key}`}>{x.label}</option>)}</optgroup>
           </select>
