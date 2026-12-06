@@ -94,16 +94,16 @@ The homepage clock can show the current weather after the time, for example "It 
 Books are read on the website as flipbooks at `/publications/`. Visitors see page images only: there is no download, and the original print-ready PDFs never leave a private repository.
 
 **Where things are**
-- Originals: private repository `zafranzak98/portfolio-publications`, either its `pdfs/` folder (uploaded with **Publication PDFs** in the website editor, up to 100 MB each) or its release **Publications** (tag `publications`, up to 2 GB each). A PDF in `pdfs/` wins over a release file with the same name.
+- Originals: private repository `zafranzak98/portfolio-publications`, either its `pdfs/` folder (uploaded with **Publication PDFs** in the website editor, up to 30 MB each) or its release **Publications** (tag `publications`, up to 2 GB each). A PDF in `pdfs/` wins over a release file with the same name.
 - Titles, descriptions, order, related project, cover page, image descriptions and text corrections: website editor, **Publications**.
 - Processing: `scripts/publications.mjs` (makes four sizes of every page: 240, 1,000, 1,600 and 2,400 px, WebP quality 75, and reads each page's text). PDFs exported as spreads are split into single pages automatically; the editor's "PDF layout" setting overrides this.
 - Website: `src/routes/publications/`, `src/components/flipbook.tsx`, `src/components/flipbook-zoom.tsx`, `src/lib/publications.ts`; checks in `scripts/publications-check.mjs` and `scripts/postbuild.mjs`.
 - Build: the deploy workflow installs Poppler, restores page images from earlier builds, runs the processing with the read-only key (secret `PUBLICATIONS_TOKEN`), and caches the finished page images only.
 
 **Adding or replacing a book**
-1. In the website editor (/admin), press **Publication PDFs** in the top bar (a new tab, /admin/books/). Create an entry, name the book, and upload the PDF (up to 100 MB; it stays private). To replace a book, upload the new PDF with the same file name. Press **Save**.
-   - First time only: the editor's sign-in app must be allowed on the private repository: GitHub, **Settings**, **Applications**, the Sveltia CMS app, **Configure**, add `portfolio-publications`.
-   - Over 100 MB: use the private repository's release instead (**Releases**, **Publications**, the pencil, drag in the PDF, **Update release**).
+1. In the website editor (/admin), press **Publication PDFs** in the top bar (a new tab, /admin/books/). Create an entry, name the book, and upload the PDF (up to 30 MB; it stays private). To replace a book, upload the new PDF with the same file name. Press **Save**.
+   - First time only: the editor's sign-in app (the GitHub App **Zafran Website Editor**) must be installed on the private repository, or the uploader says you don't have access to `portfolio-publications`. Open https://github.com/settings/installations, the app, **Configure**, **Repository access**, add `portfolio-publications`, **Save**. Not listed there: https://github.com/settings/apps, the app, **Install App**, and add it the same way. Then sign out of the uploader and back in.
+   - Over 30 MB (the editor saves through GitHub's API, which refuses requests over 45 MB, and the file grows by a third on the way; the error reads "The request payload cannot be larger than 45MB"): use the private repository's release instead (**Releases**, **Publications**, the pencil, drag in the PDF, **Update release**).
 2. In the website editor, open (or create) the publication, check **PDF file name** matches the uploaded file's name exactly, and press **Save**. The new pages appear about five minutes later.
 
 **Removing a book**: delete it in the website editor. It leaves the website at the next build. Its original stays in the private repository until you delete it in **Publication PDFs** (or the release).

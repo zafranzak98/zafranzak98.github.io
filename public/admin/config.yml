@@ -287,7 +287,7 @@ collections:
     label_singular: Publication
     description: >-
       Books shown as flipbooks, and links to articles published elsewhere. A book's original PDF is
-      kept privately: upload it with "Publication PDFs" in the top bar (up to 100 MB; it never becomes
+      kept privately: upload it with "Publication PDFs" in the top bar (up to 30 MB; it never becomes
       public), then type its file name here and press Save. The website shows the new
       pages about five minutes later. If anything is wrong with the PDF, nothing changes and you get an
       email saying why. Drafts appear only on the test website.

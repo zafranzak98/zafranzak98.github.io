@@ -2,8 +2,9 @@
 # website editor's top bar. It saves to the PRIVATE repository zafranzak98/portfolio-publications,
 # so the original PDFs are never part of the public website or its repository. The build reads
 # them from pdfs/ with the read-only PUBLICATIONS_TOKEN and publishes page images only
-# (scripts/publications.mjs). Sign-in is the same as /admin; the Sveltia GitHub App must be
-# allowed on portfolio-publications (GitHub → Settings → Applications → the app → Configure).
+# (scripts/publications.mjs). Sign-in is the same as /admin; its GitHub App, "Zafran Website Editor", must be installed on
+# portfolio-publications, or the uploader says "You don't have access": github.com/settings/installations
+# → the app → Configure → Repository access (or github.com/settings/apps → the app → Install App).
 
 backend:
   name: github
@@ -22,13 +23,14 @@ app_title: Publication PDFs · Zafran Zakaria
 logo:
   src: /apple-touch-icon.png
 
-# The PDFs themselves. GitHub refuses files over 100 MB.
+# The PDFs themselves, up to 30 MB: the editor saves through GitHub's API, which refuses requests over
+# 45 MB, and a file grows by a third on the way. Larger PDFs go in the release "Publications" (see README).
 media_folder: pdfs
 public_folder: ''
 media_libraries:
   default:
     config:
-      max_file_size: 104857600
+      max_file_size: 31457280
       # "Cancel Me Not.pdf" is saved as cancel-me-not.pdf: the name to type in the Publication.
       slugify_filename: true
 
@@ -37,7 +39,7 @@ collections:
     label: Publication PDFs
     label_singular: Publication PDF
     description: >-
-      Upload a book's PDF here (up to 100 MB). It stays private. Then, in the website editor, open the
+      Upload a book's PDF here (up to 30 MB; a larger one goes in the private repository's release "Publications"). It stays private. Then, in the website editor, open the
       Publication and type the PDF's file name, exactly as shown here, in "PDF file name", and Save.
       Replacing a PDF with a new file of the same name updates the book's pages on the next build.
     folder: uploads
@@ -56,4 +58,4 @@ collections:
         accept: application/pdf
         media_folder: /pdfs
         public_folder: ''
-        hint: 'Up to 100 MB. Its file name (after uploading) is what goes in "PDF file name" in the Publication.'
+        hint: 'Up to 30 MB (GitHub refuses larger saves from the editor). Its file name (after uploading) is what goes in "PDF file name" in the Publication.'

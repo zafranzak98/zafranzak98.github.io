@@ -4,7 +4,7 @@
 // Where the originals come from:
 // - On GitHub (the build): the private repository zafranzak98/portfolio-publications, read with the
 //   read-only key in the PUBLICATIONS_TOKEN secret: its pdfs/ folder (where the Book PDF uploader at
-//   /admin/books/ saves, up to 100 MB a file) and its release "publications" (up to 2 GB a file).
+//   /admin/books/ saves, up to 30 MB a file through the editor) and its release "publications" (up to 2 GB a file).
 //   A PDF in pdfs/ wins over a release file with the same name.
 // - On a computer: PUBLICATIONS_LOCAL=<folder holding the PDFs>.
 //
@@ -170,13 +170,24 @@ function looksLikePdf(file) {
   return head.toString('latin1') === '%PDF-'
 }
 
+// An encrypted PDF names /Encrypt in its trailer: at the end of the file, or near the start of a
+// linearized one. Only the first and last megabyte are read, so large books stay cheap.
+function hasEncryptEntry(file) {
+  const size = statSync(file).size, chunk = Math.min(size, 1 << 20)
+  const fd = openSync(file, 'r'); const head = Buffer.alloc(chunk), tail = Buffer.alloc(chunk)
+  readSync(fd, head, 0, chunk, 0); readSync(fd, tail, 0, chunk, size - chunk); closeSync(fd)
+  return head.includes('/Encrypt') || tail.includes('/Encrypt')
+}
+
 // Each PDF page's size in points, as it appears (rotation applied).
 async function pageSizes(file) {
   let out
   try { out = (await run('pdfinfo', [file], { maxBuffer: 1 << 20 })).stdout }
   catch (e) {
     const why = String(e.stderr || '')
-    if (/password|Incorrect/i.test(why)) throw new BookError('the PDF is password-protected. Export it again without a password.')
+    // Some Poppler versions (seen with 26.12) also mention a password for a damaged file, so the
+    // file itself must say it is encrypted before the message blames a password.
+    if (/password|Incorrect/i.test(why) && hasEncryptEntry(file)) throw new BookError('the PDF is password-protected. Export it again without a password.')
     throw new BookError('the PDF could not be opened. It may be damaged or incomplete: export it again and replace it.')
   }
   const n = Number(out.match(/^Pages:\s+(\d+)/m)?.[1])
