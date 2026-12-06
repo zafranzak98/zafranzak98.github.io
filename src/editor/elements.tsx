@@ -309,6 +309,9 @@ export function useCanvasEditing(p: Project, edits: Edits) {
     const visualBox = (el: HTMLElement) => {
       const box = el.getBoundingClientRect()
       if (!el.dataset.edit || [...el.children].some((c) => view.getComputedStyle(c).display !== 'inline')) return box
+      // Text drawn in its own box (the desktop's field-style lines) is framed by that box.
+      const fill = view.getComputedStyle(el).backgroundColor
+      if (fill && fill !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(fill)) return box
       const range = doc.createRange()
       range.selectNodeContents(el)
       const words = range.getBoundingClientRect()
@@ -601,7 +604,11 @@ export function useCanvasEditing(p: Project, edits: Edits) {
       const grid = el.parentElement
       const stacked = !grid || view.getComputedStyle(grid).display !== 'grid'
       const column = stacked ? 50 : (grid.getBoundingClientRect().width || 1) / 12
-      const span0 = stacked ? 4 : 13 - (parseInt(view.getComputedStyle(el).gridColumnStart) || 9)
+      // In the desktop's window the cover is the thumbnail at the left of the head, sized in 40px
+      // steps (160, 200, 240, 280), so it grows to the right from a handle on its right edge.
+      const windowed = !!el.closest('.page-window-body') && !!grid
+      const coverPx = windowed ? parseFloat(view.getComputedStyle(grid).getPropertyValue('--pw-cover')) || 200 : 0
+      const span0 = windowed ? Math.max(3, Math.min(6, Math.round((coverPx - 160) / 40) + 3)) : stacked ? 4 : 13 - (parseInt(view.getComputedStyle(el).gridColumnStart) || 9)
       let steps = 0
       const onMove = (m: PointerEvent) => {
         let dx = m.clientX - x0
@@ -609,6 +616,14 @@ export function useCanvasEditing(p: Project, edits: Edits) {
         if (!moved && Math.hypot(dx, dy) < pagePixels(3)) return
         moved = true
         frame.setAttribute('data-moving', '')
+        if (cover && windowed) {
+          const span = Math.max(3, Math.min(6, span0 + Math.round(dx / 40)))
+          steps = span - span0
+          grid.style.setProperty('--pw-cover', `${160 + (span - 3) * 40}px`)
+          place(frame, el)
+          tag.textContent = `Cover: ${['Small', 'Standard', 'Large', 'Extra large'][span - 3]}`
+          return
+        }
         if (cover) {
           // The cover sits at the right of the page and grows to the left, so its handle is on its left edge.
           const span = Math.max(3, Math.min(6, span0 + Math.round((stacked ? dx : -dx) / column)))
@@ -648,6 +663,7 @@ export function useCanvasEditing(p: Project, edits: Edits) {
         el.style.width = ''
         el.style.maxWidth = ''
         el.style.gridColumn = ''
+        if (cover) grid?.style.removeProperty('--pw-cover')
         tag.textContent = name
         clearGuides(doc)
         if (!moved) return
@@ -857,6 +873,8 @@ export function useCanvasEditing(p: Project, edits: Edits) {
     frame.querySelector('.el-tag')!.textContent = members.length ? `${members.length} selected · drag to move together` : nameOf(el.dataset.el!)
     frame.toggleAttribute('data-shared', el.hasAttribute('data-shared'))
     frame.toggleAttribute('data-cover', !members.length && el.classList.contains('cs-open-visual') && doc.defaultView!.getComputedStyle(el.parentElement!).display === 'grid')
+    // In the desktop's window the cover is at the left, so its handle stays on its right edge.
+    frame.toggleAttribute('data-cover-left', !!el.closest('.page-window-body'))
     frame.title = members.length ? 'Drag to move the group together. Shift-click a part to add or remove it.' : el.hasAttribute('data-shared') ? 'Double-click to change this name everywhere it appears.' : `${el.dataset.edit ? 'Double-click to edit the words. ' : ''}Drag to move${isImage ? '; drag the side handle to change its size, or the round handle above to turn it' : ''}. Hold Option to move freely.`
     let handle = frame.querySelector('.el-handle')
     if (isImage && !handle) { handle = doc.createElement('span'); handle.className = 'el-handle'; frame.append(handle) }

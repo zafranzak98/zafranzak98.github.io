@@ -42,6 +42,12 @@
   line-height: 1.5;
   font-stretch: 100%;
 }
+/* Text given a size in the design editor keeps all nine steps of its scale apart in the window, so
+   every "Larger text" step shows and a saved size stays distinct. Untouched text is unchanged. */
+.page-window-body :is(.el-size-d, .el-size-t, .el-size-p) {
+  --t-meta: 11px; --t-small: 12px; --t-body: 13px; --t-lead: 15px; --t-statement: 17px;
+  --h3: 19px; --h2: 22px; --d2: 26px; --d1: 30px;
+}
 .window.window-page { background: var(--win-bg); }
 /* One font and one scale for everything in the window. */
 .page-window-body :is(h1, h2, h3, p, b, strong, span, a, li, figcaption, button, sup) { font-family: var(--ui); font-stretch: 100%; letter-spacing: 0; text-transform: none; }
@@ -99,10 +105,26 @@
   background-image: linear-gradient(rgb(240, 240, 242), rgb(240, 240, 242)) !important; color: var(--win-text) !important;
 }
 .page-window-body .cs-open-grid { background-image: linear-gradient(rgb(240, 240, 242), rgb(240, 240, 242)); display: grid; grid-template-columns: var(--pw-cover, 200px) minmax(0, 1fr); column-gap: clamp(16px, 3cqi, 24px); align-items: center; background-color: inherit; }
-.page-window-body .case-evoke .cs-open-grid { --pw-cover: 280px; }
-.page-window-body .cs-open-grid:has(> [class*='el-cover-'][class*='small']) { --pw-cover: 160px; }
-.page-window-body .cs-open-grid:has(> [class*='el-cover-'][class*='large']) { --pw-cover: 240px; }
-.page-window-body .cs-open-grid:has(> [class*='el-cover-'][class*='xl']) { --pw-cover: 280px; }
+.page-window-body .case-evoke .cs-open-grid { --pw-cover-std: 280px; }
+/* A cover size chosen in the design editor, per screen, at the same breakpoints as the site's own
+   size settings (computer from 1280px, tablet 900 to 1279px, phone below 900px). */
+.page-window-body .cs-open-grid { --pw-cover: var(--pw-cover-std, 200px); }
+.page-window-body .cs-open-grid:has(> .el-cover-d-small) { --pw-cover: 160px; }
+.page-window-body .cs-open-grid:has(> .el-cover-d-standard) { --pw-cover: var(--pw-cover-std, 200px); }
+.page-window-body .cs-open-grid:has(> .el-cover-d-large) { --pw-cover: 240px; }
+.page-window-body .cs-open-grid:has(> .el-cover-d-xl) { --pw-cover: 280px; }
+@media (max-width: 1279px) {
+  .page-window-body .cs-open-grid:has(> .el-cover-t-small) { --pw-cover: 160px; }
+  .page-window-body .cs-open-grid:has(> .el-cover-t-standard) { --pw-cover: var(--pw-cover-std, 200px); }
+  .page-window-body .cs-open-grid:has(> .el-cover-t-large) { --pw-cover: 240px; }
+  .page-window-body .cs-open-grid:has(> .el-cover-t-xl) { --pw-cover: 280px; }
+}
+@media (max-width: 899px) {
+  .page-window-body .cs-open-grid:has(> .el-cover-p-small) { --pw-cover: 160px; }
+  .page-window-body .cs-open-grid:has(> .el-cover-p-standard) { --pw-cover: var(--pw-cover-std, 200px); }
+  .page-window-body .cs-open-grid:has(> .el-cover-p-large) { --pw-cover: 240px; }
+  .page-window-body .cs-open-grid:has(> .el-cover-p-xl) { --pw-cover: 280px; }
+}
 .page-window-body .cs-open-grid > .cs-open-text { grid-column: 2; grid-row: 1; }
 .page-window-body .cs-open-grid > .cs-open-visual {
   grid-column: 1 !important; grid-row: 1; justify-self: stretch; width: 100%; max-width: none !important;
@@ -141,7 +163,7 @@
 .page-window-body :is(.cs-body, .ix-body) { padding-top: 0; }
 .page-window-body :is(.cs-body, .ix-body) > :first-child, .page-window-body .figures:first-child > div > * { text-box: normal; }
 /* The Work section's pictures may run wider than the text, up to the window. */
-.page-window-body .case > .cs-sec-wide { margin-left: max(var(--pw-pad), (100% - var(--pw-wide-w)) / 2); margin-right: max(var(--pw-pad), (100% - var(--pw-wide-w)) / 2); }
+.page-window-body .case > :is(.cs-sec-wide, .free-image) { margin-left: max(var(--pw-pad), (100% - var(--pw-wide-w)) / 2); margin-right: max(var(--pw-pad), (100% - var(--pw-wide-w)) / 2); }
 .page-window-body .cs-sec-wide .cs-body { padding-top: 0; }
 .page-window-body .cs-sec-wide .cs-label { max-width: var(--pw-text-w); margin-left: auto; margin-right: auto; }
 
@@ -441,8 +463,9 @@
   .page-window-body .cs-open-grid { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
   .page-window-body .cs-open-grid > .cs-open-visual { grid-column: 1 !important; grid-row: 1; }
   .page-window-body .cs-open-grid > .cs-open-text { grid-column: 1; grid-row: 2; }
-  .page-window-body .cs-open-visual > * { width: min(100%, 168px); }
-  .page-window-body .case-evoke .cs-open-visual > * { width: 100%; }
+  /* Stacked, the cover keeps its size choice inside the full-width field (168px at Standard). */
+  .page-window-body .cs-open-visual > * { width: min(100%, calc(var(--pw-cover) * .84)); }
+  .page-window-body .case-evoke .cs-open-grid:not(:has(> [class*='el-cover-'])) .cs-open-visual > * { width: 100%; }
   .page-window-body .facts > div:first-child, .page-window-body .facts-rest > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .page-window-body .did-two { grid-template-columns: minmax(0, 1fr); }
   .page-window-body .did-two > div + div { padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--win-divider); }

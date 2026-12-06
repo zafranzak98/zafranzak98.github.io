@@ -373,7 +373,7 @@ html[data-preview] [data-puck-component] { cursor: default !important; }
 .el-frame[data-rotate-below] .el-rotate { top: auto; bottom: calc(var(--uve-px, 1px) * -34); }
 .el-frame[data-rotate-below] .el-rotate::after { top: auto; bottom: 100%; }
 .el-frame[data-moving] .el-rotate { cursor: grabbing; }
-.el-frame[data-cover] .el-handle { right: auto; left: calc(var(--uve-px, 1px) * -10); }
+.el-frame[data-cover]:not([data-cover-left]) .el-handle { right: auto; left: calc(var(--uve-px, 1px) * -10); }
 /* Hidden parts stay visible in the editor, faded, so they can be found and shown again. */
 @media (min-width: 1280px) { [data-el-hidden~='d'] { opacity: 0.3; } }
 @media (min-width: 900px) and (max-width: 1279px) { [data-el-hidden~='t'] { opacity: 0.3; } }

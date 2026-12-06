@@ -185,9 +185,12 @@ let scale: { doc: Document; width: number; px: number[] } | null = null
 function scaleOf(doc: Document) {
   const width = doc.documentElement.clientWidth
   if (scale?.doc === doc && scale.width === width) return scale.px
+  // Measured where the page is drawn (in its window, when it has one) and set the way the editor
+  // sets a size, so the steps match what a size choice shows.
   const probe = doc.createElement('span')
-  doc.body.append(probe)
-  const px = SIZES.map((s) => { probe.style.fontSize = TEXT_SIZES[s][1]; return parseFloat(doc.defaultView!.getComputedStyle(probe).fontSize) })
+  probe.className = 'el-size-d'
+  ;(doc.querySelector('.page-window-body .page') ?? doc.body).append(probe)
+  const px = SIZES.map((s) => { probe.style.setProperty('--el-size-d', TEXT_SIZES[s][1]); return parseFloat(doc.defaultView!.getComputedStyle(probe).fontSize) })
   probe.remove()
   scale = { doc, width, px }
   return px
