@@ -1,6 +1,6 @@
 import { Fragment, type MouseEvent } from 'react'
 import type { DockItem } from '#/lib/desktop'
-import { asset, site } from '#/lib/site'
+import { imageProps, site } from '#/lib/site'
 
 // Dock items that link out instead of opening a window.
 const LINKS: Record<string, string | undefined> = { instagram: site.instagram, linkedin: site.linkedin }
@@ -23,7 +23,7 @@ export function Dock({ items, isOpen, onOpen, binEmpty }: Props) {
         const inner = (
           <>
             <span className="dock-tip" aria-hidden="true">{item.label}</span>
-            <img src={asset(item.opens === 'bin' && binEmpty && item.iconEmpty ? item.iconEmpty : item.icon)} alt="" draggable={false} />
+            <img {...imageProps(item.opens === 'bin' && binEmpty && item.iconEmpty ? item.iconEmpty : item.icon, '54px')} alt="" width="50" height="50" draggable={false} />
             <i className="dock-dot" aria-hidden="true" />
           </>
         )

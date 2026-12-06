@@ -14,6 +14,7 @@ import { allOrder, assignColours, bandOrder, FOOTER, listings, tooSimilar } from
 import { coverFrame, coverSizes, croppedSizesFor } from '../src/lib/cover-image.js'
 import { isPhoto, variantPath, widthsFor } from '../src/lib/image-variants.js'
 import sharp from 'sharp'
+import { parse as parseYaml } from 'yaml'
 import { ADDRESS_PATTERN, addressOf, overrideOf, pagePath } from '../src/lib/project-urls.js'
 import { historyIsShallow, redirectRegistry } from './redirects.mjs'
 import { mediaIn, publishedBooks, publishedMedia } from './published-media.mjs'
@@ -183,7 +184,16 @@ const page = (path, meta, isDraft = false) => {
   writeFileSync(join(DIST, path, 'index.html'), withHead(path, meta, isDraft))
   if (!isDraft) expected.set(join(path, 'index.html'), canonical(path))
 }
-writeFileSync(join(DIST, 'index.html'), withHead(''))
+// The desktop homepage's wallpaper is a CSS background, which the browser would only find after
+// the page's script has run. Naming it in the head starts the download at once (the computer or
+// the phone wallpaper, by screen width, matching src/components/desktop/desktop.css).
+const desktopYml = existsSync('content/desktop.yml') ? parseYaml(readFileSync('content/desktop.yml', 'utf8')) : {}
+const wall = desktopYml?.wallpaper ?? {}
+const wallPreload = [[wall.desktop, '(min-width: 600px)'], [wall.phone, '(max-width: 599px)']]
+  .filter(([path]) => path && existsSync(join('public', path)))
+  .map(([path, media]) => `<link rel="preload" as="image" href="${encodeURI(path)}" media="${media}" fetchpriority="high" />`)
+  .join('\n    ')
+writeFileSync(join(DIST, 'index.html'), withHead('', { preload: wallPreload || undefined }))
 page('about', { title: 'About' })
 page('contact', { title: 'Contact' })
 page('projects', { title: 'Projects', preload: await coverPreload(allOrder(live)[0], true) })
@@ -392,8 +402,10 @@ if (existsSync(join(ADMIN, 'config.yml'))) {
   else if (PREVIEW) {
     let branch = process.env.CMS_BRANCH
     if (!branch) try { branch = execSync('git rev-parse --abbrev-ref HEAD', { encoding: 'utf8' }).trim() } catch { branch = '' }
-    if (!branch || branch === 'HEAD' || branch === 'main' || !/^[\w./-]+$/.test(branch))
-      errors.push(`Staging build: could not tell which branch is being built (got "${branch || 'nothing'}"), or it is main. Set CMS_BRANCH to the staging branch so the staging editor never saves to main.`)
+    // A preview of main itself keeps saving to main, as the editor on main always has.
+    if (branch === 'main') { /* unchanged */ }
+    else if (!branch || branch === 'HEAD' || !/^[\w./-]+$/.test(branch))
+      errors.push(`Staging build: could not tell which branch is being built (got "${branch || 'nothing'}"). Set CMS_BRANCH to the staging branch so the staging editor never saves to main.`)
     else {
       const staged = config
         .replace(BRANCH_LINE, (_, before, _old, after) => `${before}${branch}${after}`)

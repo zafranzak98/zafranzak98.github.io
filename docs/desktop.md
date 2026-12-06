@@ -12,7 +12,7 @@ On a computer, windows can be moved by their title bar and resized from the bott
 
 On a phone (screens narrower than 600 pixels), the Dock runs down the left side. Icons never overlap, and windows fill the screen. Windows cannot be resized on a phone or tablet.
 
-The menu bar across the top is on hold. It has not been built.
+The menu bar across the top works like a Mac menu bar: your mark, the name of the front window, six menus, the weather (its Open-Meteo credit is under Help), a full battery and the clock.
 
 ## Which files do what
 

@@ -12,7 +12,7 @@ import { about, asset, cvFileName, cvUrl, imageProps, mailto, site } from '#/lib
 function Header({ image, title, subtitle, round, contain }: { image?: string; title: string; subtitle?: string; round?: boolean; contain?: boolean }) {
   return (
     <div className="info-head">
-      {image && <img className={`info-thumb${round ? ' round' : ''}${contain ? ' contain' : ''}`} src={asset(image)} alt="" />}
+      {image && <img className={`info-thumb${round ? ' round' : ''}${contain ? ' contain' : ''}`} {...imageProps(image, '64px')} alt="" />}
       <div>
         <b>{title}</b>
         {subtitle && <span><Rich text={subtitle} /></span>}
@@ -222,7 +222,7 @@ export function ContactBody() {
             const inner = (
               <>
                 <span className={row.icon ? 'contacts-icon contacts-icon-image' : `contacts-icon contacts-icon-${row.key}`} aria-hidden="true">
-                  {row.icon ? <img src={asset(row.icon)} alt="" width="32" height="32" /> : <ContactGlyph kind={row.key} />}
+                  {row.icon ? <img {...imageProps(row.icon, '32px')} alt="" width="32" height="32" /> : <ContactGlyph kind={row.key} />}
                 </span>
                 <span className="contacts-text">
                   <span className="contacts-label">{row.label}</span>
@@ -314,7 +314,7 @@ export function AllProjectsBody({ icons, onOpen }: { icons: DesktopIcon[]; onOpe
           return (
             <li key={icon.id}>
               <button type="button" className="list-row" onClick={(e) => onOpen(icon, e.currentTarget)}>
-                <img src={asset(icon.kind === 'document' ? desktopSettings().documentIcon : icon.image)} alt="" loading="lazy" />
+                <img {...imageProps(icon.kind === 'document' ? desktopSettings().documentIcon : icon.image, '32px')} alt="" loading="lazy" />
                 <span><Rich text={info.title} /></span>
                 <span><Rich text={info.type.split(' > ')[0]} /></span>
                 <span><Rich text={info.rows.find((r) => r.label === 'When')?.value ?? ''} /></span>
@@ -331,7 +331,7 @@ export function ErrorBody({ icon, onClose }: { icon?: string; onClose: () => voi
   const { error } = desktopSettings()
   return (
     <div className="error-dialog">
-      {icon && <img src={asset(icon)} alt="" />}
+      {icon && <img {...imageProps(icon, '64px')} alt="" />}
       <p>{error.text}</p>
       <button type="button" className="btn btn-primary" onClick={onClose}>{error.button}</button>
     </div>
@@ -397,6 +397,7 @@ export function HelpBody() {
       <li>The red button closes a window, amber hides it in the Dock, green makes it fill the screen. Escape closes the front window.</li>
       <li>The Dock at the bottom opens About, CV, Photos, Publications and Contact.</li>
       <li>Prefer a list? Open All projects from the Dock or the File menu.</li>
+      <li>The weather in the menu bar is from <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo.com</a>.</li>
     </ul>
   )
 }

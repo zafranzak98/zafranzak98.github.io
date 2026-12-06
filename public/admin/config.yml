@@ -499,16 +499,16 @@ collections:
             allow_remove: false
             allow_reorder: false
             summary: '{{fields.label}}'
-            hint: Each icon is its own image. Choose a new image for one icon and only that icon changes. Square PNG with a transparent background, at least 256 by 256 pixels.
+            hint: 'Each icon is its own image. Click Replace on one icon and only that icon changes. Square PNG with a transparent background, at least 256 by 256 pixels (512 or 1024 is ideal). The editor may save it as WebP; the transparent background is kept. The website shows a small copy, so large files do not slow the Dock down.'
             fields:
               - { name: key, label: Slot, widget: hidden }
               - { name: opens, label: Opens, widget: hidden }
               - { name: group, label: Dock group (sets the dividers), widget: hidden }
               - { name: label, label: Name shown above the icon, widget: string }
-              - { name: icon, label: Icon image, widget: image, choose_url: false }
-              - { name: icon_empty, label: Icon when empty (Bin only), widget: image, choose_url: false, required: false, hint: Shown in the Dock after a visitor empties the Bin. }
-          - { name: folder_icon, label: Desktop folder icon (Publications and Photos), widget: image, choose_url: false, hint: 'PNG with a transparent background, about 296 by 240 pixels.' }
-          - { name: document_icon, label: Desktop document icon (projects without an image), widget: image, choose_url: false, hint: 'PNG with a transparent background, about 200 by 250 pixels.' }
+              - { name: icon, label: Icon image, widget: image, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/dock, public_folder: /media/desktop/dock }
+              - { name: icon_empty, label: Icon when empty (Bin only), widget: image, choose_url: false, required: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/dock, public_folder: /media/desktop/dock, hint: Shown in the Dock after a visitor empties the Bin. }
+          - { name: folder_icon, label: Desktop folder icon (Publications and Photos), widget: image, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/dock, public_folder: /media/desktop/dock, hint: 'PNG with a transparent background, about 296 by 240 pixels.' }
+          - { name: document_icon, label: Desktop document icon (projects without an image), widget: image, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/dock, public_folder: /media/desktop/dock, hint: 'PNG with a transparent background, about 200 by 250 pixels.' }
           - name: wallpaper
             label: Wallpaper
             widget: object

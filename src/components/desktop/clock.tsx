@@ -9,8 +9,13 @@ const timeFormat = new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit',
 export function Clock() {
   const [now, setNow] = useState(() => new Date())
   useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 15000)
-    return () => clearInterval(timer)
+    // Change exactly when the minute does: wait for the next whole minute, then every 60 seconds.
+    let timer: ReturnType<typeof setInterval> | undefined
+    const tick = () => setNow(new Date())
+    const start = setTimeout(() => { tick(); timer = setInterval(tick, 60000) }, 60000 - (Date.now() % 60000) + 50)
+    const wake = () => { if (document.visibilityState === 'visible') tick() }
+    document.addEventListener('visibilitychange', wake)
+    return () => { clearTimeout(start); clearInterval(timer); document.removeEventListener('visibilitychange', wake) }
   }, [])
   if (site.clock?.show === false) return null
   return (

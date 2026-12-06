@@ -59,10 +59,25 @@ export function readPng(buffer) {
 
 const kb = (bytes) => `${Math.round(bytes / 1024)} KB`
 
-export function iconInventory(folder = ICON_FOLDER) {
+export function iconInventory(folder = ICON_FOLDER, settingsFile = 'content/desktop.yml') {
   const rows = []
   const present = existsSync(folder) ? readdirSync(folder).filter((f) => !f.startsWith('.')) : []
+  // The files the desktop actually uses. An icon replaced in the website editor is saved under a
+  // new name (often as WebP), so the slot points at that file and the original placeholder is unused.
+  const s = existsSync(settingsFile) ? parse(readFileSync(settingsFile, 'utf8')) ?? {} : {}
+  const used = new Set([...(s.dock ?? []).flatMap((d) => [d.icon, d.icon_empty]), s.folder_icon, s.document_icon]
+    .filter((p) => typeof p === 'string' && p.startsWith('/media/desktop/dock/')).map((p) => p.slice('/media/desktop/dock/'.length)))
+  for (const name of present.filter((f) => used.has(f) && !EXPECTED.includes(f))) {
+    const bytes = statSync(join(folder, name)).size
+    const problems = /\.(png|webp)$/i.test(name) ? [] : ['use PNG or WebP']
+    if (bytes > MAX_BYTES * 4) problems.push(`over ${kb(MAX_BYTES * 4)}`)
+    rows.push({ name, status: 'Installed (editor)', size: '', bytes: kb(bytes), problems })
+  }
   for (const name of EXPECTED) {
+    if (used.size && !used.has(name) && present.includes(name)) {
+      rows.push({ name, status: 'Replaced', size: '', bytes: '', problems: [] })
+      continue
+    }
     if (!present.includes(name)) {
       const other = present.find((f) => f.toLowerCase() === name.toLowerCase())
       rows.push({ name, status: 'Missing', size: '', bytes: '', problems: other ? [`found "${other}" instead: the name must be all lower case`] : ['file not found'] })
@@ -86,7 +101,7 @@ export function iconInventory(folder = ICON_FOLDER) {
       problems,
     })
   }
-  for (const name of present.filter((f) => !EXPECTED.includes(f) && !ALLOWED_EXTRAS.includes(f)))
+  for (const name of present.filter((f) => !EXPECTED.includes(f) && !ALLOWED_EXTRAS.includes(f) && !used.has(f)))
     rows.push({ name, status: 'Extra', size: '', bytes: '', problems: ['unexpected file: the website does not use it (check the name)'] })
 
   const headings = ['File', 'Status', 'Pixels', 'Size', 'Problems']
@@ -99,7 +114,7 @@ export function iconInventory(folder = ICON_FOLDER) {
     line(headings),
     line(widths.map((w) => '-'.repeat(w))),
     ...table.map(line),
-    `${count('Installed')} installed, ${count('Placeholder')} placeholder, ${count('Missing')} missing, ${rows.filter((r) => r.problems.length).length} with problems`,
+    `${count('Installed') + count('Installed (editor)')} installed, ${count('Replaced')} replaced, ${count('Placeholder')} placeholder, ${count('Missing')} missing, ${rows.filter((r) => r.problems.length).length} with problems`,
   ]
   console.log('\n' + lines.join('\n') + '\n')
   return rows

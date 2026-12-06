@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { asset } from '#/lib/site'
 import { Clock } from './clock'
+import { MenuWeather } from './menu-weather'
 
 // The bar across the top of the desktop, laid out like a Mac menu bar: Zafran's mark where the Apple
 // logo would be, the name of the front window, six menus, decorative status icons and the clock.
@@ -124,6 +125,7 @@ export function MenuBar({ appName, menus, compact }: { appName: string; menus: M
       <span className="menubar-status" aria-hidden="true">
         {!compact && <StatusIcons />}
       </span>
+      <MenuWeather />
       <Clock />
     </div>
   )
@@ -139,24 +141,14 @@ function StatusIcons() {
         <path d="M4.8 15.6c1.2-2.3 3-3.4 5.2-3.4s4 1.1 5.2 3.4" fill="currentColor" />
       </svg>
       <svg viewBox="0 0 30 14" width="27" height="13">
-        <rect x=".75" y=".75" width="25" height="12.5" rx="3.4" fill="none" stroke="currentColor" strokeOpacity=".45" strokeWidth="1.5" />
-        <rect x="2.6" y="2.6" width="17" height="8.8" rx="2" fill="#f5c840" />
-        <path d="M27.6 4.8v4.4c.9-.3 1.5-1.2 1.5-2.2s-.6-1.9-1.5-2.2z" fill="currentColor" fillOpacity=".45" />
+        {/* Full battery: a light rounded outline, a dark fill to the edge and a small cap. */}
+        <rect x=".75" y=".75" width="25" height="12.5" rx="3.6" fill="none" stroke="currentColor" strokeOpacity=".35" strokeWidth="1.5" />
+        <rect x="2.4" y="2.4" width="21.7" height="9.2" rx="2.2" fill="currentColor" />
+        <path d="M27.4 4.9v4.2c.95-.3 1.6-1.15 1.6-2.1s-.65-1.8-1.6-2.1z" fill="currentColor" fillOpacity=".35" />
       </svg>
       <svg viewBox="0 0 20 16" width="18" height="15">
         <path d="M10 14.5l2.3-2.6a3.4 3.4 0 0 0-4.6 0z" fill="currentColor" />
         <path d="M5.2 9.4a7 7 0 0 1 9.6 0M2.4 6.3a11 11 0 0 1 15.2 0" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-      </svg>
-      <svg viewBox="0 0 20 20" width="16" height="16">
-        <circle cx="10" cy="10" r="7.6" fill="none" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M5 10h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-      <svg viewBox="0 0 22 18" width="19" height="16">
-        <rect x="1" y="2" width="13" height="6" rx="3" fill="none" stroke="currentColor" strokeWidth="1.4" />
-        <circle cx="11" cy="5" r="1.8" fill="currentColor" />
-        <rect x="1" y="10" width="13" height="6" rx="3" fill="none" stroke="currentColor" strokeWidth="1.4" />
-        <circle cx="4" cy="13" r="1.8" fill="currentColor" />
-        <path d="M17 13.5l4-4.5-1.2 5.8-1.4-1.6z" fill="currentColor" />
       </svg>
     </>
   )

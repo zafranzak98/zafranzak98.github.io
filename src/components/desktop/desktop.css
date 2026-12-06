@@ -41,6 +41,8 @@
   box-shadow: 0 .5px 0 rgba(0, 0, 0, .12);
 }
 .menubar-mark { width: 16px; height: 16px; margin-right: 8px; }
+.menubar-weather { margin-right: 14px; white-space: nowrap; }
+.menubar-weather .home-wx-icon { width: 15px; height: 15px; vertical-align: -3px; margin-right: 4px; }
 .menubar-app { font-weight: 700; padding: 0 9px 0 0; white-space: nowrap; }
 .menubar-menus { display: flex; margin: 0; padding: 0; list-style: none; }
 .menubar-menu { position: relative; }
@@ -137,7 +139,8 @@
 }
 .window[hidden] { display: none; }
 .window:focus-visible { outline: 2px solid var(--select); outline-offset: 0; }
-.window.zoomed { inset: 28px 0 0; max-height: none; border-radius: 0; }
+/* A zoomed window fills the space between the menu bar and the Dock, as on a Mac, so nothing sits under the Dock. */
+.window.zoomed { inset: 28px 0 94px; max-height: none; border-radius: 0 0 10px 10px; }
 .window-bar { flex: none; display: flex; align-items: center; gap: 10px; height: 28px; padding: 0 10px; user-select: none; touch-action: none; }
 /* Window buttons: 12 px circles as on a Mac, each inside a 24 px target so they are easy to hit. */
 .lights { display: flex; gap: 0; margin-left: -6px; }
@@ -258,7 +261,7 @@
   opacity: 0;
   pointer-events: none;
 }
-.dock-item:hover .dock-tip, .dock-item:focus-visible .dock-tip, .dock-item.open .dock-tip { opacity: 1; }
+.dock-item:hover .dock-tip, .dock-item:focus-visible .dock-tip { opacity: 1; }
 .dock-item:hover, .dock-item:focus-visible { z-index: 1; }
 .dock-dot { position: absolute; bottom: -3px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: rgba(0, 0, 0, .6); opacity: 0; }
 .dock-item.open .dock-dot { opacity: .8; }

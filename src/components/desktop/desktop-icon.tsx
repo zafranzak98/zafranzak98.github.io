@@ -1,6 +1,6 @@
 import { useRef, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
 import type { DesktopIcon } from '#/lib/desktop'
-import { asset } from '#/lib/site'
+import { imageProps } from '#/lib/site'
 
 type Props = {
   icon: DesktopIcon
@@ -62,7 +62,7 @@ export function DesktopIconButton({ icon, image, style, selected, draggable, onM
       }}
     >
       <span className="desktop-icon-thumb">
-        <img src={asset(image)} alt="" draggable={false} />
+        <img {...imageProps(image, '120px')} alt="" decoding="async" draggable={false} />
       </span>
       <span className="desktop-icon-label">{icon.label}</span>
     </button>
