@@ -78,9 +78,15 @@ export function useWindows() {
     setWindows((list) => list.map((w) => (w.id === id ? { ...w, minimised: true } : w)))
   }, [])
 
+  // View > Show desktop: every window to the Dock at once, and no window keeps the focus.
+  const minimiseAll = useCallback(() => {
+    setFocusedId(null)
+    setWindows((list) => list.map((w) => ({ ...w, minimised: true })))
+  }, [])
+
   const update = useCallback((id: string, change: Partial<WindowState>) => {
     setWindows((list) => list.map((w) => (w.id === id ? { ...w, ...change } : w)))
   }, [])
 
-  return { windows, focusedId, open, focus, close, minimise, update }
+  return { windows, focusedId, open, focus, close, minimise, minimiseAll, update }
 }

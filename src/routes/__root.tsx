@@ -28,13 +28,14 @@ function pageKind(path: string, notFound: boolean) {
 // alone; any other page opens inside the desktop's page window. There is no site header or footer.
 function RootComponent() {
   const path = useRouterState({ select: (s) => s.location.pathname })
+  const visit = useRouterState({ select: (s) => s.location.state.__TSR_key ?? s.location.href }) // changes on every navigation, even to the same page
   // An address that matches no page, or a page that is not found (such as a project that does not exist).
   const notFound = useRouterState({ select: (s) => s.matches.some((m) => m.status === 'notFound' || m._notFound) || s.matches.at(-1)?.routeId === '__root__' })
   const home = path === '/' && !notFound
   return (
     <div className="page" id="top">
       <a href={home ? '#main' : '#page-content'} className="skip">Skip to content</a>
-      <Desktop page={home ? null : { path, kind: pageKind(path, notFound), body: <Outlet /> }} />
+      <Desktop page={home ? null : { path, visit, kind: pageKind(path, notFound), body: <Outlet /> }} />
       {home && <Outlet />}
     </div>
   )

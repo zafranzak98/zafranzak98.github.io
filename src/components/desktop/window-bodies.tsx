@@ -4,7 +4,7 @@ import { desktopSettings } from '#/lib/desktop'
 import { PageLink } from '#/components/page-link'
 import { Rich } from '#/components/rich'
 import { useFooterWords } from '#/lib/page-words'
-import { about, asset, cvFileName, cvUrl, imageProps, mailto, site } from '#/lib/site'
+import { about, cvFileName, cvUrl, imageProps, mailto, site } from '#/lib/site'
 
 // The contents of each kind of window. The frame (title bar, buttons) is in window-frame.tsx.
 
@@ -43,7 +43,7 @@ function Preview({ images }: { images: { src: string; alt: string }[] }) {
   if (!images.length) return <p className="info-empty">Material to be added.</p>
   return (
     <div className="info-preview">
-      {images.map((m, i) => <img key={i} src={asset(m.src)} alt={m.alt} loading="lazy" decoding="async" />)}
+      {images.map((m, i) => <img key={i} {...imageProps(m.src, '544px')} alt={m.alt} loading="lazy" decoding="async" />)}
     </div>
   )
 }
@@ -164,7 +164,7 @@ export function PhotosBody({ icon }: { icon?: string }) {
         <div className="photos">
           {photos.map((p, i) => (
             <figure key={i}>
-              <img src={asset(p.image)} alt={p.alt} loading="lazy" decoding="async" />
+              <img {...imageProps(p.image, '(max-width: 599px) 100vw, 280px')} alt={p.alt} loading="lazy" decoding="async" />
               {p.credit && <figcaption>{p.credit}</figcaption>}
             </figure>
           ))}

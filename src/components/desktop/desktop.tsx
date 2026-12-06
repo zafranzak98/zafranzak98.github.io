@@ -65,7 +65,7 @@ function pageSize(kind?: string): WindowSize {
 }
 
 // The page shown in the page window: its address, its kind (data-page) and its content (the route's Outlet).
-export type ShellPage = { path: string; kind: string; body: ReactNode }
+export type ShellPage = { path: string; visit?: string; kind: string; body: ReactNode }
 
 type Variant = 'info' | 'notes' | 'list' | 'dialog'
 const SIZES: Record<Variant, WindowSize> = {
@@ -86,7 +86,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   const [icons] = useState(desktopIcons)
   const [dock] = useState(dockItems)
   const settings = desktopSettings()
-  const { windows, focusedId, open, focus, close, minimise, update } = useWindows()
+  const { windows, focusedId, open, focus, close, minimise, minimiseAll, update } = useWindows()
   const [selected, setSelected] = useState<string | null>(null)
   const [binEmpty, setBinEmpty] = useState(() => !desktopSettings().binItems.length) // resets on reload
   const [moved, setMoved] = useState<Record<string, { x: number; y: number }>>({})
@@ -167,7 +167,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
       pendingFocus.current = 'page' // the next window takes focus
       onHome.current() // leaving a page for the homepage also closes the project windows that lent their address
     }
-  }, [pagePath]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [pagePath, page?.visit]) // every visit, even to the same page, brings the window back (also from minimised)
 
   // Closing the page window returns to the homepage. When the entry before this one in the browser's history
   // is the homepage, it goes Back, so Back and Forward still make sense; otherwise it opens the homepage.
@@ -204,6 +204,21 @@ export function Desktop({ page }: { page: ShellPage | null }) {
     if (id) lenders.current.add(id)
     document.title = id ? `${windowName(id)} · ${site.name}` : site.site_title
   })
+  // A link or menu item to the page that is already open does not change the address, so the router does
+  // nothing: bring the page window back here (also from minimised).
+  const showPageIfCurrent = (to: string) => {
+    if (pagePath && (asset(to) ?? to) === location.pathname) { openWindow('page', 'info'); return true }
+    return false
+  }
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+      if (a && a.origin === location.origin && showPageIfCurrent(a.pathname)) e.preventDefault()
+    }
+    document.addEventListener('click', onClick, true)
+    return () => document.removeEventListener('click', onClick, true)
+  })
+
   // Escape closes the focused window.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -273,14 +288,14 @@ export function Desktop({ page }: { page: ShellPage | null }) {
     ] },
     { name: 'View', items: [
       { label: 'Arrange windows', disabled: !shown.length, onSelect: arrange },
-      { label: 'Show desktop', disabled: !shown.length, onSelect: () => shown.forEach((w) => minimise(w.id)) },
+      { label: 'Show desktop', disabled: !shown.length, onSelect: minimiseAll },
     ] },
     { name: 'Go', items: [
-      { label: 'About', onSelect: () => navigate({ to: '/about/' }) },
-      { label: 'Projects', onSelect: () => navigate({ to: '/projects/' }) },
-      { label: 'Publications', onSelect: () => navigate({ to: '/publications/' }) },
+      { label: 'About', onSelect: () => showPageIfCurrent('/about/') || navigate({ to: '/about/' }) },
+      { label: 'Projects', onSelect: () => showPageIfCurrent('/projects/') || navigate({ to: '/projects/' }) },
+      { label: 'Publications', onSelect: () => showPageIfCurrent('/publications/') || navigate({ to: '/publications/' }) },
       ...(site.cv ? [{ label: 'CV (PDF)', href: asset(site.cv) ?? site.cv, newTab: true }] : []),
-      { label: 'Contact', onSelect: () => navigate({ to: '/contact/' }) },
+      { label: 'Contact', onSelect: () => showPageIfCurrent('/contact/') || navigate({ to: '/contact/' }) },
     ] },
     { name: 'Window', items: [
       ...(windows.length

@@ -65,7 +65,7 @@ export function WindowFrame({ state, title, variant, page, focused, movable, res
     track(e, (dx, dy) => {
       onChange({
         w: Math.min(Math.max(MIN_W, width + dx), window.innerWidth - x),
-        h: Math.min(Math.max(MIN_H, height + dy), window.innerHeight - y),
+        h: Math.min(Math.max(MIN_H, height + dy), window.innerHeight - y - 94), // stops above the Dock, like zoom
       })
     })
   }
