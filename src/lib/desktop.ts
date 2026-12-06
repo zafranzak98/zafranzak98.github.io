@@ -162,6 +162,7 @@ export function desktopSettings() {
       emailIcon: desktop.contact?.email_icon,
       instagramIcon: desktop.contact?.instagram_icon,
       linkedinIcon: desktop.contact?.linkedin_icon,
+      photo: desktop.contact?.photo,
     },
     folderIcon: desktop.folder_icon,
     documentIcon: desktop.document_icon,

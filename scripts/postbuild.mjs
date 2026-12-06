@@ -377,6 +377,32 @@ writeFileSync(join(ADMIN, 'index.html'), `<!doctype html>
 </html>
 `)
 if (!existsSync(join(ADMIN, 'config.yml'))) errors.push('The website editor is missing its settings: admin/config.yml')
+// Staging safety. The editor saves to the branch named under "backend" in its settings, which is
+// main in public/admin/config.yml. A preview (staging) build points its own copy of the editor at
+// the branch being built instead, so uploads made there stay on that branch and never reach main
+// or the live site, and its title says "(staging)". Only the built copy changes: the source file
+// always says main, so merging a branch into main can never point the live editor at staging.
+// A production build checks that its editor saves to main, and stops otherwise.
+if (existsSync(join(ADMIN, 'config.yml'))) {
+  const configFile = join(ADMIN, 'config.yml')
+  const config = readFileSync(configFile, 'utf8')
+  const BRANCH_LINE = /^(backend:\n(?:(?:[ \t].*)?\n)*?[ \t]+branch:[ \t]*)(\S+)(.*)$/m
+  const current = config.match(BRANCH_LINE)?.[2]?.replace(/^['"]|['"]$/g, '')
+  if (!current) errors.push('The website editor settings (admin/config.yml) have no backend branch.')
+  else if (PREVIEW) {
+    let branch = process.env.CMS_BRANCH
+    if (!branch) try { branch = execSync('git rev-parse --abbrev-ref HEAD', { encoding: 'utf8' }).trim() } catch { branch = '' }
+    if (!branch || branch === 'HEAD' || branch === 'main' || !/^[\w./-]+$/.test(branch))
+      errors.push(`Staging build: could not tell which branch is being built (got "${branch || 'nothing'}"), or it is main. Set CMS_BRANCH to the staging branch so the staging editor never saves to main.`)
+    else {
+      const staged = config
+        .replace(BRANCH_LINE, (_, before, _old, after) => `${before}${branch}${after}`)
+        .replace(/^app_title:[ \t]*(.*)$/m, (_, title) => `app_title: ${title.replace(/^['"]|['"]$/g, '')} (staging)`)
+      writeFileSync(configFile, staged)
+      if (staged.match(BRANCH_LINE)?.[2] !== branch) errors.push('Staging build: could not point the editor at the staging branch.')
+    }
+  } else if (current !== 'main') errors.push(`The website editor would save to the branch "${current}" instead of main. public/admin/config.yml must say "branch: main".`)
+}
 
 // ---- project colours
 // The same assignment the website uses. Fails the build, leaving the published site as it was,
@@ -471,4 +497,5 @@ console.log('\n' + report.join('\n') + '\n')
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### Site check\n\n' + report.map((r) => `- ${r}`).join('\n') + '\n')
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `warnings<<EOF\n${warnings.join('\n')}\nEOF\n`)
 await import('./icon-inventory.mjs').then((m) => m.iconInventory()).catch((e) => console.warn(`Icon inventory could not run: ${e.message}`)) // desktop and Dock icons: placeholder or installed (warnings only)
+await import('./icon-inventory.mjs').then((m) => m.contactsInventory()).catch((e) => console.warn(`Contacts assets inventory could not run: ${e.message}`)) // Contacts window images: uploaded or built-in fallback (warnings only)
 if (errors.length) process.exit(1)

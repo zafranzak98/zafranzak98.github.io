@@ -81,6 +81,17 @@ Each time the website is built, it prints an "Icon inventory". It shows which ic
 
 Licensing for the planned artwork is recorded separately in the Portfolio Progress Tracker; nothing here makes it cleared for the live site.
 
+## Contacts assets (Contacts window)
+
+The Contacts window has four optional pictures of its own: an Email icon, an Instagram icon, a LinkedIn icon and a profile photograph. They are not in this folder and are not uploaded through GitHub. They are managed in the website editor, under Site settings > Desktop and Dock > Contacts assets, and saved in public/media/desktop/contacts/.
+
+- **Each slot is separate.** Upload, Replace or Remove one and the others stay as they are.
+- **Icons:** a square PNG with a transparent background, at least 256 x 256 px (512 x 512 px is best). All three are shown at the same size. The editor may turn the upload into a WebP file; the transparent background is kept.
+- **Photograph:** JPG, PNG or WebP, ideally square and at least 400 x 400 px, with the face near the centre. It is cropped to the circle automatically and never stretched.
+- **Empty slots:** until something is uploaded, the window keeps its built-in drawn icons and the first letter of the name in a grey circle.
+- **Checking:** each build prints a "Contacts assets" table after the icon inventory, showing what is uploaded and any warnings (not square, no transparent background, too small). Warnings never stop the build.
+- **Staging only:** use the editor of the staging (preview) build. A staging build's editor saves to the branch it was built from, such as desktop-redesign, and its title ends in "(staging)". The editor on the live website saves to main, which publishes to the live website.
+
 ## Previewing the whole website
 
 See the Preview section of docs/desktop.md (the preview route is still to be decided).

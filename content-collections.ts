@@ -221,7 +221,7 @@ const desktop = defineSingleton({
     bin_text: z.string(),
     bin_items: z.array(z.string().min(1).max(40)).max(12).optional(),
     contact: z
-      .object({ descriptor: z.string().max(60).optional(), email_icon: z.string().startsWith('/media/').optional(), instagram_icon: z.string().startsWith('/media/').optional(), linkedin_icon: z.string().startsWith('/media/').optional() })
+      .object({ descriptor: z.string().max(60).optional(), email_icon: z.string().startsWith('/media/').optional(), instagram_icon: z.string().startsWith('/media/').optional(), linkedin_icon: z.string().startsWith('/media/').optional(), photo: z.string().startsWith('/media/').optional() })
       .optional(),
   }),
 })

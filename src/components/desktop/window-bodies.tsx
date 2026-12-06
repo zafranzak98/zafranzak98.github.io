@@ -4,7 +4,7 @@ import { desktopSettings } from '#/lib/desktop'
 import { PageLink } from '#/components/page-link'
 import { Rich } from '#/components/rich'
 import { useFooterWords } from '#/lib/page-words'
-import { about, asset, cvFileName, cvUrl, mailto, site } from '#/lib/site'
+import { about, asset, cvFileName, cvUrl, imageProps, mailto, site } from '#/lib/site'
 
 // The contents of each kind of window. The frame (title bar, buttons) is in window-frame.tsx.
 
@@ -206,15 +206,23 @@ export function ContactBody() {
         </p>
       </aside>
       <div className="contacts-card">
-        <div className="contacts-avatar" aria-hidden="true">{site.name.charAt(0)}</div>
+        {/* The photo from Site settings > Contacts assets, cropped to the circle; until one is
+            uploaded, the first letter of the name. alt is empty: the name is right beside it. */}
+        {contact.photo ? (
+          <div className="contacts-avatar contacts-avatar-photo">
+            <img {...imageProps(contact.photo, '108px')} alt="" width="54" height="54" decoding="async" />
+          </div>
+        ) : (
+          <div className="contacts-avatar" aria-hidden="true">{site.name.charAt(0)}</div>
+        )}
         <p className="contacts-name">{site.name}</p>
         {contact.descriptor && <p className="contacts-descriptor">{contact.descriptor}</p>}
         <ul className="contacts-rows">
           {rows.map((row) => {
             const inner = (
               <>
-                <span className={`contacts-icon contacts-icon-${row.key}`} aria-hidden="true">
-                  {row.icon ? <img src={asset(row.icon)} alt="" /> : <ContactGlyph kind={row.key} />}
+                <span className={row.icon ? 'contacts-icon contacts-icon-image' : `contacts-icon contacts-icon-${row.key}`} aria-hidden="true">
+                  {row.icon ? <img src={asset(row.icon)} alt="" width="32" height="32" /> : <ContactGlyph kind={row.key} />}
                 </span>
                 <span className="contacts-text">
                   <span className="contacts-label">{row.label}</span>
