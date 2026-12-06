@@ -33,7 +33,7 @@ dock:
     opens: instagram
     group: 3
     label: Instagram
-    icon: /media/desktop/dock/s-trashfull-2x.webp
+    icon: /media/desktop/dock/dock-instagram.png
   - key: linkedin
     opens: linkedin
     group: 3
