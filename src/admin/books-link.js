@@ -1,0 +1,15 @@
+// Adds "Large PDFs" to the Publication PDF uploader (/admin/books/): a button in its top bar on
+// computers and a link on its Menu page on phones. It opens the private repository's release
+// "Publications" ready to edit, where a PDF of any size up to 2 GiB is dropped in. The uploader
+// itself saves through GitHub's API, which refuses saves over 45 MB (a PDF of about 30 MB), and
+// every book is larger than that. Loaded after Sveltia, from the site itself.
+;(function add(tries) {
+  if (window.CMS && typeof window.CMS.registerCustomPage === 'function') {
+    window.CMS.registerCustomPage({
+      id: 'large-pdfs',
+      label: 'Large PDFs',
+      url: 'https://github.com/zafranzak98/portfolio-publications/releases/edit/publications',
+      newTab: true,
+    })
+  } else if (tries < 100) setTimeout(() => add(tries + 1), 100)
+})(0)

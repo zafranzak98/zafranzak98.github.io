@@ -39,8 +39,11 @@ collections:
     label: Publication PDFs
     label_singular: Publication PDF
     description: >-
-      Upload a book's PDF here (up to 30 MB; a larger one goes in the private repository's release "Publications"). It stays private. Then, in the website editor, open the
-      Publication and type the PDF's file name, exactly as shown here, in "PDF file name", and Save.
+      Upload a book's PDF here if it is under 30 MB. It stays private. Larger PDFs: press "Large PDFs" in
+      the top bar. It opens the private release on GitHub, which takes files up to 2 GB: drag the PDF
+      into the box and press "Update release". (This page saves through GitHub's API, which refuses
+      anything over 45 MB, and a PDF grows by a third on the way.) Then, in the website editor, open the
+      Publication and type the PDF's file name, exactly as shown, in "PDF file name", and Save.
       Replacing a PDF with a new file of the same name updates the book's pages on the next build.
     folder: uploads
     extension: md
