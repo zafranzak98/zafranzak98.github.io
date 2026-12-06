@@ -513,8 +513,8 @@ collections:
             label: Wallpaper
             widget: object
             fields:
-              - { name: desktop, label: Wallpaper for computers, widget: image, hint: 'Landscape photograph, at least 2880 by 1800 pixels.' }
-              - { name: phone, label: Wallpaper for phones, widget: image, hint: 'Upright photograph, at least 1170 by 2532 pixels.' }
+              - { name: desktop, label: Wallpaper for computers, widget: image, media_folder: /public/media/desktop, public_folder: /media/desktop, hint: 'Landscape photograph, at least 2880 by 1800 pixels.' }
+              - { name: phone, label: Wallpaper for phones, widget: image, media_folder: /public/media/desktop, public_folder: /media/desktop, hint: 'Upright photograph, at least 1170 by 2532 pixels.' }
               - { name: alt, label: Description, widget: string, required: false }
           - name: photos
             label: Photos window
@@ -522,7 +522,7 @@ collections:
             required: false
             summary: '{{fields.alt}}'
             fields:
-              - { name: image, label: Photo, widget: image }
+              - { name: image, label: Photo, widget: image, media_folder: /public/media/desktop/photos, public_folder: /media/desktop/photos }
               - { name: alt, label: Description, widget: string }
               - { name: credit, label: Credit, widget: string, required: false }
           - { name: interests, label: Interests (Notes window), widget: list, required: false, hint: One per line. }
