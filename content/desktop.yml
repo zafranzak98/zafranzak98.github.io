@@ -18,7 +18,7 @@ dock:
     opens: error
     group: 1
     label: Error
-    icon: /media/desktop/dock/dock-error.png
+    icon: /media/desktop/dock/alertcautionbadgeicon.webp
   - key: notes
     opens: about
     group: 2
