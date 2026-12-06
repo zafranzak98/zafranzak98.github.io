@@ -83,6 +83,16 @@ const projects = defineCollection({
     seo: z
       .object({ title: z.string().max(60).optional(), description: z.string().max(160).optional(), image: z.string().optional() })
       .optional(),
+    // Desktop homepage (desktop-redesign). All optional: the icon falls back to the cover and the title,
+    // and the position to automatic placement, so a new project appears on the desktop with no code.
+    desktop: z
+      .object({
+        label: z.string().max(32).optional(),
+        icon: z.string().optional(),
+        x: z.number().min(0).max(100).optional(),
+        y: z.number().min(0).max(100).optional(),
+      })
+      .optional(),
   }),
   transform: (doc, { skip }) => {
     if (doc.status === 'Draft' && !PREVIEW) return skip('draft')
@@ -140,6 +150,37 @@ const about = defineSingleton({
   }),
 })
 
+// Publications (approved 25 Nov 2026): books shown as flipbooks, made from private original PDFs by
+// scripts/publications.mjs, and links to articles published elsewhere.
+export const PDF_LAYOUTS = ['Automatic', 'Single pages', 'Spreads'] as const
+const publications = defineCollection({
+  name: 'publications',
+  directory: './content/publications',
+  include: '*.md',
+  parser: 'frontmatter-only',
+  schema: z.object({
+    title: z.string().min(1).max(80),
+    status: z.enum(['Draft', 'Published']),
+    kind: z.enum(['Book', 'Article link']).optional(),
+    order: z.number().optional(),
+    description: z.string().max(400).optional(),
+    project: z.string().optional(),
+    year: z.number().int().optional(),
+    original: z.string().optional(),
+    pdf_layout: z.enum(PDF_LAYOUTS).optional(),
+    cover_page: z.number().int().min(1).optional(),
+    url: z.string().optional(),
+    source: z.string().optional(),
+    pages: z
+      .array(z.object({ page: z.number().int().min(1), description: z.string().optional(), text: z.string().optional() }))
+      .optional(),
+  }),
+  transform: (doc, { skip }) => {
+    if (doc.status === 'Draft' && !PREVIEW) return skip('draft')
+    return { ...doc, slug: doc._meta.path, kind: doc.kind ?? 'Book' }
+  },
+})
+
 const site = defineSingleton({
   name: 'site',
   filePath: './content/site.yml',
@@ -151,6 +192,7 @@ const site = defineSingleton({
     home_byline: z.string().optional(),
     areas_of_focus: z.array(z.object({ label: z.string(), category: z.string().optional() })),
     projects_intro: z.string().optional(),
+    publications_intro: z.string().optional(),
     cv: z.string().optional(),
     availability: z.string().optional(),
     clock: z.object({ show: z.boolean().optional(), city: z.string(), time_zone: z.string(), line: z.string().optional(), weather: z.boolean().optional(), latitude: z.number().optional(), longitude: z.number().optional() }).optional(),
@@ -162,6 +204,28 @@ const site = defineSingleton({
   }),
 })
 
+// Desktop homepage (desktop-redesign): one image file per Dock slot, so each icon can be replaced on its own.
+const dockOpens = z.enum(['publications', 'all-projects', 'cv', 'error', 'about', 'photos', 'instagram', 'linkedin', 'contact', 'bin'])
+const desktop = defineSingleton({
+  name: 'desktop',
+  filePath: './content/desktop.yml',
+  parser: 'yaml',
+  schema: z.object({
+    dock: z.array(z.object({ key: z.string(), label: z.string().min(1).max(24), opens: dockOpens, group: z.number().int().min(1), icon: z.string().startsWith('/media/'), icon_empty: z.string().startsWith('/media/').optional() })).max(12),
+    folder_icon: z.string().startsWith('/media/'),
+    document_icon: z.string().startsWith('/media/'),
+    wallpaper: z.object({ desktop: z.string().startsWith('/media/'), phone: z.string().startsWith('/media/'), alt: z.string().optional() }),
+    photos: z.array(z.object({ image: z.string(), alt: z.string(), credit: z.string().optional() })).optional(),
+    interests: z.array(z.string()).optional(),
+    error: z.object({ title: z.string(), text: z.string(), button: z.string() }),
+    bin_text: z.string(),
+    bin_items: z.array(z.string().min(1).max(40)).max(12).optional(),
+    contact: z
+      .object({ descriptor: z.string().max(60).optional(), email_icon: z.string().startsWith('/media/').optional(), instagram_icon: z.string().startsWith('/media/').optional(), linkedin_icon: z.string().startsWith('/media/').optional(), photo: z.string().startsWith('/media/').optional() })
+      .optional(),
+  }),
+})
+
 export default defineConfig({
-  content: [projects, categories, about, site],
+  content: [projects, categories, about, site, publications, desktop],
 })

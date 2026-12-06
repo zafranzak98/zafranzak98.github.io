@@ -11,3 +11,9 @@ declare module 'virtual:image-widths' {
 }
 
 declare const __BUILT_AT__: number
+
+// Made by the publications plugin in vite.config.ts: each published book's version and page sizes.
+declare module 'virtual:publications' {
+  const books: Record<string, { version: string; pages: [number, number][] }>
+  export default books
+}

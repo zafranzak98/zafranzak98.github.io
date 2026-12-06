@@ -14,9 +14,11 @@ import { allOrder, assignColours, bandOrder, FOOTER, listings, tooSimilar } from
 import { coverFrame, coverSizes, croppedSizesFor } from '../src/lib/cover-image.js'
 import { isPhoto, variantPath, widthsFor } from '../src/lib/image-variants.js'
 import sharp from 'sharp'
+import { parse as parseYaml } from 'yaml'
 import { ADDRESS_PATTERN, addressOf, overrideOf, pagePath } from '../src/lib/project-urls.js'
 import { historyIsShallow, redirectRegistry } from './redirects.mjs'
-import { mediaIn, publishedMedia } from './published-media.mjs'
+import { mediaIn, publishedBooks, publishedMedia } from './published-media.mjs'
+import { copyBooks, leakCheck, readIndex } from './publications-check.mjs'
 import { securityCheck } from './security-check.mjs'
 
 const PREVIEW = process.env.VITE_SITE_MODE === 'preview'
@@ -85,6 +87,36 @@ if (site.clock && (site.clock.weather || site.clock.latitude !== undefined || si
 }
 for (const m of siteText.match(/\/(media|files)\/[^\s"']+/g) ?? []) if (!existsSync(join('public', m))) errors.push(`Site settings: file not found: ${m}`)
 
+// ---- publications (books shown as flipbooks, and article links)
+const PUB_DIR = process.env.PUBLICATIONS_CONTENT || 'content/publications'
+const publications = existsSync(PUB_DIR) ? read(PUB_DIR).map((p) => ({ kind: 'Book', ...p })) : []
+const livePubs = publications.filter((p) => PREVIEW || p.status !== 'Draft')
+const draftPubs = publications.filter((p) => p.status === 'Draft')
+const bookIndex = readIndex()
+const projectSlugs = new Set(projects.map((p) => p.slug))
+for (const p of publications) {
+  const label = `Publication "${p.title ?? p.slug}"`
+  if (!ADDRESS_PATTERN.test(p.slug)) errors.push(`${label}: the file name may only use lowercase letters, numbers and hyphens.`)
+  if (p.kind === 'Book' && !p.original) errors.push(`${label}: fill in the PDF file name.`)
+  if (p.kind === 'Article link' && !/^https:\/\//.test(p.url ?? '')) errors.push(`${label}: fill in the article's web address (starting https://).`)
+  if (p.project && !projectSlugs.has(p.project)) errors.push(`${label}: the related project "${p.project}" does not exist.`)
+}
+for (const p of livePubs.filter((p) => p.kind === 'Book')) {
+  const v = bookIndex[p.slug]?.version
+  const file = v && join(process.env.PUBLICATIONS_CACHE || '.publications', p.slug, v, 'book.json')
+  if (!file || !existsSync(file)) continue
+  const pages = JSON.parse(readFileSync(file, 'utf8')).pages
+  const notes = new Map()
+  for (const n of p.pages ?? []) {
+    if (n.page > pages.length) warnings.push(`Publication "${p.title}": page ${n.page} has a description, but the book has ${pages.length} pages.`)
+    if (notes.has(n.page)) warnings.push(`Publication "${p.title}": page ${n.page} is listed twice in Page descriptions.`)
+    notes.set(n.page, n)
+  }
+  if (p.cover_page && p.cover_page > pages.length) warnings.push(`Publication "${p.title}": the cover page ${p.cover_page} does not exist (${pages.length} pages).`)
+  const bare = pages.map((pg, i) => i + 1).filter((n) => !pages[n - 1].text.length && !notes.get(n)?.description && !notes.get(n)?.text)
+  if (bare.length) warnings.push(`Publication "${p.title}": page${bare.length > 1 ? 's' : ''} ${bare.join(', ')} ${bare.length > 1 ? 'have' : 'has'} no text and no description yet, so Read as text says "Image only".`)
+}
+
 // ---- 1. real pages for direct links
 // The test site asks search engines not to index it. It stays public: this keeps drafts and
 // placeholder text out of search results, it does not hide anything. Production pages carry no
@@ -152,8 +184,26 @@ const page = (path, meta, isDraft = false) => {
   writeFileSync(join(DIST, path, 'index.html'), withHead(path, meta, isDraft))
   if (!isDraft) expected.set(join(path, 'index.html'), canonical(path))
 }
-writeFileSync(join(DIST, 'index.html'), withHead(''))
+// The desktop homepage's wallpaper is an <img> with a srcset (src/components/desktop/desktop.tsx), which the
+// browser would only find after the page's script has run. Naming it in the head starts the download at once:
+// the computer or the phone wallpaper by screen width, with the same copies and sizes as the page, so the
+// browser picks the same file and nothing loads twice.
+const desktopYml = existsSync('content/desktop.yml') ? parseYaml(readFileSync('content/desktop.yml', 'utf8')) : {}
+const wall = desktopYml?.wallpaper ?? {}
+const wallLink = async ([path, media]) => {
+  const file = join('public', path)
+  if (!isPhoto(path)) return `<link rel="preload" as="image" href="${encodeURI(path)}" media="${media}" fetchpriority="high" />`
+  const { width } = await sharp(file).metadata()
+  const srcset = [...widthsFor(width).map((w) => `${encodeURI(variantPath(path, w))} ${w}w`), `${encodeURI(path)} ${width}w`].join(', ')
+  return `<link rel="preload" as="image" href="${encodeURI(path)}" imagesrcset="${srcset}" imagesizes="100vw" media="${media}" fetchpriority="high" />`
+}
+const wallPreload = (await Promise.all([[wall.desktop, '(min-width: 600px)'], [wall.phone, '(max-width: 599px)']]
+  .filter(([path]) => path && existsSync(join('public', path)))
+  .map(wallLink)))
+  .join('\n    ')
+writeFileSync(join(DIST, 'index.html'), withHead('', { preload: wallPreload || undefined }))
 page('about', { title: 'About' })
+page('contact', { title: 'Contact' })
 page('projects', { title: 'Projects', preload: await coverPreload(allOrder(live)[0], true) })
 const usedCats = new Set(live.map((p) => p.category))
 const draftOnly = (slug) => !live.some((p) => p.category === slug && p.status !== 'Draft')
@@ -167,11 +217,22 @@ for (const p of live) if (p.page_type === 'Full case study')
     preload: await coverPreload(p, false),
   }, p.status === 'Draft')
 
+// Publications pages. A book's sharing image is its cover page.
+const liveBooks = livePubs.filter((p) => p.kind === 'Book' && bookIndex[p.slug]?.version)
+if (livePubs.length) page('publications', { title: 'Publications' }, !livePubs.some((p) => p.status !== 'Draft'))
+for (const p of liveBooks) {
+  const cover = `/books/${p.slug}/${bookIndex[p.slug].version}/p${String(p.cover_page ?? 1).padStart(3, '0')}-phone.webp`
+  page(`publications/${p.slug}`, { title: p.title, description: plain(p.description), image: cover }, p.status === 'Draft')
+  page(`publications/${p.slug}/text`, { title: `${p.title}: text`, description: plain(p.description) }, p.status === 'Draft')
+}
+
 // Old addresses: a small page at each one that sends visitors and search engines to the current
 // address (see scripts/redirects.mjs). GitHub Pages cannot send a real HTTP 301 redirect, so this
 // is the standard static alternative: an instant refresh, a script for browsers that ignore it, a
 // canonical link to the new address and a plain link. Search engines treat an instant refresh like
 // a permanent redirect, but more slowly and less certainly than a 301. Drafts get none in production.
+// Hosts such as Cloudflare Pages download only the latest version; fetch the rest of the history first.
+if (historyIsShallow()) try { execSync('git fetch --unshallow --quiet', { stdio: 'ignore', timeout: 120000 }) } catch { /* reported below */ }
 if (historyIsShallow()) errors.push('The save history is incomplete (a shallow copy), so old project addresses cannot be redirected. The build needs the full history.')
 const { redirects, conflicts } = redirectRegistry(live.filter((p) => p.page_type === 'Full case study'), published)
 for (const c of conflicts) warnings.push(`Old address shared by two projects: ${c}`)
@@ -236,6 +297,25 @@ if (!PREVIEW) {
       if (hit) errors.push(`Draft "${d.slug}" was found in the production build (${relative(DIST, hit[0])}: "${needle}").`)
     }
     for (const m of draftFiles) if (existsSync(join(DIST, m))) errors.push(`Draft-only file is still in the production build: ${m}`)
+  }
+}
+
+// ---- 2a. publications: page images of the books being published (see scripts/publications-check.mjs)
+const books = copyBooks(DIST, publishedBooks(PREVIEW))
+for (const slug of books.missing) {
+  const msg = `Publication "${slug}": its pages have not been made, so it is left out. Run scripts/publications.mjs first (README, "Publications").`
+  if (process.env.GITHUB_ACTIONS) errors.push(msg); else warnings.push(msg)
+}
+if (!PREVIEW) {
+  const built = walk(DIST).filter((f) => /\.(html|js|css|json|txt|xml)$/.test(f) && !f.startsWith(join(DIST, 'admin')) && !f.startsWith(join(DIST, 'books'))).map((f) => [f, readFileSync(f, 'utf8')])
+  for (const d of draftPubs) {
+    // The title only counts when nothing published shares it (a book often has its project's name).
+    const shared = [...live.map((p) => p.title), ...livePubs.map((p) => p.title)].includes(d.title)
+    for (const needle of [shared ? '' : d.title, d.description, `publications/${d.slug}`, `/books/${d.slug}`].filter(Boolean)) {
+      const hit = built.find(([, text]) => text.includes(needle))
+      if (hit) errors.push(`Draft publication "${d.slug}" was found in the production build (${relative(DIST, hit[0])}: "${needle}").`)
+    }
+    if (existsSync(join(DIST, 'books', d.slug))) errors.push(`Draft publication "${d.slug}" has page images in the production build.`)
   }
 }
 
@@ -317,6 +397,34 @@ writeFileSync(join(ADMIN, 'index.html'), `<!doctype html>
 </html>
 `)
 if (!existsSync(join(ADMIN, 'config.yml'))) errors.push('The website editor is missing its settings: admin/config.yml')
+// Staging safety. The editor saves to the branch named under "backend" in its settings, which is
+// main in public/admin/config.yml. A preview (staging) build points its own copy of the editor at
+// the branch being built instead, so uploads made there stay on that branch and never reach main
+// or the live site, and its title says "(staging)". Only the built copy changes: the source file
+// always says main, so merging a branch into main can never point the live editor at staging.
+// A production build checks that its editor saves to main, and stops otherwise.
+if (existsSync(join(ADMIN, 'config.yml'))) {
+  const configFile = join(ADMIN, 'config.yml')
+  const config = readFileSync(configFile, 'utf8')
+  const BRANCH_LINE = /^(backend:\n(?:(?:[ \t].*)?\n)*?[ \t]+branch:[ \t]*)(\S+)(.*)$/m
+  const current = config.match(BRANCH_LINE)?.[2]?.replace(/^['"]|['"]$/g, '')
+  if (!current) errors.push('The website editor settings (admin/config.yml) have no backend branch.')
+  else if (PREVIEW) {
+    let branch = process.env.CMS_BRANCH
+    if (!branch) try { branch = execSync('git rev-parse --abbrev-ref HEAD', { encoding: 'utf8' }).trim() } catch { branch = '' }
+    // A preview of main itself keeps saving to main, as the editor on main always has.
+    if (branch === 'main') { /* unchanged */ }
+    else if (!branch || branch === 'HEAD' || !/^[\w./-]+$/.test(branch))
+      errors.push(`Staging build: could not tell which branch is being built (got "${branch || 'nothing'}"). Set CMS_BRANCH to the staging branch so the staging editor never saves to main.`)
+    else {
+      const staged = config
+        .replace(BRANCH_LINE, (_, before, _old, after) => `${before}${branch}${after}`)
+        .replace(/^app_title:[ \t]*(.*)$/m, (_, title) => `app_title: ${title.replace(/^['"]|['"]$/g, '')} (staging)`)
+      writeFileSync(configFile, staged)
+      if (staged.match(BRANCH_LINE)?.[2] !== branch) errors.push('Staging build: could not point the editor at the staging branch.')
+    }
+  } else if (current !== 'main') errors.push(`The website editor would save to the branch "${current}" instead of main. public/admin/config.yml must say "branch: main".`)
+}
 
 // ---- project colours
 // The same assignment the website uses. Fails the build, leaving the published site as it was,
@@ -385,6 +493,13 @@ for (const f of walk(join(DIST, 'media')).filter((f) => /-w\d+\.webp$/.test(f)))
 if (siteSize > 500 * MB) warnings.push(`The published website is ${(siteSize / MB).toFixed(0)} MB. GitHub Pages allows up to 1 GB.${siteSize > 800 * MB ? ' URGENT.' : ''}`)
 if (repoSize > 500 * MB) warnings.push(`The repository is ${(repoSize / MB).toFixed(0)} MB. GitHub recommends staying under 1 GB.${repoSize > 800 * MB ? ' URGENT.' : ''}`)
 
+// Original PDFs must never be in the website (supplementary check; see scripts/publications-check.mjs).
+for (const problem of leakCheck(DIST)) errors.push(`Publications safety check: ${problem}`)
+const bookBytes = books.copied.reduce((n, b) => n + b.bytes, 0)
+// Planning ceiling for the whole website: 700 MB, keeping 30% of GitHub's 1 GB in reserve.
+if (siteSize > 950 * MB) errors.push(`The website is ${(siteSize / MB).toFixed(0)} MB, too close to GitHub Pages' 1 GB limit. Nothing is published.`)
+else if (siteSize > 700 * MB) warnings.push(`The website is ${(siteSize / MB).toFixed(0)} MB, above the 700 MB planning limit (GitHub allows 1 GB). Review the publications before adding more.`)
+
 const security = securityCheck()
 if (security.warning) warnings.push(security.warning)
 
@@ -392,6 +507,7 @@ const report = [
   `Mode: ${PREVIEW ? 'preview (drafts shown)' : 'production (drafts excluded)'}`,
   `Projects: ${live.length} built, ${PREVIEW ? 0 : drafts.length} draft(s) excluded`,
   `Responsive images: ${copies} smaller copies of ${photos.length} photos`,
+  `Publications: ${books.copied.map((b) => `${b.slug} ${b.pages} pages, ${(b.bytes / MB).toFixed(1)} MB`).join('; ') || 'none'} (${(bookBytes / MB).toFixed(1)} MB)`,
   `Published website: ${(siteSize / MB).toFixed(2)} MB of 1,024 MB (GitHub Pages limit)`,
   `Repository: ${(repoSize / MB).toFixed(2)} MB of 1,024 MB (GitHub recommendation)`,
   security.note,
@@ -402,4 +518,6 @@ const report = [
 console.log('\n' + report.join('\n') + '\n')
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### Site check\n\n' + report.map((r) => `- ${r}`).join('\n') + '\n')
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `warnings<<EOF\n${warnings.join('\n')}\nEOF\n`)
+await import('./icon-inventory.mjs').then((m) => m.iconInventory()).catch((e) => console.warn(`Icon inventory could not run: ${e.message}`)) // desktop and Dock icons: placeholder or installed (warnings only)
+await import('./icon-inventory.mjs').then((m) => m.contactsInventory()).catch((e) => console.warn(`Contacts assets inventory could not run: ${e.message}`)) // Contacts window images: uploaded or built-in fallback (warnings only)
 if (errors.length) process.exit(1)

@@ -85,9 +85,37 @@ The typeface is Instrument Sans, bundled with the site rather than loaded from G
 The homepage clock can show the current weather after the time, for example "It is now 22:54:40 [icon] 7°C in Harrogate."
 
 - **What it does.** After the page has loaded, the visitor's browser asks [Open-Meteo](https://open-meteo.com/) (free, no account or key) for the temperature and conditions at the clock's city. The reading is kept in that browser for 15 minutes and refreshed every 15 minutes, only while the tab is visible. An observation older than 45 minutes is never shown. Screen readers hear the conditions in words, for example "partly cloudy, 7 degrees Celsius". Open-Meteo's data is shared under CC BY 4.0, so the footer says "Weather data by Open-Meteo.com" whenever the weather is switched on.
-- **Files.** `src/components/weather.tsx` (fetching, saving, icons and the weather codes), the clock in `src/routes/index.tsx`, the credit in `src/components/footer.tsx`, styles beside the clock's in `src/styles.css`, and the settings `clock: weather, latitude, longitude` in `content/site.yml`. The build checks that the coordinates are real (`scripts/postbuild.mjs`). Tests: `tests/site/weather.py`.
+- **Files.** `src/components/weather.tsx` (fetching, saving, icons and the weather codes), the clock in `src/routes/index.tsx`, the credit in `src/components/footer.tsx`, styles beside the clock's in `src/styles.css`, and the settings `clock: weather, latitude, longitude` in `content/site.yml`. The build checks that the coordinates are real (`scripts/postbuild.mjs`). Tests: `tests/site/retired/weather.py` (old homepage; retired with the desktop redesign).
 - **How it fails.** If Open-Meteo is down, slow (over 8 seconds) or sends something unexpected, the weather is simply left out and the clock carries on; the browser tries again 5 minutes later. You would notice only that the icon and temperature are missing; the rest of the page looks exactly as it does with the weather switched off.
 - **Turning it off or moving it.** In `/admin`, Site settings, Homepage clock: switch off "Show the weather". When you change the clock's city, change its latitude and longitude too, so the weather follows it.
+
+## Publications
+
+Books are read on the website as flipbooks at `/publications/`. Visitors see page images only: there is no download, and the original print-ready PDFs never leave a private repository.
+
+**Where things are**
+- Originals: private repository `zafranzak98/portfolio-publications`, release **Publications** (tag `publications`), one PDF per book, up to 2 GB each.
+- Titles, descriptions, order, related project, cover page, image descriptions and text corrections: website editor, **Publications**.
+- Processing: `scripts/publications.mjs` (makes four sizes of every page: 240, 1,000, 1,600 and 2,400 px, WebP quality 75, and reads each page's text). PDFs exported as spreads are split into single pages automatically; the editor's "PDF layout" setting overrides this.
+- Website: `src/routes/publications/`, `src/components/flipbook.tsx`, `src/components/flipbook-zoom.tsx`, `src/lib/publications.ts`; checks in `scripts/publications-check.mjs` and `scripts/postbuild.mjs`.
+- Build: the deploy workflow installs Poppler, restores page images from earlier builds, runs the processing with the read-only key (secret `PUBLICATIONS_TOKEN`), and caches the finished page images only.
+
+**Adding or replacing a book**
+1. On GitHub, open the private repository, then **Releases**, **Publications**, the pencil (Edit).
+2. To replace a book, delete its old file first (the cross beside it). Drag in the new PDF. Use a short name with no spaces, for example `cancel-me-not.pdf`. Wait for the upload to finish, then **Update release**.
+3. In the website editor, open (or create) the publication, check **PDF file name** matches exactly, and press **Save**. The new pages appear about five minutes later.
+
+**Removing a book**: delete it in the website editor. It leaves the website at the next build. Its original stays in the private release until you delete it there.
+
+**How it fails, and how you would notice**: a damaged, password-protected or missing PDF, a wrong file name, or an expired key stops the build before anything is published, so the website stays exactly as it was. GitHub emails you that the build failed; the message at the top of the failed run says which book and why, in plain words.
+
+**The key (renew once a year)**: a fine-grained personal access token limited to `portfolio-publications`, permission Contents read-only. GitHub emails before it expires. To renew or revoke: GitHub, Settings, Developer settings, Personal access tokens, Fine-grained tokens; revoke the old one, generate a new one with the same settings, then paste it into this repository's Settings, Secrets and variables, Actions, `PUBLICATIONS_TOKEN`.
+
+**Size**: the website must stay under 700 MB (the build warns above it and stops at 950 MB; GitHub's limit is 1 GB). A page uses about 1.3 MB across its four sizes.
+
+**Safety checks**: the build stops if any PDF other than the CV in `/files/` appears in the website, if any file starts like a PDF, or if any file is identical to an original. Tests: `python3 tests/site/publications.py` (processing, failures, GitHub key handling, safety checks, builds) and `python3 tests/site/flipbook.py` (the flipbook in Chromium).
+
+**Working on a computer**: `PUBLICATIONS_LOCAL=/folder/with/the/pdfs node scripts/publications.mjs`, then `bun run build:preview`. Without it, books are left out of local builds with a warning.
 
 ## Working on it
 

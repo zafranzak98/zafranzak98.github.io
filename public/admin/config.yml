@@ -266,8 +266,99 @@ collections:
           - { name: description, label: Description in search results, widget: text, required: false, maxlength: 160, hint: Defaults to the summary. }
           - { name: image, label: Image when shared, widget: image, required: false, hint: 'Defaults to the cover image. Shown when the page is shared on LinkedIn, WhatsApp and similar.' }
 
+      # ---- Desktop homepage
+      - name: desktop
+        label: Desktop icon (optional)
+        widget: object
+        required: false
+        collapsed: true
+        hint: Leave empty and the project appears on the desktop automatically, using its title and cover image.
+        fields:
+          - { name: label, label: Name under the icon, widget: string, required: false, maxlength: 32, hint: Defaults to the project title. }
+          - { name: icon, label: Icon image, widget: image, required: false, hint: Defaults to the cover image. }
+          - { name: x, label: Position across (0 to 100), widget: number, value_type: float, min: 0, max: 100, required: false, hint: Percentage from the left of the screen. Leave empty for automatic placement. }
+          - { name: y, label: Position down (0 to 100), widget: number, value_type: float, min: 0, max: 100, required: false, hint: Percentage from the top of the screen. Leave empty for automatic placement. }
+
       # Chosen with Zafran's approval only: selects a bespoke page design. Kept as it is when you edit.
       - { name: design, widget: hidden }
+
+  - name: publications
+    label: Publications
+    label_singular: Publication
+    description: >-
+      Books shown as flipbooks, and links to articles published elsewhere. A book's original PDF is
+      kept privately on GitHub (repository portfolio-publications, release "Publications"): upload or
+      replace it there first, then type its file name here and press Save. The website shows the new
+      pages about five minutes later. If anything is wrong with the PDF, nothing changes and you get an
+      email saying why. Drafts appear only on the test website.
+    folder: content/publications
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: '{{title}}'
+    identifier_field: title
+    summary: '{{title}} · {{kind}} · {{status}}'
+    sortable_fields: [title, order, status]
+    fields:
+      - { name: title, label: Title, widget: string, maxlength: 80 }
+      - name: status
+        label: Status
+        widget: select
+        options: [Draft, Published]
+        default: Draft
+        hint: Drafts appear only on the test website.
+      - name: kind
+        label: Type
+        widget: select
+        options: [Book, Article link]
+        default: Book
+        hint: A book is read as a flipbook on this website. An article link opens an article published elsewhere, such as LinkedIn.
+      - { name: order, label: Order, widget: number, value_type: int, required: false, hint: Lower numbers come first. }
+      - { name: description, label: Short description, widget: text, required: false, maxlength: 400, hint: 'One or two sentences. Wrap words in *single asterisks* to make them bold.' }
+      - name: project
+        label: Related project
+        widget: relation
+        collection: projects
+        value_field: '{{slug}}'
+        search_fields: [title]
+        display_fields: [title]
+        required: false
+        hint: Optional. The publication links to this project's page.
+      - { name: year, label: Year, widget: number, value_type: int, required: false }
+      - name: original
+        label: PDF file name (books only)
+        widget: string
+        required: false
+        hint: >-
+          The file's exact name in the private Publications release on GitHub, for example
+          cancel-me-not.pdf. If it does not match, nothing is published and the email lists the names it found.
+      - name: pdf_layout
+        label: PDF layout (books only)
+        widget: select
+        options: [Automatic, Single pages, Spreads]
+        default: Automatic
+        required: false
+        hint: >-
+          Automatic works for most books: a PDF exported as spreads (two pages side by side) is split into
+          single pages. Choose Single pages if a wide page is being split by mistake.
+      - { name: cover_page, label: Cover page (books only), widget: number, value_type: int, required: false, min: 1, hint: The page shown on the Publications page. Leave empty for page 1. }
+      - { name: url, label: Article web address (article links only), widget: string, required: false, hint: 'The full address, starting https://' }
+      - { name: source, label: Published on (article links only), widget: string, required: false, hint: For example LinkedIn. }
+      - name: pages
+        label: Page descriptions and text corrections (books only)
+        label_singular: Page
+        widget: list
+        required: false
+        collapsed: true
+        summary: 'Page {{fields.page}}'
+        hint: >-
+          For Read as text and screen readers. Describe pages that are mostly images. The words on each page
+          are read from the PDF automatically; fill in Corrected text only if they come out wrong.
+        fields:
+          - { name: page, label: Page number, widget: number, value_type: int, min: 1, hint: As shown in the flipbook. }
+          - { name: description, label: Image description, widget: text, required: false, hint: What the images on this page show. }
+          - { name: text, label: Corrected text, widget: text, required: false, hint: Replaces the words read from the PDF for this page. Leave a blank line between paragraphs. }
 
   - name: categories
     label: Categories
@@ -362,6 +453,7 @@ collections:
                 search_fields: [name]
                 display_fields: [name]
           - { name: projects_intro, label: Projects page introduction, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
+          - { name: publications_intro, label: Publications page introduction, widget: text, required: false, hint: 'Shown at the top of the Publications page. Wrap words in *single asterisks* to make them bold.' }
           - { name: availability, label: Availability line, widget: string, required: false, hint: 'Shown under the homepage introduction, before the CV links, for example "Open to junior roles across the UK". Leave empty to hide it.' }
           - name: clock
             label: Homepage clock
@@ -392,3 +484,66 @@ collections:
           - { name: linkedin, label: LinkedIn link, widget: string, type: url, required: false }
           - { name: credit_name, label: Website credit name, widget: string, required: false }
           - { name: credit_url, label: Website credit link, widget: string, type: url, required: false }
+      - name: desktop
+        label: Desktop and Dock
+        file: content/desktop.yml
+        format: yaml
+        media_folder: /public/media/desktop/dock
+        public_folder: /media/desktop/dock
+        fields:
+          - name: dock
+            label: Dock icons
+            label_singular: Dock icon
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            summary: '{{fields.label}}'
+            hint: 'Each icon is its own image. Click Replace on one icon and only that icon changes. Square PNG with a transparent background, at least 256 by 256 pixels (512 or 1024 is ideal). The editor may save it as WebP; the transparent background is kept. The website shows a small copy, so large files do not slow the Dock down.'
+            fields:
+              - { name: key, label: Slot, widget: hidden }
+              - { name: opens, label: Opens, widget: hidden }
+              - { name: group, label: Dock group (sets the dividers), widget: hidden }
+              - { name: label, label: Name shown above the icon, widget: string }
+              - { name: icon, label: Icon image, widget: image, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/dock, public_folder: /media/desktop/dock }
+              - { name: icon_empty, label: Icon when empty (Bin only), widget: image, choose_url: false, required: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/dock, public_folder: /media/desktop/dock, hint: Shown in the Dock after a visitor empties the Bin. }
+          - { name: folder_icon, label: Desktop folder icon (Publications and Photos), widget: image, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/dock, public_folder: /media/desktop/dock, hint: 'PNG with a transparent background, about 296 by 240 pixels.' }
+          - { name: document_icon, label: Desktop document icon (projects without an image), widget: image, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/dock, public_folder: /media/desktop/dock, hint: 'PNG with a transparent background, about 200 by 250 pixels.' }
+          - name: wallpaper
+            label: Wallpaper
+            widget: object
+            fields:
+              - { name: desktop, label: Wallpaper for computers, widget: image, hint: 'Landscape photograph, at least 2880 by 1800 pixels.' }
+              - { name: phone, label: Wallpaper for phones, widget: image, hint: 'Upright photograph, at least 1170 by 2532 pixels.' }
+              - { name: alt, label: Description, widget: string, required: false }
+          - name: photos
+            label: Photos window
+            widget: list
+            required: false
+            summary: '{{fields.alt}}'
+            fields:
+              - { name: image, label: Photo, widget: image }
+              - { name: alt, label: Description, widget: string }
+              - { name: credit, label: Credit, widget: string, required: false }
+          - { name: interests, label: Interests (Notes window), widget: list, required: false, hint: One per line. }
+          - name: error
+            label: Joke error message
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Message, widget: text }
+              - { name: button, label: Button, widget: string }
+          - { name: bin_text, label: Text when the Bin is empty, widget: string }
+          - name: contact
+            label: Contacts assets
+            widget: object
+            required: false
+            collapsed: false
+            hint: 'Your own pictures for the Contacts window. Each one is separate: changing one leaves the others as they are. An empty field means nothing is uploaded yet, and the window shows its built-in default instead.'
+            fields:
+              - { name: email_icon, label: Email icon, widget: image, required: false, choose_url: false, accept: 'image/png', media_folder: /public/media/desktop/contacts, public_folder: /media/desktop/contacts, hint: 'Your own email icon. Transparent PNG, square, at least 256 x 256 pixels (512 x 512 is ideal). It is shown at the same size as the other two icons. The editor may turn it into a WebP file when you upload it; the transparent background is kept. Click Upload to add it, Replace to change it, or Remove to go back to the built-in envelope. If this field is empty, nothing is uploaded yet and the built-in envelope is shown.' }
+              - { name: instagram_icon, label: Instagram icon, widget: image, required: false, choose_url: false, accept: 'image/png', media_folder: /public/media/desktop/contacts, public_folder: /media/desktop/contacts, hint: 'Your own Instagram icon. Transparent PNG, square, at least 256 x 256 pixels (512 x 512 is ideal). It is shown at the same size as the other two icons. The editor may turn it into a WebP file when you upload it; the transparent background is kept. Click Upload to add it, Replace to change it, or Remove to go back to the built-in camera. If this field is empty, nothing is uploaded yet and the built-in camera is shown.' }
+              - { name: linkedin_icon, label: LinkedIn icon, widget: image, required: false, choose_url: false, accept: 'image/png', media_folder: /public/media/desktop/contacts, public_folder: /media/desktop/contacts, hint: 'Your own LinkedIn icon. Transparent PNG, square, at least 256 x 256 pixels (512 x 512 is ideal). It is shown at the same size as the other two icons. The editor may turn it into a WebP file when you upload it; the transparent background is kept. Click Upload to add it, Replace to change it, or Remove to go back to the built-in briefcase. If this field is empty, nothing is uploaded yet and the built-in briefcase is shown.' }
+              - { name: photo, label: Contact profile photograph, widget: image, required: false, choose_url: false, accept: 'image/jpeg,image/png,image/webp', media_folder: /public/media/desktop/contacts, public_folder: /media/desktop/contacts, hint: 'JPG, PNG or WebP, ideally square and at least 400 x 400 pixels, with your face near the centre. It is cropped to the circle automatically and never stretched. The editor may turn it into a WebP file when you upload it. Click Upload to add it, Replace to change it, or Remove to go back to your initial in a grey circle. If this field is empty, nothing is uploaded yet and your initial is shown.' }
+              - { name: descriptor, label: Line under your name, widget: string, required: false }
+          - { name: bin_items, label: Pretend files in the Bin, widget: list, required: false, hint: 'Decorative file names only, such as final_FINAL_v7.pdf. No real files are attached.' }

@@ -125,10 +125,9 @@ const NAMES: [RegExp, string][] = [
   [/^name$/, 'Site name'],
   [/^nav-about$/, 'Menu: About'],
   [/^nav-projects$/, 'Menu: Projects'],
+  [/^nav-publications$/, 'Menu: Publications'],
   [/^nav-cv$/, 'Menu: CV'],
-  [/^nav-email$/, 'Menu: Email'],
-  [/^nav-instagram$/, 'Menu: Instagram'],
-  [/^nav-linkedin$/, 'Menu: LinkedIn'],
+  [/^nav-contact$/, 'Menu: Contact'],
   [/^top$/, '"Back to top" link'],
 ]
 // On the homepage the introduction's first part is the headline (26 Nov 2026), with the name line under it.

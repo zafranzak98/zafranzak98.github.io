@@ -1,0 +1,403 @@
+import { useState, type ReactNode } from 'react'
+import type { DesktopIcon, WindowInfo } from '#/lib/desktop'
+import { desktopSettings } from '#/lib/desktop'
+import { PageLink } from '#/components/page-link'
+import { Rich } from '#/components/rich'
+import { useFooterWords } from '#/lib/page-words'
+import { about, asset, cvFileName, cvUrl, imageProps, mailto, site } from '#/lib/site'
+
+// The contents of each kind of window. The frame (title bar, buttons) is in window-frame.tsx.
+
+// Text from the content may carry the editor's bold and italic marks, so it is drawn with <Rich>.
+function Header({ image, title, subtitle, round, contain }: { image?: string; title: string; subtitle?: string; round?: boolean; contain?: boolean }) {
+  return (
+    <div className="info-head">
+      {image && <img className={`info-thumb${round ? ' round' : ''}${contain ? ' contain' : ''}`} {...imageProps(image, '64px')} alt="" />}
+      <div>
+        <b>{title}</b>
+        {subtitle && <span><Rich text={subtitle} /></span>}
+      </div>
+    </div>
+  )
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <details open>
+      <summary>{title}</summary>
+      {children}
+    </details>
+  )
+}
+
+function Row({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="info-row">
+      <span>{label}:</span>
+      <span>{children}</span>
+    </div>
+  )
+}
+
+function Preview({ images }: { images: { src: string; alt: string }[] }) {
+  if (!images.length) return <p className="info-empty">Material to be added.</p>
+  return (
+    <div className="info-preview">
+      {images.map((m, i) => <img key={i} src={asset(m.src)} alt={m.alt} loading="lazy" decoding="async" />)}
+    </div>
+  )
+}
+
+export function ProjectBody({ icon, image, info }: { icon: DesktopIcon; image: string; info: WindowInfo }) {
+  return (
+    <>
+      <Header image={image} title={info.title} subtitle={info.subtitle} contain={icon.kind !== 'project'} />
+      <p className="info-summary"><Rich text={info.summary} /></p>
+      <Section title="Details:">
+        <Row label="Type"><Rich text={info.type} /></Row>
+        {info.rows.map((r) => <Row key={r.label} label={r.label}><Rich text={r.value} /></Row>)}
+        {info.caseStudyHref && (
+          <Row label="Case study">
+            <PageLink to={info.caseStudyHref} replace className="info-link">Open the full project</PageLink>
+          </Row>
+        )}
+      </Section>
+      <Section title="Preview:">
+        <Preview images={info.preview} />
+      </Section>
+    </>
+  )
+}
+
+// "I can do..." lists only what the content already says: the areas of focus from Site settings.
+const canDo = site.areas_of_focus.map((a) => a.label)
+const education = about.education ?? []
+const experience = about.experience ?? []
+const isPlaceholder = (text?: string) => !text || text.trim().startsWith('[')
+
+type NotesTab = 'about' | 'cv' | 'interests'
+
+export function NotesBody({ start }: { start: NotesTab }) {
+  const [tab, setTab] = useState<NotesTab>(start)
+  const { interests } = desktopSettings()
+  const tabs: { key: NotesTab; label: string; count: number }[] = [
+    { key: 'about', label: 'About me', count: canDo.length },
+    { key: 'cv', label: 'CV', count: education.length + experience.length },
+    { key: 'interests', label: 'Interests', count: interests.length },
+  ]
+  return (
+    <div className="notes">
+      <div className="notes-tabs" role="tablist" aria-label="Notes">
+        {tabs.map((t) => (
+          <button key={t.key} type="button" role="tab" aria-selected={tab === t.key} className={tab === t.key ? 'on' : undefined} onClick={() => setTab(t.key)}>
+            {t.label}
+            <span aria-hidden="true">{t.count}</span>
+          </button>
+        ))}
+      </div>
+      <div className="notes-page" role="tabpanel" aria-label={tabs.find((t) => t.key === tab)!.label}>
+        {tab === 'about' && (
+          <>
+            <p><Rich text={about.intro} /></p>
+            {!isPlaceholder(about.intro_more) && <p><Rich text={about.intro_more} /></p>}
+            <p><Rich text={site.home_intro} /></p>
+            {canDo.length > 0 && (
+              <>
+                <p className="notes-lead">I can do...</p>
+                <ul className="dot-list">{canDo.map((s) => <li key={s}>{s}</li>)}</ul>
+              </>
+            )}
+            {!!about.languages?.length && (
+              <>
+                <p className="notes-lead">Languages</p>
+                <ul className="dot-list">{about.languages.map((l) => <li key={l}>{l}</li>)}</ul>
+              </>
+            )}
+          </>
+        )}
+        {tab === 'cv' && (
+          <>
+            {education.length > 0 && (
+              <>
+                <p className="notes-lead">Education</p>
+                <ul className="dot-list">
+                  {education.map((e, i) => (
+                    <li key={i}>
+                      <b>{[e.qualification, e.course].filter(Boolean).join(' ')}</b>
+                      {[e.institution, e.years].filter(Boolean).map((t) => `, ${t}`).join('')}
+                      {e.result && `. ${e.result}`}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {experience.length > 0 && (
+              <>
+                <p className="notes-lead">Experience</p>
+                <ul className="dot-list">
+                  {experience.map((e, i) => (
+                    <li key={i}>
+                      <b>{e.role}</b>
+                      {[e.organisation, e.years].filter(Boolean).map((t) => `, ${t}`).join('')}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {cvUrl && (
+              <p><a className="info-link" href={cvUrl} download={cvFileName}>Download CV (PDF)</a></p>
+            )}
+          </>
+        )}
+        {tab === 'interests' && <ul className="dot-list">{interests.map((s) => <li key={s}>{s}</li>)}</ul>}
+      </div>
+    </div>
+  )
+}
+
+export function PhotosBody({ icon }: { icon?: string }) {
+  const { photos } = desktopSettings()
+  return (
+    <>
+      <Header image={icon} title="Photos" contain />
+      {photos.length ? (
+        <div className="photos">
+          {photos.map((p, i) => (
+            <figure key={i}>
+              <img src={asset(p.image)} alt={p.alt} loading="lazy" decoding="async" />
+              {p.credit && <figcaption>{p.credit}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <p className="info-empty">Photos will appear here.</p>
+      )}
+    </>
+  )
+}
+
+const handle = (url?: string) => (url ? '@' + url.replace(/\/+$/, '').split('/').pop() : '')
+
+// Contacts window, laid out like the Mac Contacts app (Zafran's mock-up, 6 December): a narrow
+// sidebar with the one contact, and a card with initial, name, a descriptor line and three rows.
+// Brand icon images are optional slots in content/desktop.yml; without them, simple drawn icons show.
+export function ContactBody() {
+  const words = useFooterWords()
+  const { contact } = desktopSettings()
+  const first = site.name.split(' ')[0]
+  const rows = [
+    { key: 'email', label: 'Email', value: site.email || 'Email address to be added', href: site.email ? mailto : undefined, icon: contact.emailIcon },
+    { key: 'instagram', label: 'Instagram', value: site.instagram ? handle(site.instagram) : 'Instagram to be added', href: site.instagram, icon: contact.instagramIcon },
+    { key: 'linkedin', label: 'LinkedIn', value: site.linkedin ? site.name : 'LinkedIn to be added', href: site.linkedin, icon: contact.linkedinIcon },
+  ]
+  return (
+    <div className="contacts">
+      <aside className="contacts-side">
+        <p className="contacts-heading">Contacts</p>
+        <p className="contacts-person"><PersonGlyph />{first}</p>
+        <p className="contacts-credit">
+          © {new Date().getFullYear()} {words.credit}
+          {site.credit_name && (
+            <>
+              {' '}Original website development by{' '}
+              <a href={site.credit_url} target="_blank" rel="noopener noreferrer">{site.credit_name}</a>
+            </>
+          )}
+        </p>
+      </aside>
+      <div className="contacts-card">
+        {/* The photo from Site settings > Contacts assets, cropped to the circle; until one is
+            uploaded, the first letter of the name. alt is empty: the name is right beside it. */}
+        {contact.photo ? (
+          <div className="contacts-avatar contacts-avatar-photo">
+            <img {...imageProps(contact.photo, '108px')} alt="" width="54" height="54" decoding="async" />
+          </div>
+        ) : (
+          <div className="contacts-avatar" aria-hidden="true">{site.name.charAt(0)}</div>
+        )}
+        <p className="contacts-name">{site.name}</p>
+        {contact.descriptor && <p className="contacts-descriptor">{contact.descriptor}</p>}
+        <ul className="contacts-rows">
+          {rows.map((row) => {
+            const inner = (
+              <>
+                <span className={row.icon ? 'contacts-icon contacts-icon-image' : `contacts-icon contacts-icon-${row.key}`} aria-hidden="true">
+                  {row.icon ? <img {...imageProps(row.icon, '32px')} alt="" width="32" height="32" /> : <ContactGlyph kind={row.key} />}
+                </span>
+                <span className="contacts-text">
+                  <span className="contacts-label">{row.label}</span>
+                  <span className="contacts-value">{row.value}</span>
+                </span>
+                {row.href && <ExternalGlyph />}
+              </>
+            )
+            return (
+              <li key={row.key}>
+                {row.href ? (
+                  <a className="contacts-row" href={row.href} {...(row.key === 'email' ? {} : { target: '_blank', rel: 'noopener noreferrer' })} aria-label={`${row.label}: ${row.value}${row.key === 'email' ? '' : ' (opens in a new tab)'}`}>
+                    {inner}
+                  </a>
+                ) : (
+                  <div className="contacts-row contacts-row-missing">{inner}</div>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </div>
+  )
+}
+
+function PersonGlyph() {
+  return (
+    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+      <circle cx="8" cy="5" r="3" fill="none" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M2.5 14.5c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  )
+}
+function ExternalGlyph() {
+  return (
+    <svg className="contacts-external" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+      <path d="M9.5 2.5h4v4M13.5 2.5 8 8M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+// Simple drawn icons used until official brand icons are added as images.
+function ContactGlyph({ kind }: { kind: string }) {
+  if (kind === 'email')
+    return (
+      <svg viewBox="0 0 24 24" width="22" height="22">
+        <rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      </svg>
+    )
+  if (kind === 'instagram')
+    return (
+      <svg viewBox="0 0 24 24" width="22" height="22">
+        <path d="M4 8.5a2 2 0 0 1 2-2h2l1.4-2h5.2l1.4 2h2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+        <circle cx="12" cy="12.5" r="3.4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      </svg>
+    )
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22">
+      <rect x="3.5" y="7.5" width="17" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 12.5h17" fill="none" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  )
+}
+
+export function PublicationsBody({ icon }: { icon?: string }) {
+  return (
+    <>
+      <Header image={icon} title="Publications" contain />
+      <div className="window-buttons">
+        <PageLink to="/publications/" className="btn btn-primary">Open Publications</PageLink>
+      </div>
+    </>
+  )
+}
+
+export function AllProjectsBody({ icons, onOpen }: { icons: DesktopIcon[]; onOpen: (icon: DesktopIcon, opener: HTMLElement) => void }) {
+  return (
+    <div className="list">
+      <div className="list-head" aria-hidden="true">
+        <span />
+        <span>Name</span>
+        <span>Kind</span>
+        <span>Date</span>
+      </div>
+      <ul>
+        {icons.map((icon) => {
+          const info = icon.window!
+          return (
+            <li key={icon.id}>
+              <button type="button" className="list-row" onClick={(e) => onOpen(icon, e.currentTarget)}>
+                <img {...imageProps(icon.kind === 'document' ? desktopSettings().documentIcon : icon.image, '32px')} alt="" loading="lazy" />
+                <span><Rich text={info.title} /></span>
+                <span><Rich text={info.type.split(' > ')[0]} /></span>
+                <span><Rich text={info.rows.find((r) => r.label === 'When')?.value ?? ''} /></span>
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )
+}
+
+export function ErrorBody({ icon, onClose }: { icon?: string; onClose: () => void }) {
+  const { error } = desktopSettings()
+  return (
+    <div className="error-dialog">
+      {icon && <img {...imageProps(icon, '64px')} alt="" />}
+      <p>{error.text}</p>
+      <button type="button" className="btn btn-primary" onClick={onClose}>{error.button}</button>
+    </div>
+  )
+}
+
+// The Bin: a Finder-style view of pretend files (names only, nothing to open or download), an Empty
+// button, and a simple empty state afterwards.
+export function BinBody({ empty, onEmpty }: { empty: boolean; onEmpty: () => void }) {
+  const { binItems, binText } = desktopSettings()
+  return (
+    <div className="bin">
+      <div className="bin-bar">
+        <span>{empty ? 'No items' : `${binItems.length} items`}</span>
+        <button type="button" className="bin-empty-button" disabled={empty} onClick={onEmpty}>
+          Empty
+        </button>
+      </div>
+      {empty ? (
+        <p className="bin-empty">{binText}</p>
+      ) : (
+        <ul className="bin-files" aria-label="Files in the Bin (decorative, nothing to open)">
+          {binItems.map((name) => (
+            <li key={name} className="bin-file">
+              <FileIcon name={name} />
+              <span>{name}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+// Generic file icons drawn for this site: a folder for names without an extension, otherwise a page
+// with a coloured badge showing the extension.
+const BADGE: Record<string, string> = { pdf: '#e2483d', zip: '#8e8e93', jpg: '#2fa86b', png: '#2fa86b', txt: '#6e6e73', fig: '#a259ff', docx: '#2f6fde' }
+function FileIcon({ name }: { name: string }) {
+  const ext = /\.([a-z0-9]{2,4})$/i.exec(name)?.[1]?.toLowerCase()
+  if (!ext)
+    return (
+      <svg className="bin-icon" viewBox="0 0 72 58" aria-hidden="true">
+        <path d="M3 8a4 4 0 0 1 4-4h18l5 5h35a4 4 0 0 1 4 4v38a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#4a9be8" />
+        <path d="M3 17a4 4 0 0 1 4-4h58a4 4 0 0 1 4 4v34a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#7cc0f6" />
+      </svg>
+    )
+  return (
+    <svg className="bin-icon" viewBox="0 0 48 60" aria-hidden="true">
+      <path d="M5 1.5h27l11.5 11.5v45.5H5z" fill="#fff" stroke="#c3c7cd" strokeWidth=".8" />
+      <path d="M32 1.5v11.5h11.5z" fill="#e4e7eb" />
+      <path d="M11 18h20M11 23h26M11 28h26M11 33h18" stroke="#ccd0d6" strokeWidth="1.5" />
+      <rect x="8" y="40" width="32" height="11" rx="2.5" fill={BADGE[ext] ?? '#6e6e73'} />
+      <text x="24" y="48.2" textAnchor="middle" fontFamily="Helvetica, Arial, sans-serif" fontWeight="700" fontSize="7.5" fill="#fff">{ext.toUpperCase()}</text>
+    </svg>
+  )
+}
+
+export function HelpBody() {
+  return (
+    <ul className="help-list">
+      <li>Click an icon to open its window. Each project has one.</li>
+      <li>Drag a window by its title bar. On a computer, drag its bottom right corner to resize it.</li>
+      <li>The red button closes a window, amber hides it in the Dock, green makes it fill the screen. Escape closes the front window.</li>
+      <li>The Dock at the bottom opens About, CV, Photos, Publications and Contact.</li>
+      <li>Prefer a list? Open All projects from the Dock or the File menu.</li>
+      <li>The weather in the menu bar is from <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo.com</a>.</li>
+    </ul>
+  )
+}
