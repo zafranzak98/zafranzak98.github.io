@@ -183,6 +183,36 @@ with sync_playwright() as p:
                     check("Skip link leads into the page window's content", inside, q.evaluate("document.activeElement?.outerHTML?.slice(0, 120)"))
                 q.context.close()
     run("Pages", t_pages)
+    # Every Dock app, from the keyboard: Enter opens it, focus goes in, axe passes, focus stays visible,
+    # Escape closes it and focus returns to its Dock button. Stickies makes a note and focuses its text instead.
+    def t_dock_apps(w, h):
+        q = page(br, w, h)
+        keys = q.eval_on_selector_all("button[data-dock]", "e => e.map(x => [x.dataset.dock, x.getAttribute('aria-label') || x.textContent.trim()])")
+        for key, label in keys:
+            check(f"Dock {w} {key}: button has a name", label, label)
+            q.locator(f"button[data-dock='{key}']").first.focus(); q.keyboard.press("Enter"); q.wait_for_timeout(500)
+            if key == "stickies":
+                check(f"Dock {w} stickies: a new note's text is focused and labelled",
+                      q.evaluate("document.activeElement.matches('.sticky-text[aria-label]')"))
+                v = axe(q); check(f"Dock {w} stickies: axe with a note (no serious or critical issues)", not v, v)
+                continue
+            d = q.evaluate("""() => { const wn = document.activeElement?.closest('[data-window]');
+              return wn && [wn.dataset.window, wn.getAttribute('role'), !!(wn.getAttribute('aria-label') || wn.getAttribute('aria-labelledby'))] }""")
+            if not check(f"Dock {w} {key}: focus moves into a named dialog", d and d[1] == "dialog" and d[2], d): continue
+            v = axe(q); check(f"Dock {w} {key}: axe (no serious or critical issues)", not v, v)
+            novis = []
+            for _ in range(20):
+                q.keyboard.press("Tab")
+                r = q.evaluate("""() => { const a = document.activeElement, s = getComputedStyle(a);
+                  return [a.closest('[data-window]') ? 1 : 0, (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || s.boxShadow !== 'none', a.className.toString().slice(0, 40)] }""")
+                if r[0] and not r[1]: novis.append(r[2])
+            check(f"Dock {w} {key}: every focused control in the window shows focus", not novis, novis)
+            q.keyboard.press("Escape"); q.wait_for_timeout(400)
+            check(f"Dock {w} {key}: Escape closes it and focus returns to its Dock button",
+                  q.evaluate("document.activeElement?.dataset?.dock") == key, q.evaluate("document.activeElement?.outerHTML?.slice(0, 100)"))
+        q.context.close()
+    if AXE:
+        for w, h in [(1440, 900), (390, 844)]: run(f"Dock apps {w}", t_dock_apps, w, h)
     br.close()
 print(f"{passed} of {passed + failed} passed")
 sys.exit(1 if failed else 0)
