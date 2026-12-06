@@ -2,12 +2,12 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExter
 import { desktopIcons, desktopSettings, dockItems, type DesktopIcon } from '#/lib/desktop'
 import { asset, site } from '#/lib/site'
 import { plainText } from '#/components/rich'
-import { Clock } from './clock'
+import { MenuBar, type Menu } from './menu-bar'
 import { DesktopIconButton } from './desktop-icon'
 import { Dock } from './dock'
 import { useWindows, type WindowSize } from './use-windows'
 import { WindowFrame } from './window-frame'
-import { AllProjectsBody, BinBody, ContactBody, ErrorBody, NotesBody, ProjectBody, PhotosBody, PublicationsBody } from './window-bodies'
+import { AllProjectsBody, BinBody, ContactBody, ErrorBody, HelpBody, NotesBody, ProjectBody, PhotosBody, PublicationsBody } from './window-bodies'
 import './desktop.css'
 
 // The homepage: a desktop with icons, windows and a Dock (approved concept, round 5).
@@ -54,6 +54,7 @@ export function Desktop() {
   const settings = desktopSettings()
   const { windows, focusedId, open, focus, close, minimise, update } = useWindows()
   const [selected, setSelected] = useState<string | null>(null)
+  const [binEmpty, setBinEmpty] = useState(() => !desktopSettings().binItems.length) // resets on reload
   const [moved, setMoved] = useState<Record<string, { x: number; y: number }>>({})
 
   // Where keyboard focus goes after the next change: into a window that opened, or back to whatever
@@ -95,14 +96,14 @@ export function Desktop() {
 
   const openProject = (icon: DesktopIcon, opener?: HTMLElement) => openWindow(`project:${icon.id}`, 'info', opener)
   const openNamed = (name: string, opener?: HTMLElement) => {
-    const variant: Variant = name === 'about' || name === 'cv' ? 'notes' : name === 'all-projects' ? 'list' : name === 'error' || name === 'bin' ? 'dialog' : 'info'
+    const variant: Variant = name === 'about' || name === 'cv' ? 'notes' : name === 'all-projects' ? 'list' : name === 'bin' ? 'list' : name === 'error' || name === 'help' ? 'dialog' : 'info'
     openWindow(name, variant, opener)
   }
 
   // Escape closes the focused window.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && focusedId) {
+      if (e.key === 'Escape' && focusedId && !e.defaultPrevented) {
         e.preventDefault()
         closeWindow(focusedId)
       }
@@ -132,10 +133,59 @@ export function Desktop() {
       case 'error':
         return { title: settings.error.title, variant: 'dialog', body: <ErrorBody icon={dockIcon('error')} onClose={() => closeWindow('error')} /> }
       case 'bin':
-        return { title: 'Bin', variant: 'dialog', body: <BinBody /> }
+        return { title: 'Bin', variant: 'list', body: <BinBody empty={binEmpty} onEmpty={() => setBinEmpty(true)} /> }
+      case 'help':
+        return { title: 'How to use this desktop', variant: 'dialog', body: <HelpBody /> }
     }
     return null
   }
+
+  // ---------- menu bar ----------
+  const shown = windows.filter((w) => !w.minimised)
+  // Names for the menu bar: the front window's app, and each open window in the Window menu.
+  const APP_NAMES: Record<string, string> = { about: 'Notes', cv: 'Notes', photos: 'Photos', contact: 'Contact', publications: 'Publications', 'all-projects': 'All projects', error: settings.error.title, bin: 'Bin', help: 'Help' }
+  const windowName = (id: string) =>
+    id.startsWith('project:') ? plainText(icons.find((i) => `project:${i.id}` === id)?.window?.title ?? id) : id === 'about' ? 'Notes: About me' : id === 'cv' ? 'Notes: CV' : (APP_NAMES[id] ?? id)
+  const appName = !focusedId ? site.name : focusedId.startsWith('project:') ? windowName(focusedId) : (APP_NAMES[focusedId] ?? site.name)
+  const [copied, setCopied] = useState(false)
+  const arrange = () => {
+    shown
+      .slice()
+      .sort((a, b) => a.z - b.z)
+      .forEach((w, n) => update(w.id, { x: 60 + n * 32, y: 48 + n * 32, zoomed: false }))
+  }
+  const menus: Menu[] = [
+    { name: 'File', items: [
+      { label: 'Open All projects', onSelect: () => openNamed('all-projects') },
+      { separator: true },
+      { label: 'Close window', disabled: !focusedId, onSelect: () => focusedId && closeWindow(focusedId) },
+    ] },
+    { name: 'Edit', items: [
+      { label: copied ? 'Email address copied' : 'Copy email address', onSelect: () => {
+        navigator.clipboard?.writeText(site.email).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2500) }, () => {})
+      } },
+    ] },
+    { name: 'View', items: [
+      { label: 'Arrange windows', disabled: !shown.length, onSelect: arrange },
+      { label: 'Show desktop', disabled: !shown.length, onSelect: () => shown.forEach((w) => minimise(w.id)) },
+    ] },
+    { name: 'Go', items: [
+      { label: 'About', href: asset('/about/') ?? '/about/' },
+      { label: 'Projects', href: asset('/projects/') ?? '/projects/' },
+      { label: 'Publications', href: asset('/publications/') ?? '/publications/' },
+      ...(site.cv ? [{ label: 'CV (PDF)', href: asset(site.cv) ?? site.cv, newTab: true }] : []),
+      { label: 'Contact', href: asset('/contact') ?? '/contact' },
+    ] },
+    { name: 'Window', items: [
+      ...(windows.length
+        ? windows.map((w) => ({ label: windowName(w.id), checked: w.id === focusedId, onSelect: () => (w.minimised ? open(w.id, { w: w.w, h: w.h }) : focus(w.id)) }))
+        : [{ label: 'No windows open', disabled: true, onSelect: () => {} }]),
+      { separator: true },
+      { label: 'Minimise', disabled: !focusedId, onSelect: () => focusedId && minimiseWindow(focusedId) },
+      { label: 'Close all', disabled: !windows.length, onSelect: () => windows.forEach((w) => close(w.id)) },
+    ] },
+    { name: 'Help', items: [{ label: 'How to use this desktop', onSelect: () => openNamed('help') }] },
+  ]
 
   const iconStyle = (icon: DesktopIcon, i: number): CSSProperties => {
     if (phone) return phonePosition(i)
@@ -155,10 +205,7 @@ export function Desktop() {
       <h1 className="visually-hidden">{site.name}, portfolio</h1>
       <div className="desktop-wall" role="img" aria-label={settings.wallpaper.alt ?? ''} aria-hidden={settings.wallpaper.alt ? undefined : true} />
 
-      {/* Menu bar (on hold): a 28 px bar will sit here across the top. When it is added, place it here
-          and move .desktop-icons and .desktop-clock down by 28 px in desktop.css. */}
-
-      <Clock />
+      <MenuBar appName={appName} menus={menus} compact={phone} />
 
       <div
         className="desktop-icons"
@@ -208,7 +255,7 @@ export function Desktop() {
         })}
       </div>
 
-      <Dock items={dock} isOpen={(opens) => windows.some((w) => w.id === opens)} onOpen={(opens, opener) => openNamed(opens, opener)} />
+      <Dock items={dock} isOpen={(opens) => windows.some((w) => w.id === opens)} onOpen={(opens, opener) => openNamed(opens, opener)} binEmpty={binEmpty} />
     </main>
   )
 }

@@ -13,7 +13,7 @@ dock:
   - { key: instagram, label: Instagram, opens: instagram, group: 3, icon: /media/desktop/dock/dock-instagram.png }
   - { key: linkedin, label: LinkedIn, opens: linkedin, group: 3, icon: /media/desktop/dock/dock-linkedin.png }
   - { key: mail, label: Contact, opens: contact, group: 3, icon: /media/desktop/dock/dock-mail.png }
-  - { key: bin, label: Bin, opens: bin, group: 4, icon: /media/desktop/dock/dock-bin.png }
+  - { key: bin, label: Bin, opens: bin, group: 4, icon: /media/desktop/dock/dock-bin.png, icon_empty: /media/desktop/dock/dock-bin-empty.png }
 folder_icon: /media/desktop/dock/desktop-folder.png
 document_icon: /media/desktop/dock/desktop-document.png
 wallpaper:
@@ -34,4 +34,14 @@ error:
   title: Studio Error
   text: '"final-FINAL-v7.indd" could not be found. It was renamed "final-FINAL-v8.indd" at 2 a.m.'
   button: Make a coffee and try again
-bin_text: The bin is empty. Every idea in it was rescued and turned into a project on this desktop.
+bin_text: The Bin is empty.
+# Pretend files shown in the Bin. Decorative names only: no real files are attached.
+bin_items:
+  - final_FINAL_v7.pdf
+  - untitled-folder
+  - old-portfolio.zip
+  - moodboard_backup.jpg
+  - random-ideas.txt
+  - new-folder (3)
+  - website-redesign-old.fig
+  - draft-never-sent.docx

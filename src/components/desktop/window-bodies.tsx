@@ -269,6 +269,65 @@ export function ErrorBody({ icon, onClose }: { icon?: string; onClose: () => voi
   )
 }
 
-export function BinBody() {
-  return <p className="info-summary">{desktopSettings().binText}</p>
+// The Bin: a Finder-style view of pretend files (names only, nothing to open or download), an Empty
+// button, and a simple empty state afterwards.
+export function BinBody({ empty, onEmpty }: { empty: boolean; onEmpty: () => void }) {
+  const { binItems, binText } = desktopSettings()
+  return (
+    <div className="bin">
+      <div className="bin-bar">
+        <span>{empty ? 'No items' : `${binItems.length} items`}</span>
+        <button type="button" className="bin-empty-button" disabled={empty} onClick={onEmpty}>
+          Empty
+        </button>
+      </div>
+      {empty ? (
+        <p className="bin-empty">{binText}</p>
+      ) : (
+        <ul className="bin-files" aria-label="Files in the Bin (decorative, nothing to open)">
+          {binItems.map((name) => (
+            <li key={name} className="bin-file">
+              <FileIcon name={name} />
+              <span>{name}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+// Generic file icons drawn for this site: a folder for names without an extension, otherwise a page
+// with a coloured badge showing the extension.
+const BADGE: Record<string, string> = { pdf: '#e2483d', zip: '#8e8e93', jpg: '#2fa86b', png: '#2fa86b', txt: '#6e6e73', fig: '#a259ff', docx: '#2f6fde' }
+function FileIcon({ name }: { name: string }) {
+  const ext = /\.([a-z0-9]{2,4})$/i.exec(name)?.[1]?.toLowerCase()
+  if (!ext)
+    return (
+      <svg className="bin-icon" viewBox="0 0 72 58" aria-hidden="true">
+        <path d="M3 8a4 4 0 0 1 4-4h18l5 5h35a4 4 0 0 1 4 4v38a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#4a9be8" />
+        <path d="M3 17a4 4 0 0 1 4-4h58a4 4 0 0 1 4 4v34a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#7cc0f6" />
+      </svg>
+    )
+  return (
+    <svg className="bin-icon" viewBox="0 0 48 60" aria-hidden="true">
+      <path d="M5 1.5h27l11.5 11.5v45.5H5z" fill="#fff" stroke="#c3c7cd" strokeWidth=".8" />
+      <path d="M32 1.5v11.5h11.5z" fill="#e4e7eb" />
+      <path d="M11 18h20M11 23h26M11 28h26M11 33h18" stroke="#ccd0d6" strokeWidth="1.5" />
+      <rect x="8" y="40" width="32" height="11" rx="2.5" fill={BADGE[ext] ?? '#6e6e73'} />
+      <text x="24" y="48.2" textAnchor="middle" fontFamily="Helvetica, Arial, sans-serif" fontWeight="700" fontSize="7.5" fill="#fff">{ext.toUpperCase()}</text>
+    </svg>
+  )
+}
+
+export function HelpBody() {
+  return (
+    <ul className="help-list">
+      <li>Click an icon to open its window. Each project has one.</li>
+      <li>Drag a window by its title bar. On a computer, drag its bottom right corner to resize it.</li>
+      <li>The red button closes a window, amber hides it in the Dock, green makes it fill the screen. Escape closes the front window.</li>
+      <li>The Dock at the bottom opens About, CV, Photos, Publications and Contact.</li>
+      <li>Prefer a list? Open All projects from the Dock or the File menu.</li>
+    </ul>
+  )
 }

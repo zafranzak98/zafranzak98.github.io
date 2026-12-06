@@ -9,10 +9,11 @@ type Props = {
   items: DockItem[]
   isOpen: (opens: string) => boolean
   onOpen: (opens: string, opener: HTMLElement) => void
+  binEmpty?: boolean // the Bin shows its empty icon once a visitor has emptied it
 }
 
 // The Dock: one button per item, a divider between groups, a dot under items whose window is open.
-export function Dock({ items, isOpen, onOpen }: Props) {
+export function Dock({ items, isOpen, onOpen, binEmpty }: Props) {
   const shown = items.filter((item) => !(item.opens in LINKS) || LINKS[item.opens])
   return (
     <nav className="dock" aria-label="Dock">
@@ -22,7 +23,7 @@ export function Dock({ items, isOpen, onOpen }: Props) {
         const inner = (
           <>
             <span className="dock-tip" aria-hidden="true">{item.label}</span>
-            <img src={asset(item.icon)} alt="" draggable={false} />
+            <img src={asset(item.opens === 'bin' && binEmpty && item.iconEmpty ? item.iconEmpty : item.icon)} alt="" draggable={false} />
             <i className="dock-dot" aria-hidden="true" />
           </>
         )

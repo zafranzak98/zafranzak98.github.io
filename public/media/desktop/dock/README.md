@@ -17,7 +17,8 @@ Replacing a file changes only that one icon. The desktop layout, the order of th
 | dock-instagram.png | Instagram | Dock. Opens the Instagram profile. | 512 x 512 px |
 | dock-linkedin.png | LinkedIn | Dock. Opens the LinkedIn profile. Its place in the Dock is still to be confirmed. | 512 x 512 px |
 | dock-mail.png | Mail | Dock. Opens Contact. | 512 x 512 px |
-| dock-bin.png | Bin | Dock. Opens the Bin. | 512 x 512 px |
+| dock-bin.png | Bin, full | Dock. Opens the Bin. Shown while the Bin has files in it. | 512 x 512 px |
+| dock-bin-empty.png | Bin, empty | Dock. Shown after a visitor empties the Bin. | 512 x 512 px |
 | desktop-folder.png | Folder | Desktop. Used for the Publications and Photos folders. | About 296 x 240 px |
 | desktop-document.png | Document | Desktop. Used for a project that has no image of its own. | About 200 x 250 px |
 
@@ -73,7 +74,8 @@ Each time the website is built, it prints an "Icon inventory". It shows which ic
 | Instagram | dock-instagram.png | Instagram icon | Placeholder |
 | LinkedIn | dock-linkedin.png | LinkedIn icon | Placeholder |
 | Mail | dock-mail.png | From the Around Sketch Apple App Icons collection (Zafran's choice), where it has a matching icon | Placeholder |
-| Bin | dock-bin.png | Trash icon | Placeholder |
+| Bin (full) | dock-bin.png | Trash icon (full) | Placeholder |
+| Bin (empty) | dock-bin-empty.png | Trash icon (empty) | Placeholder |
 | Desktop folder | desktop-folder.png | To be chosen | Placeholder |
 | Desktop document | desktop-document.png | To be chosen | Placeholder |
 

@@ -29,7 +29,7 @@ export type DesktopIcon = {
   opens?: 'publications' | 'photos'
   window?: WindowInfo
 }
-export type DockItem = { key: string; label: string; opens: string; icon: string; group: number }
+export type DockItem = { key: string; label: string; opens: string; icon: string; iconEmpty?: string; group: number }
 
 // Icon centres as a percentage of the screen, given to projects in the site's project order.
 const LAYOUT: [number, number][] = [
@@ -146,7 +146,7 @@ export function desktopIcons(): DesktopIcon[] {
 // The Dock, left to right in the order of content/desktop.yml. Icons with the same group sit
 // together, with a divider between groups.
 export function dockItems(): DockItem[] {
-  return desktop.dock.map(({ key, label, opens, icon, group }) => ({ key, label, opens, icon, group }))
+  return desktop.dock.map(({ key, label, opens, icon, icon_empty, group }) => ({ key, label, opens, icon, iconEmpty: icon_empty, group }))
 }
 
 export function desktopSettings() {
@@ -156,6 +156,7 @@ export function desktopSettings() {
     interests: desktop.interests ?? [],
     error: desktop.error as { title: string; text: string; button: string },
     binText: desktop.bin_text,
+    binItems: desktop.bin_items ?? [],
     folderIcon: desktop.folder_icon,
     documentIcon: desktop.document_icon,
   }

@@ -18,6 +18,7 @@ export type WindowState = {
 export type WindowSize = { w: number; h: number | null; centre?: boolean }
 
 const MARGIN = 12
+const MENU_BAR = 28 // windows open below the menu bar
 
 export function useWindows() {
   const [windows, setWindows] = useState<WindowState[]>([])
@@ -49,7 +50,7 @@ export function useWindows() {
         y = Math.round(vh * 0.3)
       }
       x = Math.max(MARGIN, Math.min(x, vw - w - MARGIN))
-      y = Math.max(MARGIN, Math.min(y, vh - (h ?? 200) - MARGIN))
+      y = Math.max(MENU_BAR + MARGIN, Math.min(y, vh - (h ?? 200) - MARGIN))
       return [...list, { id, x, y, w, h, z, minimised: false, zoomed: false }]
     })
     setFocusedId(id)

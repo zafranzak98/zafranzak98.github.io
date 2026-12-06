@@ -211,7 +211,7 @@ const desktop = defineSingleton({
   filePath: './content/desktop.yml',
   parser: 'yaml',
   schema: z.object({
-    dock: z.array(z.object({ key: z.string(), label: z.string().min(1).max(24), opens: dockOpens, group: z.number().int().min(1), icon: z.string().startsWith('/media/') })).max(12),
+    dock: z.array(z.object({ key: z.string(), label: z.string().min(1).max(24), opens: dockOpens, group: z.number().int().min(1), icon: z.string().startsWith('/media/'), icon_empty: z.string().startsWith('/media/').optional() })).max(12),
     folder_icon: z.string().startsWith('/media/'),
     document_icon: z.string().startsWith('/media/'),
     wallpaper: z.object({ desktop: z.string().startsWith('/media/'), phone: z.string().startsWith('/media/'), alt: z.string().optional() }),
@@ -219,6 +219,7 @@ const desktop = defineSingleton({
     interests: z.array(z.string()).optional(),
     error: z.object({ title: z.string(), text: z.string(), button: z.string() }),
     bin_text: z.string(),
+    bin_items: z.array(z.string().min(1).max(40)).max(12).optional(),
   }),
 })
 

@@ -506,6 +506,7 @@ collections:
               - { name: group, label: Dock group (sets the dividers), widget: hidden }
               - { name: label, label: Name shown above the icon, widget: string }
               - { name: icon, label: Icon image, widget: image, choose_url: false }
+              - { name: icon_empty, label: Icon when empty (Bin only), widget: image, choose_url: false, required: false, hint: Shown in the Dock after a visitor empties the Bin. }
           - { name: folder_icon, label: Desktop folder icon (Publications and Photos), widget: image, choose_url: false, hint: 'PNG with a transparent background, about 296 by 240 pixels.' }
           - { name: document_icon, label: Desktop document icon (projects without an image), widget: image, choose_url: false, hint: 'PNG with a transparent background, about 200 by 250 pixels.' }
           - name: wallpaper
@@ -532,4 +533,5 @@ collections:
               - { name: title, label: Title, widget: string }
               - { name: text, label: Message, widget: text }
               - { name: button, label: Button, widget: string }
-          - { name: bin_text, label: Bin window text, widget: text }
+          - { name: bin_text, label: Text when the Bin is empty, widget: string }
+          - { name: bin_items, label: Pretend files in the Bin, widget: list, required: false, hint: 'Decorative file names only, such as final_FINAL_v7.pdf. No real files are attached.' }

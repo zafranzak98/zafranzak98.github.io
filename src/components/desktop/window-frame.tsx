@@ -1,6 +1,8 @@
 import { useId, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import type { WindowState } from './use-windows'
 
+const MENU_BAR = 28 // height of the menu bar across the top, in px
+
 const MIN_W = 360
 const MIN_H = 220
 
@@ -49,7 +51,7 @@ export function WindowFrame({ state, title, variant, focused, movable, resizable
     track(e, (dx, dy) => {
       // The whole window stays inside the browser window.
       const nx = Math.min(Math.max(0, x + dx), Math.max(0, window.innerWidth - width))
-      const ny = Math.min(Math.max(0, y + dy), Math.max(0, window.innerHeight - height))
+      const ny = Math.min(Math.max(MENU_BAR, y + dy), Math.max(MENU_BAR, window.innerHeight - height)) // never under the menu bar
       onChange({ x: nx, y: ny })
     })
   }
