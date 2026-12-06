@@ -341,16 +341,16 @@
 .bin-empty { flex: 1; display: grid; place-items: center; margin: 0; padding: 40px 12px; background: #fff; color: #8e8e93; font-size: 15px; }
 
 /* ---------- Contacts (Zafran's mock-up) ---------- */
-.window[data-window='contact'] { background: rgba(236, 236, 234, .96); }
-.window[data-window='contact'] .window-bar { height: 44px; }
-.window[data-window='contact'] .window-title { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 600; font-size: 15px; }
-.window[data-window='contact'] .window-bar::after {
+:is(.window[data-window='contact'], .window[data-kind='contact']) { background: rgba(236, 236, 234, .96); }
+:is(.window[data-window='contact'], .window[data-kind='contact']) .window-bar { height: 44px; }
+:is(.window[data-window='contact'], .window[data-kind='contact']) .window-title { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 600; font-size: 15px; }
+:is(.window[data-window='contact'], .window[data-kind='contact']) .window-bar::after {
   content: '';
   margin-left: auto;
   width: 16px; height: 16px;
   background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='7' cy='7' r='5' fill='none' stroke='%233a3a3c' stroke-width='1.4'/%3E%3Cpath d='M10.8 10.8 14 14' stroke='%233a3a3c' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
 }
-.window[data-window='contact'] .window-body { padding: 0 12px 12px; }
+:is(.window[data-window='contact'], .window[data-kind='contact']) .window-body { padding: 0 12px 12px; }
 .contacts { display: grid; grid-template-columns: minmax(180px, 34%) 1fr; gap: 0; min-height: 300px; }
 .contacts-side { display: flex; flex-direction: column; padding: 14px 8px; border-radius: 8px 0 0 8px; background: rgba(0, 0, 0, .06); }
 .contacts-heading { margin: 0 0 18px; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #6e6e73; }
@@ -383,3 +383,9 @@ a.contacts-row:hover { background: rgba(0, 0, 0, .04); }
   .contacts-side { display: none; }
   .contacts-card { border-radius: 8px; }
 }
+
+/* /contact/ and Go > Contact open the same Contacts frame as the Dock: no keyboard ring on the card when it
+   opens (the window is focused by the page, not by the keyboard). */
+.window[data-kind='contact'] .page-window-body:focus:not(:focus-visible),
+.window[data-kind='contact'] .page-window-body:focus { outline: none; }
+.window[data-kind='contact']:focus { outline: none; }

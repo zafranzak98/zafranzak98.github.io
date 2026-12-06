@@ -465,9 +465,12 @@
 
 /* Contact: the approved Contacts card (src/components/desktop/window-bodies.tsx ContactBody), the same as the
    Contacts window, with its profile, tagline and three rows; the window is as tall as the card. */
-.page-window-body[data-page='contact'] { padding: 0 12px 12px; background: rgba(236, 236, 234, .96); }
-.page-window-body[data-page='contact'] .contacts { margin-top: 12px; }
+.page-window-body[data-page='contact'] { padding: 0; background: none; }
+.page-window-body[data-page='contact'] .contacts { margin-top: 0; }
 
 /* The section tabs stay at the top while scrolling on a full-width strip of the window grey, so the
    text scrolling underneath never shows around them. */
 .page-window-body .case .secnav { top: 0; padding: 6px 0; box-shadow: 0 0 0 100vmax rgb(240, 240, 242); clip-path: inset(0 -100vmax); }
+/* The Contacts card keeps the Contacts window's own line height and its capitalised sidebar heading. */
+.page-window-body[data-page='contact'] { line-height: 1.35; }
+.page-window-body[data-page='contact'] .contacts-heading { text-transform: uppercase; letter-spacing: .04em; }

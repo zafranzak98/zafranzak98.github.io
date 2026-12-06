@@ -80,6 +80,7 @@ export function WindowFrame({ state, title, variant, page, focused, movable, res
       aria-modal="false"
       aria-labelledby={titleId}
       data-window={id}
+      data-kind={page} // a page window says which page it holds; Contact takes the Contacts window's frame
       tabIndex={-1}
       hidden={minimised}
       style={style}

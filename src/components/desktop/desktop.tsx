@@ -233,7 +233,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   })
 
   const windowContent = (id: string): { title: string; variant: Variant | 'page'; body: ReactNode } | null => {
-    if (id === 'page') return page && { title: pageTitle, variant: 'page', body: page.body }
+    if (id === 'page') return page && { title: page.kind === 'contact' ? 'Contacts' : pageTitle, variant: 'page', body: page.body } // Contact: the same title as the Dock's Contacts window
     if (id.startsWith('project:')) {
       const icon = icons.find((i) => `project:${i.id}` === id)
       if (!icon?.window) return null
