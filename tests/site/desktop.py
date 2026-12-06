@@ -278,6 +278,9 @@ with sync_playwright() as p:
     run("Instagram and LinkedIn", t_links)
 
     def t_clock():
+        # Other test pages may have covered this one; a hidden page's timers pause, and the clock catches up as soon
+        # as the page is shown again (visibilitychange). Bringing it to the front checks that too.
+        pg.bring_to_front(); pg.wait_for_timeout(400)
         c = pg.locator("[data-testid='clock']")
         if not check("Clock is shown", c.count() and c.first.is_visible()): return
         # Text as written in the page (textContent), so a CSS capitals style does not matter; spacing is normalised.
@@ -301,6 +304,35 @@ with sync_playwright() as p:
         check("Clock is live: the minute changes on time (10:59 then 11:00)", a.endswith("10:59") and b.endswith("11:00"), f"{a} then {b}")
         ctx.close()
     run("Clock is live", t_clock_live)
+
+    def t_weather():
+        # Menu bar weather (kept by Zafran, 6 Dec 2026). Open-Meteo is never contacted: the test answers every request.
+        import json, time as _t
+        def ctx_with(answer, w=1440, h=900):
+            ctx = br.new_context(viewport={"width": w, "height": h}, is_mobile=w < 600, has_touch=w < 600)
+            ctx.route("https://api.open-meteo.com/**", answer)
+            q = ctx.new_page(); q.set_default_timeout(4000)
+            q.goto(BASE + "/", wait_until="networkidle"); q.wait_for_timeout(800)
+            return ctx, q
+        ok = lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps({"current": {"time": int(_t.time() - 300), "temperature_2m": 7.4, "weather_code": 2, "wind_speed_10m": 10, "is_day": 1}}))
+        for w, h in [(1440, 900), (390, 844)]:
+            ctx, q = ctx_with(ok, w, h)
+            wx = q.locator("[data-testid='menubar-weather']")
+            shown = wx.count() and wx.first.is_visible()
+            check(f"{w}: weather shows in the menu bar", shown)
+            if shown:
+                txt = " ".join(wx.first.evaluate("e => e.textContent").split())
+                check(f"{w}: weather reads the temperature, with words for screen readers", "7" in txt and "degrees Celsius" in txt, txt)
+                a, b = wx.first.bounding_box(), q.locator("[data-testid='clock']").first.bounding_box()
+                check(f"{w}: weather sits beside the clock without overlapping", a and b and a["x"] + a["width"] <= b["x"] + 1 and abs(a["y"] + a["height"] / 2 - (b["y"] + b["height"] / 2)) < 4, (a, b))
+                sw = q.evaluate("Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth")
+                check(f"{w}: no sideways scroll with weather shown", sw <= 1, f"{sw}px")
+            ctx.close()
+        ctx, q = ctx_with(lambda r: r.fulfill(status=500, body="error"))
+        check("Weather service failing: weather is left out quietly, clock still shown",
+              q.locator("[data-testid='menubar-weather']").count() == 0 and q.locator("[data-testid='clock']").first.is_visible())
+        ctx.close()
+    run("Menu bar weather", t_weather)
 
 
     def t_case():
