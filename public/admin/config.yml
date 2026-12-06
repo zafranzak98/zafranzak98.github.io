@@ -534,4 +534,13 @@ collections:
               - { name: text, label: Message, widget: text }
               - { name: button, label: Button, widget: string }
           - { name: bin_text, label: Text when the Bin is empty, widget: string }
+          - name: contact
+            label: Contacts window
+            widget: object
+            required: false
+            fields:
+              - { name: descriptor, label: Line under your name, widget: string, required: false }
+              - { name: email_icon, label: Email icon (optional), widget: image, required: false, choose_url: false }
+              - { name: instagram_icon, label: Instagram icon (optional), widget: image, required: false, choose_url: false, hint: 'Use the official glyph from Meta brand resources, square PNG with a transparent background.' }
+              - { name: linkedin_icon, label: LinkedIn icon (optional), widget: image, required: false, choose_url: false, hint: 'Use the official logo from LinkedIn brand resources, square PNG with a transparent background.' }
           - { name: bin_items, label: Pretend files in the Bin, widget: list, required: false, hint: 'Decorative file names only, such as final_FINAL_v7.pdf. No real files are attached.' }

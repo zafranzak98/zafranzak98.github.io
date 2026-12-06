@@ -42,7 +42,7 @@ const SIZES: Record<Variant, WindowSize> = {
 }
 // Windows with little in them are as tall as their content.
 const OWN_SIZE: Record<string, WindowSize> = {
-  contact: { w: 520, h: null },
+  contact: { w: 720, h: null },
   publications: { w: 460, h: null },
 }
 
@@ -125,7 +125,7 @@ export function Desktop() {
       case 'photos':
         return { title: 'Information about: Photos', variant: 'info', body: <PhotosBody icon={dockIcon('photos') ?? settings.folderIcon} /> }
       case 'contact':
-        return { title: 'Information about: Contact', variant: 'info', body: <ContactBody /> }
+        return { title: 'Contacts', variant: 'info', body: <ContactBody /> }
       case 'publications':
         return { title: 'Information about: Publications', variant: 'info', body: <PublicationsBody icon={settings.folderIcon} /> }
       case 'all-projects':

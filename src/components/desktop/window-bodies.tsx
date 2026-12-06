@@ -177,45 +177,106 @@ export function PhotosBody({ icon }: { icon?: string }) {
 }
 
 const handle = (url?: string) => (url ? '@' + url.replace(/\/+$/, '').split('/').pop() : '')
-const shortUrl = (url?: string) => (url ? url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '') : '')
 
+// Contacts window, laid out like the Mac Contacts app (Zafran's mock-up, 6 December): a narrow
+// sidebar with the one contact, and a card with initial, name, a descriptor line and three rows.
+// Brand icon images are optional slots in content/desktop.yml; without them, simple drawn icons show.
 export function ContactBody() {
-  const [copied, setCopied] = useState(false)
   const words = useFooterWords()
-  const place = about.portrait_caption || site.clock?.city
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(site.email)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    } catch {
-      setCopied(false)
-    }
-  }
+  const { contact } = desktopSettings()
+  const first = site.name.split(' ')[0]
+  const rows = [
+    { key: 'email', label: 'Email', value: site.email || 'Email address to be added', href: site.email ? mailto : undefined, icon: contact.emailIcon },
+    { key: 'instagram', label: 'Instagram', value: site.instagram ? handle(site.instagram) : 'Instagram to be added', href: site.instagram, icon: contact.instagramIcon },
+    { key: 'linkedin', label: 'LinkedIn', value: site.linkedin ? site.name : 'LinkedIn to be added', href: site.linkedin, icon: contact.linkedinIcon },
+  ]
   return (
-    <>
-      <Header image={about.portrait?.image} title={site.name} subtitle={site.availability} round />
-      <Section title="Details:">
-        <Row label="Email"><a href={mailto}>{site.email}</a></Row>
-        {site.instagram && <Row label="Instagram"><a href={site.instagram} target="_blank" rel="noreferrer">{handle(site.instagram)}</a></Row>}
-        {site.linkedin && <Row label="LinkedIn"><a href={site.linkedin} target="_blank" rel="noreferrer">{shortUrl(site.linkedin)}</a></Row>}
-        {place && <Row label="Based in">{place}</Row>}
-      </Section>
-      <div className="window-buttons">
-        <a className="btn btn-primary" href={mailto}>Write an email</a>
-        <button type="button" className="btn" onClick={copy}>{copied ? 'Copied' : 'Copy address'}</button>
-        <span className="visually-hidden" aria-live="polite">{copied ? 'Email address copied' : ''}</span>
+    <div className="contacts">
+      <aside className="contacts-side">
+        <p className="contacts-heading">Contacts</p>
+        <p className="contacts-person"><PersonGlyph />{first}</p>
+        <p className="contacts-credit">
+          © {new Date().getFullYear()} {words.credit}
+          {site.credit_name && (
+            <>
+              {' '}Original website development by{' '}
+              <a href={site.credit_url} target="_blank" rel="noopener noreferrer">{site.credit_name}</a>
+            </>
+          )}
+        </p>
+      </aside>
+      <div className="contacts-card">
+        <div className="contacts-avatar" aria-hidden="true">{site.name.charAt(0)}</div>
+        <p className="contacts-name">{site.name}</p>
+        {contact.descriptor && <p className="contacts-descriptor">{contact.descriptor}</p>}
+        <ul className="contacts-rows">
+          {rows.map((row) => {
+            const inner = (
+              <>
+                <span className={`contacts-icon contacts-icon-${row.key}`} aria-hidden="true">
+                  {row.icon ? <img src={asset(row.icon)} alt="" /> : <ContactGlyph kind={row.key} />}
+                </span>
+                <span className="contacts-text">
+                  <span className="contacts-label">{row.label}</span>
+                  <span className="contacts-value">{row.value}</span>
+                </span>
+                {row.href && <ExternalGlyph />}
+              </>
+            )
+            return (
+              <li key={row.key}>
+                {row.href ? (
+                  <a className="contacts-row" href={row.href} {...(row.key === 'email' ? {} : { target: '_blank', rel: 'noopener noreferrer' })} aria-label={`${row.label}: ${row.value}${row.key === 'email' ? '' : ' (opens in a new tab)'}`}>
+                    {inner}
+                  </a>
+                ) : (
+                  <div className="contacts-row contacts-row-missing">{inner}</div>
+                )}
+              </li>
+            )
+          })}
+        </ul>
       </div>
-      <p className="window-credit">
-        © {new Date().getFullYear()} {words.credit}
-        {site.credit_name && (
-          <>
-            {' '}Original website development by{' '}
-            <a href={site.credit_url} target="_blank" rel="noreferrer">{site.credit_name}</a>
-          </>
-        )}
-      </p>
-    </>
+    </div>
+  )
+}
+
+function PersonGlyph() {
+  return (
+    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+      <circle cx="8" cy="5" r="3" fill="none" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M2.5 14.5c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  )
+}
+function ExternalGlyph() {
+  return (
+    <svg className="contacts-external" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+      <path d="M9.5 2.5h4v4M13.5 2.5 8 8M12 9.5v3a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+// Simple drawn icons used until official brand icons are added as images.
+function ContactGlyph({ kind }: { kind: string }) {
+  if (kind === 'email')
+    return (
+      <svg viewBox="0 0 24 24" width="22" height="22">
+        <rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      </svg>
+    )
+  if (kind === 'instagram')
+    return (
+      <svg viewBox="0 0 24 24" width="22" height="22">
+        <path d="M4 8.5a2 2 0 0 1 2-2h2l1.4-2h5.2l1.4 2h2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+        <circle cx="12" cy="12.5" r="3.4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      </svg>
+    )
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22">
+      <rect x="3.5" y="7.5" width="17" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 12.5h17" fill="none" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
   )
 }
 

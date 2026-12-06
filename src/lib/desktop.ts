@@ -157,6 +157,12 @@ export function desktopSettings() {
     error: desktop.error as { title: string; text: string; button: string },
     binText: desktop.bin_text,
     binItems: desktop.bin_items ?? [],
+    contact: {
+      descriptor: desktop.contact?.descriptor,
+      emailIcon: desktop.contact?.email_icon,
+      instagramIcon: desktop.contact?.instagram_icon,
+      linkedinIcon: desktop.contact?.linkedin_icon,
+    },
     folderIcon: desktop.folder_icon,
     documentIcon: desktop.document_icon,
   }

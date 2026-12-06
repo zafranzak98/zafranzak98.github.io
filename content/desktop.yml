@@ -45,3 +45,7 @@ bin_items:
   - new-folder (3)
   - website-redesign-old.fig
   - draft-never-sent.docx
+# Contacts window. The descriptor is the line under the name. The three icons are optional images;
+# leave them out to use the simple drawn icons.
+contact:
+  descriptor: Marketing · Creative · Communications
