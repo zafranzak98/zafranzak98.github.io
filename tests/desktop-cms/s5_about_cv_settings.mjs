@@ -49,7 +49,14 @@ await run('S5', async (tmp) => {
   const desktopFile = join(tmp, 'content/desktop.yml')
   const originalDesktop = readFileSync(desktopFile, 'utf8')
 
-  console.log('\n-- 1. As it is')
+  // Start from no Contacts uploads (Zafran has his own in the real content), so the fallback is always checked.
+  {
+    const start = parse(originalDesktop)
+    for (const k of Object.keys(CONTACT)) if (start.contact) delete start.contact[k]
+    writeFileSync(desktopFile, stringify(start))
+  }
+
+  console.log('\n-- 1. Without Contacts uploads')
   build(tmp, 'preview')
   const before = await withSite(tmp, 'preview', async (s) => {
     const { ContactBody } = await s.load('/src/components/desktop/window-bodies.tsx')

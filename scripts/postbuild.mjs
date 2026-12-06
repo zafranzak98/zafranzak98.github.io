@@ -97,7 +97,8 @@ const projectSlugs = new Set(projects.map((p) => p.slug))
 for (const p of publications) {
   const label = `Publication "${p.title ?? p.slug}"`
   if (!ADDRESS_PATTERN.test(p.slug)) errors.push(`${label}: the file name may only use lowercase letters, numbers and hyphens.`)
-  if (p.kind === 'Book' && !p.original) errors.push(`${label}: fill in the PDF file name.`)
+  // A Draft book may wait for its PDF: warn, so saving a new draft in the editor never breaks the build.
+  if (p.kind === 'Book' && !p.original) (p.status === 'Draft' ? warnings : errors).push(`${label}: fill in the PDF file name${p.status === 'Draft' ? ' before you publish it' : ''}.`)
   if (p.kind === 'Article link' && !/^https:\/\//.test(p.url ?? '')) errors.push(`${label}: fill in the article's web address (starting https://).`)
   if (p.project && !projectSlugs.has(p.project)) errors.push(`${label}: the related project "${p.project}" does not exist.`)
 }
