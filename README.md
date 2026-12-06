@@ -94,18 +94,19 @@ The homepage clock can show the current weather after the time, for example "It 
 Books are read on the website as flipbooks at `/publications/`. Visitors see page images only: there is no download, and the original print-ready PDFs never leave a private repository.
 
 **Where things are**
-- Originals: private repository `zafranzak98/portfolio-publications`, release **Publications** (tag `publications`), one PDF per book, up to 2 GB each.
+- Originals: private repository `zafranzak98/portfolio-publications`, either its `pdfs/` folder (uploaded with **Publication PDFs** in the website editor, up to 100 MB each) or its release **Publications** (tag `publications`, up to 2 GB each). A PDF in `pdfs/` wins over a release file with the same name.
 - Titles, descriptions, order, related project, cover page, image descriptions and text corrections: website editor, **Publications**.
 - Processing: `scripts/publications.mjs` (makes four sizes of every page: 240, 1,000, 1,600 and 2,400 px, WebP quality 75, and reads each page's text). PDFs exported as spreads are split into single pages automatically; the editor's "PDF layout" setting overrides this.
 - Website: `src/routes/publications/`, `src/components/flipbook.tsx`, `src/components/flipbook-zoom.tsx`, `src/lib/publications.ts`; checks in `scripts/publications-check.mjs` and `scripts/postbuild.mjs`.
 - Build: the deploy workflow installs Poppler, restores page images from earlier builds, runs the processing with the read-only key (secret `PUBLICATIONS_TOKEN`), and caches the finished page images only.
 
 **Adding or replacing a book**
-1. On GitHub, open the private repository, then **Releases**, **Publications**, the pencil (Edit).
-2. To replace a book, delete its old file first (the cross beside it). Drag in the new PDF. Use a short name with no spaces, for example `cancel-me-not.pdf`. Wait for the upload to finish, then **Update release**.
-3. In the website editor, open (or create) the publication, check **PDF file name** matches exactly, and press **Save**. The new pages appear about five minutes later.
+1. In the website editor (/admin), press **Publication PDFs** in the top bar (a new tab, /admin/books/). Create an entry, name the book, and upload the PDF (up to 100 MB; it stays private). To replace a book, upload the new PDF with the same file name. Press **Save**.
+   - First time only: the editor's sign-in app must be allowed on the private repository: GitHub, **Settings**, **Applications**, the Sveltia CMS app, **Configure**, add `portfolio-publications`.
+   - Over 100 MB: use the private repository's release instead (**Releases**, **Publications**, the pencil, drag in the PDF, **Update release**).
+2. In the website editor, open (or create) the publication, check **PDF file name** matches the uploaded file's name exactly, and press **Save**. The new pages appear about five minutes later.
 
-**Removing a book**: delete it in the website editor. It leaves the website at the next build. Its original stays in the private release until you delete it there.
+**Removing a book**: delete it in the website editor. It leaves the website at the next build. Its original stays in the private repository until you delete it in **Publication PDFs** (or the release).
 
 **How it fails, and how you would notice**: a damaged, password-protected or missing PDF, a wrong file name, or an expired key stops the build before anything is published, so the website stays exactly as it was. GitHub emails you that the build failed; the message at the top of the failed run says which book and why, in plain words.
 

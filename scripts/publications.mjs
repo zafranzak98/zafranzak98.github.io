@@ -2,8 +2,10 @@
 // Runs in the build before "vite build" (see .github/workflows/deploy.yml and README.md, "Publications").
 //
 // Where the originals come from:
-// - On GitHub (the build): release "publications" of the private repository
-//   zafranzak98/portfolio-publications, read with the read-only key in the PUBLICATIONS_TOKEN secret.
+// - On GitHub (the build): the private repository zafranzak98/portfolio-publications, read with the
+//   read-only key in the PUBLICATIONS_TOKEN secret: its pdfs/ folder (where the Book PDF uploader at
+//   /admin/books/ saves, up to 100 MB a file) and its release "publications" (up to 2 GB a file).
+//   A PDF in pdfs/ wins over a release file with the same name.
 // - On a computer: PUBLICATIONS_LOCAL=<folder holding the PDFs>.
 //
 // What it makes, in .publications/ (never committed; cached between builds):
@@ -72,16 +74,57 @@ async function api(path) {
   return res
 }
 
+// PDFs saved by the Book PDF uploader (/admin/books/) in the private repository's pdfs/ folder.
+// No folder yet means no uploads yet, not an error.
+const FOLDER = 'pdfs'
+async function folderFiles() {
+  let res
+  try {
+    res = await fetch(`${API}/repos/${REPOSITORY}/contents/${FOLDER}`, { headers: { Authorization: `Bearer ${TOKEN}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' } })
+  } catch {
+    throw new BookError('GitHub could not be reached. Run the build again later.')
+  }
+  if (res.status === 401) throw new BookError('GitHub refused the publications key (PUBLICATIONS_TOKEN). It has probably expired: make a new one (README, "Publications").')
+  if (res.status === 404) return new Map()
+  if (!res.ok) throw new BookError(`GitHub answered ${res.status} when listing the uploaded PDFs. Run the build again later.`)
+  const list = await res.json()
+  return new Map((Array.isArray(list) ? list : []).filter((f) => f.type === 'file').map((f) => [f.name, f]))
+}
+
 async function githubSource() {
   if (!TOKEN) throw new BookError('The publications key (secret PUBLICATIONS_TOKEN) is not set, so the original PDFs cannot be read.')
-  const release = await (await api(`/repos/${REPOSITORY}/releases/tags/${RELEASE}`)).json()
+  const uploads = await folderFiles()
+  let release = { assets: [] }
+  try {
+    release = await (await api(`/repos/${REPOSITORY}/releases/tags/${RELEASE}`)).json()
+  } catch (e) {
+    // The release is optional once PDFs are uploaded through the editor; without either, report the release problem.
+    if (!uploads.size) throw e
+  }
   const assets = new Map((release.assets ?? []).map((a) => [a.name, a]))
   return {
-    names: () => [...assets.keys()],
+    names: () => [...new Set([...uploads.keys(), ...assets.keys()])],
     // A version key from GitHub's own details, so an unchanged book is recognised without downloading it.
-    key: (name) => { const a = assets.get(name); return a && short(`${SETTINGS}|${a.id}|${a.size}|${a.updated_at}|${a.digest ?? ''}`) },
-    size: (name) => assets.get(name)?.size,
+    key: (name) => {
+      const u = uploads.get(name)
+      if (u) return short(`${SETTINGS}|upload|${u.sha}|${u.size}`)
+      const a = assets.get(name)
+      return a && short(`${SETTINGS}|${a.id}|${a.size}|${a.updated_at}|${a.digest ?? ''}`)
+    },
+    size: (name) => uploads.get(name)?.size ?? assets.get(name)?.size,
     async download(name, file) {
+      const u = uploads.get(name)
+      if (u) {
+        // The file's raw bytes straight from GitHub's API (files up to 100 MB). The key goes to GitHub only.
+        const res = await fetch(`${API}/repos/${REPOSITORY}/contents/${FOLDER}/${encodeURIComponent(name)}`, {
+          headers: { Authorization: `Bearer ${TOKEN}`, Accept: 'application/vnd.github.raw', 'X-GitHub-Api-Version': '2022-11-28' },
+        })
+        if (res.status === 401) throw new BookError('GitHub refused the publications key (PUBLICATIONS_TOKEN). It has probably expired: make a new one (README, "Publications").')
+        if (!res.ok || !res.body) throw new BookError(`The file could not be downloaded (GitHub answered ${res.status}). Run the build again later.`)
+        await pipeline(Readable.fromWeb(res.body), createWriteStream(file))
+        if (statSync(file).size !== u.size) throw new BookError(`The download was incomplete (${mb(statSync(file).size)} of ${mb(u.size)}). Run the build again.`)
+        return
+      }
       const a = assets.get(name)
       // GitHub answers with a short-lived download address on another server. The key is sent to GitHub's
       // API only, never to that address, and the address itself is never printed.

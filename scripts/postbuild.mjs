@@ -405,6 +405,29 @@ writeFileSync(join(ADMIN, 'index.html'), `<!doctype html>
   </body>
 </html>
 `)
+// The Publication PDF uploader at /admin/books/: the same editor and security policy, with its own
+// settings (public/admin/books/config.yml) saving to the private repository portfolio-publications.
+// It is not pointed at the staging branch: PDFs live only on that repository's main, and a PDF does
+// nothing on the website until a Publication names it.
+writeFileSync(join(ADMIN, 'books', 'index.html'), `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    ${NOINDEX}
+    <meta http-equiv="Content-Security-Policy" content="${CSP}" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Publication PDFs · ${esc(siteName)}</title>
+  </head>
+  <body>
+    <script src="/admin/sveltia-cms.js" integrity="${integrity}" crossorigin="anonymous"></script>
+  </body>
+</html>
+`)
+{
+  const books = existsSync(join(ADMIN, 'books', 'config.yml')) ? readFileSync(join(ADMIN, 'books', 'config.yml'), 'utf8') : ''
+  if (!/^\s+repo:\s*zafranzak98\/portfolio-publications\s*$/m.test(books)) errors.push('The PDF uploader (admin/books/config.yml) must save to the private repository zafranzak98/portfolio-publications.')
+}
 if (!existsSync(join(ADMIN, 'config.yml'))) errors.push('The website editor is missing its settings: admin/config.yml')
 // Staging safety. The editor saves to the branch named under "backend" in its settings, which is
 // main in public/admin/config.yml. A preview (staging) build points its own copy of the editor at

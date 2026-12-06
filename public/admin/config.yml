@@ -287,8 +287,8 @@ collections:
     label_singular: Publication
     description: >-
       Books shown as flipbooks, and links to articles published elsewhere. A book's original PDF is
-      kept privately on GitHub (repository portfolio-publications, release "Publications"): upload or
-      replace it there first, then type its file name here and press Save. The website shows the new
+      kept privately: upload it with "Publication PDFs" in the top bar (up to 100 MB; it never becomes
+      public), then type its file name here and press Save. The website shows the new
       pages about five minutes later. If anything is wrong with the PDF, nothing changes and you get an
       email saying why. Drafts appear only on the test website.
     folder: content/publications
@@ -331,8 +331,8 @@ collections:
         widget: string
         required: false
         hint: >-
-          The file's exact name in the private Publications release on GitHub, for example
-          cancel-me-not.pdf. If it does not match, nothing is published and the email lists the names it found.
+          The PDF's exact file name as shown in "Publication PDFs" (top bar), for example
+          cancel-me-not.pdf. PDFs in the private Publications release on GitHub also work. If it does not match, nothing is published and the email lists the names it found.
       - name: pdf_layout
         label: PDF layout (books only)
         widget: select

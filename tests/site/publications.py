@@ -176,6 +176,13 @@ class Api(BaseHTTPRequestHandler):
         seen["api_auth"].append(self.headers.get("Authorization"))
         if self.headers.get("Authorization") != f"Bearer {TOKEN}" or seen["mode"] == "401": self.send_response(401); self.end_headers(); return
         if seen["mode"] == "404" or not self.path.startswith("/repos/zafranzak98/portfolio-publications/"): self.send_response(404); self.end_headers(); return
+        if seen.get("uploads") and self.path.endswith("/contents/pdfs"):
+            body = json.dumps([{"type": "file", "name": "up.pdf", "size": len(pdf_bytes), "sha": "abc123"}, {"type": "dir", "name": "old", "size": 0, "sha": "d"}]).encode()
+            self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(body); return
+        if seen.get("uploads") and self.path.endswith("/contents/pdfs/up.pdf"):
+            seen["raw_accept"] = self.headers.get("Accept")
+            self.send_response(200); self.send_header("Content-Length", str(len(pdf_bytes))); self.end_headers(); self.wfile.write(pdf_bytes); return
+        if seen.get("no_release") and "/releases/" in self.path: self.send_response(404); self.end_headers(); return
         if self.path.endswith("/releases/tags/publications"):
             body = json.dumps({"assets": [{"id": 77, "name": "zine.pdf", "size": len(pdf_bytes), "updated_at": "2026-11-25T11:00:00Z"}]}).encode()
             self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(body); return
@@ -205,6 +212,20 @@ check("C. incomplete download: no PDF left behind", not no_pdf_left(gh_out, TMP)
 seen["mode"] = "ok"
 code, log = run({**gh_env, "PUBLICATIONS_TOKEN": ""})
 check("C. no key set: stops with a clear message", code != 0 and "PUBLICATIONS_TOKEN" in log, log)
+# PDFs uploaded through the Book PDF uploader (/admin/books/) into the private repository's pdfs/ folder
+seen["uploads"] = True; seen["no_release"] = True
+up_content = os.path.join(T, "up-content"); up_out = os.path.join(T, "up-out")
+entry(up_content, "up", title="Uploaded", status="Published", original="up.pdf")
+up_env = {**gh_env, "PUBLICATIONS_CONTENT": up_content, "PUBLICATIONS_CACHE": up_out}
+code, log = run(up_env)
+check("C. book made from a PDF uploaded in the editor (no release needed)", code == 0 and "made 10 pages" in log, log)
+check("C. uploaded PDF read as raw bytes from GitHub's API", seen.get("raw_accept") == "application/vnd.github.raw", seen.get("raw_accept"))
+code, log = run(up_env)
+check("C. unchanged upload: recognised without downloading again", code == 0 and "unchanged" in log, log)
+entry(up_content, "up", title="Uploaded", status="Published", original="missing.pdf")
+code, log = run(up_env)
+check("C. a name matching no upload: stops and lists the uploads", code != 0 and "up.pdf" in log, log)
+seen["uploads"] = False; seen["no_release"] = False
 api.shutdown(); dl.shutdown()
 
 # ---- D. the safety net
