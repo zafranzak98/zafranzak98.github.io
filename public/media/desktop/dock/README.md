@@ -63,23 +63,32 @@ Each time the website is built, it prints an "Icon inventory". It shows which ic
 
 ## Inventory checklist
 
-| Slot | File | Planned artwork (Zafran's choice) | Status |
+| Slot | File | Source (Zafran's choice) | Status |
 | --- | --- | --- | --- |
-| Publications | dock-publications.png | From the Around Sketch Apple App Icons collection (Zafran's choice), where it has a matching icon | Placeholder |
-| All projects | dock-all-projects.png | From the Around Sketch Apple App Icons collection (Zafran's choice), where it has a matching icon | Placeholder |
-| CV | dock-cv.png | From the Around Sketch Apple App Icons collection (Zafran's choice), where it has a matching icon | Placeholder |
-| Error | dock-error.png | From the Around Sketch Apple App Icons collection (Zafran's choice), where it has a matching icon | Placeholder |
-| Notes | dock-notes.png | From the Around Sketch Apple App Icons collection (Zafran's choice), where it has a matching icon | Placeholder |
-| Photos | dock-photos.png | From the Around Sketch Apple App Icons collection (Zafran's choice), where it has a matching icon | Placeholder |
-| Instagram | dock-instagram.png | Instagram icon | Placeholder |
-| LinkedIn | dock-linkedin.png | LinkedIn icon | Placeholder |
-| Mail | dock-mail.png | From the Around Sketch Apple App Icons collection (Zafran's choice), where it has a matching icon | Placeholder |
-| Bin (full) | dock-bin.png | Trash icon (full) | Placeholder |
-| Bin (empty) | dock-bin-empty.png | Trash icon (empty) | Placeholder |
-| Desktop folder | desktop-folder.png | To be chosen | Placeholder |
-| Desktop document | desktop-document.png | To be chosen | Placeholder |
+| Publications | dock-publications.png | Around Sketch, 49 Apple App Icons | Placeholder |
+| All projects | dock-all-projects.png | Around Sketch, 49 Apple App Icons | Placeholder |
+| CV | dock-cv.png | Around Sketch, 49 Apple App Icons | Placeholder |
+| Error | dock-error.png | Around Sketch, 49 Apple App Icons | Placeholder |
+| Notes | dock-notes.png | Around Sketch, 49 Apple App Icons | Placeholder |
+| Photos | dock-photos.png | Around Sketch, 49 Apple App Icons | Placeholder |
+| Instagram | dock-instagram.png | Sourced separately by Zafran | Placeholder |
+| LinkedIn | dock-linkedin.png | Sourced separately by Zafran | Placeholder |
+| Mail | dock-mail.png | Around Sketch, 49 Apple App Icons | Placeholder |
+| Bin (full) | dock-bin.png | Sourced separately by Zafran (Trash, full) | Placeholder |
+| Bin (empty) | dock-bin-empty.png | Sourced separately by Zafran (Trash, empty) | Placeholder |
+| Desktop folder | desktop-folder.png | Around Sketch, or sourced separately | Placeholder |
+| Desktop document | desktop-document.png | Around Sketch, or sourced separately | Placeholder |
 
-Licensing for the planned artwork is recorded separately in the Portfolio Progress Tracker; nothing here makes it cleared for the live site.
+## Sources and licence notes
+
+Zafran chooses and sources the artwork. Every icon is an ordinary image file in this folder, served by the website itself; nothing is loaded from another site.
+
+| Artwork | Source | Licence note |
+| --- | --- | --- |
+| Around Sketch, 49 Apple App Icons | aroundsketch.com, via Freebie Supply | The pack's README says it is free to download and use for personal projects. It names no other licence. Icons that recreate Apple's own app icons remain Apple's designs. |
+| Instagram, LinkedIn and Trash icons | Sourced by Zafran (add the link here when uploaded) | To be recorded when uploaded. Instagram and LinkedIn publish brand rules for their logos. |
+
+Icons replaced in the website editor are saved as WebP (the editor converts every uploaded image); the transparent background is kept and the website shows them the same way. Icons uploaded on GitHub stay PNG.
 
 ## Contacts assets (Contacts window)
 
