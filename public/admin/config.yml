@@ -424,6 +424,7 @@ collections:
             fields:
               - { name: key, label: Slot, widget: hidden }
               - { name: opens, label: Opens, widget: hidden }
+              - { name: group, label: Dock group (sets the dividers), widget: hidden }
               - { name: label, label: Name shown above the icon, widget: string }
               - { name: icon, label: Icon image, widget: image, choose_url: false }
           - { name: folder_icon, label: Desktop folder icon (Publications and Photos), widget: image, choose_url: false, hint: 'PNG with a transparent background, about 296 by 240 pixels.' }
