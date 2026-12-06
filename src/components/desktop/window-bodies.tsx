@@ -520,7 +520,7 @@ export function ReferencesBody() {
           </button>
         ))}
       </nav>
-      <div className="refs-main" ref={main}>
+      <div className="refs-main" ref={main} tabIndex={0} role="region" aria-label="References and ideas">
         {REFERENCE_SECTIONS.map((s, n) => {
           const items = inSection(s.name)
           return (
