@@ -1,6 +1,6 @@
 import { useRef, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
 import type { DesktopIcon } from '#/lib/desktop'
-import { imageProps } from '#/lib/site'
+import { imageProps, photoSize } from '#/lib/site'
 
 type Props = {
   icon: DesktopIcon
@@ -62,9 +62,17 @@ export function DesktopIconButton({ icon, image, style, selected, draggable, onM
       }}
     >
       <span className="desktop-icon-thumb">
-        <img {...imageProps(image, '120px')} alt="" decoding="async" draggable={false} />
+        <img {...imageProps(image, iconSizes(image))} alt="" decoding="async" draggable={false} />
       </span>
       <span className="desktop-icon-label">{icon.label}</span>
     </button>
   )
+}
+
+// How wide the icon is really shown (desktop.css: at most 60 px tall, 120 px wide, 96 px on phones), so the
+// browser picks the smallest copy that stays sharp instead of one sized for the widest possible icon.
+function iconSizes(image?: string) {
+  const size = photoSize(image)
+  const wide = size ? Math.ceil((60 * size.width) / size.height) : 120
+  return `(max-width: 599px) ${Math.min(96, wide)}px, ${Math.min(120, wide)}px`
 }

@@ -12,7 +12,7 @@ import { execSync } from 'node:child_process'
 import matter from 'gray-matter'
 import { allOrder, assignColours, bandOrder, FOOTER, listings, tooSimilar } from '../src/lib/project-colours.js'
 import { coverFrame, coverSizes, croppedSizesFor } from '../src/lib/cover-image.js'
-import { isPhoto, variantPath, widthsFor } from '../src/lib/image-variants.js'
+import { isPhoto, variantPath, widthsFor, PHONE_WALL_SIZES } from '../src/lib/image-variants.js'
 import sharp from 'sharp'
 import { parse as parseYaml } from 'yaml'
 import { ADDRESS_PATTERN, addressOf, overrideOf, pagePath } from '../src/lib/project-urls.js'
@@ -196,7 +196,7 @@ const wallLink = async ([path, media]) => {
   if (!isPhoto(path)) return `<link rel="preload" as="image" href="${encodeURI(path)}" media="${media}" fetchpriority="high" />`
   const { width } = await sharp(file).metadata()
   const srcset = [...widthsFor(width).map((w) => `${encodeURI(variantPath(path, w))} ${w}w`), `${encodeURI(path)} ${width}w`].join(', ')
-  return `<link rel="preload" as="image" href="${encodeURI(path)}" imagesrcset="${srcset}" imagesizes="100vw" media="${media}" fetchpriority="high" />`
+  return `<link rel="preload" as="image" href="${encodeURI(path)}" imagesrcset="${srcset}" imagesizes="${media.includes('max-width') ? PHONE_WALL_SIZES : '100vw'}" media="${media}" fetchpriority="high" />`
 }
 const wallPreload = (await Promise.all([[wall.desktop, '(min-width: 600px)'], [wall.phone, '(max-width: 599px)']]
   .filter(([path]) => path && existsSync(join('public', path)))

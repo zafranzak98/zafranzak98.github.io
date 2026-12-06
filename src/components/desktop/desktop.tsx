@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExter
 import { useNavigate } from '@tanstack/react-router'
 import { desktopIcons, desktopSettings, dockItems, type DesktopIcon } from '#/lib/desktop'
 import { asset, imageProps, site } from '#/lib/site'
+import { PHONE_WALL_SIZES } from '#/lib/image-variants'
 import { plainText } from '#/components/rich'
 import { MenuBar, type Menu } from './menu-bar'
 import { DesktopIconButton } from './desktop-icon'
@@ -345,7 +346,8 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   // The wallpaper is an <img> with a srcset, so each screen downloads the smallest copy that stays sharp
   // (480, 960 and 1600 px wide copies are made by the build); phones get the portrait picture.
   const wallDesktop = imageProps(settings.wallpaper.desktop, '100vw')
-  const wallPhone = imageProps(settings.wallpaper.phone, '100vw')
+  // Phones get at most the 960 px copy: sharp enough to fill a phone screen, a third of the original's weight.
+  const wallPhone = imageProps(settings.wallpaper.phone, PHONE_WALL_SIZES)
 
   return (
     // On the homepage the desktop is the main content; on other pages the page window holds the page's own
