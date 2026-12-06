@@ -57,15 +57,15 @@ export function MenuBar({ appName, menus, compact, onAbout }: { appName: string;
 
   return (
     <div className={`menubar${compact ? ' menubar-compact' : ''}`} data-testid="menubar" ref={bar} onKeyDown={onKey}>
-      {/* Zafran's mark opens About (Zafran, 6 Dec 2026), and so does his name while it is shown (no window in front). */}
-      <button type="button" className="menubar-about" onClick={onAbout} aria-label={`About ${site.name}`} title={`About ${site.name}`}>
+      {/* Zafran's mark and the name beside it are one button that opens About (Zafran, 6 Dec 2026). The name is
+          the front window's, as on a Mac, or Zafran's own when no window is in front. */}
+      <button type="button" className="menubar-about" onClick={onAbout} title={`About ${site.name}`}>
         <img className="menubar-mark" src={asset('/brand-mark-48.png?v=2')} width="16" height="16" alt="" />
-      </button>
-      {appName === site.name ? (
-        <button type="button" className="menubar-app menubar-about" onClick={onAbout} title={`About ${site.name}`}>{appName}</button>
-      ) : (
+        {/* Read aloud as "About Zafran Zakaria" (or "<window name>, About Zafran Zakaria"), keeping the visible words. */}
+        {appName === site.name && <span className="visually-hidden">About </span>}
         <span className="menubar-app">{appName}</span>
-      )}
+        {appName !== site.name && <span className="visually-hidden">, About {site.name}</span>}
+      </button>
       {!compact && (
         <ul className="menubar-menus" role="menubar" aria-label="Desktop menus">
           {menus.map((menu, i) => (

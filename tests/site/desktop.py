@@ -394,10 +394,16 @@ with sync_playwright() as p:
         s = page_state(pg)
         check("The red button closes the page window and returns to the homepage", s["path"] == "/" and not s["open"], s)
         close_all(pg)
-        # Go menu: About opens in the page window; Escape closes it; Minimise hides it and the Window menu restores it.
-        pg.locator(".menubar-menu button", has_text="Go").first.click(); pg.locator(".menu-list [role='menuitem']", has_text="About").first.click(); settle(pg, 700)
+        # The mark and name in the menu bar open About in the page window; Escape closes it; Minimise hides it and the
+        # Window menu restores it. File holds the site's pages; there is no Go menu.
+        check("No Go menu; File lists Projects, Publications and Contact",
+              pg.locator(".menubar-menu button", has_text="Go").count() == 0 and
+              (pg.locator(".menubar-menu button", has_text="File").first.click() or True) and
+              all(pg.locator(".menu-list [role='menuitem']", has_text=n).count() for n in ["Projects", "Publications", "Contact"]))
+        pg.keyboard.press("Escape"); settle(pg, 200)
+        pg.locator("button.menubar-about").first.click(); settle(pg, 700)
         s = page_state(pg)
-        check("Go > About opens About in the page window", s["path"] == "/about/" and s["open"] and s["kind"] == "about" and s["desktops"] == 1, s)
+        check("The mark and name in the menu bar open About in the page window", s["path"] == "/about/" and s["open"] and s["kind"] == "about" and s["desktops"] == 1, s)
         button(pg, "page", "Minimise").click(); settle(pg)
         check("Minimise hides the page window and keeps the address", not page_state(pg)["open"] and page_state(pg)["path"] == "/about/")
         pg.locator(".menubar-menu button", has_text="Window").first.click(); pg.locator(".menu-list [role='menuitemcheckbox']", has_text="About").first.click(); settle(pg)

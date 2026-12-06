@@ -68,8 +68,8 @@
   box-shadow: 0 .5px 0 rgba(0, 0, 0, .12);
 }
 .menubar-mark { width: 16px; height: 16px; display: block; }
-.menubar-about { all: unset; display: inline-flex; align-items: center; cursor: default; }
-.menubar-about:first-of-type { margin-right: 8px; }
+.menubar-about { all: unset; display: inline-flex; align-items: center; gap: 8px; min-width: 0; cursor: default; }
+.menubar-about .menubar-app { overflow: hidden; text-overflow: ellipsis; }
 .menubar-about:focus-visible { outline: 2px solid var(--select); outline-offset: 2px; border-radius: 3px; }
 .menubar-weather { margin-right: 14px; white-space: nowrap; }
 .menubar-weather .home-wx-icon { width: 15px; height: 15px; vertical-align: -3px; margin-right: 4px; }

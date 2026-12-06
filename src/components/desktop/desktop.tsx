@@ -302,7 +302,13 @@ export function Desktop({ page }: { page: ShellPage | null }) {
       .forEach((w, n) => update(w.id, { x: 60 + n * 32, y: 48 + n * 32, zoomed: false }))
   }
   const menus: Menu[] = [
+    // The site's pages are under File (Zafran, 6 Dec 2026: no Go menu); About is the mark and name at the left.
     { name: 'File', items: [
+      { label: 'Projects', onSelect: () => showPageIfCurrent('/projects/') || navigate({ to: '/projects/' }) },
+      { label: 'Publications', onSelect: () => showPageIfCurrent('/publications/') || navigate({ to: '/publications/' }) },
+      ...(site.cv ? [{ label: 'CV (PDF)', href: asset(site.cv) ?? site.cv, newTab: true }] : []),
+      { label: 'Contact', onSelect: () => showPageIfCurrent('/contact/') || navigate({ to: '/contact/' }) },
+      { separator: true },
       { label: 'Open All projects', onSelect: () => openNamed('all-projects') },
       { separator: true },
       { label: 'Close window', disabled: !focusedId, onSelect: () => focusedId && closeWindow(focusedId) },
@@ -315,13 +321,6 @@ export function Desktop({ page }: { page: ShellPage | null }) {
     { name: 'View', items: [
       { label: 'Arrange windows', disabled: !shown.length, onSelect: arrange },
       { label: 'Show desktop', disabled: !shown.length, onSelect: minimiseAll },
-    ] },
-    { name: 'Go', items: [
-      { label: 'About', onSelect: () => showPageIfCurrent('/about/') || navigate({ to: '/about/' }) },
-      { label: 'Projects', onSelect: () => showPageIfCurrent('/projects/') || navigate({ to: '/projects/' }) },
-      { label: 'Publications', onSelect: () => showPageIfCurrent('/publications/') || navigate({ to: '/publications/' }) },
-      ...(site.cv ? [{ label: 'CV (PDF)', href: asset(site.cv) ?? site.cv, newTab: true }] : []),
-      { label: 'Contact', onSelect: () => showPageIfCurrent('/contact/') || navigate({ to: '/contact/' }) },
     ] },
     { name: 'Window', items: [
       ...(windows.length
