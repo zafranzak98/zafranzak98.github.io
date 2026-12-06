@@ -392,3 +392,26 @@ collections:
           - { name: linkedin, label: LinkedIn link, widget: string, type: url, required: false }
           - { name: credit_name, label: Website credit name, widget: string, required: false }
           - { name: credit_url, label: Website credit link, widget: string, type: url, required: false }
+      - name: desktop
+        label: Desktop and Dock
+        file: content/desktop.yml
+        format: yaml
+        media_folder: /public/media/desktop/dock
+        public_folder: /media/desktop/dock
+        fields:
+          - name: dock
+            label: Dock icons
+            label_singular: Dock icon
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            summary: '{{fields.label}}'
+            hint: Each icon is its own image. Choose a new image for one icon and only that icon changes. Square PNG with a transparent background, at least 256 by 256 pixels.
+            fields:
+              - { name: key, label: Slot, widget: hidden }
+              - { name: opens, label: Opens, widget: hidden }
+              - { name: label, label: Name shown above the icon, widget: string }
+              - { name: icon, label: Icon image, widget: image, choose_url: false }
+          - { name: folder_icon, label: Desktop folder icon (Publications and Photos), widget: image, choose_url: false, hint: 'PNG with a transparent background, about 296 by 240 pixels.' }
+          - { name: document_icon, label: Desktop document icon (projects without an image), widget: image, choose_url: false, hint: 'PNG with a transparent background, about 200 by 250 pixels.' }

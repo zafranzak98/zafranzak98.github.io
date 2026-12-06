@@ -162,6 +162,19 @@ const site = defineSingleton({
   }),
 })
 
+// Desktop homepage (desktop-redesign): one image file per Dock slot, so each icon can be replaced on its own.
+const dockOpens = z.enum(['publications', 'all-projects', 'cv', 'error', 'about', 'photos', 'instagram', 'contact', 'bin'])
+const desktop = defineSingleton({
+  name: 'desktop',
+  filePath: './content/desktop.yml',
+  parser: 'yaml',
+  schema: z.object({
+    dock: z.array(z.object({ key: z.string(), label: z.string().min(1).max(24), opens: dockOpens, icon: z.string().startsWith('/media/') })).max(12),
+    folder_icon: z.string().startsWith('/media/'),
+    document_icon: z.string().startsWith('/media/'),
+  }),
+})
+
 export default defineConfig({
-  content: [projects, categories, about, site],
+  content: [projects, categories, about, site, desktop],
 })

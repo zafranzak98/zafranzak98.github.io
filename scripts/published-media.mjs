@@ -35,5 +35,6 @@ export function publishedMedia(preview) {
   const live = projects.filter((p) => preview || p.status !== 'Draft')
   const about = matter(readFileSync('content/about.md', 'utf8')).data
   const siteText = readFileSync('content/site.yml', 'utf8')
-  return new Set([...live.flatMap((p) => [...mediaIn(p)]), ...mediaIn(publishedLayouts(preview)), ...mediaIn(about), ...(siteText.match(/\/(media|files)\/[^\s"']+/g) ?? [])])
+  const desktopText = existsSync('content/desktop.yml') ? readFileSync('content/desktop.yml', 'utf8') : ''
+  return new Set([...live.flatMap((p) => [...mediaIn(p)]), ...mediaIn(publishedLayouts(preview)), ...mediaIn(about), ...(siteText.match(/\/(media|files)\/[^\s"']+/g) ?? []), ...(desktopText.match(/\/media\/[^\s"',}]+/g) ?? [])])
 }
