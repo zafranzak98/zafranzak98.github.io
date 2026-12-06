@@ -13,7 +13,7 @@ dock:
   - { key: calendar, label: Calendar, opens: calendar, group: 2, icon: /media/desktop/dock/dock-calendar.png }
   - { key: stickies, label: Stickies, opens: stickies, group: 2, icon: /media/desktop/dock/dock-stickies.png }
   - { key: photos, label: Photos, opens: photos, group: 2, icon: /media/desktop/dock/dock-photos.png }
-  - { key: mail, label: Contact, opens: contact, group: 3, icon: /media/desktop/dock/dock-mail.png }
+  - { key: mail, label: Contacts, opens: contact, group: 3, icon: /media/desktop/dock/dock-mail.png }
 # The Bin, always last in the Dock after a divider. It has two images: full (while the Bin has
 # files in it) and empty (after a visitor empties it). Leave one empty for the built-in default.
 bin:

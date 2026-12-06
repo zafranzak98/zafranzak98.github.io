@@ -290,7 +290,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   // ---------- menu bar ----------
   const shown = windows.filter((w) => !w.minimised)
   // Names for the menu bar: the front window's app, and each open window in the Window menu.
-  const APP_NAMES: Record<string, string> = { about: 'Notes', cv: 'Notes', photos: 'Photos', calendar: 'Calendar', contact: 'Contact', publications: 'Publications', 'all-projects': 'All projects', error: settings.error.title, bin: 'Bin', help: 'Help' }
+  const APP_NAMES: Record<string, string> = { about: 'Notes', cv: 'Notes', photos: 'Photos', calendar: 'Calendar', contact: 'Contacts', publications: 'Publications', 'all-projects': 'All projects', error: settings.error.title, bin: 'Bin', help: 'Help' }
   const windowName = (id: string) =>
     id === 'page' ? pageTitle : id.startsWith('project:') ? plainText(icons.find((i) => `project:${i.id}` === id)?.window?.title ?? id) : id === 'about' ? 'Notes: About me' : id === 'cv' ? 'Notes: CV' : (APP_NAMES[id] ?? id)
   const appName = !focusedId ? site.name : focusedId === 'page' || focusedId.startsWith('project:') ? windowName(focusedId) : (APP_NAMES[focusedId] ?? site.name)

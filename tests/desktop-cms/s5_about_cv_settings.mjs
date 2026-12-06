@@ -140,7 +140,7 @@ await run('S5', async (tmp) => {
     check(err.includes(NEW.errorText) && err.includes(before.settings.error.button), 'the error window shows the new message, with its button unchanged')
     check(render(BinBody, { empty: true, onEmpty: () => {} }).includes(NEW.binText), 'the emptied Bin shows the new text')
     const photos = render(PhotosBody, {})
-    check(photos.includes(`src="${NEW.photo.image}"`) && photos.includes(`alt="${NEW.photo.alt}"`), 'the Photos window shows the new photo with its description as alt text')
+    check(photos.includes(`src="${NEW.photo.image}"`) && photos.includes(`aria-label="${NEW.photo.alt}"`), 'the Photos window shows the new photo, named by its description (the thumbnail button reads it out)')
     check([NEW.dockLabel, NEW.errorText, NEW.binText, NEW.interest, NEW.intro, NEW.role, NEW.photo.alt, ...published].every((t) => js.includes(t)), 'the built website contains every change')
 
     // Contacts assets, in the Contacts window.
