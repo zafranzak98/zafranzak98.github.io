@@ -8,7 +8,7 @@ export const Route = createFileRoute('/contact')({ component: Contact })
 // profile (photo or initial), name, tagline and the Email, Instagram and LinkedIn rows, with the
 // icons and photo from Site settings > Desktop and Dock > Contacts assets.
 function Contact() {
-  useTitle('Contact')
+  useTitle('Contacts') // the same name as the Contacts window and its title bar
   return (
     <main id="main" className="contact-page">
       <h1 className="visually-hidden">Contact</h1>

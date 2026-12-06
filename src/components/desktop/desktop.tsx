@@ -213,7 +213,8 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
-      if (a && a.origin === location.origin && showPageIfCurrent(a.pathname)) e.preventDefault()
+      // Not for in-page links (#section, the skip link): those scroll inside the page as usual.
+      if (a && a.origin === location.origin && !a.hash && showPageIfCurrent(a.pathname)) e.preventDefault()
     }
     document.addEventListener('click', onClick, true)
     return () => document.removeEventListener('click', onClick, true)
