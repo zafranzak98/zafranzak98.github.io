@@ -3,12 +3,12 @@ dock:
     opens: publications
     group: 1
     label: Publications
-    icon: /media/desktop/dock/dock-publications.png
+    icon: /media/desktop/dock/livres.webp
   - key: all-projects
     opens: all-projects
     group: 1
     label: All projects
-    icon: /media/desktop/dock/dock-all-projects.png
+    icon: /media/desktop/dock/launchpad.webp
   - key: cv
     opens: cv
     group: 1
@@ -33,7 +33,7 @@ dock:
     opens: stickies
     group: 2
     label: Stickies
-    icon: /media/desktop/dock/dock-stickies.png
+    icon: /media/desktop/dock/aide-m-moire.webp
   - key: photos
     opens: photos
     group: 2
