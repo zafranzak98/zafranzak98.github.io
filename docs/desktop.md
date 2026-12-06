@@ -6,6 +6,10 @@ This note explains the desktop homepage in plain language. It is for Zafran, the
 
 The homepage looks like a computer desktop. It has a wallpaper photograph, a clock in the top corner, an icon for each project, two folders (Publications and Photos) and a Dock along the bottom.
 
+The desktop is the design for the whole public site, not only the homepage. Every other page (About, Projects, each project category, each case study, Publications, Contact and the "Page not found" page) opens inside the desktop, in one large window called the page window. The wallpaper, menu bar, icons and Dock stay on screen and keep working. There is no longer a site header or footer on public pages.
+
+The page window works like the other windows. Its title is the page's name, and the menu bar shows that name while it is at the front. Closing it (red button, Escape, or File > Close window) returns to the homepage. The browser's Back and Forward buttons move between pages as usual, and every page keeps its own address, so a link to a page opens the desktop with that page already showing. A project icon still opens its small "Information about" window; its "Open the full project" link opens the case study in the page window.
+
 Clicking an icon opens a window. Each window has three coloured buttons in its top corner. Red closes it. Amber minimises it to the Dock. Green makes it fill the screen, and a second click puts it back.
 
 On a computer, windows can be moved by their title bar and resized from the bottom corner. The Escape key closes the window at the front.
@@ -53,7 +57,7 @@ In short: open /admin, go to Site settings, then "Desktop and Dock". Choose the 
 | Two icons are given the same fixed position | Icons sitting on top of each other. |
 | A position is set too close to an edge | An icon cut off at the side of the screen, or hidden behind the Dock. |
 | A project is published without a cover image | That project shows the plain document icon. This is expected. |
-| A fault in the code | The homepage stays blank or shows only the wallpaper. Other pages, such as project pages and the About page, keep working, because they do not depend on the desktop. |
+| A fault in the code | Every page now opens inside the desktop, so a fault in the desktop affects the whole site. If a page fails to show, a plain "Something went wrong" page appears without the desktop, with a link back to the homepage. |
 
 The automatic checks run on every publish. If the site does not build, the live site does not change and the old version stays up.
 
@@ -91,8 +95,8 @@ Then run any of these:
 
 | Script | What it checks |
 | --- | --- |
-| `python3 tests/site/desktop.py http://localhost:4310` | The desktop itself: wallpaper, one icon per published project plus the two folders, no overlapping icons at three screen sizes, opening, stacking, moving, resizing, minimising, zooming and closing windows, the Dock, the Instagram and LinkedIn links, the clock, every case study link, and the phone layout at two sizes. |
-| `python3 tests/site/desktop_a11y.py http://localhost:4310` | Accessibility: an automatic accessibility scan (axe) with and without windows open, use by keyboard alone, the reduced motion setting, and how readable the icon names are against the wallpaper. |
+| `python3 tests/site/desktop.py http://localhost:4310` | The desktop itself, and every page opening in the page window (direct addresses, Back and Forward, closing, phone): wallpaper, one icon per published project plus the two folders, no overlapping icons at three screen sizes, opening, stacking, moving, resizing, minimising, zooming and closing windows, the Dock, the Instagram and LinkedIn links, the clock, every case study link, and the phone layout at two sizes. |
+| `python3 tests/site/desktop_a11y.py http://localhost:4310` | Accessibility: an automatic accessibility scan (axe) with and without windows open and on pages in the page window, use by keyboard alone, the reduced motion setting, and how readable the icon names are against the wallpaper. |
 | `python3 tests/site/regression.py http://localhost:4310 --baseline old.json --save new.json` | Every page of the site at three screen widths: that it loads, has no errors, no broken images and no sideways scrolling. With `--baseline`, it compares against an earlier run and lists anything that got worse. |
 
 Each script prints PASS or FAIL for every check and a total at the end, such as "52 of 52 passed". The readability check for icon names prints a warning, not a failure, because it depends on the photograph.

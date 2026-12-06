@@ -2,7 +2,7 @@ import { useCallback, useRef, useState } from 'react'
 
 // The window manager's state: which windows are open, where they sit, their size and stacking order.
 // Each window has a fixed id: "project:<icon id>", or "about", "cv", "photos", "contact", "publications",
-// "all-projects", "error", "bin".
+// "all-projects", "error", "bin", or "page" (the window that shows the current page of the site).
 
 export type WindowState = {
   id: string
@@ -15,7 +15,7 @@ export type WindowState = {
   zoomed: boolean
 }
 
-export type WindowSize = { w: number; h: number | null; centre?: boolean }
+export type WindowSize = { w: number; h: number | null; centre?: boolean; at?: { x: number; y: number } }
 
 const MARGIN = 12
 const MENU_BAR = 28 // windows open below the menu bar
@@ -49,6 +49,7 @@ export function useWindows() {
         x = Math.round((vw - w) / 2)
         y = Math.round(vh * 0.3)
       }
+      if (size.at) ({ x, y } = size.at)
       x = Math.max(MARGIN, Math.min(x, vw - w - MARGIN))
       y = Math.max(MENU_BAR + MARGIN, Math.min(y, vh - (h ?? 200) - MARGIN))
       return [...list, { id, x, y, w, h, z, minimised: false, zoomed: false }]

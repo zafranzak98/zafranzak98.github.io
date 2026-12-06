@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { useNavigate } from '@tanstack/react-router'
 import { desktopIcons, desktopSettings, dockItems, type DesktopIcon } from '#/lib/desktop'
 import { asset, imageProps, site } from '#/lib/site'
 import { plainText } from '#/components/rich'
@@ -10,7 +11,9 @@ import { WindowFrame } from './window-frame'
 import { AllProjectsBody, BinBody, ContactBody, ErrorBody, HelpBody, NotesBody, ProjectBody, PhotosBody, PublicationsBody } from './window-bodies'
 import './desktop.css'
 
-// The homepage: a desktop with icons, windows and a Dock (approved concept, round 5).
+// The desktop with icons, windows and a Dock (approved concept, round 5). It is the shell of the whole
+// public site: src/routes/__root.tsx keeps one desktop on screen for every page, and every page other than
+// the homepage is shown inside it in the "page window".
 // Phones (under 600 px) get a vertical Dock and a scrolling column of icons; tablets (600 to 1023 px)
 // get the desktop layout without window resizing.
 
@@ -33,6 +36,33 @@ const phonePosition = (i: number) => {
   return { left: 66 + col * 132 + (row % 2 ? 10 : 0), top: 92 + row * 124 + (col ? 52 : 0) }
 }
 
+// The page window's title is the document title the page sets (useTitle in src/lib/title.ts), without the
+// site name after it.
+function usePageTitle() {
+  const title = useSyncExternalStore(
+    (change) => {
+      const watch = new MutationObserver(change)
+      watch.observe(document.head, { childList: true, subtree: true, characterData: true })
+      return () => watch.disconnect()
+    },
+    () => document.title,
+    () => '',
+  )
+  const end = ` · ${site.name}`
+  return title.endsWith(end) ? title.slice(0, -end.length) : title || site.name
+}
+
+// The page window opens large: about 80% of the screen wide (at least 980 px when there is room), from just
+// below the menu bar to just above the Dock. Phones show every window full screen (desktop.css).
+function pageSize(): WindowSize {
+  const vw = window.innerWidth
+  const w = Math.min(vw - 24, Math.max(980, Math.round(vw * 0.8)))
+  return { w, h: window.innerHeight - 144, at: { x: Math.round((vw - w) / 2), y: 40 } }
+}
+
+// The page shown in the page window: its address, its kind (data-page) and its content (the route's Outlet).
+export type ShellPage = { path: string; kind: string; body: ReactNode }
+
 type Variant = 'info' | 'notes' | 'list' | 'dialog'
 const SIZES: Record<Variant, WindowSize> = {
   info: { w: 576, h: 540 },
@@ -46,7 +76,7 @@ const OWN_SIZE: Record<string, WindowSize> = {
   publications: { w: 460, h: null },
 }
 
-export function Desktop() {
+export function Desktop({ page }: { page: ShellPage | null }) {
   const phone = useMedia('(max-width: 599px)')
   const wide = useMedia('(min-width: 1024px)')
   const [icons] = useState(desktopIcons)
@@ -56,6 +86,8 @@ export function Desktop() {
   const [selected, setSelected] = useState<string | null>(null)
   const [binEmpty, setBinEmpty] = useState(() => !desktopSettings().binItems.length) // resets on reload
   const [moved, setMoved] = useState<Record<string, { x: number; y: number }>>({})
+  const navigate = useNavigate()
+  const pageTitle = usePageTitle()
 
   // Where keyboard focus goes after the next change: into a window that opened, or back to whatever
   // opened a window that closed.
@@ -80,13 +112,14 @@ export function Desktop() {
 
   const openWindow = (id: string, variant: Variant, opener?: HTMLElement) => {
     if (opener) openers.current.set(id, opener)
-    const size = OWN_SIZE[id] ?? (id === 'photos' && !settings.photos.length ? { w: 460, h: null } : SIZES[variant])
+    const size = id === 'page' ? pageSize() : OWN_SIZE[id] ?? (id === 'photos' && !settings.photos.length ? { w: 460, h: null } : SIZES[variant])
     open(id, { ...size, centre: id === 'error' })
     pendingFocus.current = id
   }
   const closeWindow = (id: string) => {
+    if (id === 'page') return leavePage() // the window closes when the address leaves the page (below)
     close(id)
-    pendingFocus.current = openers.current.get(id) ?? null
+    pendingFocus.current = openers.current.get(id) ?? id // no opener: the next window takes focus
     openers.current.delete(id)
   }
   const minimiseWindow = (id: string) => {
@@ -100,44 +133,37 @@ export function Desktop() {
     openWindow(name, variant, opener)
   }
 
-  // Project windows give the address bar their project's own page address (the same one as "Open the full
-  // project"), without asking the router to change page. One history entry covers all open project windows:
-  // the first one adds it, focusing another replaces it, and Back (or closing the last one) leaves it.
-  // The browser's own history methods are used because the router watches the patched ones on window.history.
-  const home = asset('/') ?? '/'
-  const addressOf = (id: string | null) => (id?.startsWith('project:') ? icons.find((i) => `project:${i.id}` === id)?.window?.caseStudyHref : undefined)
-  const pushed = useRef(false) // true while the current history entry is one this desktop added
-  const addressId = useRef<string | null>(null) // the project window the address and title belong to
+  // The page window follows the address: a page opens it (or brings it forward), the homepage closes it.
+  const pagePath = page?.path ?? null
   useEffect(() => {
-    const withAddress = windows.filter((w) => addressOf(w.id))
-    let id = addressOf(focusedId) ? focusedId : addressId.current
-    if (!withAddress.some((w) => w.id === id)) id = withAddress.sort((a, b) => b.z - a.z)[0]?.id ?? null
-    if (id === addressId.current) return
-    addressId.current = id
-    const href = id ? asset(addressOf(id)) : undefined
-    if (href && !pushed.current) History.prototype.pushState.call(history, { ...history.state, desktopWindow: id }, '', href)
-    else if (href) History.prototype.replaceState.call(history, { ...history.state, desktopWindow: id }, '', href)
-    else if (pushed.current) history.back() // the popstate handler below clears pushed
-    pushed.current = pushed.current || !!href
-    const name = id ? windowName(id) : null
-    document.title = name ? `${name} · ${site.name}` : site.site_title
-  })
-  // Back to the homepage address closes the project windows. (The router also hears it, but its own
-  // location never left the homepage, so nothing changes there. Forward goes to the full project page.)
-  useEffect(() => {
-    const onPop = () => {
-      if (!pushed.current || location.pathname !== home) return
-      pushed.current = false
-      windows.filter((w) => addressOf(w.id)).forEach((w) => closeWindow(w.id))
+    if (pagePath) {
+      openWindow('page', 'info')
+    } else if (windows.some((w) => w.id === 'page')) {
+      close('page')
+      pendingFocus.current = 'page' // the next window takes focus
     }
-    window.addEventListener('popstate', onPop)
-    return () => window.removeEventListener('popstate', onPop)
+  }, [pagePath]) // eslint-disable-line react-hooks/exhaustive-deps
+  // A new page starts at its top.
+  useLayoutEffect(() => {
+    elements.current.get('page')?.querySelector('.page-window-body')?.scrollTo(0, 0)
+  }, [pagePath])
+
+  // Closing the page window returns to the homepage. When the entry before this one in the browser's history
+  // is the homepage, it goes Back, so Back and Forward still make sense; otherwise it opens the homepage.
+  const homeIndex = useRef<number | null>(null)
+  useEffect(() => {
+    if (!pagePath) homeIndex.current = history.state?.__TSR_index ?? null
   })
+  const leavePage = () => {
+    if (homeIndex.current !== null && history.state?.__TSR_index === homeIndex.current + 1) history.back()
+    else navigate({ to: '/' })
+  }
 
   // Escape closes the focused window.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && focusedId && !e.defaultPrevented) {
+      // Not while a page's own dialog (such as the flipbook's enlarged view) is open: Escape closes that.
+      if (e.key === 'Escape' && focusedId && !e.defaultPrevented && !document.querySelector('dialog[open]')) {
         e.preventDefault()
         closeWindow(focusedId)
       }
@@ -146,7 +172,8 @@ export function Desktop() {
     return () => document.removeEventListener('keydown', onKey)
   })
 
-  const windowContent = (id: string): { title: string; variant: Variant; body: ReactNode } | null => {
+  const windowContent = (id: string): { title: string; variant: Variant | 'page'; body: ReactNode } | null => {
+    if (id === 'page') return page && { title: pageTitle, variant: 'page', body: page.body }
     if (id.startsWith('project:')) {
       const icon = icons.find((i) => `project:${i.id}` === id)
       if (!icon?.window) return null
@@ -179,8 +206,8 @@ export function Desktop() {
   // Names for the menu bar: the front window's app, and each open window in the Window menu.
   const APP_NAMES: Record<string, string> = { about: 'Notes', cv: 'Notes', photos: 'Photos', contact: 'Contact', publications: 'Publications', 'all-projects': 'All projects', error: settings.error.title, bin: 'Bin', help: 'Help' }
   const windowName = (id: string) =>
-    id.startsWith('project:') ? plainText(icons.find((i) => `project:${i.id}` === id)?.window?.title ?? id) : id === 'about' ? 'Notes: About me' : id === 'cv' ? 'Notes: CV' : (APP_NAMES[id] ?? id)
-  const appName = !focusedId ? site.name : focusedId.startsWith('project:') ? windowName(focusedId) : (APP_NAMES[focusedId] ?? site.name)
+    id === 'page' ? pageTitle : id.startsWith('project:') ? plainText(icons.find((i) => `project:${i.id}` === id)?.window?.title ?? id) : id === 'about' ? 'Notes: About me' : id === 'cv' ? 'Notes: CV' : (APP_NAMES[id] ?? id)
+  const appName = !focusedId ? site.name : focusedId === 'page' || focusedId.startsWith('project:') ? windowName(focusedId) : (APP_NAMES[focusedId] ?? site.name)
   const [copied, setCopied] = useState(false)
   const arrange = () => {
     shown
@@ -204,11 +231,11 @@ export function Desktop() {
       { label: 'Show desktop', disabled: !shown.length, onSelect: () => shown.forEach((w) => minimise(w.id)) },
     ] },
     { name: 'Go', items: [
-      { label: 'About', href: asset('/about/') ?? '/about/' },
-      { label: 'Projects', href: asset('/projects/') ?? '/projects/' },
-      { label: 'Publications', href: asset('/publications/') ?? '/publications/' },
+      { label: 'About', onSelect: () => navigate({ to: '/about/' }) },
+      { label: 'Projects', onSelect: () => navigate({ to: '/projects/' }) },
+      { label: 'Publications', onSelect: () => navigate({ to: '/publications/' }) },
       ...(site.cv ? [{ label: 'CV (PDF)', href: asset(site.cv) ?? site.cv, newTab: true }] : []),
-      { label: 'Contact', href: asset('/contact') ?? '/contact' },
+      { label: 'Contact', onSelect: () => navigate({ to: '/contact/' }) },
     ] },
     { name: 'Window', items: [
       ...(windows.length
@@ -235,8 +262,10 @@ export function Desktop() {
   const wallPhone = imageProps(settings.wallpaper.phone, '100vw')
 
   return (
-    <main className="desktop" data-testid="desktop" id="main">
-      <h1 className="visually-hidden">{site.name}, portfolio</h1>
+    // On the homepage the desktop is the main content; on other pages the page window holds the page's own
+    // <main> and <h1>. (The role changes rather than the element, so the desktop never remounts.)
+    <div className="desktop" data-testid="desktop" role={page ? undefined : 'main'} id={page ? undefined : 'main'}>
+      {!page && <h1 className="visually-hidden">{site.name}, portfolio</h1>}
       <picture className="desktop-wall">
         <source media="(max-width: 599px)" srcSet={wallPhone.srcSet ?? wallPhone.src} sizes={wallPhone.sizes} />
         <img {...wallDesktop} alt={settings.wallpaper.alt ?? ''} decoding="async" fetchPriority="high" />
@@ -277,6 +306,7 @@ export function Desktop() {
               state={state}
               title={content.title}
               variant={content.variant}
+              page={state.id === 'page' ? page?.kind : undefined}
               focused={focusedId === state.id}
               movable={!phone}
               resizable={wide && content.variant !== 'dialog'}
@@ -293,6 +323,6 @@ export function Desktop() {
       </div>
 
       <Dock items={dock} isOpen={(opens) => windows.some((w) => w.id === opens)} onOpen={(opens, opener) => openNamed(opens, opener)} binEmpty={binEmpty} />
-    </main>
+    </div>
   )
 }
