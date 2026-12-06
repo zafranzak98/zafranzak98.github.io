@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
-import { asset } from '#/lib/site'
+import { asset, site } from '#/lib/site'
 import { Clock } from './clock'
 import { MenuWeather } from './menu-weather'
 
@@ -15,7 +15,7 @@ export type MenuItem =
 
 export type Menu = { name: string; items: MenuItem[] }
 
-export function MenuBar({ appName, menus, compact }: { appName: string; menus: Menu[]; compact: boolean }) {
+export function MenuBar({ appName, menus, compact, onAbout }: { appName: string; menus: Menu[]; compact: boolean; onAbout?: () => void }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
   const bar = useRef<HTMLDivElement>(null)
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
@@ -57,8 +57,15 @@ export function MenuBar({ appName, menus, compact }: { appName: string; menus: M
 
   return (
     <div className={`menubar${compact ? ' menubar-compact' : ''}`} data-testid="menubar" ref={bar} onKeyDown={onKey}>
-      <img className="menubar-mark" src={asset('/brand-mark-48.png?v=2')} width="16" height="16" alt="" />
-      <span className="menubar-app">{appName}</span>
+      {/* Zafran's mark opens About (Zafran, 6 Dec 2026), and so does his name while it is shown (no window in front). */}
+      <button type="button" className="menubar-about" onClick={onAbout} aria-label={`About ${site.name}`} title={`About ${site.name}`}>
+        <img className="menubar-mark" src={asset('/brand-mark-48.png?v=2')} width="16" height="16" alt="" />
+      </button>
+      {appName === site.name ? (
+        <button type="button" className="menubar-app menubar-about" onClick={onAbout} title={`About ${site.name}`}>{appName}</button>
+      ) : (
+        <span className="menubar-app">{appName}</span>
+      )}
       {!compact && (
         <ul className="menubar-menus" role="menubar" aria-label="Desktop menus">
           {menus.map((menu, i) => (

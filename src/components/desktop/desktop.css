@@ -67,7 +67,10 @@
   -webkit-backdrop-filter: blur(24px) saturate(1.6);
   box-shadow: 0 .5px 0 rgba(0, 0, 0, .12);
 }
-.menubar-mark { width: 16px; height: 16px; margin-right: 8px; }
+.menubar-mark { width: 16px; height: 16px; display: block; }
+.menubar-about { all: unset; display: inline-flex; align-items: center; cursor: default; }
+.menubar-about:first-of-type { margin-right: 8px; }
+.menubar-about:focus-visible { outline: 2px solid var(--select); outline-offset: 2px; border-radius: 3px; }
 .menubar-weather { margin-right: 14px; white-space: nowrap; }
 .menubar-weather .home-wx-icon { width: 15px; height: 15px; vertical-align: -3px; margin-right: 4px; }
 .menubar-app { font-weight: 700; padding: 0 9px 0 0; white-space: nowrap; }

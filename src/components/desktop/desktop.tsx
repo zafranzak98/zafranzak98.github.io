@@ -357,7 +357,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
         <img {...wallDesktop} alt={settings.wallpaper.alt ?? ''} decoding="async" fetchPriority="high" />
       </picture>
 
-      <MenuBar appName={appName} menus={menus} compact={phone} />
+      <MenuBar appName={appName} menus={menus} compact={phone} onAbout={() => showPageIfCurrent('/about/') || navigate({ to: '/about/' })} />
 
       <div
         className="desktop-icons"

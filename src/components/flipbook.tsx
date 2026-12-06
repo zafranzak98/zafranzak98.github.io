@@ -93,12 +93,14 @@ export default function Flipbook({ pub, book }: { pub: Publication; book: Book }
     return () => window.clearTimeout(t)
   }, [turn])
 
-  // Keyboard: works while focus is in the flipbook, or nowhere in particular (after the page loads).
+  // Keyboard: works while focus is in the flipbook, or nowhere in particular: the page itself, or something
+  // around the book such as the desktop window it opens in (which takes focus when the page loads).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (zoom !== null || e.altKey || e.ctrlKey || e.metaKey) return
       const t = e.target as HTMLElement
-      const inside = rootRef.current?.contains(t) || t === document.body
+      const root = rootRef.current
+      const inside = !!root && (root.contains(t) || t.contains(root))
       if (!inside || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return
       const actions: Record<string, () => void> = {
         ArrowRight: next, PageDown: next, ArrowLeft: prev, PageUp: prev,
