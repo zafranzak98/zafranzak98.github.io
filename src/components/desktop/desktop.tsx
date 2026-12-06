@@ -338,7 +338,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
     const at = moved[icon.id] ?? icon
     return { left: `${at.x}%`, top: `${at.y}%` }
   }
-  const iconImage = (icon: DesktopIcon) => (icon.kind === 'folder' ? settings.folderIcon : icon.kind === 'document' ? settings.documentIcon : icon.image)
+  const iconImage = (icon: DesktopIcon) => (icon.kind === 'document' ? settings.documentIcon : icon.image)
   const phoneHeight = phonePosition(icons.length - 1).top + 200
 
   // The wallpaper is an <img> with a srcset, so each screen downloads the smallest copy that stays sharp

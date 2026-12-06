@@ -87,7 +87,7 @@ await run('S5', async (tmp) => {
   const oldInterest = d.interests[0]
   d.dock.find((i) => i.key === 'cv').icon = NEW.dockIcon
   d.dock.find((i) => i.key === 'photos').label = NEW.dockLabel
-  d.folder_icon = NEW.folderIcon
+  d.photos_icon = NEW.folderIcon
   d.wallpaper.desktop = NEW.wallDesktop
   d.wallpaper.phone = NEW.wallPhone
   d.interests[0] = NEW.interest
@@ -132,10 +132,10 @@ await run('S5', async (tmp) => {
       error: { ...before.settings.error, text: NEW.errorText },
       binText: NEW.binText,
       contact: { ...before.settings.contact, emailIcon: CONTACT.email_icon, instagramIcon: CONTACT.instagram_icon, linkedinIcon: CONTACT.linkedin_icon, photo: CONTACT.photo },
-      folderIcon: NEW.folderIcon,
     }
     check(JSON.stringify(after.settings) === JSON.stringify(expectSettings), 'the desktop settings: only the edited ones changed')
-    check(after.folders.length === 2 && after.folders.every((f) => f.image === NEW.folderIcon), 'the Publications and Photos folders use the new folder icon')
+    check(after.folders.length === 2 && after.folders.find((f) => f.id === 'photos')?.image === NEW.folderIcon, 'the Photos folder uses its new desktop icon')
+    check(after.folders.find((f) => f.id === 'publications')?.image === before.dock.find((i) => i.key === 'publications')?.icon, 'the Publications folder still shows its Dock icon (no desktop icon of its own)')
     const err = render(ErrorBody, { onClose: () => {} })
     check(err.includes(NEW.errorText) && err.includes(before.settings.error.button), 'the error window shows the new message, with its button unchanged')
     check(render(BinBody, { empty: true, onEmpty: () => {} }).includes(NEW.binText), 'the emptied Bin shows the new text')

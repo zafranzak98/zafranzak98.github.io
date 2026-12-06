@@ -247,8 +247,7 @@ export function AboutSkills({ design, elements }: BlockProps) {
   return (
     <Section n="02" title={w.labels.skills} design={design} heading={el('skills-heading', { field: 'labels:skills' })}>
       {w.skills.map((s, i) => (
-        <div key={i} className="ix-row">
-          <span className="lab">{String(i + 1).padStart(2, '0')}</span>
+        <div key={i} className="ix-row ix-row-plain">
           <b {...el(`skill-${i}`, { className: 'c ix-row-title', field: `skills:${i}:title` })}>{s.title}</b>
           <span {...el(`skill-note-${i}`, { className: 'ix-row-note', field: `skills:${i}:text`, rich: true })}><Rich text={s.text} /></span>
         </div>

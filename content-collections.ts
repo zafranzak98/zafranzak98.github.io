@@ -217,7 +217,10 @@ const desktop = defineSingleton({
     dock: z.array(z.object({ key: z.string(), label: z.string().min(1).max(24), opens: dockOpens, group: z.number().int().min(1), icon: dockImage })).max(12),
     // The Bin has its own section in the editor (its full and empty images are only ever the Bin's).
     bin: z.object({ label: z.string().min(1).max(24).optional(), icon_full: dockImage, icon_empty: dockImage }).optional(),
-    folder_icon: z.string().startsWith('/media/'),
+    // Desktop icons for the Publications and Photos folders. Empty: the same image as that app's Dock icon.
+    publications_icon: dockImage,
+    photos_icon: dockImage,
+    folder_icon: z.string().optional(), // retired: one shared image for both folders
     document_icon: z.string().startsWith('/media/'),
     wallpaper: z.object({ desktop: z.string().startsWith('/media/'), phone: z.string().startsWith('/media/'), alt: z.string().optional() }),
     // Photos window: an archive of visual material from Zafran's work, grouped into albums (Zafran, 6 Dec 17:54).

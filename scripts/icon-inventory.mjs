@@ -65,7 +65,7 @@ export function iconInventory(folder = ICON_FOLDER, settingsFile = 'content/desk
   // The files the desktop actually uses. An icon replaced in the website editor is saved under a
   // new name (often as WebP), so the slot points at that file and the original placeholder is unused.
   const s = existsSync(settingsFile) ? parse(readFileSync(settingsFile, 'utf8')) ?? {} : {}
-  const used = new Set([...(s.dock ?? []).flatMap((d) => [d.icon, d.icon_empty]), s.bin?.icon_full, s.bin?.icon_empty, s.folder_icon, s.document_icon]
+  const used = new Set([...(s.dock ?? []).flatMap((d) => [d.icon, d.icon_empty]), s.bin?.icon_full, s.bin?.icon_empty, s.folder_icon, s.publications_icon, s.photos_icon, s.document_icon]
     .filter((p) => typeof p === 'string' && p.startsWith('/media/desktop/dock/')).map((p) => p.slice('/media/desktop/dock/'.length)))
   for (const name of present.filter((f) => used.has(f) && !EXPECTED.includes(f))) {
     const bytes = statSync(join(folder, name)).size

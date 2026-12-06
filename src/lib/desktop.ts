@@ -138,7 +138,7 @@ export function desktopIcons(): DesktopIcon[] {
     id,
     kind: 'folder',
     label,
-    image: desktop.folder_icon,
+    image: desktop[`${id}_icon`] || desktop.dock.find((d) => d.opens === id)?.icon || defaultDockIcon(id),
     x: FOLDERS[id][0],
     y: FOLDERS[id][1],
     opens: id,
@@ -180,7 +180,6 @@ export function desktopSettings() {
       linkedinIcon: desktop.contact?.linkedin_icon,
       photo: desktop.contact?.photo,
     },
-    folderIcon: desktop.folder_icon,
     documentIcon: desktop.document_icon,
   }
 }

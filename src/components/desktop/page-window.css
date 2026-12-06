@@ -324,6 +324,9 @@
 .page-window-body .ix-row > .lab { grid-column: 1; grid-row: 1 / span 2; font-size: var(--type-s); font-weight: 400; font-variant-numeric: tabular-nums; }
 .page-window-body .ix-row-title { grid-column: 2; display: block; margin: 0; font-size: var(--type-m); line-height: 1.4; font-weight: 600; }
 .page-window-body .ix-row-note { grid-column: 2; display: block; margin: 2px 0 0; font-size: var(--type-m); line-height: 1.5; color: var(--win-text-2); }
+/* Skills rows have no number: title, note and divider start at the section heading's left edge. */
+.page-window-body .ix-row-plain { grid-template-columns: minmax(0, 1fr); }
+.page-window-body .ix-row-plain > :is(.ix-row-title, .ix-row-note) { grid-column: 1; }
 .page-window-body .ix-row-note b { font-weight: 600; color: var(--win-text); }
 .page-window-body .edu-key { grid-column: 1; font-size: var(--type-s); color: var(--win-text-2); }
 .page-window-body .edu-val { grid-column: 2; }
