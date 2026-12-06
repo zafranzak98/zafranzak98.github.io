@@ -44,6 +44,10 @@ dock:
     group: 3
     label: Contact
     icon: /media/desktop/dock/dock-mail.png
+bin:
+  label: Bin
+  icon_full: /media/desktop/dock/s-trashfull-2x.webp
+  icon_empty: /media/desktop/dock/s-trashempty-2x.webp
 folder_icon: /media/desktop/dock/desktop-folder.png
 document_icon: /media/desktop/dock/desktop-document.png
 wallpaper:
@@ -66,6 +70,9 @@ error:
   button: Make a coffee and try again
 bin_text: The Bin is empty.
 contact:
+  email_icon: /media/desktop/contacts/png.webp
+  instagram_icon: /media/desktop/contacts/modern-new-instagram-gradient-icon-vector.webp
+  linkedin_icon: /media/desktop/contacts/li-in-bug.webp
   photo: /media/desktop/contacts/dsc_2325.webp
   descriptor: Marketing · Creative · Communications
 bin_items:
@@ -77,7 +84,3 @@ bin_items:
   - new-folder (3)
   - website-redesign-old.fig
   - draft-never-sent.docx
-bin:
-  icon_empty: /media/desktop/dock/s-trashempty-2x.webp
-  icon_full: /media/desktop/dock/s-trashfull-2x.webp
-  label: Bin
