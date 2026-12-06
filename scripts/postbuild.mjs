@@ -259,7 +259,12 @@ ${PREVIEW ? `    ${NOINDEX}\n` : ''}    ${canonical(to)}
 // Which version of the content this copy of the site was built from. The visual editor reads it after
 // publishing, to tell you when your change is live (not only saved).
 const builtFrom = process.env.GITHUB_SHA || execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim()
-writeFileSync(join(DIST, 'version.json'), `${JSON.stringify({ commit: builtFrom })}\n`)
+// Staging (preview) builds also say whether the build machine has Poppler and whether the books were
+// made, so the private-books setup can be checked from the staging address (Option A). Never on the live site.
+const stagingInfo = PREVIEW
+  ? { poppler: (await import('./staging-books.mjs')).popplerVersion() ?? 'not installed' }
+  : {}
+writeFileSync(join(DIST, 'version.json'), `${JSON.stringify({ commit: builtFrom, ...stagingInfo })}\n`)
 writeFileSync(join(DIST, 'redirects.json'), JSON.stringify(Object.fromEntries([...redirects].map(([f, t]) => [`/${f}/`, `/${t}/`])), null, 2))
 if (redirects.size) console.log(`Old addresses redirected: ${[...redirects].map(([f, t]) => `/${f}/ -> /${t}/`).join(', ')}`)
 
@@ -302,6 +307,7 @@ if (!PREVIEW) {
 
 // ---- 2a. publications: page images of the books being published (see scripts/publications-check.mjs)
 const books = copyBooks(DIST, publishedBooks(PREVIEW))
+if (PREVIEW) writeFileSync(join(DIST, 'version.json'), `${JSON.stringify({ commit: builtFrom, ...stagingInfo, books: books.copied.map((b) => `${b.slug} (${b.pages} pages)`) })}\n`)
 for (const slug of books.missing) {
   const msg = `Publication "${slug}": its pages have not been made, so it is left out. Run scripts/publications.mjs first (README, "Publications").`
   if (process.env.GITHUB_ACTIONS) errors.push(msg); else warnings.push(msg)

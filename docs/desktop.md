@@ -71,14 +71,7 @@ There are three ways back, from smallest to largest.
 
 ## Preview
 
-The private preview route is still to be decided by Zafran. Nothing has been set up for it yet.
-
-The options are:
-
-- **A private preview hosted by Claude for review.** Claude publishes a copy of the preview build to a private link. Zafran opens it to review. Nothing changes on the live site.
-- **A branch preview service that Zafran sets up.** A service connected to the GitHub repository builds a preview for each branch automatically. Zafran would create the account and connect it.
-
-Each option has its own costs in money, set-up time and upkeep. The choice is Zafran's.
+The staging preview (decision D2, set up 6 Dec 2026) is https://zafran-desktop-staging.pages.dev, a Cloudflare Pages project that builds desktop-redesign with `bun run build:preview` and `CMS_BRANCH=desktop-redesign`. It rebuilds after every push to that branch, shows drafts, and asks search engines not to list it. Its editor, https://zafran-desktop-staging.pages.dev/admin/, is titled "(staging)" and saves only to desktop-redesign. Nothing on staging reaches main or the live site.
 
 ## Testing
 

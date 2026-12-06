@@ -32,11 +32,26 @@ Replacing a file changes only that one icon. The desktop layout, the order of th
 - sRGB colour. This is the normal setting when you export for the web.
 - The exact file name from the table above, all in lower case. A different name will not be used by the website.
 
-## How to replace an icon on GitHub
+## Where to replace icons: staging only
+
+**Never change these icons on the live website. Its editor (zafranzakaria.com/admin) saves to main, and main is the live website.**
+
+Use the staging editor (recommended, below) or GitHub (alternative). Both save only to the desktop-redesign branch, which the staging preview is built from.
+
+## How to replace an icon in the staging editor (recommended)
+
+1. Open https://zafran-desktop-staging.pages.dev/admin/ and sign in with GitHub.
+2. Check that the editor's title ends in "(staging)". If it does not, stop: you are in the live editor.
+3. Open About and site settings, then Desktop and Dock.
+4. Under Dock icons, open the slot you want to change (for example Notes). For the folder or document icon, use the two fields below the Dock icons.
+5. Click Replace, choose your image, then Save.
+6. The staging preview rebuilds by itself after a few minutes. Reload it to see the new icon.
+
+The file name does not matter here: the editor records which file each slot uses. It may save the image as WebP, keeping the transparent background. Each slot is separate, so replacing one icon leaves every other icon as it is. To undo, Replace again with the previous image.
+
+## How to replace an icon on GitHub (alternative)
 
 **Never upload these icons to the main branch. Main is the live website.**
-
-**Never use the website editors (/admin or the visual editor) for these icons. Both save to main and publish to the live website.**
 
 1. Go to github.com/zafranzak98/zafranzak98.github.io and sign in.
 2. Find the branch selector. It is the button above the list of files, at the top left. It normally says main.
@@ -91,7 +106,7 @@ Icons replaced in the website editor are saved as WebP (the editor converts ever
 
 ## Contacts assets (Contacts window)
 
-The Contacts window has four optional pictures of its own: an Email icon, an Instagram icon, a LinkedIn icon and a profile photograph. They are not in this folder and are not uploaded through GitHub. They are managed in the website editor, under Site settings > Desktop and Dock > Contacts assets, and saved in public/media/desktop/contacts/.
+The Contacts window has four optional pictures of its own: an Email icon, an Instagram icon, a LinkedIn icon and a profile photograph. They are not in this folder and are not uploaded through GitHub. They are managed in the website editor, under About and site settings > Desktop and Dock > Contacts assets, and saved in public/media/desktop/contacts/.
 
 - **Each slot is separate.** Upload, Replace or Remove one and the others stay as they are.
 - **Icons:** a square PNG with a transparent background, at least 256 x 256 px (512 x 512 px is best). All three are shown at the same size. The editor may turn the upload into a WebP file; the transparent background is kept.
@@ -102,4 +117,4 @@ The Contacts window has four optional pictures of its own: an Email icon, an Ins
 
 ## Previewing the whole website
 
-See the Preview section of docs/desktop.md (the preview route is still to be decided).
+The staging preview is https://zafran-desktop-staging.pages.dev. It is rebuilt from desktop-redesign after every saved change, and nothing on it reaches the live website. See also the Preview section of docs/desktop.md.
