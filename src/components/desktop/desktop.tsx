@@ -100,6 +100,40 @@ export function Desktop() {
     openWindow(name, variant, opener)
   }
 
+  // Project windows give the address bar their project's own page address (the same one as "Open the full
+  // project"), without asking the router to change page. One history entry covers all open project windows:
+  // the first one adds it, focusing another replaces it, and Back (or closing the last one) leaves it.
+  // The browser's own history methods are used because the router watches the patched ones on window.history.
+  const home = asset('/') ?? '/'
+  const addressOf = (id: string | null) => (id?.startsWith('project:') ? icons.find((i) => `project:${i.id}` === id)?.window?.caseStudyHref : undefined)
+  const pushed = useRef(false) // true while the current history entry is one this desktop added
+  const addressId = useRef<string | null>(null) // the project window the address and title belong to
+  useEffect(() => {
+    const withAddress = windows.filter((w) => addressOf(w.id))
+    let id = addressOf(focusedId) ? focusedId : addressId.current
+    if (!withAddress.some((w) => w.id === id)) id = withAddress.sort((a, b) => b.z - a.z)[0]?.id ?? null
+    if (id === addressId.current) return
+    addressId.current = id
+    const href = id ? asset(addressOf(id)) : undefined
+    if (href && !pushed.current) History.prototype.pushState.call(history, { ...history.state, desktopWindow: id }, '', href)
+    else if (href) History.prototype.replaceState.call(history, { ...history.state, desktopWindow: id }, '', href)
+    else if (pushed.current) history.back() // the popstate handler below clears pushed
+    pushed.current = pushed.current || !!href
+    const name = id ? windowName(id) : null
+    document.title = name ? `${name} · ${site.name}` : site.site_title
+  })
+  // Back to the homepage address closes the project windows. (The router also hears it, but its own
+  // location never left the homepage, so nothing changes there. Forward goes to the full project page.)
+  useEffect(() => {
+    const onPop = () => {
+      if (!pushed.current || location.pathname !== home) return
+      pushed.current = false
+      windows.filter((w) => addressOf(w.id)).forEach((w) => closeWindow(w.id))
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  })
+
   // Escape closes the focused window.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

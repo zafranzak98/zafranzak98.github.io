@@ -302,6 +302,46 @@ with sync_playwright() as p:
             close_all(pg)
     run("Case study links", t_case)
 
+    def t_address():
+        # Project windows put their project's page address in the address bar; Back closes them.
+        def link(slug):
+            open_icon(pg, slug); w = win(pg, f"project:{slug}")
+            h = w.first.evaluate("w => w.querySelector('a.info-link')?.getAttribute('href') || null") if w.count() else None
+            return h
+        found = []
+        for slug in PROJECTS:
+            h = link(slug); close_all(pg)
+            if h: found.append((slug, h))
+            if len(found) == 2: break
+        if not check("A project window has an 'Open the full project' link", found): return
+        slug, href = found[0]; wid = f"project:{slug}"
+        home_title = pg.title()
+        open_icon(pg, slug)
+        check("Opening a project window shows its address", pg.evaluate("location.pathname") == href, pg.evaluate("location.pathname"))
+        check("Opening a project window does not leave the desktop", pg.locator(ROOT).count() == 1)
+        check("Document title follows the project window", pg.title() != home_title and " · " in pg.title(), pg.title())
+        dock(pg, "notes").first.click(); settle(pg)
+        check("A utility window leaves the address alone", pg.evaluate("location.pathname") == href, pg.evaluate("location.pathname"))
+        if len(found) > 1:
+            slug2, href2 = found[1]; icon(pg, slug2).first.evaluate("e => e.click()"); settle(pg)  # may sit under a window
+            check("A second project window takes the address", pg.evaluate("location.pathname") == href2, pg.evaluate("location.pathname"))
+            win(pg, wid).first.evaluate("w => w.focus()"); settle(pg)  # may sit under the second window
+            check("Focusing the first project window gives back its address", pg.evaluate("location.pathname") == href, pg.evaluate("location.pathname"))
+        pg.go_back(); settle(pg)
+        check("Back returns the address to the homepage", pg.evaluate("location.pathname") == "/", pg.evaluate("location.pathname"))
+        check("Back closes the project window", not is_open(pg, wid))
+        check("Back keeps the desktop and utility windows", pg.locator(ROOT).count() == 1 and is_open(pg, "about"))
+        check("Title returns to the homepage title", pg.title() == home_title, pg.title())
+        close_all(pg)
+        open_icon(pg, slug); button(pg, wid, "Close").click(); settle(pg)
+        check("Closing the project window returns the address to the homepage", pg.evaluate("location.pathname") == "/", pg.evaluate("location.pathname"))
+        check("Focus returns to the icon after closing", focused_icon(pg) == slug, focused_icon(pg))
+        q = new_page(br, 1440, 900); q.goto(BASE + href, wait_until="networkidle"); settle(q)
+        check("Loading the address directly shows the case-study page, not the desktop",
+              q.locator(ROOT).count() == 0 and q.locator("h1").count() > 0, q.evaluate("location.pathname"))
+        q.context.close()
+    run("Window addresses", t_address)
+
     for w, h in [(390, 844), (360, 780)]:
         def t_phone(w=w, h=h):
             q = new_page(br, w, h)
