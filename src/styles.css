@@ -700,3 +700,131 @@ h3.free-heading { font-size: var(--h3); }
 [class*='el-span-'] { max-width: var(--el-cap, none) !important; }
 .el-shape-d .media, .el-shape-d .ph { aspect-ratio: var(--el-shape-d) !important; height: auto; }
 .el-fit-d .media { object-fit: var(--el-fit-d) !important; }
+
+/* ---- Publications (approved 25 Nov 2026): the list, the flipbook and Read as text */
+.pubs-books { list-style: none; margin: 3rem var(--m) var(--section); padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 3rem var(--gut, 2rem); }
+.pubs-book { display: flex; flex-direction: column; gap: 1rem; }
+.pubs-cover { display: block; background: var(--lsage); }
+.pubs-cover img { display: block; width: 100%; height: auto; box-shadow: 0 1px 3px rgba(72, 69, 39, 0.25); }
+.pubs-title { margin: 0; font-size: var(--t-lead); line-height: 1.3; font-weight: 600; }
+.pubs-title a { text-decoration: none; }
+.pubs-title a:hover { text-decoration: underline; }
+.pubs-meta { margin: 0.25rem 0 0; font-size: var(--t-meta); color: var(--terra); font-weight: 600; }
+.pubs-desc { margin: 0.625rem 0 0; font-size: var(--t-body); line-height: 1.55; max-width: var(--measure); }
+.pubs-project { margin: 0.625rem 0 0; font-size: var(--t-small); }
+.pubs-articles { margin: 0 var(--m) var(--section); border-top: 1px solid var(--terra); padding-top: 1.25rem; }
+.pubs-articles ul { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
+.pubs-article { display: inline-flex; flex-direction: column; text-decoration: none; }
+.pubs-article:hover .pubs-title { text-decoration: underline; }
+
+.pub { padding: 3.5rem var(--m) var(--section); }
+.pub-head { max-width: var(--measure); }
+@media (min-width: 900px) {
+  .pub:not(.pub-textpage) .pub-head { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3rem; align-items: end; }
+  .pub:not(.pub-textpage) .pub-head > :not(.pub-desc, .pub-alt) { grid-column: 1; }
+  .pub:not(.pub-textpage) .pub-head > .pub-desc, .pub:not(.pub-textpage) .pub-head > .pub-alt { grid-column: 2; max-width: var(--measure); }
+  .pub:not(.pub-textpage) .pub-head > .pub-desc { grid-row: 2 / span 2; align-self: start; margin-top: 0; }
+  .pub:not(.pub-textpage) .pub-head > .pub-alt { grid-row: 4; }
+}
+.pub-crumb { margin: 0 0 1rem; font-size: var(--t-small); font-weight: 600; }
+.pub-title { margin: 0; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 0.9; letter-spacing: -0.015em; }
+.pub-meta { margin: 0.875rem 0 0; font-size: var(--t-small); font-weight: 600; color: var(--terra); }
+.pub-meta a { color: inherit; }
+.pub-desc { margin: 0.875rem 0 0; font-size: var(--t-body); line-height: 1.6; }
+.pub-alt { margin: 1rem 0 0; font-size: var(--t-small); line-height: 1.5; }
+.pub-alt span { display: block; color: var(--olive); }
+
+/* The flipbook. Pages sit on the page colour with a soft shadow; a spread has a faint fold. */
+.fb { margin-top: 2rem; }
+.fb-stage { position: relative; display: flex; align-items: center; justify-content: center; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.fb-spread { position: relative; display: flex; justify-content: center; perspective: 6000px; }
+.fb-page { display: block; padding: 0; border: 0; background: #fff; cursor: zoom-in; box-shadow: 0 1px 4px rgba(72, 69, 39, 0.28); }
+.fb-page img, .fb-face img { display: block; width: 100%; height: 100%; background: var(--lsage); }
+.fb-left { position: relative; }
+.fb-left::after, .fb-right::after { content: ''; position: absolute; top: 0; bottom: 0; width: 6%; pointer-events: none; }
+.fb-left::after { right: 0; background: linear-gradient(to left, rgba(0, 0, 0, 0.12), transparent); }
+.fb-right { position: relative; }
+.fb-right::after { left: 0; background: linear-gradient(to right, rgba(0, 0, 0, 0.12), transparent); }
+.fb-leaf { position: absolute; top: 0; transform-style: preserve-3d; animation-timing-function: cubic-bezier(0.45, 0.05, 0.25, 1); animation-fill-mode: forwards; z-index: 2; }
+.fb-leaf-fwd { left: 50%; transform-origin: left center; animation-name: fb-turn-fwd; }
+.fb-leaf-back { right: 50%; transform-origin: right center; animation-name: fb-turn-back; }
+.fb-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 1px 6px rgba(72, 69, 39, 0.3); background: #fff; }
+.fb-backface { transform: rotateY(180deg); }
+@keyframes fb-turn-fwd { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
+@keyframes fb-turn-back { from { transform: rotateY(0); } to { transform: rotateY(180deg); } }
+.fb-fade { animation: fb-fade 300ms ease-out; }
+.fb-slide.fb-fwd { animation: fb-slide-fwd 300ms ease-out; }
+.fb-slide.fb-back { animation: fb-slide-back 300ms ease-out; }
+@keyframes fb-fade { from { opacity: 0; } }
+@keyframes fb-slide-fwd { from { opacity: 0; transform: translateX(12%); } }
+@keyframes fb-slide-back { from { opacity: 0; transform: translateX(-12%); } }
+@media (prefers-reduced-motion: reduce) { .fb-leaf, .fb-enter { animation: none !important; } }
+
+.fb-controls { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-top: 0.75rem; padding: 0.625rem 0; background: var(--off); flex-wrap: wrap; }
+.fb-btn { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--olive); border-radius: 50%; background: var(--off); color: var(--olive); cursor: pointer; }
+.fb-btn:hover:not(:disabled) { background: var(--olive); color: var(--off); }
+.fb-btn:disabled { opacity: 0.35; cursor: default; }
+.fb-count { min-width: 6.5rem; text-align: center; font-size: var(--t-small); font-weight: 600; font-variant-numeric: tabular-nums; }
+.fb-of { font-weight: 400; }
+.fb-tools { display: inline-flex; gap: 0.5rem; margin-left: 1rem; }
+.fb-text-btn { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--olive); border-radius: 1.375rem; background: var(--off); color: var(--olive); font: inherit; font-size: var(--t-small); font-weight: 600; cursor: pointer; }
+.fb-text-btn:hover, .fb-text-btn[aria-expanded='true'] { background: var(--olive); color: var(--off); }
+.fb-thumbs { list-style: none; margin: 1.5rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid var(--sage); display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: 1rem 0.75rem; }
+.fb-thumbs button { display: flex; flex-direction: column; align-items: center; gap: 0.375rem; width: 100%; padding: 0.25rem; border: 2px solid transparent; background: none; color: var(--olive); font: inherit; font-size: var(--t-meta); cursor: pointer; }
+.fb-thumbs img { display: block; width: 100%; height: auto; box-shadow: 0 1px 3px rgba(72, 69, 39, 0.25); background: var(--lsage); }
+.fb-thumbs button[aria-current] { border-color: var(--terra); font-weight: 700; }
+@media (max-width: 899px) {
+  .fb { margin-top: 1.5rem; }
+  .fb-tools { margin-left: 0; width: 100%; justify-content: center; }
+  .pub { padding-top: 2.5rem; }
+}
+
+/* Zoom: a full-screen dialog. */
+.fbz { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--off); color: var(--olive); display: flex; flex-direction: column; }
+.fbz:not([open]) { display: none; }
+.fbz::backdrop { background: rgba(72, 69, 39, 0.6); }
+.fbz-bar { display: flex; align-items: center; gap: 1rem; padding: 0.625rem var(--m); border-bottom: 1px solid var(--sage); flex-wrap: wrap; }
+.fbz-title { font-size: var(--t-small); font-weight: 600; margin-right: auto; }
+.fbz-group { display: inline-flex; align-items: center; gap: 0.5rem; }
+.fbz-level { min-width: 3.5rem; text-align: center; font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+.fbz-view { flex: 1; overflow: auto; display: grid; place-items: center; touch-action: pan-x pan-y; cursor: default; }
+.fbz-zoomed { place-items: start; cursor: grab; }
+.fbz-zoomed:active { cursor: grabbing; }
+.fbz-view img { display: block; max-width: none; background-size: 100% 100%; box-shadow: 0 1px 4px rgba(72, 69, 39, 0.28); user-select: none; -webkit-user-select: none; }
+.fbz-zoomed img { margin: auto; }
+
+/* Read as text */
+.pub-textpage .pub-head { margin-bottom: 2.5rem; }
+.pub-text { max-width: var(--measure); }
+.pub-page { border-top: 1px solid var(--sage); padding: 1.25rem 0 1.5rem; }
+.pub-page p { margin: 0.625rem 0 0; font-size: var(--t-body); line-height: 1.6; }
+.pub-image { font-style: italic; }
+.pub-empty { color: var(--olive); opacity: 0.8; }
+
+
+/* ---- Contact page: the three names form one block of type. Each is sized (in contact.tsx) to
+   span the block exactly, so the shortest name is the largest. From 1200 px the address sits in a
+   column to the right, on its name's baseline; narrower, it sits under the name. */
+.contact { padding: 3rem var(--m) var(--section); }
+.contact-ways { list-style: none; margin: 0; padding: 0; display: grid; row-gap: min(1.6vw, 2rem); }
+.contact-ways a { display: grid; grid-template-columns: minmax(0, min(62%, (100svh - 9.5rem) * 1.2)) minmax(0, 1fr); column-gap: var(--gut); align-items: baseline; text-decoration: none; }
+.contact-word { display: block; font-size: 12vw; line-height: .74; letter-spacing: -0.02em; white-space: nowrap; }
+.contact-word > span { display: inline-block; margin-left: -0.046em; }
+.contact-detail { justify-self: end; font-size: var(--t-lead); font-weight: 600; white-space: nowrap; }
+.contact-arrow { display: inline-block; margin-left: 0.25em; transition: transform .15s ease-out; }
+.contact-ways a:focus-visible { color: var(--terra); outline-offset: 0.5rem; }
+@media (hover: hover) {
+  .contact-ways a:hover { color: var(--terra); }
+  .contact-ways a:hover .contact-arrow { transform: translate(0.125rem, -0.125rem); }
+}
+@media (prefers-reduced-motion: reduce) { .contact-arrow { transition: none; } }
+@media (max-width: 1199px) {
+  .contact-ways { row-gap: 2.25rem; }
+  .contact-ways a { grid-template-columns: minmax(0, 1fr); row-gap: 0.875rem; }
+  .contact-detail { justify-self: start; }
+}
+@media (max-width: 899px) {
+  .contact { padding: 2.5rem 1.5rem var(--section); }
+  .contact-ways { row-gap: 1.75rem; }
+  .contact-ways a { row-gap: 0.625rem; }
+}

@@ -6,3 +6,5 @@ dist
 *.local
 .env
 __pycache__/
+.publications
+.publications-test-dist

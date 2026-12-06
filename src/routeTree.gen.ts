@@ -11,10 +11,15 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as PublicationsRouteImport } from './routes/publications'
 import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
+import { Route as PublicationsIndexRouteImport } from './routes/publications/index'
 import { Route as ProjectsProjectCatIndexRouteImport } from './routes/projects/$projectCat/index'
 import { Route as ProjectsProjectCatProjectIdRouteImport } from './routes/projects/$projectCat.$projectId'
+import { Route as PublicationsSlugIndexRouteImport } from './routes/publications/$slug.index'
+import { Route as PublicationsSlugTextRouteImport } from './routes/publications/$slug.text'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -26,15 +31,30 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PublicationsRoute = PublicationsRouteImport.update({
+  id: '/publications',
+  path: '/publications',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => ProjectsRoute,
+} as any)
+const PublicationsIndexRoute = PublicationsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PublicationsRoute,
 } as any)
 const ProjectsProjectCatIndexRoute = ProjectsProjectCatIndexRouteImport.update({
   id: '/$projectCat/',
@@ -47,61 +67,101 @@ const ProjectsProjectCatProjectIdRoute =
     path: '/$projectCat/$projectId',
     getParentRoute: () => ProjectsRoute,
   } as any)
+const PublicationsSlugIndexRoute = PublicationsSlugIndexRouteImport.update({
+  id: '/$slug/',
+  path: '/$slug/',
+  getParentRoute: () => PublicationsRoute,
+} as any)
+const PublicationsSlugTextRoute = PublicationsSlugTextRouteImport.update({
+  id: '/$slug/text',
+  path: '/$slug/text',
+  getParentRoute: () => PublicationsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/publications': typeof PublicationsRouteWithChildren
   '/projects/': typeof ProjectsIndexRoute
+  '/publications/': typeof PublicationsIndexRoute
   '/projects/$projectCat/$projectId': typeof ProjectsProjectCatProjectIdRoute
+  '/publications/$slug/text': typeof PublicationsSlugTextRoute
   '/projects/$projectCat/': typeof ProjectsProjectCatIndexRoute
+  '/publications/$slug/': typeof PublicationsSlugIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
   '/projects': typeof ProjectsIndexRoute
+  '/publications': typeof PublicationsIndexRoute
   '/projects/$projectCat/$projectId': typeof ProjectsProjectCatProjectIdRoute
+  '/publications/$slug/text': typeof PublicationsSlugTextRoute
   '/projects/$projectCat': typeof ProjectsProjectCatIndexRoute
+  '/publications/$slug': typeof PublicationsSlugIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/publications': typeof PublicationsRouteWithChildren
   '/projects/': typeof ProjectsIndexRoute
+  '/publications/': typeof PublicationsIndexRoute
   '/projects/$projectCat/$projectId': typeof ProjectsProjectCatProjectIdRoute
+  '/publications/$slug/text': typeof PublicationsSlugTextRoute
   '/projects/$projectCat/': typeof ProjectsProjectCatIndexRoute
+  '/publications/$slug/': typeof PublicationsSlugIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
+    | '/contact'
     | '/projects'
+    | '/publications'
     | '/projects/'
+    | '/publications/'
     | '/projects/$projectCat/$projectId'
+    | '/publications/$slug/text'
     | '/projects/$projectCat/'
+    | '/publications/$slug/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/contact'
     | '/projects'
+    | '/publications'
     | '/projects/$projectCat/$projectId'
+    | '/publications/$slug/text'
     | '/projects/$projectCat'
+    | '/publications/$slug'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/contact'
     | '/projects'
+    | '/publications'
     | '/projects/'
+    | '/publications/'
     | '/projects/$projectCat/$projectId'
+    | '/publications/$slug/text'
     | '/projects/$projectCat/'
+    | '/publications/$slug/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
+  PublicationsRoute: typeof PublicationsRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -120,11 +180,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects': {
       id: '/projects'
       path: '/projects'
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/publications': {
+      id: '/publications'
+      path: '/publications'
+      fullPath: '/publications'
+      preLoaderRoute: typeof PublicationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/': {
@@ -133,6 +207,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/projects/'
       preLoaderRoute: typeof ProjectsIndexRouteImport
       parentRoute: typeof ProjectsRoute
+    }
+    '/publications/': {
+      id: '/publications/'
+      path: '/'
+      fullPath: '/publications/'
+      preLoaderRoute: typeof PublicationsIndexRouteImport
+      parentRoute: typeof PublicationsRoute
     }
     '/projects/$projectCat/': {
       id: '/projects/$projectCat/'
@@ -147,6 +228,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/projects/$projectCat/$projectId'
       preLoaderRoute: typeof ProjectsProjectCatProjectIdRouteImport
       parentRoute: typeof ProjectsRoute
+    }
+    '/publications/$slug/': {
+      id: '/publications/$slug/'
+      path: '/$slug'
+      fullPath: '/publications/$slug/'
+      preLoaderRoute: typeof PublicationsSlugIndexRouteImport
+      parentRoute: typeof PublicationsRoute
+    }
+    '/publications/$slug/text': {
+      id: '/publications/$slug/text'
+      path: '/$slug/text'
+      fullPath: '/publications/$slug/text'
+      preLoaderRoute: typeof PublicationsSlugTextRouteImport
+      parentRoute: typeof PublicationsRoute
     }
   }
 }
@@ -167,10 +262,28 @@ const ProjectsRouteWithChildren = ProjectsRoute._addFileChildren(
   ProjectsRouteChildren,
 )
 
+interface PublicationsRouteChildren {
+  PublicationsIndexRoute: typeof PublicationsIndexRoute
+  PublicationsSlugTextRoute: typeof PublicationsSlugTextRoute
+  PublicationsSlugIndexRoute: typeof PublicationsSlugIndexRoute
+}
+
+const PublicationsRouteChildren: PublicationsRouteChildren = {
+  PublicationsIndexRoute: PublicationsIndexRoute,
+  PublicationsSlugTextRoute: PublicationsSlugTextRoute,
+  PublicationsSlugIndexRoute: PublicationsSlugIndexRoute,
+}
+
+const PublicationsRouteWithChildren = PublicationsRoute._addFileChildren(
+  PublicationsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
+  PublicationsRoute: PublicationsRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
