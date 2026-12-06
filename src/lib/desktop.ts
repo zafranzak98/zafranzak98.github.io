@@ -31,6 +31,17 @@ export type DesktopIcon = {
 }
 // Photos window albums, in the order the window lists them (the same list as content-collections.ts and the editor).
 export const PHOTO_ALBUMS = ['University projects', 'Campaigns', 'Photoshoots', 'Events', 'Other creative work'] as const
+// References (the Bin in the Dock): other people's work Zafran admires, each credited. Same list as content-collections.ts.
+// Six sections, each with its own types (Zafran, 6 Dec 2026). A reference's type is stored as "<section>: <type>".
+export const REFERENCE_SECTIONS = [
+  { name: 'Music', types: ['Album artwork', 'Music videos', 'Visual eras'] },
+  { name: 'Fashion', types: ['Campaigns', 'Editorials', 'Styling'] },
+  { name: 'Photography', types: ['Composition', 'Lighting', 'Visual storytelling'] },
+  { name: 'Design', types: ['Typography', 'Layouts', 'Visual identities'] },
+  { name: 'Culture', types: ['Films', 'Art', 'Publications'] },
+  { name: 'Other', types: ['Interesting creative ideas', 'Miscellaneous references and inspiration'] },
+] as const
+export type Reference = { image: string; alt: string; title: string; type: string; by: string; year?: string | number; note?: string; link?: string }
 export type Photo = { image: string; alt: string; title?: string; album?: string; year?: string | number; project?: string; credit?: string }
 export type DockItem = { key: string; label: string; opens: string; icon: string; iconEmpty?: string; group: number }
 
@@ -150,7 +161,7 @@ export function desktopIcons(): DesktopIcon[] {
 // together, with a divider between groups. An icon left empty in the editor shows its built-in default,
 // public/media/desktop/dock/dock-<key>.png.
 export const defaultDockIcon = (key: string) => `/media/desktop/dock/dock-${key}.png`
-// The Bin comes last, after a divider, with its full and empty images from its own settings.
+// The Bin comes last, after a divider, with its full and empty images from its own settings. It opens "Bin of References & Ideas".
 export function dockItems(): DockItem[] {
   const items: DockItem[] = desktop.dock.map(({ key, label, opens, icon, group }) => ({ key, label, opens, icon: icon || defaultDockIcon(key), group }))
   const group = Math.max(0, ...items.map((i) => i.group)) + 1
@@ -171,8 +182,7 @@ export function desktopSettings() {
     photos: (desktop.photos ?? []) as Photo[],
     interests: desktop.interests ?? [],
     error: desktop.error as { title: string; text: string; button: string },
-    binText: desktop.bin_text,
-    binItems: desktop.bin_items ?? [],
+    references: (desktop.references ?? []) as Reference[],
     contact: {
       descriptor: desktop.contact?.descriptor,
       emailIcon: desktop.contact?.email_icon,

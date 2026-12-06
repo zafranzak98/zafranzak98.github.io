@@ -336,6 +336,27 @@ with sync_playwright() as p:
         ctx.close()
     run("Menu bar weather", t_weather)
 
+    def t_bin_refs():
+        # The Bin keeps its name in the Dock and opens "Bin of References & Ideas": six sections in a fixed
+        # order (Zafran, 6 Dec 2026). References come only from the website editor; none are invented.
+        d = dock(pg, "bin").first
+        check("The Bin keeps its name in the Dock", "Bin" in (d.get_attribute("aria-label") or d.inner_text()), d.get_attribute("aria-label"))
+        d.click(); settle(pg)
+        w = win(pg, "bin").first
+        check("The Bin opens 'Bin of References & Ideas'", is_open(pg, "bin") and "Bin of References & Ideas" in w.inner_text(), w.inner_text()[:80] if is_open(pg, "bin") else "not open")
+        heads = [h.inner_text() for h in w.locator(".refs-section h3").all()]
+        check("Six sections in order: Music, Fashion, Photography, Design, Culture, Other", heads == ["Music", "Fashion", "Photography", "Design", "Culture", "Other"], heads)
+        side = [b.inner_text().split("\n")[0] for b in w.locator(".refs-side-item").all()]
+        check("The sidebar lists the same six sections", side == heads, side)
+        cards, empties = w.locator(".refs-card").count(), w.locator(".refs-none").count()
+        check("Each section shows its references, or says it has none yet", cards > 0 or empties == 6, f"{cards} cards, {empties} empty sections")
+        if cards:
+            w.locator(".refs-card").first.click(); settle(pg)
+            check("A reference opens large with whose work it is", w.locator(".refs-look .refs-by").count() == 1 and w.locator(".refs-look img").count() == 1)
+            pg.keyboard.press("Escape"); settle(pg)
+            check("Escape goes back to the sections, the window stays open", is_open(pg, "bin") and w.locator(".refs-section").count() == 6)
+    run("Bin of References & Ideas", t_bin_refs)
+
 
     def t_case():
         for slug in PROJECTS:

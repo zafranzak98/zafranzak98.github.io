@@ -207,6 +207,9 @@ const site = defineSingleton({
 // Desktop homepage (desktop-redesign): one image file per Dock slot, so each icon can be replaced on its own.
 // Photos window albums, in the order the window lists them (also in public/admin/config.yml and src/lib/desktop.ts).
 const PHOTO_ALBUMS = ['University projects', 'Campaigns', 'Photoshoots', 'Events', 'Other creative work'] as const
+// Bin of References & Ideas (the Bin's window): other people's work Zafran admires (Zafran, 6 Dec 2026). Same list as src/lib/desktop.ts.
+// Each value is "<category>: <type>", so a reference's type always belongs to its category.
+const REFERENCE_TYPES = ['Music: Album artwork', 'Music: Music videos', 'Music: Visual eras', 'Fashion: Campaigns', 'Fashion: Editorials', 'Fashion: Styling', 'Photography: Composition', 'Photography: Lighting', 'Photography: Visual storytelling', 'Design: Typography', 'Design: Layouts', 'Design: Visual identities', 'Culture: Films', 'Culture: Art', 'Culture: Publications', 'Other: Interesting creative ideas', 'Other: Miscellaneous references and inspiration'] as const
 const dockOpens = z.enum(['publications', 'all-projects', 'cv', 'error', 'about', 'calendar', 'stickies', 'photos', 'contact'])
 const dockImage = z.string().refine((v) => v === '' || v.startsWith('/media/'), 'must be an image in /media/').nullable().optional()
 const desktop = defineSingleton({
@@ -239,8 +242,24 @@ const desktop = defineSingleton({
       .optional(),
     interests: z.array(z.string()).optional(),
     error: z.object({ title: z.string(), text: z.string(), button: z.string() }),
-    bin_text: z.string(),
-    bin_items: z.array(z.string().min(1).max(40)).max(12).optional(),
+    // References (opened from the Bin in the Dock): images of other people's work, each credited.
+    references: z
+      .array(
+        z.object({
+          image: z.string().startsWith('/media/'),
+          alt: z.string().min(1),
+          title: z.string().min(1).max(80),
+          type: z.enum(REFERENCE_TYPES),
+          by: z.string().min(1).max(80),
+          year: z.union([z.string(), z.number()]).optional(),
+          note: z.string().max(300).optional(),
+          link: z.string().url().optional(),
+        }),
+      )
+      .optional(),
+    // No longer used (the Bin became References, 6 Dec 2026); still accepted so older saves keep building.
+    bin_text: z.string().optional(),
+    bin_items: z.array(z.string()).optional(),
     contact: z
       .object({ descriptor: z.string().max(60).optional(), email_icon: z.string().startsWith('/media/').optional(), instagram_icon: z.string().startsWith('/media/').optional(), linkedin_icon: z.string().startsWith('/media/').optional(), photo: z.string().startsWith('/media/').optional() })
       .optional(),

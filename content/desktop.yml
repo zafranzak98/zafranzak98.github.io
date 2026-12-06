@@ -67,19 +67,9 @@ error:
   title: Studio Error
   text: '"final-FINAL-v7.indd" could not be found. It was renamed "final-FINAL-v8.indd" at 2 a.m.'
   button: Make a coffee and try again
-bin_text: The Bin is empty.
 contact:
   email_icon: /media/desktop/contacts/mail.webp
   instagram_icon: /media/desktop/contacts/modern-new-instagram-gradient-icon-vector.webp
   linkedin_icon: /media/desktop/contacts/li-in-bug.webp
   photo: /media/desktop/contacts/dsc_2325.webp
   descriptor: Marketing · Creative · Communications
-bin_items:
-  - final_FINAL_v7.pdf
-  - untitled-folder
-  - old-portfolio.zip
-  - moodboard_backup.jpg
-  - random-ideas.txt
-  - new-folder (3)
-  - website-redesign-old.fig
-  - draft-never-sent.docx

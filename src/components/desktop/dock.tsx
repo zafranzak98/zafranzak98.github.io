@@ -10,7 +10,7 @@ type Props = {
   items: DockItem[]
   isOpen: (opens: string) => boolean
   onOpen: (opens: string, opener: HTMLElement) => void
-  binEmpty?: boolean // the Bin shows its empty icon once a visitor has emptied it
+  binEmpty?: boolean // the Bin shows its empty icon while there are no references
 }
 
 // The Dock: one button per item, a divider between groups, a dot under items whose window is open.

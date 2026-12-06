@@ -17,8 +17,8 @@ Replacing a file changes only that one icon. The desktop layout, the order of th
 | dock-stickies.png | Stickies | Dock. Adds a sticky note to the desktop. | 512 x 512 px |
 | dock-photos.png | Photos | Dock. Opens the Photos archive of work. | 512 x 512 px |
 | dock-mail.png | Mail | Dock. Opens Contact. | 512 x 512 px |
-| dock-bin.png | Bin, full | Dock. Opens the Bin. Shown while the Bin has files in it. | 512 x 512 px |
-| dock-bin-empty.png | Bin, empty | Dock. Shown after a visitor empties the Bin. | 512 x 512 px |
+| dock-bin.png | Bin, full | Dock. Opens the Bin of References & Ideas. Shown while it has at least one reference. | 512 x 512 px |
+| dock-bin-empty.png | Bin, empty | Dock. Shown while the Bin of References & Ideas has no references. | 512 x 512 px |
 | desktop-folder.png | Folder | Desktop. Used for the Publications and Photos folders. | About 296 x 240 px |
 | desktop-document.png | Document | Desktop. Used for a project that has no image of its own. | About 200 x 250 px |
 

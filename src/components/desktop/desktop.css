@@ -336,14 +336,44 @@
 .help-list li { margin: 0 0 6px; }
 
 /* ---------- Bin ---------- */
-.bin { display: flex; flex-direction: column; min-height: 100%; }
-.bin-bar { display: flex; align-items: center; justify-content: space-between; padding: 6px 12px; border-bottom: 1px solid rgba(0, 0, 0, .1); color: #6e6e73; font-size: 12px; }
-.bin-empty-button { padding: 3px 12px; border: 0; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .25), 0 .5px 1px rgba(0, 0, 0, .1); font: inherit; color: #1d1d1f; }
-.bin-empty-button:disabled { color: rgba(0, 0, 0, .3); }
-.bin-files { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 14px 8px; margin: 0; padding: 16px 12px; list-style: none; background: #fff; flex: 1; align-content: start; }
-.bin-file { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; font-size: 12px; overflow-wrap: anywhere; }
-.bin-icon { width: 54px; height: 54px; }
-.bin-empty { flex: 1; display: grid; place-items: center; margin: 0; padding: 40px 12px; background: #fff; color: #8e8e93; font-size: 15px; }
+/* ---------- Bin of References & Ideas: Finder-style sidebar, one editorial section per category ---------- */
+.refs-app { display: grid; grid-template-columns: 170px 1fr; height: 100%; min-height: 0; }
+.refs-side { padding: 10px 8px; background: var(--win-side); border-right: 1px solid var(--win-divider); overflow-y: auto; }
+.refs-side-heading { margin: 0 0 6px 8px; font-size: var(--type-xs); font-weight: 600; color: var(--win-text-2); }
+.refs-side-item { display: flex; justify-content: space-between; gap: 8px; width: 100%; padding: 6px 8px; border-radius: 6px; font-size: var(--type-m); text-align: left; }
+.refs-side-item:hover { background: var(--win-hover); }
+.refs-count { color: var(--win-text-2); }
+.refs-main { min-width: 0; overflow-y: auto; padding: 4px 22px 28px; background: var(--win-field); scroll-padding-top: 8px; }
+.refs-section { padding: 18px 0 20px; border-bottom: 1px solid var(--win-divider); }
+.refs-section:last-child { border-bottom: 0; }
+.refs-section-head { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; margin-bottom: 12px; }
+.refs-num { font-size: var(--type-xs); color: var(--win-text-2); font-variant-numeric: tabular-nums; }
+.refs-section-head h3 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+.refs-section-head p { grid-column: 2; margin: 2px 0 0; font-size: var(--type-s); color: var(--win-text-2); }
+.refs-none { margin: 0 0 0 calc(1ch + 18px); font-size: var(--type-s); color: var(--win-text-2); }
+.refs-group + .refs-group { margin-top: 16px; }
+.refs-group h4 { margin: 0 0 8px; font-size: var(--type-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--win-text-2); }
+.refs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px 14px; margin: 0; padding: 0; list-style: none; }
+.refs-card { display: flex; flex-direction: column; gap: 3px; width: 100%; padding: 0; text-align: left; border-radius: 8px; }
+.refs-card-image { display: grid; place-items: center; aspect-ratio: 4 / 5; margin-bottom: 4px; overflow: hidden; border-radius: 6px; background: var(--win-side); }
+.refs-card-image img { width: 100%; height: 100%; object-fit: cover; }
+.refs-card:hover .refs-card-image { outline: 1px solid var(--win-divider); }
+.refs-card-title { font-size: var(--type-s); font-weight: 600; line-height: 1.25; }
+.refs-card-by { font-size: var(--type-xs); color: var(--win-text-2); line-height: 1.25; }
+/* Quick Look-style view of one reference */
+.refs-look { display: grid; grid-template-rows: auto 1fr; height: 100%; min-height: 0; background: var(--win-field); }
+.refs-look-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px; border-bottom: 1px solid var(--win-divider); font-size: var(--type-s); }
+.refs-back { padding: 3px 8px; border-radius: 6px; font-weight: 600; }
+.refs-back:hover, .refs-look-steps button:hover { background: var(--win-hover); }
+.refs-look-steps { display: inline-flex; align-items: center; gap: 6px; color: var(--win-text-2); font-variant-numeric: tabular-nums; }
+.refs-look-steps button { width: 26px; height: 24px; border-radius: 6px; font-size: 18px; line-height: 1; }
+.refs-look-body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(220px, 1fr); gap: 22px; min-height: 0; padding: 18px 22px; overflow-y: auto; }
+.refs-look-image { display: grid; place-items: center; min-height: 0; }
+.refs-look-image img { max-width: 100%; max-height: 460px; object-fit: contain; border-radius: 4px; box-shadow: 0 6px 24px rgba(0, 0, 0, .16); }
+.refs-look-info h3 { margin: 4px 0 2px; font-size: 20px; font-weight: 700; }
+.refs-kicker { margin: 0; font-size: var(--type-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--win-text-2); }
+.refs-by { margin: 0 0 12px; color: var(--win-text-2); }
+.refs-note { margin: 0 0 14px; line-height: 1.5; }
 
 /* ---------- Contacts (Zafran's mock-up) ---------- */
 :is(.window[data-window='contact'], .window[data-kind='contact']) { background: rgba(236, 236, 234, .96); }
@@ -455,6 +485,14 @@ a.contacts-row:hover { background: rgba(0, 0, 0, .04); }
   .photos-side { display: flex; gap: 4px; overflow-x: auto; padding: 6px; border-right: 0; border-bottom: 1px solid var(--win-divider); }
   .photos-side-heading { display: none; }
   .photos-album { flex: none; width: auto; }
+  .refs-app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .refs-side { display: flex; gap: 4px; overflow-x: auto; padding: 6px; border-right: 0; border-bottom: 1px solid var(--win-divider); }
+  .refs-side-heading { display: none; }
+  .refs-side-item { flex: none; width: auto; }
+  .refs-main { padding: 0 14px 20px; }
+  .refs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  .refs-look-body { grid-template-columns: 1fr; padding: 14px; }
+  .refs-look-image img { max-height: 52vh; }
   .photos-grid { grid-template-columns: repeat(3, 1fr); gap: 2px; }
   .pubs-shelf-book, .pubs-shelf-book img { width: 120px; }
   .calendar-title { font-size: 18px; }

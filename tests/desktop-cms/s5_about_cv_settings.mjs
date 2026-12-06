@@ -23,7 +23,7 @@ const NEW = {
   wallPhone: '/media/desktop/s5-wall-phone.webp',
   interest: 'S5 test interest',
   errorText: 'An error message changed by the S5 test.',
-  binText: 'The S5 Bin is empty.',
+  reference: { image: '/media/desktop/references/s5-reference.webp', alt: 'S5 test reference description', title: 'S5 test reference', type: 'Design: Typography', by: 'S5 Studio' },
   photo: { image: '/media/desktop/s5-photo.webp', alt: 'S5 test photo description' },
 }
 const CONTACT = {
@@ -73,6 +73,8 @@ await run('S5', async (tmp) => {
   copyFileSync(path('/media/desktop/wallpaper-desktop.webp'), path(NEW.wallDesktop))
   copyFileSync(path('/media/desktop/wallpaper-phone.webp'), path(NEW.wallPhone))
   copyFileSync(path('/media/desktop/wallpaper-phone.webp'), path(NEW.photo.image))
+  mkdirSync(path('/media/desktop/references'), { recursive: true })
+  copyFileSync(path('/media/desktop/wallpaper-phone.webp'), path(NEW.reference.image))
   copyFileSync(path('/media/desktop/dock/dock-notes.png'), path(CONTACT.photo))
   copyFileSync(path('/media/desktop/dock/dock-mail.png'), path(CONTACT.email_icon))
   copyFileSync(path('/media/desktop/dock/dock-error.png'), path(CONTACT.instagram_icon))
@@ -99,7 +101,7 @@ await run('S5', async (tmp) => {
   d.wallpaper.phone = NEW.wallPhone
   d.interests[0] = NEW.interest
   d.error.text = NEW.errorText
-  d.bin_text = NEW.binText
+  d.references = [NEW.reference]
   d.photos = [NEW.photo]
   d.contact = { ...d.contact, ...CONTACT }
   writeFileSync(desktopFile, stringify(d))
@@ -110,13 +112,13 @@ await run('S5', async (tmp) => {
   // One preload tag per wallpaper; its attributes (srcset, sizes) may sit between href and media.
   const preload = (href, media) => (index.match(/<link [^>]*rel="preload"[^>]*>/g) ?? []).some((t) => t.includes(`href="${href}"`) && t.includes(`media="${media}"`))
   check(preload(NEW.wallDesktop, '(min-width: 600px)') && preload(NEW.wallPhone, '(max-width: 599px)'), 'the homepage loads the new computer and phone wallpapers')
-  const published = [NEW.cv, NEW.dockIcon, NEW.folderIcon, NEW.wallDesktop, NEW.wallPhone, NEW.photo.image, ...Object.values(CONTACT)]
+  const published = [NEW.cv, NEW.dockIcon, NEW.folderIcon, NEW.wallDesktop, NEW.wallPhone, NEW.photo.image, NEW.reference.image, ...Object.values(CONTACT)]
   check(published.every((p) => existsSync(join(tmp, 'dist', p))), 'every new upload is published in dist/')
   check(!existsSync(join(tmp, 'dist', oldCv)), `the old CV (${oldCv}) is no longer published`)
 
   await withSite(tmp, 'preview', async (s) => {
     const { render } = s
-    const { NotesBody, PhotosBody, ErrorBody, BinBody, ContactBody } = await s.load('/src/components/desktop/window-bodies.tsx')
+    const { NotesBody, PhotosBody, ErrorBody, ReferencesBody, ContactBody } = await s.load('/src/components/desktop/window-bodies.tsx')
     const after = snapshot(s)
 
     // About and CV, in the Notes window.
@@ -137,7 +139,7 @@ await run('S5', async (tmp) => {
       photos: [NEW.photo],
       interests: [NEW.interest, ...before.settings.interests.slice(1)],
       error: { ...before.settings.error, text: NEW.errorText },
-      binText: NEW.binText,
+      references: [NEW.reference],
       contact: { ...before.settings.contact, emailIcon: CONTACT.email_icon, instagramIcon: CONTACT.instagram_icon, linkedinIcon: CONTACT.linkedin_icon, photo: CONTACT.photo },
     }
     check(JSON.stringify(after.settings) === JSON.stringify(expectSettings), 'the desktop settings: only the edited ones changed')
@@ -145,10 +147,11 @@ await run('S5', async (tmp) => {
     check(after.folders.find((f) => f.id === 'publications')?.image === before.dock.find((i) => i.key === 'publications')?.icon, 'the Publications folder still shows its Dock icon (no desktop icon of its own)')
     const err = render(ErrorBody, { onClose: () => {} })
     check(err.includes(NEW.errorText) && err.includes(before.settings.error.button), 'the error window shows the new message, with its button unchanged')
-    check(render(BinBody, { empty: true, onEmpty: () => {} }).includes(NEW.binText), 'the emptied Bin shows the new text')
+    const refs = render(ReferencesBody, {})
+    check(refs.includes(NEW.reference.title) && refs.includes(NEW.reference.by) && refs.includes(`src="${NEW.reference.image}"`) && refs.includes('Typography'), 'the Bin of References & Ideas shows the new reference under Design, Typography')
     const photos = render(PhotosBody, {})
     check(photos.includes(`src="${NEW.photo.image}"`) && photos.includes(`aria-label="${NEW.photo.alt}"`), 'the Photos window shows the new photo, named by its description (the thumbnail button reads it out)')
-    check([NEW.dockLabel, NEW.errorText, NEW.binText, NEW.interest, NEW.intro, NEW.role, NEW.photo.alt, ...published].every((t) => js.includes(t)), 'the built website contains every change')
+    check([NEW.dockLabel, NEW.errorText, NEW.reference.title, NEW.interest, NEW.intro, NEW.role, NEW.photo.alt, ...published].every((t) => js.includes(t)), 'the built website contains every change')
 
     // Contacts assets, in the Contacts window.
     const contact = render(ContactBody)
@@ -169,6 +172,6 @@ await run('S5', async (tmp) => {
     const { ContactBody } = await s.load('/src/components/desktop/window-bodies.tsx')
     checkFallback(s.render, ContactBody, js3)
     check(s.render(ContactBody).includes(before.settings.contact.descriptor ?? ''), 'Contacts window: the descriptor is still shown')
-    check(s.desktop.desktopSettings().binText === NEW.binText, 'the other settings keep their edits')
+    check(s.desktop.desktopSettings().references[0]?.title === NEW.reference.title, 'the other settings keep their edits')
   })
 })

@@ -510,7 +510,7 @@ collections:
             label: Bin (last icon in the Dock)
             widget: object
             required: false
-            hint: 'The Bin has two images. Full shows while the Bin has files in it; Empty shows after a visitor clicks Empty. Click Remove on either to go back to the built-in default.'
+            hint: 'The Bin opens your Bin of References & Ideas. It has two images: Full shows when there is at least one reference, Empty when there are none. Click Remove on either to go back to the built-in default.'
             fields:
               - { name: label, label: Name shown above the icon, widget: string, required: false, default: Bin }
               - { name: icon_full, label: Bin icon (full), widget: image, required: false, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/dock, public_folder: /media/desktop/dock }
@@ -548,7 +548,6 @@ collections:
               - { name: title, label: Title, widget: string }
               - { name: text, label: Message, widget: text }
               - { name: button, label: Button, widget: string }
-          - { name: bin_text, label: Text when the Bin is empty, widget: string }
           - name: contact
             label: Contacts assets
             widget: object
@@ -561,4 +560,19 @@ collections:
               - { name: linkedin_icon, label: LinkedIn icon, widget: image, required: false, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/contacts, public_folder: /media/desktop/contacts, hint: 'Your own LinkedIn icon. Transparent PNG, square, at least 256 x 256 pixels (512 x 512 is ideal). It is shown at the same size as the other two icons. The editor may turn it into a WebP file when you upload it; the transparent background is kept. Click Upload to add it, Replace to change it, or Remove to go back to the built-in briefcase. If this field is empty, nothing is uploaded yet and the built-in briefcase is shown.' }
               - { name: photo, label: Contact profile photograph, widget: image, required: false, choose_url: false, accept: 'image/jpeg,image/png,image/webp', media_folder: /public/media/desktop/contacts, public_folder: /media/desktop/contacts, hint: 'JPG, PNG or WebP, ideally square and at least 400 x 400 pixels, with your face near the centre. It is cropped to the circle automatically and never stretched. The editor may turn it into a WebP file when you upload it. Click Upload to add it, Replace to change it, or Remove to go back to your initial in a grey circle. If this field is empty, nothing is uploaded yet and your initial is shown.' }
               - { name: descriptor, label: Line under your name, widget: string, required: false }
-          - { name: bin_items, label: Pretend files in the Bin, widget: list, required: false, hint: 'Decorative file names only, such as final_FINAL_v7.pdf. No real files are attached.' }
+          - name: references
+            label: Bin of References & Ideas (opened from the Bin)
+            label_singular: Reference
+            widget: list
+            required: false
+            summary: '{{fields.type}} · {{fields.title}} · {{fields.by}}'
+            hint: 'Work by other people that inspires you. The window has six sections (Music, Fashion, Photography, Design, Culture, Other); each reference goes in one, under one of its types. Keep it separate from Photos, which is your own work. Add one with Add Reference, choose its category and type, and drag references up or down to change their order within a section. Remove takes one out. Only add images you may show, and always say whose work it is.'
+            fields:
+              - { name: image, label: Image, widget: image, choose_url: false, accept: 'image/jpeg,image/png,image/webp', media_folder: /public/media/desktop/references, public_folder: /media/desktop/references, hint: 'JPG, PNG or WebP. Any shape; it is never cropped in the large view.' }
+              - { name: title, label: Title, widget: string, hint: 'The name of the work, for example the album, campaign, film or typeface.' }
+              - { name: type, label: Category and type, widget: select, options: ['Music: Album artwork', 'Music: Music videos', 'Music: Visual eras', 'Fashion: Campaigns', 'Fashion: Editorials', 'Fashion: Styling', 'Photography: Composition', 'Photography: Lighting', 'Photography: Visual storytelling', 'Design: Typography', 'Design: Layouts', 'Design: Visual identities', 'Culture: Films', 'Culture: Art', 'Culture: Publications', 'Other: Interesting creative ideas', 'Other: Miscellaneous references and inspiration'], hint: 'The section it appears in (before the colon) and its type within that section.' }
+              - { name: by, label: By, widget: string, hint: 'Whose work it is: the artist, designer, photographer, studio or publication.' }
+              - { name: year, label: Year, widget: string, required: false }
+              - { name: note, label: Why it inspires you, widget: text, required: false, hint: 'Optional, a sentence or two (up to 300 characters).' }
+              - { name: link, label: Link to the source, widget: string, required: false, pattern: ['^https://', 'Start with https://'], hint: 'Optional. Where the work can be seen, for example the artist or brand page. Opens in a new tab.' }
+              - { name: alt, label: Description (for screen readers), widget: string, hint: 'What the image shows, in a few words.' }

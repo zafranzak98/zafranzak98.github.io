@@ -10,7 +10,7 @@ import { useWindows, type WindowSize } from './use-windows'
 import { WindowFrame } from './window-frame'
 import { CalendarBody } from './calendar'
 import { Stickies, newSticky, type Sticky } from './stickies'
-import { AllProjectsBody, BinBody, ContactBody, ErrorBody, HelpBody, NotesBody, ProjectBody, PhotosBody, PublicationsBody } from './window-bodies'
+import { AllProjectsBody, ContactBody, ErrorBody, HelpBody, NotesBody, ProjectBody, PhotosBody, PublicationsBody, ReferencesBody } from './window-bodies'
 import './desktop.css'
 import './page-window.css'
 
@@ -82,6 +82,7 @@ const OWN_SIZE: Record<string, WindowSize> = {
   publications: { w: 520, h: null },
   calendar: { w: 680, h: 520 },
   photos: { w: 900, h: 620 }, // the archive opens large; it never covers the menu bar or the Dock
+  bin: { w: 900, h: 620 }, // Bin of References & Ideas, as large as Photos
 }
 const fit = ({ w, h }: WindowSize): WindowSize => ({ w: Math.min(w, window.innerWidth - 24), h: h === null ? null : Math.min(h, window.innerHeight - 144) })
 
@@ -93,7 +94,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   const settings = desktopSettings()
   const { windows, focusedId, open, focus, close, minimise, minimiseAll, update } = useWindows()
   const [selected, setSelected] = useState<string | null>(null)
-  const [binEmpty, setBinEmpty] = useState(() => !desktopSettings().binItems.length) // resets on reload
+  const binEmpty = !settings.references.length // the Bin shows its empty icon while there are no references
   const [moved, setMoved] = useState<Record<string, { x: number; y: number }>>({})
   // Stickies: kept in memory only, so a refresh clears them (Zafran, 6 Dec).
   const [notes, setNotes] = useState<Sticky[]>([])
@@ -280,7 +281,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
       case 'error':
         return { title: settings.error.title, variant: 'dialog', body: <ErrorBody icon={dockIcon('error')} onClose={() => closeWindow('error')} /> }
       case 'bin':
-        return { title: 'Bin', variant: 'list', body: <BinBody empty={binEmpty} onEmpty={() => setBinEmpty(true)} /> }
+        return { title: 'Bin of References & Ideas', variant: 'list', body: <ReferencesBody /> }
       case 'help':
         return { title: 'How to use this desktop', variant: 'dialog', body: <HelpBody /> }
     }

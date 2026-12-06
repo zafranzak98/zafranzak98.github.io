@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { DesktopIcon, WindowInfo } from '#/lib/desktop'
-import { PHOTO_ALBUMS, desktopSettings, photoProject } from '#/lib/desktop'
+import { PHOTO_ALBUMS, REFERENCE_SECTIONS, desktopSettings, photoProject } from '#/lib/desktop'
 import { bookOf, pageImage, pageSize, publications } from '#/lib/publications'
 import { PageLink } from '#/components/page-link'
 import { Rich, plainText } from '#/components/rich'
@@ -434,54 +434,131 @@ export function ErrorBody({ icon, onClose }: { icon?: string; onClose: () => voi
   )
 }
 
-// The Bin: a Finder-style view of pretend files (names only, nothing to open or download), an Empty
-// button, and a simple empty state afterwards.
-export function BinBody({ empty, onEmpty }: { empty: boolean; onEmpty: () => void }) {
-  const { binItems, binText } = desktopSettings()
-  return (
-    <div className="bin">
-      <div className="bin-bar">
-        <span>{empty ? 'No items' : `${binItems.length} items`}</span>
-        <button type="button" className="bin-empty-button" disabled={empty} onClick={onEmpty}>
-          Empty
-        </button>
-      </div>
-      {empty ? (
-        <p className="bin-empty">{binText}</p>
-      ) : (
-        <ul className="bin-files" aria-label="Files in the Bin (decorative, nothing to open)">
-          {binItems.map((name) => (
-            <li key={name} className="bin-file">
-              <FileIcon name={name} />
-              <span>{name}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  )
+// The Bin of References & Ideas (Zafran, 6 Dec 2026): other people's work that inspires Zafran, in six
+// sections (Music, Fashion, Photography, Design, Culture, Other), each with its own types. Kept apart from
+// Photos (his own work): a Finder-style window with the sections in a sidebar and, in the main area, one
+// editorial section per category. A reference opens in a Quick Look-style view: large image, who made it,
+// the note, and a link to the source. Everything comes from the website editor (content/desktop.yml).
+const sectionId = (name: string) => `refs-${name.toLowerCase()}`
+const splitType = (type: string) => {
+  const i = type.indexOf(': ')
+  return { section: type.slice(0, i), type: type.slice(i + 2) }
 }
 
-// Generic file icons drawn for this site: a folder for names without an extension, otherwise a page
-// with a coloured badge showing the extension.
-const BADGE: Record<string, string> = { pdf: '#e2483d', zip: '#8e8e93', jpg: '#2fa86b', png: '#2fa86b', txt: '#6e6e73', fig: '#a259ff', docx: '#2f6fde' }
-function FileIcon({ name }: { name: string }) {
-  const ext = /\.([a-z0-9]{2,4})$/i.exec(name)?.[1]?.toLowerCase()
-  if (!ext)
+export function ReferencesBody() {
+  const { references } = desktopSettings()
+  const [open, setOpen] = useState<number | null>(null) // index in `references`
+  const main = useRef<HTMLDivElement>(null)
+  const lastCard = useRef<number | null>(null)
+  useEffect(() => {
+    // Back to the sections: focus returns to the reference that was open.
+    if (open === null && lastCard.current !== null) {
+      main.current?.querySelector<HTMLButtonElement>(`[data-ref="${lastCard.current}"]`)?.focus()
+      lastCard.current = null
+    }
+  }, [open])
+
+  const inSection = (name: string) => references.map((r, i) => ({ r, i })).filter(({ r }) => splitType(r.type).section === name)
+
+  if (open !== null && references[open]) {
+    const ref = references[open]
+    const { section, type } = splitType(ref.type)
+    const siblings = inSection(section).map(({ i }) => i)
+    const at = siblings.indexOf(open)
+    const step = (d: number) => setOpen(siblings[(at + d + siblings.length) % siblings.length])
     return (
-      <svg className="bin-icon" viewBox="0 0 72 58" aria-hidden="true">
-        <path d="M3 8a4 4 0 0 1 4-4h18l5 5h35a4 4 0 0 1 4 4v38a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#4a9be8" />
-        <path d="M3 17a4 4 0 0 1 4-4h58a4 4 0 0 1 4 4v34a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#7cc0f6" />
-      </svg>
+      <div
+        className="refs-look"
+        role="group"
+        aria-label={`${ref.title}, ${at + 1} of ${siblings.length} in ${section}`}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') { e.preventDefault(); setOpen(null) } // back to the sections, not closing the window
+          else if (e.key === 'ArrowRight' && siblings.length > 1) { e.preventDefault(); step(1) }
+          else if (e.key === 'ArrowLeft' && siblings.length > 1) { e.preventDefault(); step(-1) }
+        }}
+      >
+        <div className="refs-look-bar">
+          <button type="button" className="refs-back" onClick={() => setOpen(null)} autoFocus>
+            <span aria-hidden="true">‹</span> {section}
+          </button>
+          {siblings.length > 1 && (
+            <span className="refs-look-steps">
+              <button type="button" onClick={() => step(-1)} aria-label="Previous reference">‹</button>
+              <span>{at + 1} of {siblings.length}</span>
+              <button type="button" onClick={() => step(1)} aria-label="Next reference">›</button>
+            </span>
+          )}
+        </div>
+        <div className="refs-look-body">
+          <div className="refs-look-image">
+            <img {...imageProps(ref.image, '(max-width: 599px) 100vw, 560px')} alt={ref.alt} />
+          </div>
+          <div className="refs-look-info">
+            <p className="refs-kicker">{section} · {type}</p>
+            <h3>{ref.title}</h3>
+            <p className="refs-by">{ref.by}{ref.year ? `, ${ref.year}` : ''}</p>
+            {ref.note && <p className="refs-note">{ref.note}</p>}
+            {ref.link && (
+              <a className="info-link" href={ref.link} target="_blank" rel="noopener noreferrer">
+                View the source<span className="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
     )
+  }
+
+  const go = (name: string) => main.current?.querySelector(`#${sectionId(name)}`)?.scrollIntoView({ block: 'start' })
   return (
-    <svg className="bin-icon" viewBox="0 0 48 60" aria-hidden="true">
-      <path d="M5 1.5h27l11.5 11.5v45.5H5z" fill="#fff" stroke="#c3c7cd" strokeWidth=".8" />
-      <path d="M32 1.5v11.5h11.5z" fill="#e4e7eb" />
-      <path d="M11 18h20M11 23h26M11 28h26M11 33h18" stroke="#ccd0d6" strokeWidth="1.5" />
-      <rect x="8" y="40" width="32" height="11" rx="2.5" fill={BADGE[ext] ?? '#6e6e73'} />
-      <text x="24" y="48.2" textAnchor="middle" fontFamily="Helvetica, Arial, sans-serif" fontWeight="700" fontSize="7.5" fill="#fff">{ext.toUpperCase()}</text>
-    </svg>
+    <div className="refs-app">
+      <nav className="refs-side" aria-label="Sections">
+        <p className="refs-side-heading">Bin</p>
+        {REFERENCE_SECTIONS.map((s) => (
+          <button key={s.name} type="button" className="refs-side-item" onClick={() => go(s.name)}>
+            <span>{s.name}</span><span className="refs-count">{inSection(s.name).length || ''}</span>
+          </button>
+        ))}
+      </nav>
+      <div className="refs-main" ref={main}>
+        {REFERENCE_SECTIONS.map((s, n) => {
+          const items = inSection(s.name)
+          return (
+            <section key={s.name} id={sectionId(s.name)} className="refs-section" aria-labelledby={`${sectionId(s.name)}-h`}>
+              <header className="refs-section-head">
+                <span className="refs-num">{String(n + 1).padStart(2, '0')}</span>
+                <h3 id={`${sectionId(s.name)}-h`}>{s.name}</h3>
+                <p>{s.types.join(' · ')}</p>
+              </header>
+              {items.length ? (
+                s.types.map((t) => {
+                  const ofType = items.filter(({ r }) => splitType(r.type).type === t)
+                  if (!ofType.length) return null
+                  return (
+                    <div key={t} className="refs-group">
+                      <h4>{t}</h4>
+                      <ul className="refs-grid">
+                        {ofType.map(({ r, i }) => (
+                          <li key={i}>
+                            <button type="button" className="refs-card" data-ref={i} onClick={() => { lastCard.current = i; setOpen(i) }}>
+                              <span className="refs-card-image"><img {...imageProps(r.image, '(max-width: 599px) 45vw, 180px')} alt="" loading="lazy" decoding="async" /></span>
+                              <span className="refs-card-title">{r.title}</span>
+                              <span className="refs-card-by">{r.by}</span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )
+                })
+              ) : (
+                <p className="refs-none">Nothing in {s.name} yet.</p>
+              )}
+            </section>
+          )
+        })}
+      </div>
+    </div>
   )
 }
 
