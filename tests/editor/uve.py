@@ -85,7 +85,11 @@ with sync_playwright() as p:
             check(f"{label}: typing on the page changes the words ({field})", words in words_of(pg, sel), words_of(pg, sel)[:80])
             check(f"{label}: the status says Not saved yet", status(pg) == "Not saved yet", status(pg))
             if key in ("home", "project=about-face-beauty") or key.startswith("category:editorial"):
-                check(f"{label}: the shared header and footer are drawn around the page", frame(pg).locator(".shared-header").count() == 1 and frame(pg).locator(".shared-footer").count() == 1)
+                # Pages the redesigned site opens in a window (case studies, categories) are drawn in that window, without the site header and footer.
+                if frame(pg).locator(".uve-window").count():
+                    check(f"{label}: the page is drawn in its desktop window, without the site header and footer", frame(pg).locator(".uve-window .window-bar").count() == 1 and frame(pg).locator(".shared-header, .shared-footer").count() == 0)
+                else:
+                    check(f"{label}: the shared header and footer are drawn around the page", frame(pg).locator(".shared-header").count() == 1 and frame(pg).locator(".shared-footer").count() == 1)
             preview(pg)
             check(f"{label}: Preview hides every editing mark", pg.evaluate("document.body.classList.contains('is-preview')") and frame(pg).locator("html[data-preview]").count() == 1 and not frame(pg).locator(".el-frame:visible, .el-hover:visible").count() and words in canvas_text(pg))
             preview(pg)
