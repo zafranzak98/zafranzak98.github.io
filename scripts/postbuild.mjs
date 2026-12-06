@@ -311,7 +311,9 @@ const books = copyBooks(DIST, publishedBooks(PREVIEW))
 if (PREVIEW) writeFileSync(join(DIST, 'version.json'), `${JSON.stringify({ commit: builtFrom, ...stagingInfo, books: books.copied.map((b) => `${b.slug} (${b.pages} pages)`) })}\n`)
 for (const slug of books.missing) {
   const msg = `Publication "${slug}": its pages have not been made, so it is left out. Run scripts/publications.mjs first (README, "Publications").`
-  if (process.env.GITHUB_ACTIONS) errors.push(msg); else warnings.push(msg)
+  // A Draft with no PDF yet has nothing to make (it only shows in previews): never an error.
+  const waiting = publications.some((p) => p.slug === slug && p.status === 'Draft' && !p.original)
+  if (process.env.GITHUB_ACTIONS && !waiting) errors.push(msg); else warnings.push(msg)
 }
 if (!PREVIEW) {
   const built = walk(DIST).filter((f) => /\.(html|js|css|json|txt|xml)$/.test(f) && !f.startsWith(join(DIST, 'admin')) && !f.startsWith(join(DIST, 'books'))).map((f) => [f, readFileSync(f, 'utf8')])
