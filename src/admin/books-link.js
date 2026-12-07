@@ -11,5 +11,7 @@
       url: 'https://github.com/zafranzak98/portfolio-publications/releases/edit/publications',
       newTab: true,
     })
+    // The direct uploader (/admin/upload/): any size up to 1 GB, from this site, no GitHub page.
+    window.CMS.registerCustomPage({ id: 'upload-large-pdf', label: 'Upload a large PDF', url: '/admin/upload/' })
   } else if (tries < 100) setTimeout(() => add(tries + 1), 100)
 })(0)

@@ -434,6 +434,66 @@ writeFileSync(join(ADMIN, 'books', 'index.html'), `<!doctype html>
   </body>
 </html>
 `)
+// The large PDF uploader at /admin/upload/ (src/admin/upload.js): sends a PDF of any size up to
+// 1 GB to the private release "publications" in 25 MB parts, using the editor's own sign-in, then
+// points the chosen Publication at it on the editor's branch. Same security policy as the editor.
+cpSync('src/admin/upload.js', join(ADMIN, 'upload.js'))
+mkdirSync(join(ADMIN, 'upload'), { recursive: true })
+writeFileSync(join(ADMIN, 'upload', 'index.html'), `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    ${NOINDEX}
+    <meta http-equiv="Content-Security-Policy" content="${CSP}" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Upload a large PDF · ${esc(siteName)}</title>
+    <style>
+      body { font: 16px/1.5 system-ui, -apple-system, sans-serif; margin: 0; background: #f5f5f7; color: #1d1d1f; }
+      main { max-width: 560px; margin: 40px auto; padding: 28px; background: #fff; border-radius: 14px; box-shadow: 0 1px 4px rgb(0 0 0 / 0.08); }
+      h1 { font-size: 1.4rem; margin: 0 0 8px; }
+      h2 { font-size: 1rem; margin: 28px 0 6px; }
+      p, li { color: #3a3a3c; }
+      label { display: block; font-weight: 600; margin: 18px 0 6px; }
+      label.inline { display: flex; gap: 8px; align-items: center; font-weight: 400; }
+      select, input[type=file] { width: 100%; font: inherit; min-height: 44px; }
+      button { font: inherit; min-height: 44px; padding: 0 20px; margin-top: 20px; border: 0; border-radius: 8px; background: #0071e3; color: #fff; cursor: pointer; }
+      button:disabled { background: #8e8e93; cursor: progress; }
+      button.secondary { background: #e8e8ed; color: #1d1d1f; margin-left: 8px; }
+      progress { width: 100%; height: 12px; margin-top: 16px; }
+      #status { margin-top: 16px; min-height: 1.5em; }
+      #status[data-kind=error] { color: #c00; }
+      #status[data-kind=ok] { color: #1a7f37; font-weight: 600; }
+      #size { font-size: 0.9rem; color: #6e6e73; }
+      a { color: #0066cc; }
+      @media (max-width: 600px) { main { margin: 0; border-radius: 0; min-height: 100vh; box-sizing: border-box; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Upload a large PDF</h1>
+      <p>For a Publication's PDF of any size up to 1 GB. The file goes to your private GitHub repository, never to the website, and the book's pages are made from it automatically.</p>
+      <p id="signin" hidden><a href="/admin/">Open the website editor to sign in</a></p>
+      <form id="form" hidden>
+        <label for="book">Publication</label>
+        <select id="book" required></select>
+        <label for="pdf">PDF file</label>
+        <input id="pdf" type="file" accept="application/pdf,.pdf" required />
+        <div id="size" aria-live="polite"></div>
+        <label class="inline"><input id="use" type="checkbox" checked /> Use this PDF for the Publication when it has uploaded</label>
+        <button id="go" type="submit">Upload</button><button id="retry" class="secondary" type="button" hidden>Try again</button>
+      </form>
+      <progress id="progress" hidden></progress>
+      <p id="status" role="status" aria-live="polite"></p>
+      <h2>Already uploaded</h2>
+      <p id="files-none" hidden>No PDFs yet.</p>
+      <ul id="files"></ul>
+      <p><a href="/admin/">Back to the website editor</a></p>
+    </main>
+    <script src="/admin/upload.js" integrity="${sri('src/admin/upload.js')}" crossorigin="anonymous"></script>
+  </body>
+</html>
+`)
 {
   const books = existsSync(join(ADMIN, 'books', 'config.yml')) ? readFileSync(join(ADMIN, 'books', 'config.yml'), 'utf8') : ''
   if (!/^\s+repo:\s*zafranzak98\/portfolio-publications\s*$/m.test(books)) errors.push('The PDF uploader (admin/books/config.yml) must save to the private repository zafranzak98/portfolio-publications.')
