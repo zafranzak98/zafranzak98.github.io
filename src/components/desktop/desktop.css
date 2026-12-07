@@ -197,6 +197,16 @@
 .light-zoom::after { content: '+'; }
 .lights:hover button, .lights:focus-within button { color: rgba(0, 0, 0, .55); }
 .window:not(.focus) .lights button { --light: #d3d6d2; }
+/* Touch screens: each button gets a 44 px target (the size Apple and WCAG ask for a finger), with the
+   same 12 px circle in its centre. The targets sit side by side, so the circles are spaced further
+   apart than with a mouse, and the bar grows to 44 px to hold them. */
+@media (pointer: coarse) {
+  .window-bar { height: 44px; }
+  .lights { margin-left: -16px; }
+  .lights button { width: 44px; height: 44px; }
+  .lights button::before { left: 16px; top: 16px; }
+  .lights button::after { line-height: 44px; }
+}
 .window-title { overflow: hidden; font: 500 13px/1 var(--ui); white-space: nowrap; text-overflow: ellipsis; }
 .window:not(.focus) .window-title { opacity: .5; }
 .window-body { flex: 1; overflow: auto; padding: 4px 14px 16px; scrollbar-width: thin; }
@@ -386,12 +396,6 @@
 :is(.window[data-window='contact'], .window[data-kind='contact']) { background: rgba(236, 236, 234, .96); }
 :is(.window[data-window='contact'], .window[data-kind='contact']) .window-bar { height: 44px; }
 :is(.window[data-window='contact'], .window[data-kind='contact']) .window-title { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 600; font-size: 15px; }
-:is(.window[data-window='contact'], .window[data-kind='contact']) .window-bar::after {
-  content: '';
-  margin-left: auto;
-  width: 16px; height: 16px;
-  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='7' cy='7' r='5' fill='none' stroke='%233a3a3c' stroke-width='1.4'/%3E%3Cpath d='M10.8 10.8 14 14' stroke='%233a3a3c' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
-}
 :is(.window[data-window='contact'], .window[data-kind='contact']) .window-body { padding: 0 12px 12px; }
 .contacts { display: grid; grid-template-columns: minmax(180px, 34%) 1fr; gap: 0; min-height: 300px; }
 .contacts-side { display: flex; flex-direction: column; padding: 14px 8px; border-radius: 8px 0 0 8px; background: rgba(0, 0, 0, .06); }
