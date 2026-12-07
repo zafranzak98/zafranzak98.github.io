@@ -108,10 +108,12 @@ Books are read on the website as flipbooks at `/publications/`. Visitors see pag
 
 **A PDF over 30 MB**
 
-Use **Upload a large PDF (over 30 MB)**, in the website editor's top bar and in Publication PDFs (/admin/upload/). Choose the publication and the PDF (up to 1 GB). The page cuts it into 25 MB parts, saves them privately in `portfolio-publications`, waits while GitHub joins them back together and checks the file is identical, then fills in the publication's **PDF file name** for you. Keep the tab open until it says it is done. If it stops, press **Try again**: nothing is uploaded twice. `src/admin/upload.js` explains how it works.
-- First time only: the private repository needs the workflow file `.github/workflows/rejoin-upload.yml` ("Rejoin uploaded PDF"), added by hand because the editor's key cannot write workflows.
+**Before launch, and until the direct uploader is switched on after launch, use the backup route below.** The direct uploader is approved as a post-launch feature; its page is already in the editor but cannot finish an upload yet.
 
-If the uploader reports a problem, use **Large PDFs on GitHub (backup)**, the private repository's release:
+Once it is switched on: use **Upload a large PDF (over 30 MB)**, in the website editor's top bar and in Publication PDFs (/admin/upload/). Choose the publication and the PDF (up to 1 GB). The page cuts it into 25 MB parts, saves them privately in `portfolio-publications`, waits while GitHub joins them back together and checks the file is identical, then fills in the publication's **PDF file name** for you. Keep the tab open until it says it is done. If it stops, press **Try again**: nothing is uploaded twice. `src/admin/upload.js` explains how it works.
+- Switching it on (post-launch, separate from the website's launch deploy workflow): the private repository needs the workflow file `.github/workflows/rejoin-upload.yml` ("Rejoin uploaded PDF"), added by hand because the editor's key cannot write workflows.
+
+Until then, or if the uploader reports a problem, use **Large PDFs on GitHub (backup)**, the private repository's release:
 1. Open https://github.com/zafranzak98/portfolio-publications/releases/edit/publications (sign in to GitHub if asked).
 2. Before uploading, give the file a simple name with no spaces, for example `fc-yeah.pdf`.
 3. Drag the PDF into the box that says "Attach binaries by dropping them here". Wait until the progress bar finishes. A 200 MB file can take a few minutes.
