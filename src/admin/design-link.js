@@ -6,6 +6,6 @@
   if (window.CMS && typeof window.CMS.registerCustomPage === 'function') {
     window.CMS.registerCustomPage({ id: 'design', label: 'Visual editor', url: '/admin/design/', newTab: true })
     window.CMS.registerCustomPage({ id: 'books', label: 'Publication PDFs', url: '/admin/books/', newTab: true })
-    window.CMS.registerCustomPage({ id: 'upload-large-pdf', label: 'Upload a large PDF', url: '/admin/upload/', newTab: true })
+    window.CMS.registerCustomPage({ id: 'upload-large-pdf', label: 'Upload a large PDF (over 30 MB)', url: '/admin/upload/', newTab: true })
   } else if (tries < 100) setTimeout(() => add(tries + 1), 100)
 })(0)

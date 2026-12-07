@@ -39,11 +39,11 @@ collections:
     label: Publication PDFs
     label_singular: Publication PDF
     description: >-
-      PDFs up to 30 MB can be saved here, and they stay private. Larger files go in the private
-      Publications release on GitHub: click "Upload a large PDF (over 30 MB)", drag the file in and
-      press "Update release". Then type its exact file name in the publication's "PDF file name" field
-      in the website editor, and Save. A new file with the same name replaces the book's pages on the
-      next build.
+      PDFs up to 30 MB can be saved here, and they stay private. For a larger file, click "Upload a
+      large PDF (over 30 MB)": it uploads the file privately and fills in the publication's PDF file
+      name for you. If that page reports a problem, "Large PDFs on GitHub (backup)" opens the private
+      release: drag the file in, press "Update release", then type its exact file name in the
+      publication's "PDF file name" field in the website editor, and Save.
     folder: uploads
     extension: md
     format: frontmatter

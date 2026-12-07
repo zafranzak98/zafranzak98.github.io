@@ -117,7 +117,7 @@
     const file = $('pdf').files?.[0]
     if (!book) return status('Choose the publication this PDF is for.', 'error')
     if (!file) return status('Choose the PDF file.', 'error')
-    if (file.size > MAX) return status(`This PDF is ${mb(file.size)}. This page takes up to 1 GB; use "Large PDFs" (the release on GitHub) for anything bigger.`, 'error')
+    if (file.size > MAX) return status(`This PDF is ${mb(file.size)}. This page takes up to 1 GB; use "Large PDFs on GitHub (backup)" in Publication PDFs for anything bigger.`, 'error')
     const head = new TextDecoder().decode(await file.slice(0, 5).arrayBuffer())
     if (head !== '%PDF-') return status('That file is not a PDF.', 'error')
     busy = true
