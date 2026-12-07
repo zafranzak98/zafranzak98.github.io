@@ -1,6 +1,6 @@
 ---
 title: Cancel Me, Not!
-status: Draft
+status: Published
 kind: Book
 order: 1
 description: The 44-page editorial zine from my final-year degree project exploring cancel culture in the fashion industry.
