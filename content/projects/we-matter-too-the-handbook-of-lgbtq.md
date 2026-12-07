@@ -35,7 +35,7 @@ research:
   text: The handbook moves from the global story of the movement, including the Harlem Renaissance and the Stonewall riot, to Malaysia, with features on Section 377 of the Penal Code, the trans activist Nisha Ayub and where to find LGBTQIA+ affirming therapy.
 key_piece:
   image: /media/projects/we-matter-too/spread-malaysia.jpg
-  alt: "Spread titled LGBT Movement in Malaysia, with the title split across both pages around four Seksualiti Merdeka posters and a column of text"
+  alt: "Spread titled LGBT Movement in Malaysia, with six Seksualiti Merdeka posters in a grid of colours and a column of text"
   caption: LGBT Movement in Malaysia
 supporting:
   - image: /media/projects/we-matter-too/timeline.jpg
@@ -55,7 +55,7 @@ gallery:
   - image: /media/projects/we-matter-too/spread-stonewall.jpg
     alt: "Spread: The Stonewall Inn neon sign in red, beside the Stonewall Inn Riot Q&A"
   - image: /media/projects/we-matter-too/spread-malaysia.jpg
-    alt: "Spread titled LGBT Movement in Malaysia, with the title split across both pages around four Seksualiti Merdeka posters and a column of text"
+    alt: "Spread titled LGBT Movement in Malaysia, with six Seksualiti Merdeka posters in a grid of colours and a column of text"
   - image: /media/projects/we-matter-too/spread-diversity.jpg
     alt: "Spread: the word Diversity beside rainbow bars, and a Queer Infographic chart on which countries support same-sex marriage"
 skills:
