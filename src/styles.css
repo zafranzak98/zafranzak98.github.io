@@ -445,6 +445,15 @@ a.band:hover .band-visual { transform: translateY(-0.375rem); }
 .film-start:hover .play { background: var(--lsage); }
 .film-note { position: absolute; left: 1rem; right: 1rem; top: 0.75rem; font-size: var(--t-meta); color: var(--lsage); }
 .gallery { margin-top: 3rem; border-top: 1px solid var(--terra); padding-top: 1rem; }
+.ig-archive { margin-top: 3rem; border-top: 1px solid var(--terra); padding-top: 1rem; }
+.ig-intro { margin: 0.5rem 0 1rem; max-width: 60ch; }
+.ig-grid { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.ig-grid a { display: block; color: inherit; text-decoration: none; }
+.ig-tile { display: block; background: #f2f0ec; }
+.ig-tile .media { width: 100%; object-fit: contain; display: block; }
+.ig-label { display: block; margin-top: 0.375rem; font-size: 0.8125rem; }
+.ig-grid a:hover .ig-label, .ig-grid a:focus-visible .ig-label { text-decoration: underline; }
+@media (max-width: 899px) { .ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; } }
 .gallery-head { display: flex; justify-content: space-between; align-items: center; }
 .gallery-arrows { display: flex; gap: 0.75rem; }
 .gallery-note { margin: 0.5rem 0 0; font-size: var(--t-meta); }

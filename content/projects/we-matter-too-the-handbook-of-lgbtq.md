@@ -67,4 +67,56 @@ skills:
 link:
   label: 'Instagram archive: @the.wemattertoo'
   url: https://www.instagram.com/the.wemattertoo/
+instagram:
+  username: the.wemattertoo
+  intro: 'The archive account opens each decade with its own title card, from before the 1900s to the 2010s. Each card links to its post on Instagram.'
+  posts:
+    - image: /media/projects/we-matter-too/instagram/pre-1900s.jpg
+      alt: 'Walt Whitman collage with an excerpt from his poem "Whoever You Are Holding Me Now in Hand"'
+      label: 'Before the 1900s'
+      url: https://www.instagram.com/p/Cc-MrCaJ0C5/
+    - image: /media/projects/we-matter-too/instagram/1910s.jpg
+      alt: 'Title card: "1910s" over a mountain ridge and blue sky'
+      label: '1910s'
+      url: https://www.instagram.com/p/CdVX23epRet/
+    - image: /media/projects/we-matter-too/instagram/1920s.jpg
+      alt: 'Title card: "1920s" on a vintage television screen'
+      label: '1920s'
+      url: https://www.instagram.com/p/CdlZvRVp_vU/
+    - image: /media/projects/we-matter-too/instagram/1930s.jpg
+      alt: 'Title card: "1930s" over a retro sunburst'
+      label: '1930s'
+      url: https://www.instagram.com/p/CdliVDpJ8Xs/
+    - image: /media/projects/we-matter-too/instagram/1940s.jpg
+      alt: 'Title card: "1940s" on a weathered camper van'
+      label: '1940s'
+      url: https://www.instagram.com/p/CdnHZ2QpC_F/
+    - image: /media/projects/we-matter-too/instagram/1950s.jpg
+      alt: 'Title card: "1950s" over a stack of vinyl records'
+      label: '1950s'
+      url: https://www.instagram.com/p/CdnkmfIphI2/
+    - image: /media/projects/we-matter-too/instagram/1960s.jpg
+      alt: 'Title card: "1960s" over a street scene with vintage cars'
+      label: '1960s'
+      url: https://www.instagram.com/p/Cdn6ER2pHAq/
+    - image: /media/projects/we-matter-too/instagram/1970s.jpg
+      alt: 'Title card: "1970s" over a disco dance floor'
+      label: '1970s'
+      url: https://www.instagram.com/p/CdtIxEfJKRk/
+    - image: /media/projects/we-matter-too/instagram/1980s.jpg
+      alt: 'Title card: "1980s" over a hand holding a telephone receiver with a rainbow cord'
+      label: '1980s'
+      url: https://www.instagram.com/p/CdtNLDoJLfR/
+    - image: /media/projects/we-matter-too/instagram/1990s.jpg
+      alt: 'Title card: "1990s" over red trainers and a boombox'
+      label: '1990s'
+      url: https://www.instagram.com/p/CdvrRm6p0CG/
+    - image: /media/projects/we-matter-too/instagram/2000s.jpg
+      alt: 'Title card: "2000s" over two women in a doorway'
+      label: '2000s'
+      url: https://www.instagram.com/p/Cdw7Ti4p8pX/
+    - image: /media/projects/we-matter-too/instagram/2010s.jpg
+      alt: 'Title card: "2010s" over a classic car at dusk'
+      label: '2010s'
+      url: https://www.instagram.com/p/CdxD0xvJdBy/
 ---

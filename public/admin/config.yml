@@ -254,6 +254,23 @@ collections:
         fields:
           - { name: label, label: Link text, widget: string }
           - { name: url, label: Web address, widget: string, type: url }
+      - name: instagram
+        label: Instagram posts
+        widget: object
+        required: false
+        hint: 'Selected posts from the project''s Instagram account, shown as a grid under the work. Each picture links to its post. Pictures are shown whole, never cropped.'
+        fields:
+          - { name: username, label: Instagram username, widget: string, hint: 'Only the username, for example the.wemattertoo (no @ or link). Adds a "View the full archive and follow" link under the grid.' }
+          - { name: intro, label: Line above the grid, widget: string, required: false }
+          - name: posts
+            label: Posts
+            widget: list
+            required: false
+            fields:
+              - { name: image, label: Picture, widget: image, choose_url: false, accept: 'image/jpeg,image/png,image/webp', media_folder: /public/media/projects, public_folder: /media/projects }
+              - { name: alt, label: Picture description, widget: string, required: false }
+              - { name: label, label: Label, widget: string, required: false, hint: 'For example 1970s' }
+              - { name: url, label: Instagram post link, widget: string, type: url }
 
       # ---- Search and sharing
       - name: seo

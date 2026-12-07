@@ -75,6 +75,15 @@ const projects = defineCollection({
     outcome_note: z.string().optional(),
     skills: z.array(z.string()).optional(),
     link: z.object({ label: z.string(), url: z.string() }).optional(),
+    // Selected posts from the project's Instagram account, shown as a grid under the work. Each tile
+    // links to its post; the username adds a "View the full archive and follow" link.
+    instagram: z
+      .object({
+        username: z.string().regex(/^[A-Za-z0-9._]{1,30}$/, 'Only the username, for example the.wemattertoo (no @ or link)'),
+        intro: z.string().optional(),
+        posts: z.array(z.object({ image: z.string(), alt: z.string().optional(), label: z.string().optional(), url: z.string().url() })).optional(),
+      })
+      .optional(),
     // Section titles and small labels on the page; empty ones use the standard wording.
     labels: z
       .object(Object.fromEntries(['overview', 'research', 'work', 'outcomes', 'role', 'type', 'when', 'deliverables', 'tools', 'what_i_did', 'what_team_did', 'skills'].map((k) => [k, z.string().optional()])))

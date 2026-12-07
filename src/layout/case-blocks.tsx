@@ -2,6 +2,7 @@ import { PageLink } from '#/components/page-link'
 import { Fragment, createContext, useContext, useState, type CSSProperties, type ReactNode } from 'react'
 import CategoryIndex from '#/components/category-index'
 import Gallery from '#/components/gallery'
+import InstagramArchive from '#/components/instagram-archive'
 import { Media } from '#/components/media'
 import OpeningVisual from '#/components/opening-visual'
 import { Rich } from '#/components/rich'
@@ -298,6 +299,7 @@ export function Work({ design, elements }: BlockProps) {
     <Sec id="work" title={label(p, 'work')} wide design={design} titleProps={el('title', { className: 'c', field: 'labels:work' })}>
       <WorkContent p={p} el={el} />
       <Gallery key={p.slug} images={p.gallery} note={p.gallery_note} />
+      {p.instagram && <InstagramArchive {...p.instagram} />}
     </Sec>
   )
 }
