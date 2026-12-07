@@ -35,7 +35,7 @@
       try {
         res = await fetch(`${API}${path}`, {
           ...init,
-          headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28', ...(init.headers || {}) },
+          headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28', ...(init.body ? { 'Content-Type': 'application/json' } : {}), ...(init.headers || {}) },
         })
       } catch (e) {
         if (i < tries) { await sleep(2000 * i); continue }
