@@ -377,7 +377,7 @@ export function ContextBar() {
     if (FIXED_PAGE) return (
       <div className="ctx" role="toolbar" aria-label="Section tools">
         <span className="ctx-name">{sectionName(item.type)}</span>
-        <p className="ctx-hint">Shared by every page and fixed in place. <b>Double-click</b> its words to change them everywhere.</p>
+        <p className="ctx-hint">Not shown on the redesigned site. <b>Double-click</b> its words to change them; they are saved but visitors do not see them.</p>
         <span className="ctx-gap" />
         {more}
         {live}

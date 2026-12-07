@@ -44,8 +44,8 @@ const KINDS: Record<string, Kind> = {
   AboutExperience: { name: 'Experience', hint: 'Your roles' },
   ListingHead: { name: 'Title and categories', hint: 'The page title, introduction and category links' },
   ListingBands: { name: 'Project list', hint: 'Every project in this list' },
-  Header: { name: 'Header', hint: 'Name and menu, on every page' },
-  Footer: { name: 'Footer', hint: 'Contact and page links, on every page' },
+  Header: { name: 'Header', hint: 'Name and menu. Not shown on the redesigned site' },
+  Footer: { name: 'Footer', hint: 'Contact and page links. Not shown on the redesigned site' },
 }
 // The kind's short name, used wherever a section is named (the contextual bar, Undo, this panel).
 export const kindName = (type: string) => KINDS[type]?.name ?? (type === 'Cell' ? 'Column' : type)

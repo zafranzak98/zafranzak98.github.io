@@ -51,7 +51,7 @@ export function standardLayout(page: PageDef): Data {
 function SharedNote({ part }: { part: 'header' | 'footer' }) {
   return (
     <div className="shared-note" role="note">
-      <b>Shared {part}.</b> One copy, shown on every page: Homepage, About, Projects, every category and every case study. A change here reaches all of them when published.
+      <b>Not shown on the redesigned site.</b> The shared {part} belonged to the old layout. Pages now open in desktop windows without it, so its words are kept and saved but visitors do not see them.
     </div>
   )
 }

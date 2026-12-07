@@ -639,7 +639,7 @@ function Actions() {
       if (merged.length) return `Published in this demo only (simulated). Someone else’s change to ${merged.map((f) => `“${fieldName(f)}”`).join(', ')} did not touch your words, so both are kept. In the real editor this saves the page and your website updates in about a minute.`
       if (page?.shared) {
         publishShared(page.shared, ((data.root.props as { edits?: Edits } | undefined)?.edits) ?? {})
-        return `Published in this demo only (simulated). The ${page.shared} now shows your change on every page of this demo: open any page in the list to see it. In the real editor this saves one shared file and your website updates in about a minute.`
+        return `Published in this demo only (simulated). The ${page.shared} is saved with your change. The redesigned site does not show it, so visitors will not see the change. In the real editor this saves one shared file.`
       }
       return 'Published in this demo only (simulated). In the real editor this saves the page and your website updates in about a minute, after the usual checks.'
     }
@@ -751,10 +751,11 @@ function Actions() {
           <select className="editor-project" value={page ? `page:${page.key}` : `case:${p.slug}`} onChange={(e) => { const v = e.target.value; location.search = v.startsWith('case:') ? `?project=${v.slice(5)}` : `?page=${v.slice(5)}` }}>
             {/* The homepage is the desktop now (src/components/desktop), so its old layout is not offered here; it still opens
                 from a direct address, so saved layouts and settings are kept. */}
-            {page?.key === 'home' && <option value="page:home">Homepage (old layout, not shown on the website)</option>}
+            {page?.key === 'home' && <option value="page:home">Homepage (not shown on the redesigned site)</option>}
             {(['Pages', 'Categories'] as const).map((g) => <optgroup key={g} label={g}>{PAGES.filter((x) => x.group === g && x.key !== 'home').map((x) => <option key={x.key} value={`page:${x.key}`}>{x.label}</option>)}</optgroup>)}
             <optgroup label="Case studies">{caseStudies.map((x) => <option key={x.slug} value={`case:${x.slug}`}>{x.title}</option>)}</optgroup>
-            <optgroup label="Shared on every page">{PAGES.filter((x) => x.group === 'Shared').map((x) => <option key={x.key} value={`page:${x.key}`}>{x.label}</option>)}</optgroup>
+            {/* The redesigned site opens pages in desktop windows without the old header and footer; they are kept so saved words are not lost (Claude Chat, 6 Dec 20:50). */}
+            <optgroup label="Not shown on the redesigned site">{PAGES.filter((x) => x.group === 'Shared').map((x) => <option key={x.key} value={`page:${x.key}`}>{x.label} (not shown on the redesigned site)</option>)}</optgroup>
           </select>
         </label>
         <div className="editor-history">
@@ -820,7 +821,7 @@ function Actions() {
       {panel === 'publish' && (
         <Panel title="Publish this page?" onClose={() => setPanel('')}>
           {DEMO && <p className="editor-sim-note"><b>Simulated.</b> In this demo, publishing stays in this browser. Nothing is sent to GitHub, /admin or either website.</p>}
-          {page?.shared && <div className="editor-impact" role="note"><p><b>This changes every page.</b> The {page.shared} is shared: Homepage, About, Projects, every category and every case study show it.</p></div>}
+          {page?.shared && <div className="editor-impact" role="note"><p><b>Not shown on the redesigned site.</b> The {page.shared} belonged to the old layout. Pages now open in desktop windows without it, so changes here are saved but visitors do not see them.</p></div>}
           <p>{DEMO ? <>In the real editor, your website would show this layout for {page?.label ?? p.title} in about a minute, after the usual checks.</> : <>Your website will show this layout for {page?.label ?? p.title} in about a minute, after the usual checks.</>} The current version stays in Versions, so you can bring it back at any time.</p>
           {renames.length > 0 && (
             <div className="editor-impact" role="note">
