@@ -36,7 +36,9 @@ export function newSticky(existing: Sticky[], phone: boolean): Sticky {
   const w = phone ? Math.min(240, vw - 100) : 240
   const z = Math.max(0, ...existing.map((s) => s.z)) + 1
   const colour = STICKY_COLOURS[(id - 1) % STICKY_COLOURS.length].key
-  const at = phone ? { x: 84 + n * 8, y: 64 + n * 24 } : { x: vw - w - 60 - n * 28, y: 64 + n * 28 }
+  // On a phone a new note starts below a window's 44 px title bar (menu bar 28 + gap + bar), so it never
+  // covers the window buttons of whatever is open.
+  const at = phone ? { x: 84 + n * 8, y: 104 + n * 24 } : { x: vw - w - 60 - n * 28, y: 64 + n * 28 }
   return clampSticky({ id, ...at, w, h: 200, colour, text: '', z })
 }
 
