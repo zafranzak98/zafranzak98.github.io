@@ -103,8 +103,25 @@ Books are read on the website as flipbooks at `/publications/`. Visitors see pag
 **Adding or replacing a book**
 1. In the website editor (/admin), press **Publication PDFs** in the top bar (a new tab, /admin/books/). Create an entry, name the book, and upload the PDF (up to 30 MB; it stays private). To replace a book, upload the new PDF with the same file name. Press **Save**.
    - First time only: the editor's sign-in app (the GitHub App **Zafran Website Editor**) must be installed on the private repository, or the uploader says you don't have access to `portfolio-publications`. Open https://github.com/settings/installations, the app, **Configure**, **Repository access**, add `portfolio-publications`, **Save**. Not listed there: https://github.com/settings/apps, the app, **Install App**, and add it the same way. Then sign out of the uploader and back in.
-   - Over 30 MB (the editor saves through GitHub's API, which refuses requests over 45 MB, and the file grows by a third on the way; the error reads "The request payload cannot be larger than 45MB"): use the private repository's release instead (**Releases**, **Publications**, the pencil, drag in the PDF, **Update release**).
+   - Over 30 MB (the editor saves through GitHub's API, which refuses requests over 45 MB, and the file grows by a third on the way; the error reads "The request payload cannot be larger than 45MB"): see **A PDF over 30 MB** below.
 2. In the website editor, open (or create) the publication, check **PDF file name** matches the uploaded file's name exactly, and press **Save**. The new pages appear about five minutes later.
+
+**A PDF over 30 MB**
+
+Use **Upload a large PDF (over 30 MB)**, in the website editor's top bar and in Publication PDFs (/admin/upload/). Choose the publication and the PDF (up to 1 GB). The page cuts it into 25 MB parts, saves them privately in `portfolio-publications`, waits while GitHub joins them back together and checks the file is identical, then fills in the publication's **PDF file name** for you. Keep the tab open until it says it is done. If it stops, press **Try again**: nothing is uploaded twice. `src/admin/upload.js` explains how it works.
+- First time only: the private repository needs the workflow file `.github/workflows/rejoin-upload.yml` ("Rejoin uploaded PDF"), added by hand because the editor's key cannot write workflows.
+
+If the uploader reports a problem, use **Large PDFs on GitHub (backup)**, the private repository's release:
+1. Open https://github.com/zafranzak98/portfolio-publications/releases/edit/publications (sign in to GitHub if asked).
+2. Before uploading, give the file a simple name with no spaces, for example `fc-yeah.pdf`.
+3. Drag the PDF into the box that says "Attach binaries by dropping them here". Wait until the progress bar finishes. A 200 MB file can take a few minutes.
+4. Press **Update release**.
+5. In the website editor (/admin), open **Publications**, then the book. In **PDF file name**, type the same name exactly, including `.pdf`, and press **Save**.
+6. About ten minutes later, open the book on the website. The pages appear once the build has finished.
+
+To replace a book this way, upload the new version under a new name (for example `fc-yeah-v2.pdf`), change **PDF file name** to match and check the pages, then delete the old file from the release with the bin icon beside it. GitHub keeps no copy of a deleted file, so keep your own copy of every original.
+
+If the page in step 1 shows 404, the release does not exist yet: open https://github.com/zafranzak98/portfolio-publications/releases/new, under **Choose a tag** type `publications` and pick "Create new tag", set the title to Publications, leave "Set as a pre-release" unticked, press **Publish release**, and start again from step 1.
 
 **Removing a book**: delete it in the website editor. It leaves the website at the next build. Its original stays in the private repository until you delete it in **Publication PDFs** (or the release).
 
