@@ -368,8 +368,9 @@ def visitor(br, repo, plan):
             return pg, r.status if r else 0
         def size_by_text(pg, words):
             return pg.evaluate("""w => { const all = [...document.querySelectorAll('body *')].filter(e => e.children.length === 0 || [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
-              // The desktop window's title bar repeats a page's title; the page's own words are inside the window.
-              const hit = all.filter(e => e.textContent.trim() === w.trim() && !e.closest('.window-bar')); return hit.length ? parseFloat(getComputedStyle(hit[0]).fontSize) : null }""", words)
+              // The window's title bar and the menu bar repeat a page's title; a page's own words are inside its window.
+              const any = all.filter(e => e.textContent.trim() === w.trim()), inWindow = any.filter(e => e.closest('.page-window-body'))
+              const hit = inWindow.length ? inWindow : any.filter(e => !e.closest('.window-bar, .menubar')); return hit.length ? parseFloat(getComputedStyle(hit[0]).fontSize) : null }""", words)
         pages = [plan[k]["spec"]["url"] for k in plan if plan[k]["spec"]["url"]]
         hdr, ftr = plan.get("header"), plan.get("footer")
         for key, p in plan.items():
