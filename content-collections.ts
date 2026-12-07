@@ -81,7 +81,7 @@ const projects = defineCollection({
       .object({
         username: z.string().regex(/^[A-Za-z0-9._]{1,30}$/, 'Only the username, for example the.wemattertoo (no @ or link)'),
         intro: z.string().optional(),
-        posts: z.array(z.object({ image: z.string(), alt: z.string().optional(), label: z.string().optional(), url: z.string().url() })).optional(),
+        posts: z.array(z.object({ image: z.string(), alt: z.string().optional(), label: z.string().optional(), title: z.string().optional(), url: z.string().url() })).optional(),
       })
       .optional(),
     // Section titles and small labels on the page; empty ones use the standard wording.

@@ -201,6 +201,7 @@
 .page-window-body .ig-archive { margin-top: 22px; padding-top: 0; border-top: 0; }
 .page-window-body .ig-tile { border-radius: var(--win-radius-s); overflow: hidden; box-shadow: var(--win-inset); }
 .page-window-body .ig-label { font-size: var(--type-s); color: var(--win-text-2); }
+.page-window-body .ig-title { font-size: var(--type-s); color: var(--win-text); }
 .page-window-body .gallery-arrows { gap: 6px; }
 .page-window-body .chev { width: 28px; height: 24px; border: 0; border-radius: 6px; color: var(--win-text); cursor: pointer; }
 .page-window-body .chev svg { width: 14px; height: 14px; }

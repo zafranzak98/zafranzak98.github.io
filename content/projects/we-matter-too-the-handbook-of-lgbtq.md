@@ -67,54 +67,66 @@ link:
   url: https://www.instagram.com/the.wemattertoo/
 instagram:
   username: the.wemattertoo
-  intro: 'The archive account opens each decade with its own title card, from before the 1900s to the 2010s. Each card links to its post on Instagram.'
+  intro: 'One post from each decade of the archive account, from before the 1900s to the 2010s. Each links to the full post and caption on Instagram.'
   posts:
     - image: /media/projects/we-matter-too/instagram/pre-1900s.jpg
-      alt: 'Walt Whitman collage with an excerpt from his poem "Whoever You Are Holding Me Now in Hand"'
+      alt: 'Walt Whitman collage with an excerpt from his poem Whoever You Are Holding Me Now in Hand'
       label: 'Before the 1900s'
+      title: 'Walt Whitman''s Calamus poems'
       url: https://www.instagram.com/p/Cc-MrCaJ0C5/
     - image: /media/projects/we-matter-too/instagram/1910s.jpg
-      alt: 'Title card: "1910s" over a mountain ridge and blue sky'
+      alt: 'Black and white photograph of a group of women in kimono outside a wooden house'
       label: '1910s'
-      url: https://www.instagram.com/p/CdVX23epRet/
+      title: 'Lesbian style in 1910s Japan'
+      url: https://www.instagram.com/p/CdfXnxOJCNq/
     - image: /media/projects/we-matter-too/instagram/1920s.jpg
-      alt: 'Title card: "1920s" on a vintage television screen'
+      alt: 'Illustrated 1920s clothing advertisement of men in suits beside a mermaid'
       label: '1920s'
-      url: https://www.instagram.com/p/CdlZvRVp_vU/
+      title: 'J.C. Leyendecker for Kuppenheimer, 1929'
+      url: https://www.instagram.com/p/Cdleg65pU7q/
     - image: /media/projects/we-matter-too/instagram/1930s.jpg
-      alt: 'Title card: "1930s" over a retro sunburst'
+      alt: 'Night photograph of a crowd around a burning pile of books'
       label: '1930s'
-      url: https://www.instagram.com/p/CdliVDpJ8Xs/
+      title: 'Berlin''s Institute for Sexual Research, 1933'
+      url: https://www.instagram.com/p/CdmqFvjpqy7/
     - image: /media/projects/we-matter-too/instagram/1940s.jpg
-      alt: 'Title card: "1940s" on a weathered camper van'
+      alt: 'Photo booth portrait of two people side by side'
       label: '1940s'
-      url: https://www.instagram.com/p/CdnHZ2QpC_F/
+      title: 'The International Sweethearts of Rhythm, 1945'
+      url: https://www.instagram.com/p/CdndnYtloyg/
     - image: /media/projects/we-matter-too/instagram/1950s.jpg
-      alt: 'Title card: "1950s" over a stack of vinyl records'
+      alt: 'Three covers of ONE magazine, one asking Are homosexuals neurotic?'
       label: '1950s'
-      url: https://www.instagram.com/p/CdnkmfIphI2/
+      title: 'ONE, America''s first widely distributed gay magazine'
+      url: https://www.instagram.com/p/CdnzK1Jpxjp/
     - image: /media/projects/we-matter-too/instagram/1960s.jpg
-      alt: 'Title card: "1960s" over a street scene with vintage cars'
+      alt: 'Title card of the CBS Reports programme The Homosexuals'
       label: '1960s'
-      url: https://www.instagram.com/p/Cdn6ER2pHAq/
+      title: 'CBS Reports: The Homosexuals, 1967'
+      url: https://www.instagram.com/p/CdtHrWDFUo5/
     - image: /media/projects/we-matter-too/instagram/1970s.jpg
-      alt: 'Title card: "1970s" over a disco dance floor'
+      alt: 'Black and white photograph of marchers behind an Asian Gays East Bay banner'
       label: '1970s'
-      url: https://www.instagram.com/p/CdtIxEfJKRk/
+      title: 'Asian Gays East Bay at Gay Freedom Day, 1978'
+      url: https://www.instagram.com/p/CdtJzhDpNIp/
     - image: /media/projects/we-matter-too/instagram/1980s.jpg
-      alt: 'Title card: "1980s" over a hand holding a telephone receiver with a rainbow cord'
+      alt: 'Back of a denim jacket painted If I die of AIDS forget burial just drop my body on the steps of the F.D.A.'
       label: '1980s'
-      url: https://www.instagram.com/p/CdtNLDoJLfR/
+      title: 'Protest in the US AIDS crisis'
+      url: https://www.instagram.com/p/Cdvp-SwJIfv/
     - image: /media/projects/we-matter-too/instagram/1990s.jpg
-      alt: 'Title card: "1990s" over red trainers and a boombox'
+      alt: 'Marchers behind a Queer Nation banner reading Get used to it'
       label: '1990s'
-      url: https://www.instagram.com/p/CdvrRm6p0CG/
+      title: 'Queer Nation, founded 1990'
+      url: https://www.instagram.com/p/Cdvrz8HJzHi/
     - image: /media/projects/we-matter-too/instagram/2000s.jpg
-      alt: 'Title card: "2000s" over two women in a doorway'
+      alt: 'Protesters with a rainbow flag and a sign reading Being gay is not a crime, June 26 2003'
       label: '2000s'
-      url: https://www.instagram.com/p/Cdw7Ti4p8pX/
+      title: 'Lawrence v. Texas, 2003'
+      url: https://www.instagram.com/p/Cdw-ZuYpBUu/
     - image: /media/projects/we-matter-too/instagram/2010s.jpg
-      alt: 'Title card: "2010s" over a classic car at dusk'
+      alt: 'The White House lit in rainbow colours at dusk'
       label: '2010s'
-      url: https://www.instagram.com/p/CdxD0xvJdBy/
+      title: 'Obama endorses marriage equality, 2012'
+      url: https://www.instagram.com/p/CdxFtc9JFyB/
 ---

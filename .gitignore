@@ -8,3 +8,4 @@ dist
 __pycache__/
 .publications
 .publications-test-dist
+tests/site/last-check.md

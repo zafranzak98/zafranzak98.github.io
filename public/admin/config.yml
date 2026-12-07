@@ -270,6 +270,7 @@ collections:
               - { name: image, label: Picture, widget: image, choose_url: false, accept: 'image/jpeg,image/png,image/webp', media_folder: /public/media/projects, public_folder: /media/projects }
               - { name: alt, label: Picture description, widget: string, required: false }
               - { name: label, label: Label, widget: string, required: false, hint: 'For example 1970s' }
+              - { name: title, label: Title, widget: string, required: false, hint: 'One line on what the post shows, for example Queer Nation, founded 1990' }
               - { name: url, label: Instagram post link, widget: string, type: url }
 
       # ---- Search and sharing
