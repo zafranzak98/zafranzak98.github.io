@@ -376,6 +376,12 @@ writeFileSync(encodeJs, encodeSource.replace("from 'wasm-feature-detect'", "from
 cpSync('src/admin/webp-fallback.js', join(ADMIN, 'webp-fallback.js'))
 cpSync('src/admin/design-link.js', join(ADMIN, 'design-link.js'))
 cpSync('src/admin/books-link.js', join(ADMIN, 'books-link.js'))
+// Publish status (src/admin/publish-status.js, with the shared rules in publish-core.js): follows the
+// latest save until the website serves it, or says why not. Loaded in the website editor and in Publication PDFs.
+cpSync('src/admin/publish-core.js', join(ADMIN, 'publish-core.js'))
+cpSync('src/admin/publish-status.js', join(ADMIN, 'publish-status.js'))
+const publishStatus = `<link rel="modulepreload" href="/admin/publish-core.js" integrity="${sri('src/admin/publish-core.js')}" crossorigin="anonymous" />
+    <script type="module" src="/admin/publish-status.js" integrity="${sri('src/admin/publish-status.js')}" crossorigin="anonymous"></script>`
 for (const f of ['jsquash-webp/codec/enc/webp_enc.wasm', 'jsquash-webp/codec/enc/webp_enc_simd.wasm']) if (!existsSync(join(VENDOR, f))) errors.push(`The WebP converter is missing ${f}`)
 // The editor holds a GitHub sign-in, so the page may only run code from this site and talk to
 // GitHub and the sign-in helper (Sveltia CMS Authenticator on Cloudflare), which renews it. Also allowed, as data only: the editor's fonts (jsDelivr), GitHub's status page, and
@@ -411,6 +417,7 @@ writeFileSync(join(ADMIN, 'index.html'), `<!doctype html>
     <script src="/admin/webp-fallback.js" integrity="${sri('src/admin/webp-fallback.js')}" crossorigin="anonymous"></script>
     <script src="/admin/sveltia-cms.js" integrity="${integrity}" crossorigin="anonymous"></script>
     <script src="/admin/design-link.js" integrity="${sri('src/admin/design-link.js')}" crossorigin="anonymous"></script>
+    ${publishStatus}
   </body>
 </html>
 `)
@@ -431,6 +438,7 @@ writeFileSync(join(ADMIN, 'books', 'index.html'), `<!doctype html>
   <body>
     <script src="/admin/sveltia-cms.js" integrity="${integrity}" crossorigin="anonymous"></script>
     <script src="/admin/books-link.js" integrity="${sri('src/admin/books-link.js')}" crossorigin="anonymous"></script>
+    ${publishStatus}
   </body>
 </html>
 `)
@@ -622,4 +630,6 @@ if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMM
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `warnings<<EOF\n${warnings.join('\n')}\nEOF\n`)
 await import('./icon-inventory.mjs').then((m) => m.iconInventory()).catch((e) => console.warn(`Icon inventory could not run: ${e.message}`)) // desktop and Dock icons: placeholder or installed (warnings only)
 await import('./icon-inventory.mjs').then((m) => m.contactsInventory()).catch((e) => console.warn(`Contacts assets inventory could not run: ${e.message}`)) // Contacts window images: uploaded or built-in fallback (warnings only)
+// Each error also as a GitHub error line, so the editors' publish status can show it in plain words.
+if (process.env.GITHUB_ACTIONS) for (const e of errors) console.log(`::error title=Site check::${e.replace(/%/g, '%25').replace(/\r?\n/g, ' ')}`)
 if (errors.length) process.exit(1)

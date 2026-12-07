@@ -72,8 +72,9 @@ with sync_playwright() as p:
     # 2. Failed update.
     repo = Repo(ROOT); site = Site(repo); site.run = {'status': 'completed', 'conclusion': 'failure', 'html_url': 'https://github.com/run/2'}
     ctx, pg = publish(b, site)
-    pg.wait_for_function("()=>/website update failed/.test(document.body.innerText)", timeout=8000)
+    pg.wait_for_function("()=>/update of (your website|staging) failed/.test(document.body.innerText)", timeout=8000)
     check('a failed update is reported, not live', status(pg) == 'Saved, site not updated' and not said_live_early(pg), status(pg))
+    check('the failure says why and who needs to act (shared with the website editor, 7 Dec)', 'needs to act' in notice(pg) and 'website still' not in notice(pg), notice(pg))
     ctx.close()
 
     # 3. Queued update, then superseded by a later publish that includes this one.
@@ -84,6 +85,7 @@ with sync_playwright() as p:
     site.run = {'status': 'completed', 'conclusion': 'cancelled', 'html_url': 'https://github.com/run/3'}
     pg.wait_for_timeout(16000)
     check('a cancelled (replaced) update is not reported as failed', 'failed' not in notice(pg) and not said_live_early(pg), status(pg))
+    check('a cancelled update says a newer save includes it (7 Dec)', status(pg) == 'Saved, in a newer update…' and 'newer save' in notice(pg), f'{status(pg)} | {notice(pg)}')
     site.served, site.compare = 'later' + '0' * 35, 'ahead'
     pg.wait_for_function("()=>/^Live /.test(document.querySelector('.editor-status-text').textContent)", timeout=8000)
     check('live when the website serves a later version that includes the change', 'Live on your website now' in notice(pg))

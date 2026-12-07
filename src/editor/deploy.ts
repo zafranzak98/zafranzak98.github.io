@@ -3,31 +3,31 @@
 // Live means the website itself now serves the new version: every build writes the version it was
 // made from to /version.json, which the editor reads from the same website (no sign-in, no GitHub
 // limit). GitHub's public record of the update run (no sign-in needed, this repository is public)
-// says whether it is waiting, running or has failed. Nothing here can change the website.
+// says whether it is waiting, running or has failed, and why. Nothing here can change the website.
+// The reasons and their wording are shared with the website editor's publish status (src/admin/publish-core.js).
+import { API, FAILED, explain, type Reason } from '../admin/publish-core.js'
 
-const API = 'https://api.github.com/repos/zafranzak98/zafranzak98.github.io'
 const EVERY = 5_000 // how often the website is asked which version it serves
 const RUN_EVERY = 3 // GitHub is asked about the update run every third time (every 15 seconds)
-const SLOW = 3 * 60_000 // later than this is unusual (updates take about a minute)
-const GIVE_UP = 10 * 60_000
-// How GitHub reports an update that did not finish. A cancelled update is not a failure: it was
-// replaced by a later one, which includes this change.
-const FAILED = ['failure', 'timed_out', 'startup_failure', 'action_required']
 
 export type Update =
   | { state: 'waiting' } // GitHub has not started the update yet
   | { state: 'updating' }
+  | { state: 'superseded' } // a newer save stopped this update; its own update includes this change
   | { state: 'slow' }
   | { state: 'live'; seconds: number }
-  | { state: 'failed'; link: string }
-  | { state: 'unknown' } // no answer after ten minutes: the change is saved, the website may still update
+  | { state: 'failed'; link: string; reason: Reason }
+  | { state: 'unknown' } // no answer after the time limit: the change is saved, the website may still update
 
 const get = async (url: string) => {
   const res = await fetch(url, { cache: 'no-store', headers: url.startsWith(API) ? { Accept: 'application/vnd.github+json' } : {} })
   return res.ok ? res.json() : null
 }
 
-export function followUpdate(commit: string, show: (u: Update) => void): () => void {
+// Staging builds take about four minutes (the books are made there), the live website about one.
+export function followUpdate(commit: string, show: (u: Update) => void, staging = false): () => void {
+  const SLOW = (staging ? 8 : 3) * 60_000 // later than this is unusual
+  const GIVE_UP = (staging ? 15 : 10) * 60_000
   const start = Date.now()
   let stopped = false
   let polls = 0
@@ -35,6 +35,7 @@ export function followUpdate(commit: string, show: (u: Update) => void): () => v
   let askGitHub = true // stops asking if GitHub limits requests without a sign-in
   let before: string | undefined // the version the website served when following started
   let compared: string | undefined
+  let superseded = false
 
   const check = async () => {
     if (stopped) return
@@ -58,9 +59,21 @@ export function followUpdate(commit: string, show: (u: Update) => void): () => v
         if (res.status === 403 || res.status === 429) askGitHub = false
         const run = res.ok ? (await res.json()).workflow_runs?.[0] : undefined
         if (run?.html_url) runLink = run.html_url
-        if (run?.status === 'completed' && FAILED.includes(run.conclusion)) { stopped = true; show({ state: 'failed', link: runLink }); return }
-        if (!run || run.status === 'queued' || run.status === 'waiting' || run.status === 'pending') { if (elapsed < SLOW) show({ state: 'waiting' }) }
-        else if (elapsed < SLOW) show({ state: 'updating' })
+        if (run?.status === 'completed' && FAILED.includes(run.conclusion)) {
+          stopped = true
+          // Why, in plain words: the failed step and its error lines (two more public requests, once).
+          let job, annotations
+          try {
+            job = ((await get(`${API}/actions/runs/${run.id}/jobs`))?.jobs ?? []).find((j: { conclusion?: string }) => j.conclusion === 'failure')
+            if (job) annotations = await get(`${API}/check-runs/${job.id}/annotations`)
+          } catch { /* the reason stays general; the link still opens the record */ }
+          show({ state: 'failed', link: runLink, reason: explain({ run, job, annotations }) })
+          return
+        }
+        // Cancelled: a newer save started its own update, which includes this change. Keep following.
+        if (run?.status === 'completed' && run.conclusion === 'cancelled') { superseded = true; if (elapsed < SLOW) show({ state: 'superseded' }) }
+        else if (!run || run.status === 'queued' || run.status === 'waiting' || run.status === 'pending') { if (elapsed < SLOW && !superseded) show({ state: 'waiting' }) }
+        else if (elapsed < SLOW && !superseded) show({ state: 'updating' })
       }
     } catch { /* a missed answer is asked again next time */ }
     if (elapsed >= GIVE_UP) { stopped = true; show({ state: 'unknown' }); return }
