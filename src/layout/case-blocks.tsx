@@ -207,12 +207,14 @@ const GRID_SIZES: Record<number, string> = {
 // The work: the same section on every project, laid out as approved for each one.
 function WorkContent({ p, el }: { p: Project; el: ElementFn }) {
   const sup = p.supporting ?? []
+  // Projects without a design of their own (publications such as We Matter Too) show pages whole: never cropped.
+  const whole = !p.design
   const grid = (framed = false) =>
     sup.length > 0 && (
       <div className={`work-grid cols-${sup.length}${framed ? ' work-grid-framed' : ''}`}>
         {sup.map((s, i) => (
           <figure key={i} {...el(`image-${i}`)}>
-            <Media img={s} ratio="4/5" sizes={GRID_SIZES[sup.length] ?? GRID_SIZES[3]} />
+            <Media img={s} ratio={whole ? 'auto' : '4/5'} sizes={GRID_SIZES[sup.length] ?? GRID_SIZES[3]} />
             {caption(s, el, `caption-${i}`, `supporting:${i}:caption`)}
           </figure>
         ))}
@@ -220,7 +222,7 @@ function WorkContent({ p, el }: { p: Project; el: ElementFn }) {
     )
   const key = p.key_piece && (
     <figure {...el('key', { className: 'work-key' })}>
-      <Media img={p.key_piece} ratio="16/9" sizes="(max-width: 899px) 100vw, 90vw" />
+      <Media img={p.key_piece} ratio={whole ? 'auto' : '16/9'} sizes="(max-width: 899px) 100vw, 90vw" />
       {caption(p.key_piece, el, 'key-caption', 'key_piece:caption')}
     </figure>
   )
