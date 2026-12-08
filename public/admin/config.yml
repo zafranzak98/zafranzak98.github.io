@@ -187,8 +187,8 @@ collections:
           - { name: text, label: What you found, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
           - { name: extra, label: More detail, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
           - { name: moodboard, label: Moodboard, widget: object, required: false, fields: *image }
-          - { name: moodboard_layout, label: Moodboards layout, widget: select, required: false, options: [{ label: 'Grid (two across)', value: grid }, { label: 'Pairs: Current and Proposed side by side', value: pairs }], default: grid, hint: 'Pairs: list the moodboards in order current, proposed, current, proposed. Each pair is shown in one row at the same height, under Current and Proposed headings.' }
-          - { name: moodboards, label: Moodboards, widget: list, required: false, hint: 'A set of moodboards shown two across, each whole at its own shape (never cropped) and opening larger when clicked. Use the caption for its theme, for example Brands.', fields: *image }
+          - { name: moodboard_layout, label: Moodboards layout, widget: select, required: false, options: [{ label: 'Grid', value: grid }, { label: 'Pairs: Current and Proposed side by side', value: pairs }], default: grid, hint: 'Pairs: list the moodboards in order current, proposed, current, proposed. The gallery then shows two matching groups, Current and Proposed, with each pair in the same position.' }
+          - { name: moodboards, label: Moodboards, widget: list, required: false, hint: 'A set of moodboards shown as a compact gallery of equal thumbnails, each board whole (never cropped) and opening enlarged when clicked. Use the caption for its theme, for example Brands.', fields: *image }
       - name: analysis
         label: Analysis
         widget: list

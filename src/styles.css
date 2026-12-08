@@ -427,12 +427,27 @@ a.band:hover .band-visual { transform: translateY(-0.375rem); }
 }
 .mood { margin-top: 1.75rem; }
 .moods { margin-top: 1.75rem; }
-.moods ul { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.moods a { display: block; }
-.moods .media { width: 100%; height: auto; display: block; }
 .moods > .lab { display: block; text-align: center; }
-.moods .cap { margin-top: 0.375rem; text-align: center; }
-@media (max-width: 899px) { .moods ul { grid-template-columns: minmax(0, 1fr); } }
+/* Moodboard gallery: equal 3:2 tiles, each board whole inside its tile (never cropped), opening in a viewer. */
+.mbg-head { margin: 1rem 0 0; font-size: 1.0625rem; font-weight: 600; text-align: center; }
+.mbg-grid { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.mbg-grid li { min-width: 0; }
+.mbg-thumb { display: block; width: 100%; aspect-ratio: 3 / 2; margin: 0; padding: 0.25rem; border: 1px solid var(--sage); border-radius: 0.375rem; background: #fff; cursor: zoom-in; }
+.mbg-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.mbg-thumb:hover, .mbg-thumb:focus-visible { border-color: var(--olive); }
+.mbg .cap { margin-top: 0.375rem; text-align: center; }
+@media (max-width: 599px) { .mbg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; } }
+/* The viewer: one board at a time, fitted to the screen. */
+.mbv { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--off); color: var(--olive); display: flex; flex-direction: column; }
+.mbv:not([open]) { display: none; }
+.mbv::backdrop { background: rgba(72, 69, 39, 0.6); }
+.mbv-bar { display: flex; align-items: center; gap: 1rem; padding: 0.625rem var(--m); border-bottom: 1px solid var(--sage); flex-wrap: wrap; }
+.mbv-title { font-size: var(--t-small); font-weight: 600; margin-right: auto; }
+.mbv-of { font-weight: 400; margin-left: 0.5rem; font-variant-numeric: tabular-nums; }
+.mbv-group { display: inline-flex; align-items: center; gap: 0.5rem; }
+.mbv-view { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 1rem var(--m); }
+.mbv-view img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 1px 4px rgba(72, 69, 39, 0.28); }
+.mbv-foot { margin: 0; padding: 0.5rem var(--m) 0.75rem; text-align: center; }
 .work-key { margin: 0 0 1.75rem; }
 .work-grid { display: grid; gap: 1rem; }
 .work-grid.cols-1 { grid-template-columns: minmax(0, 1fr); max-width: 33%; margin-inline: auto; }
@@ -864,12 +879,3 @@ h3.free-heading { font-size: var(--h3); }
 }
 .gallery-cap { margin-top: 0.5rem; text-align: center; }
 /* Moodboards shown as Current / Proposed pairs: each pair is one row at one height. */
-.moods-pairs ul { display: block; }
-.moods-pairs .pair-heads { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.5rem; font-weight: 600; text-align: center; }
-.moods-pairs .pair { display: flex; gap: 1rem; align-items: flex-start; margin-top: 1rem; }
-.moods-pairs .pair figure { margin: 0; min-width: 0; }
-@media (max-width: 899px) {
-  .moods-pairs .pair-heads { display: none; }
-  .moods-pairs .pair { flex-direction: column; }
-  .moods-pairs .pair figure { width: 100%; }
-}

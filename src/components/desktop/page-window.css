@@ -182,7 +182,9 @@
 
 .page-window-body .mood { margin-top: 16px; }
 .page-window-body .moods { margin-top: 16px; }
-.page-window-body .moods .media { border-radius: var(--win-radius-s); box-shadow: var(--win-inset); }
+.page-window-body .mbg-thumb { border: 0; border-radius: var(--win-radius-s); background: var(--win-field); box-shadow: var(--win-inset); }
+.page-window-body .mbg-thumb:hover, .page-window-body .mbg-thumb:focus-visible { outline: 2px solid var(--win-text-2); outline-offset: -2px; }
+.page-window-body .mbg-head { font-size: var(--type-m); }
 .page-window-body .work-key { margin: 0 0 12px; }
 .page-window-body .work-key + .work-grid { margin-top: 0; }
 .page-window-body .work-grid { gap: 10px; }
