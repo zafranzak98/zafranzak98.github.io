@@ -36,11 +36,17 @@ export function followUpdate(commit: string, show: (u: Update) => void, staging 
   let before: string | undefined // the version the website served when following started
   let compared: string | undefined
   let superseded = false
+  // Builds run one at a time, so a save can wait behind the build before it. "Slow" and "give up" are
+  // measured from when its own build started (while it waits, from the save, with twice the patience).
+  let started: number | undefined
+  let queued = false
 
   const check = async () => {
     if (stopped) return
     polls++
     const elapsed = Date.now() - start
+    const busy = started ? Date.now() - started : elapsed
+    const patience = !started && queued ? 2 : 1
     try {
       const served = (await get(`/version.json?t=${Date.now()}`))?.commit as string | undefined
       // Live: the website serves this version, or a later one that includes it (two quick publishes
@@ -72,12 +78,12 @@ export function followUpdate(commit: string, show: (u: Update) => void, staging 
         }
         // Cancelled: a newer save started its own update, which includes this change. Keep following.
         if (run?.status === 'completed' && run.conclusion === 'cancelled') { superseded = true; if (elapsed < SLOW) show({ state: 'superseded' }) }
-        else if (!run || run.status === 'queued' || run.status === 'waiting' || run.status === 'pending') { if (elapsed < SLOW && !superseded) show({ state: 'waiting' }) }
-        else if (elapsed < SLOW && !superseded) show({ state: 'updating' })
+        else if (!run || run.status === 'queued' || run.status === 'waiting' || run.status === 'pending') { queued = Boolean(run); if (elapsed < SLOW * patience && !superseded) show({ state: 'waiting' }) }
+        else { started ??= Date.parse(run.run_started_at || run.created_at) || start; if (busy < SLOW && !superseded) show({ state: 'updating' }) }
       }
     } catch { /* a missed answer is asked again next time */ }
-    if (elapsed >= GIVE_UP) { stopped = true; show({ state: 'unknown' }); return }
-    if (elapsed >= SLOW) show({ state: 'slow' })
+    if (busy >= GIVE_UP * patience) { stopped = true; show({ state: 'unknown' }); return }
+    if (busy >= SLOW * patience) show({ state: 'slow' })
     setTimeout(check, EVERY)
   }
   setTimeout(check, EVERY)
