@@ -26,7 +26,7 @@ export const SECTIONS: [string, string, string?][] = [
 ]
 export const SECTION_BLOCKS: Record<string, string> = { Overview: 'overview', Research: 'research', Work: 'work', Outcomes: 'outcomes' }
 
-type Board = { title: string; note?: string; images: Img[] }
+type Board = { title?: string; note?: string; images: Img[] }
 const hasBoards = (list?: Board[]) => Boolean(list?.some((g) => g.images.some((i) => i.image)))
 
 // Splits a group into rows whose images share one height, keeping the original order. A row
@@ -57,13 +57,13 @@ function Boards({ groups, label, id }: { groups?: Board[]; label?: string; id: s
       {label && <h3 className="lab boards-label" id={`${id}-label`}>{label}</h3>}
       {shown.map((g, gi) => (
         <section key={gi} className="board">
-          <Title className="board-title"><Rich text={g.title} /></Title>
+          {g.title && <Title className="board-title"><Rich text={g.title} /></Title>}
           {g.note && <p className="cap board-note"><Rich text={g.note} /></p>}
           {boardRows(g.images).map((row, ri) => (
             <ul key={ri} className="board-row">
               {row.map(({ img, ratio }, i) => (
                 <li key={i} style={{ flexGrow: ratio, flexBasis: 0, maxWidth: `calc(${ratio} * 72vh)` }}>
-                  <a href={img.image} target="_blank" rel="noreferrer" aria-label={`${img.caption ?? img.alt ?? g.title}: open full size (opens in a new tab)`}>
+                  <a href={img.image} target="_blank" rel="noreferrer" aria-label={`${img.caption ?? img.alt ?? g.title ?? 'Image'}: open full size (opens in a new tab)`}>
                     <Media img={img} ratio="auto" sizes={row.length > 1 ? '(max-width: 599px) 100vw, 45vw' : '(max-width: 599px) 100vw, 90vw'} />
                   </a>
                   {img.caption && <p className="cap"><Rich text={img.caption} /></p>}

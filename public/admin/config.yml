@@ -195,7 +195,7 @@ collections:
         collapsed: true
         hint: 'Analysis pages, such as a SWOT or a marketing mix, in titled groups shown after the research. Keep pages that belong together in one group, in their original order. Each image is shown whole and opens larger when clicked.'
         fields: &board
-          - { name: title, label: Group title, widget: string }
+          - { name: title, label: Group title, widget: string, required: false }
           - { name: note, label: Note, widget: string, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
           - { name: images, label: Images, widget: list, fields: *image }
 
