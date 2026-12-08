@@ -17,7 +17,7 @@ type_detail: Live Collaboration with French Connection UK
 when: Sep–Dec 2024
 year: 2024
 deliverables:
-  - 'Team: 32 Campaign Visuals, A Short Film And A Live Showcase'
+  - A Short Film and a Live Showcase
 tools:
   - '[Tools Used]'
 objective: Sheffield Hallam students answered a live brief from French Connection UK with a campaign and a showcase event.
