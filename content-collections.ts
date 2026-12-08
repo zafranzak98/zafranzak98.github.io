@@ -13,7 +13,7 @@ const image = z.object({
 })
 const figure = z.object({ figure: z.string(), label: z.string() })
 // A titled set of images that belong together, such as consecutive pages of a report, shown whole and in order.
-const board = z.object({ title: z.string(), note: z.string().optional(), images: z.array(image) })
+const board = z.object({ title: z.string().optional(), note: z.string().optional(), images: z.array(image) })
 
 // The five approved palette colours. No others.
 export const OPENING_COLOURS = ['Olive', 'Sage', 'Light sage', 'Off-white', 'Terracotta'] as const
