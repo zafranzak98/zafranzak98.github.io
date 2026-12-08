@@ -12,7 +12,7 @@ cover:
 role: Researcher & Creative Director
 project_type: University project
 type_detail: Research and editorial zine
-when: May – Jul 2022
+when: Jul–Aug 2022
 year: 2022
 deliverables:
   - Fashion Research
@@ -38,22 +38,22 @@ research:
   text: The handbook moves from the global story of the movement, including the Harlem Renaissance and the Stonewall riot, to Malaysia, with features on Section 377 of the Penal Code, the trans activist Nisha Ayub and where to find LGBTQIA+ affirming therapy.
   moodboards:
     - image: /media/projects/we-matter-too/moodboards/brands.jpg
-      alt: "Moodboard collage on brands and Pride, including Levi's, Versace and IKEA, with the headline Ikea's gay gamble"
+      alt: Moodboard collage on brands and Pride, including Levi's, Versace and IKEA, with the headline Ikea's gay gamble
       caption: Brands
     - image: /media/projects/we-matter-too/moodboards/history.jpg
-      alt: "Moodboard collage on LGBTQ+ history, with newspaper clippings and protest signs reading Stonewall was a police riot and Integration means better schools for all"
+      alt: Moodboard collage on LGBTQ+ history, with newspaper clippings and protest signs reading Stonewall was a police riot and Integration means better schools for all
       caption: History
     - image: /media/projects/we-matter-too/moodboards/publications.jpg
-      alt: "Moodboard collage of queer publications, including ONE magazine, The Lesbian Avengers, Mattachine Review and Girly zine"
+      alt: Moodboard collage of queer publications, including ONE magazine, The Lesbian Avengers, Mattachine Review and Girly zine
       caption: Publications
     - image: /media/projects/we-matter-too/moodboards/designers.jpg
-      alt: "Moodboard collage on queer designers, including Christopher John Rogers, Brandon Blackwood and Phlemuns"
+      alt: Moodboard collage on queer designers, including Christopher John Rogers, Brandon Blackwood and Phlemuns
       caption: Designers
     - image: /media/projects/we-matter-too/moodboards/celebrities-activists.jpg
-      alt: "Moodboard collage of celebrities and activists, with a Born This Way Foundation banner and a T-shirt reading Some people are gay. Get over it!"
+      alt: Moodboard collage of celebrities and activists, with a Born This Way Foundation banner and a T-shirt reading Some people are gay. Get over it!
       caption: Celebrities and activists
     - image: /media/projects/we-matter-too/moodboards/products.jpg
-      alt: "Moodboard collage of Pride products, including the Michael Kors MKGO Rainbow capsule and rainbow bags"
+      alt: Moodboard collage of Pride products, including the Michael Kors MKGO Rainbow capsule and rainbow bags
       caption: Products
 key_piece:
   image: /media/projects/we-matter-too/book-mock-up.jpg
@@ -83,67 +83,67 @@ link:
   label: 'Instagram archive: @the.wemattertoo'
   url: https://www.instagram.com/the.wemattertoo/
 instagram:
+  username: the.wemattertoo
   intro: One post from each decade of the archive account, from before the 1900s to the 2010s. Each links to the full post and caption on Instagram.
   posts:
-    - alt: Walt Whitman collage with an excerpt from his poem Whoever You Are Holding Me Now in Hand
-      image: /media/projects/we-matter-too/instagram/pre-1900s.jpg
+    - image: /media/projects/we-matter-too/instagram/pre-1900s.jpg
+      alt: Walt Whitman collage with an excerpt from his poem Whoever You Are Holding Me Now in Hand
       label: Before the 1900s
       title: Walt Whitman's Calamus poems
       url: https://www.instagram.com/p/Cc-MrCaJ0C5/
-    - alt: Black and white photograph of a group of women in kimono outside a wooden house
-      image: /media/projects/we-matter-too/instagram/1910s.jpg
+    - image: /media/projects/we-matter-too/instagram/1910s.jpg
+      alt: Black and white photograph of a group of women in kimono outside a wooden house
       label: 1910s
       title: Lesbian style in 1910s Japan
       url: https://www.instagram.com/p/CdfXnxOJCNq/
-    - alt: Illustrated 1920s clothing advertisement of men in suits beside a mermaid
-      image: /media/projects/we-matter-too/instagram/1920s.jpg
+    - image: /media/projects/we-matter-too/instagram/1920s.jpg
+      alt: Illustrated 1920s clothing advertisement of men in suits beside a mermaid
       label: 1920s
       title: J.C. Leyendecker for Kuppenheimer, 1929
       url: https://www.instagram.com/p/Cdleg65pU7q/
-    - alt: Night photograph of a crowd around a burning pile of books
-      image: /media/projects/we-matter-too/instagram/1930s.jpg
+    - image: /media/projects/we-matter-too/instagram/1930s.jpg
+      alt: Night photograph of a crowd around a burning pile of books
       label: 1930s
       title: Berlin's Institute for Sexual Research, 1933
       url: https://www.instagram.com/p/CdmqFvjpqy7/
-    - alt: Photo booth portrait of two people side by side
-      image: /media/projects/we-matter-too/instagram/1940s.jpg
+    - image: /media/projects/we-matter-too/instagram/1940s.jpg
+      alt: Photo booth portrait of two people side by side
       label: 1940s
       title: The International Sweethearts of Rhythm, 1945
       url: https://www.instagram.com/p/CdndnYtloyg/
-    - alt: Three covers of ONE magazine, one asking Are homosexuals neurotic?
-      image: /media/projects/we-matter-too/instagram/1950s.jpg
+    - image: /media/projects/we-matter-too/instagram/1950s.jpg
+      alt: Three covers of ONE magazine, one asking Are homosexuals neurotic?
       label: 1950s
       title: ONE, America's first widely distributed gay magazine
       url: https://www.instagram.com/p/CdnzK1Jpxjp/
-    - alt: Title card of the CBS Reports programme The Homosexuals
-      image: /media/projects/we-matter-too/instagram/1960s.jpg
+    - image: /media/projects/we-matter-too/instagram/1960s.jpg
+      alt: Title card of the CBS Reports programme The Homosexuals
       label: 1960s
       title: 'CBS Reports: The Homosexuals, 1967'
       url: https://www.instagram.com/p/CdtHrWDFUo5/
-    - alt: Black and white photograph of marchers behind an Asian Gays East Bay banner
-      image: /media/projects/we-matter-too/instagram/1970s.jpg
+    - image: /media/projects/we-matter-too/instagram/1970s.jpg
+      alt: Black and white photograph of marchers behind an Asian Gays East Bay banner
       label: 1970s
       title: Asian Gays East Bay at Gay Freedom Day, 1978
       url: https://www.instagram.com/p/CdtJzhDpNIp/
-    - alt: Back of a denim jacket painted If I die of AIDS forget burial just drop my body on the steps of the F.D.A.
-      image: /media/projects/we-matter-too/instagram/1980s.jpg
+    - image: /media/projects/we-matter-too/instagram/1980s.jpg
+      alt: Back of a denim jacket painted If I die of AIDS forget burial just drop my body on the steps of the F.D.A.
       label: 1980s
       title: Protest in the US AIDS crisis
       url: https://www.instagram.com/p/Cdvp-SwJIfv/
-    - alt: Marchers behind a Queer Nation banner reading Get used to it
-      image: /media/projects/we-matter-too/instagram/1990s.jpg
+    - image: /media/projects/we-matter-too/instagram/1990s.jpg
+      alt: Marchers behind a Queer Nation banner reading Get used to it
       label: 1990s
       title: Queer Nation, founded 1990
       url: https://www.instagram.com/p/Cdvrz8HJzHi/
-    - alt: Protesters with a rainbow flag and a sign reading Being gay is not a crime, June 26 2003
-      image: /media/projects/we-matter-too/instagram/2000s.jpg
+    - image: /media/projects/we-matter-too/instagram/2000s.jpg
+      alt: Protesters with a rainbow flag and a sign reading Being gay is not a crime, June 26 2003
       label: 2000s
       title: Lawrence v. Texas, 2003
       url: https://www.instagram.com/p/Cdw-ZuYpBUu/
-    - alt: The White House lit in rainbow colours at dusk
-      image: /media/projects/we-matter-too/instagram/2010s.jpg
+    - image: /media/projects/we-matter-too/instagram/2010s.jpg
+      alt: The White House lit in rainbow colours at dusk
       label: 2010s
       title: Obama endorses marriage equality, 2012
       url: https://www.instagram.com/p/CdxFtc9JFyB/
-  username: the.wemattertoo
 ---
