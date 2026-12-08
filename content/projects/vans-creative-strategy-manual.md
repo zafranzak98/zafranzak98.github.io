@@ -25,6 +25,9 @@ deliverables:
   - Merchandise Mock-Ups
 tools:
   - Canva
+  - Adobe Illustrator
+  - Adobe Photoshop
+  - Final Cut Pro
 objective: Propose a collaboration event for Vans Off The Wall that lets skateboarders express themselves through graffiti art, as a form of rebellion against the status quo.
 what_i_did: |-
   I came up with the concept, **Xpression Set Free**, built **four moodboards** for its vibe, audience and branding, and developed it into a 32-page manual. I designed the graffiti-style logo, chose the typography and colour palette, and planned the venue: a **spatial layout** with a main stage, skate obstacles and product displays, and a curved, graffiti-patterned **runway obstacle** where professional skaters show Vans shoes and clothing while performing tricks.
@@ -35,16 +38,16 @@ research:
   extra: The moodboards set the vibe (a Vans product showcase, screen printing and shoe customisation workshops, band gigs, graffiti painting and skate obstacles), the audience and location at REXKL, and the branding, from Vans' current social media and promotion to the event poster, logo, lanyards, an enamel pin, a gift card, a tote bag and a T-shirt.
   moodboards:
     - image: /media/projects/vans-creative-strategy-manual/moodboards/vibes-and-feels.jpg
-      alt: "Vibes/Feels moodboard: a Vans product showcase, screen printing and shoe customisation workshops, music gigs, graffiti painting and skateboarding obstacles"
+      alt: 'Vibes/Feels moodboard: a Vans product showcase, screen printing and shoe customisation workshops, music gigs, graffiti painting and skateboarding obstacles'
       caption: Vibes and feels
     - image: /media/projects/vans-creative-strategy-manual/moodboards/audience-and-location.jpg
-      alt: "Audience/Location moodboard: REXKL, skateboarders of all genders and ages, graffiti artists Kenji Chai and Anokayer, and the bands Hujan and SOG"
+      alt: 'Audience/Location moodboard: REXKL, skateboarders of all genders and ages, graffiti artists Kenji Chai and Anokayer, and the bands Hujan and SOG'
       caption: Audience and location
     - image: /media/projects/vans-creative-strategy-manual/moodboards/branding-1.jpg
-      alt: "Branding 1 moodboard: Vans on Instagram, Facebook and Twitter on phones, a Vans YouTube commercial and a magazine promotion"
+      alt: 'Branding 1 moodboard: Vans on Instagram, Facebook and Twitter on phones, a Vans YouTube commercial and a magazine promotion'
       caption: Branding 1
     - image: /media/projects/vans-creative-strategy-manual/moodboards/branding.jpg
-      alt: "Branding 2 moodboard: event poster, Xpression Set Free logo, lanyard holder and card, enamel pin, skateboard gift card, Vans tote bag and crew T-shirt"
+      alt: 'Branding 2 moodboard: event poster, Xpression Set Free logo, lanyard holder and card, enamel pin, skateboard gift card, Vans tote bag and crew T-shirt'
       caption: Branding 2
 key_piece:
   image: /media/projects/vans-creative-strategy-manual/book-mock-up.jpg
