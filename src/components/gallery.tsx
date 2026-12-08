@@ -38,10 +38,11 @@ export default function Gallery({ images = [], note }: { images?: Img[]; note?: 
             {/* Never wider than the photo itself, as before responsive images: a small photo is not enlarged. */}
             <img {...imageProps(cur.image, '(max-width: 899px) 100vw, 90vw')} alt={cur.alt ?? ''} style={photoSize(cur.image) && { maxWidth: `min(100%, ${photoSize(cur.image)!.width}px)` }} />
           </div>
+          {cur.caption && <p className="cap gallery-cap"><Rich text={cur.caption} /></p>}
           {n > 1 && (
             <div className="dots" role="group" aria-label="Choose an image">
               {shown.map((_, k) => (
-                <button key={k} type="button" aria-label={`Show image ${k + 1}`} aria-current={k === i} className={k === i ? 'dot dot-on' : 'dot'} onClick={() => setI(k)} />
+                <button key={k} type="button" aria-label={`Show image ${k + 1}${shown[k].caption ? `: ${shown[k].caption}` : ''}`} aria-current={k === i} className={k === i ? 'dot dot-on' : 'dot'} onClick={() => setI(k)} />
               ))}
             </div>
           )}

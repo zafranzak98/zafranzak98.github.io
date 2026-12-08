@@ -862,3 +862,4 @@ h3.free-heading { font-size: var(--h3); }
   .board-row { flex-direction: column; }
   .board-row li { max-width: 100% !important; width: 100%; }
 }
+.gallery-cap { margin-top: 0.5rem; text-align: center; }
