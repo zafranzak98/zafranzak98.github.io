@@ -54,16 +54,12 @@ film:
   url: https://www.youtube.com/watch?v=QSTwrY8hawA
   caption: Xpression Set Free short film
 work_groups:
-  - title: Concept, logo and colour palette
+  - title: Logo
     images:
       - image: /media/projects/vans-creative-strategy-manual/final-logo.png
         alt: The Xpression Set Free logo in orange and turquoise graffiti lettering, under the Vans Off The Wall logo
-      - image: book:creative-strategy-manual-vans-collaboration-proposal/7
-        alt: 'Manual page: typography for headlines and body text, and the colour palette of cream, peach, orange, dark teal and turquoise'
   - title: Spatial layout
     images:
-      - image: book:creative-strategy-manual-vans-collaboration-proposal/9
-        alt: 'Manual page: the spatial layout idea, with scaffold ladders and brutalist venue references and a sketch of the floor plan'
       - image: /media/projects/vans-creative-strategy-manual/location-layout.jpg
         alt: Floor plan of the venue, with the stage and backstage at the top, three skateboard obstacles in the middle, a workshop and product display booths, and the main entrance
   - title: Runway ideas
@@ -74,10 +70,8 @@ work_groups:
     images:
       - image: /media/projects/vans-creative-strategy-manual/playlist.jpg
         alt: The Xpression Set Free event playlist on Spotify, 10 songs including Sweater Weather, Why'd You Only Call Me When You're High? and Robbers
-  - title: Press release and schedule
+  - title: Event schedule
     images:
-      - image: book:creative-strategy-manual-vans-collaboration-proposal/16
-        alt: 'Manual page: the press release announcing Xpression Set Free'
       - image: /media/projects/vans-creative-strategy-manual/event-schedule.jpg
         alt: Xpression Set Free event schedule for 12 and 13 November 2022, from registration to skate clinics, graffiti showcases, workshops and band gigs
   - title: Promotion

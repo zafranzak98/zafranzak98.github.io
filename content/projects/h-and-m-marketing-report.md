@@ -73,14 +73,8 @@ research:
       alt: Collage of the proposed ambassadors Natalie Portman and Selena Gomez and the influencer Aja Barber in outdoor, natural settings
       caption: Proposed brand ambassadors
 analysis:
-  - title: SWOT analysis
-    images:
-      - image: book:h-m-marketing-report/17
-        alt: 'Report page: SWOT analysis of H&M in four boxes, strengths, weaknesses, opportunities and threats'
   - title: Marketing mix (7Ps)
     images:
-      - image: book:h-m-marketing-report/32
-        alt: 'Report page: introduction to H&M''s marketing mix, with a collage of its products, stores and sister brands'
       - image: /media/projects/h-and-m-marketing-report/analysis/7ps-1.jpg
         alt: 'Marketing mix page: product, price, place and promotion, each in its own coloured panel'
       - image: /media/projects/h-and-m-marketing-report/analysis/7ps-2.jpg
@@ -135,8 +129,6 @@ work_groups:
         caption: YouTube
   - title: Proposed product ideas
     images:
-      - image: book:h-m-marketing-report/78
-        alt: 'Report page: proposed product ideas, with a line-up of illustrated outfits in earthy tones'
       - image: /media/projects/h-and-m-marketing-report/product-ideas/product-ideas-1.jpg
         alt: Fashion illustrations of two minimalist outfits, a pink cropped top with wide-leg trousers and a pink top with shorts, beside a palette of cream, beige and pink
       - image: /media/projects/h-and-m-marketing-report/product-ideas/product-ideas-2.jpg
