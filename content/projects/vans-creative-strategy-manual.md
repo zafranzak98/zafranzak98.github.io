@@ -59,7 +59,7 @@ gallery:
     alt: Event schedule in blue and turquoise for 12 and 13 November 2022, with music and performance acts
   - image: book:creative-strategy-manual-vans-collaboration-proposal/21
     alt: Film page, with a still of skate shoes in front of a graffiti mural on a video player
-outcome_note: The manual closes with an event review of the two-day weekend at REXKL on Jalan Sultan, covering skateboarding, art, music and street culture, two new obstacles, and guest artists demonstrating the basics of graffiti. It sets out the aim of helping young people see themselves as artists and creators.
+outcome_note: The manual closes with a mock-up event review, written as if the proposed weekend had taken place at REXKL on Jalan Sultan. It pictures two days of skateboarding, art, music and street culture, two new skate obstacles and guest artists demonstrating the basics of graffiti, all aimed at helping young people see themselves as artists and creators. The event itself was a proposal and did not take place.
 skills:
   - Creative Strategy
   - Event Concept
