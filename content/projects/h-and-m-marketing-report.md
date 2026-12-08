@@ -99,8 +99,8 @@ supporting:
     alt: SWOT analysis page with H&M's strengths, weaknesses, opportunities and threats in four red-framed boxes
   - image: book:h-m-marketing-report/33
     alt: The 7Ps marketing mix laid out in red panels, from Product and Price to Physical Evidence
-  - image: book:h-m-marketing-report/79
-    alt: Fashion illustrations of two minimalist outfits in cream and pink, beside a palette of natural tones
+  - image: /media/projects/h-and-m-marketing-report/product-ideas/product-ideas-1.jpg
+    alt: Fashion illustrations of two minimalist outfits, a pink cropped top with wide-leg trousers and a pink top with shorts, beside a palette of cream, beige and pink
 supporting_note: Pages from the report · more in the gallery below, and the full report in Publications
 gallery:
   - image: book:h-m-marketing-report/51
@@ -113,10 +113,10 @@ gallery:
     alt: 'Proposed Branding: Facebook Mock-Up, comparing the current and proposed H&M Facebook pages'
   - image: book:h-m-marketing-report/72
     alt: 'Proposed Branding: TikTok Mock-Up, comparing the current and proposed H&M TikTok profiles'
-  - image: book:h-m-marketing-report/80
-    alt: Fashion illustrations of a wrap skirt outfit and a loose orange top with shorts, beside a palette of earthy tones
-  - image: book:h-m-marketing-report/81
-    alt: Fashion illustrations of two more outfits from the proposed minimalist range
+  - image: /media/projects/h-and-m-marketing-report/product-ideas/product-ideas-2.jpg
+    alt: Fashion illustrations of a cropped top with a wrap skirt and a loose orange top with rust shorts, beside a palette of earthy tones
+  - image: /media/projects/h-and-m-marketing-report/product-ideas/product-ideas-3.jpg
+    alt: Fashion illustrations of a coral shirt with rust wide-leg trousers and a cream wrap top with a long skirt, beside a palette of earthy tones
 outcome_note: The report recommends that H&M commit to using only sustainable and recyclable materials, launch a minimalist capsule collection in earthy tones, adopt a logo that uses less ink, and use social media to show how its products are made. The proposed audience moves to eco-conscious urban shoppers aged 24 to 38, with Patagonia, Boden and Brøgger as the new competitors, Natalie Portman and Selena Gomez as ambassadors, and Aja Barber as an influencer.
 skills:
   - Market Research
@@ -126,5 +126,5 @@ skills:
   - Social Media Strategy
 link:
   label: Read the full report in Publications
-  url: https://zafran-desktop-staging.pages.dev/projects/brand-identity/h-and-m-marketing-report/
+  url: /publications/h-m-marketing-report/
 ---

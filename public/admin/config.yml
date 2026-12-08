@@ -254,7 +254,7 @@ collections:
         required: false
         fields:
           - { name: label, label: Link text, widget: string }
-          - { name: url, label: Web address, widget: string, type: url }
+          - { name: url, label: Web address, widget: string, pattern: ['^(https://\S+|/\S*)$', 'Start with https:// for another website, or with / for a page on this site, for example /publications/h-m-marketing-report/'], hint: 'Another website: the full address starting https://. A page on this site: its address starting with /, for example /publications/h-m-marketing-report/ for a book in Publications.' }
       - name: instagram
         label: Instagram posts
         widget: object
