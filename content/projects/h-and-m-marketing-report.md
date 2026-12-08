@@ -76,6 +76,10 @@ research:
     - image: /media/projects/h-and-m-marketing-report/moodboards/proposed-brand-ambassadors.jpg
       alt: Collage of the proposed ambassadors Natalie Portman and Selena Gomez and the influencer Aja Barber in outdoor, natural settings
       caption: Proposed brand ambassadors
+key_piece:
+  image: /media/projects/h-and-m-marketing-report/book-mock-up.jpg
+  alt: Mock-up of the printed report, showing the cover, the Competitor analysis spread, the Proposed branding and Proposed marketing mix spread, and the back cover
+  caption: The 94-page marketing report
 work_groups:
   - title: Marketing mix (7Ps)
     images:
