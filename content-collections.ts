@@ -61,6 +61,8 @@ const projects = defineCollection({
         text: z.string().optional(),
         extra: z.string().optional(),
         moodboard: image.optional(),
+        // A set of moodboards, each shown whole at its own shape (for example A4 landscape), never cropped.
+        moodboards: z.array(image).optional(),
       })
       .optional(),
     key_piece: image.optional(),

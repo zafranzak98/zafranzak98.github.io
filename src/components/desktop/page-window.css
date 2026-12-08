@@ -181,6 +181,8 @@
 .page-window-body .figures-big b { font-size: var(--type-xl); }
 
 .page-window-body .mood { margin-top: 16px; }
+.page-window-body .moods { margin-top: 16px; }
+.page-window-body .moods .media { border-radius: var(--win-radius-s); box-shadow: var(--win-inset); }
 .page-window-body .work-key { margin: 0 0 12px; }
 .page-window-body .work-key + .work-grid { margin-top: 0; }
 .page-window-body .work-grid { gap: 10px; }

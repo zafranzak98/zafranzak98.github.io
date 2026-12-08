@@ -187,6 +187,7 @@ collections:
           - { name: text, label: What you found, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
           - { name: extra, label: More detail, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
           - { name: moodboard, label: Moodboard, widget: object, required: false, fields: *image }
+          - { name: moodboards, label: Moodboards, widget: list, required: false, hint: 'A set of moodboards shown two across, each whole at its own shape (never cropped) and opening larger when clicked. Use the caption for its theme, for example Brands.', fields: *image }
 
       # ---- The work
       - { name: key_piece, label: Key piece, widget: object, required: false, hint: The main image of the work., fields: *image }

@@ -33,6 +33,25 @@ research:
     - figure: '23'
       label: features
   text: The handbook moves from the global story of the movement, including the Harlem Renaissance and the Stonewall riot, to Malaysia, with features on Section 377 of the Penal Code, the trans activist Nisha Ayub and where to find LGBTQIA+ affirming therapy.
+  moodboards:
+    - image: /media/projects/we-matter-too/moodboards/brands.jpg
+      alt: "Moodboard collage on brands and Pride, including Levi's, Versace and IKEA, with the headline Ikea's gay gamble"
+      caption: Brands
+    - image: /media/projects/we-matter-too/moodboards/history.jpg
+      alt: "Moodboard collage on LGBTQ+ history, with newspaper clippings and protest signs reading Stonewall was a police riot and Integration means better schools for all"
+      caption: History
+    - image: /media/projects/we-matter-too/moodboards/publications.jpg
+      alt: "Moodboard collage of queer publications, including ONE magazine, The Lesbian Avengers, Mattachine Review and Girly zine"
+      caption: Publications
+    - image: /media/projects/we-matter-too/moodboards/designers.jpg
+      alt: "Moodboard collage on queer designers, including Christopher John Rogers, Brandon Blackwood and Phlemuns"
+      caption: Designers
+    - image: /media/projects/we-matter-too/moodboards/celebrities-activists.jpg
+      alt: "Moodboard collage of celebrities and activists, with a Born This Way Foundation banner and a T-shirt reading Some people are gay. Get over it!"
+      caption: Celebrities and activists
+    - image: /media/projects/we-matter-too/moodboards/products.jpg
+      alt: "Moodboard collage of Pride products, including the Michael Kors MKGO Rainbow capsule and rainbow bags"
+      caption: Products
 key_piece:
   image: /media/projects/we-matter-too/spread-malaysia.jpg
   alt: Spread titled LGBT Movement in Malaysia, with six Seksualiti Merdeka posters in a grid of colours and a column of text

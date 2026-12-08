@@ -192,6 +192,21 @@ export function Research({ design, elements }: BlockProps) {
       {r?.text && <p {...el('text', { className: 'lead', field: 'research:text', rich: true })}><Rich text={r.text} /></p>}
       {r?.extra && <p {...el('extra', { className: 'body-text', field: 'research:extra', rich: true })}><Rich text={r.extra} /></p>}
       {r?.moodboard && <div {...el('moodboard', { className: 'mood' })}><Media img={r.moodboard} ratio="21/9" label="moodboard" sizes="(max-width: 899px) 100vw, 67vw" /></div>}
+      {r?.moodboards?.some((m) => m.image) ? (
+        <div {...el('moodboards', { className: 'moods' })}>
+          <span className="lab">Moodboards</span>
+          <ul>
+            {r.moodboards.filter((m) => m.image).map((m, i) => (
+              <li key={i}>
+                <a href={m.image} target="_blank" rel="noreferrer" aria-label={`${m.caption ?? 'Moodboard'}: open full size (opens in a new tab)`}>
+                  <Media img={m} ratio="auto" sizes="(max-width: 899px) 100vw, 34vw" />
+                </a>
+                {m.caption && <p className="cap"><Rich text={m.caption} /></p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </Sec>
   )
 }
