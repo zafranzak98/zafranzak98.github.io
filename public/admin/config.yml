@@ -194,7 +194,7 @@ collections:
         widget: list
         required: false
         collapsed: true
-        hint: 'Analysis pages, such as a SWOT or a marketing mix, in titled groups shown after the research. Keep pages that belong together in one group, in their original order. Each image is shown whole and opens larger when clicked.'
+        hint: 'Analysis pages, such as a SWOT or a marketing mix, in titled groups shown after the research as a compact gallery of equal thumbnails. Keep pages that belong together in one group, in their original order. Each image is shown whole (never cropped) and opens enlarged when clicked.'
         fields: &board
           - { name: title, label: Group title, widget: string, required: false }
           - { name: note, label: Note, widget: string, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
@@ -238,7 +238,7 @@ collections:
         widget: list
         required: false
         collapsed: true
-        hint: 'Titled groups of the work, shown in order after the key piece and supporting images. Keep pages that belong together in one group, in their original order. Each image is shown whole and opens larger when clicked.'
+        hint: 'The Gallery: titled groups of the work, shown in order after the key piece and supporting images as a compact gallery of equal thumbnails. Keep pages that belong together in one group, in their original order. Each image is shown whole (never cropped) and opens enlarged when clicked.'
         fields: *board
       - { name: gallery_note, label: Gallery note, widget: string, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
 

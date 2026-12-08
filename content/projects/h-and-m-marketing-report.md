@@ -76,14 +76,13 @@ research:
     - image: /media/projects/h-and-m-marketing-report/moodboards/proposed-brand-ambassadors.jpg
       alt: Collage of the proposed ambassadors Natalie Portman and Selena Gomez and the influencer Aja Barber in outdoor, natural settings
       caption: Proposed brand ambassadors
-analysis:
+work_groups:
   - title: Marketing mix (7Ps)
     images:
       - image: /media/projects/h-and-m-marketing-report/analysis/7ps-1.jpg
         alt: 'Marketing mix page: product, price, place and promotion, each in its own coloured panel'
       - image: /media/projects/h-and-m-marketing-report/analysis/7ps-2.jpg
         alt: 'Marketing mix page: people, process and physical evidence, each in its own coloured panel'
-work_groups:
   - title: PESTLE analysis
     images:
       - image: /media/projects/h-and-m-marketing-report/moodboards/pestle-analysis.jpg

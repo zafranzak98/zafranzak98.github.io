@@ -1,23 +1,26 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { imageProps, photoSize, type Img } from '#/lib/site'
 import { Rich } from '#/components/rich'
 
-// A project's moodboards as a compact gallery: same-sized thumbnails in a grid, each board whole
-// inside its tile (never cropped), opening in a viewer that shows the full image and steps through
-// the set. With layout 'pairs' the boards alternate current, proposed, current, proposed and are
-// shown as two matching groups, Current and Proposed, so the k-th board of each sits in the same place.
+// Images as a compact gallery: same-sized thumbnails in rows of three (two on a phone), each image
+// whole inside its tile (never cropped), opening in a viewer that shows the full image and steps
+// through the whole gallery. Images come in titled groups that belong together (a set of
+// moodboards, consecutive report pages, a set of mock-ups), each under its own heading.
 
-type Props = { items: Img[]; layout?: 'grid' | 'pairs'; label?: string; wrap?: Record<string, unknown> }
+export type Group = { title?: string; note?: string; images: Img[] }
+type Props = { groups: Group[]; label?: string; count?: boolean; wrap?: Record<string, unknown> }
 
 const Icon = ({ d, size = 20 }: { d: string; size?: number }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true"><path d={d} fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>
 )
 
-function Viewer({ items, index, onIndex, onClose }: { items: Img[]; index: number; onIndex: (n: number) => void; onClose: () => void }) {
+type Item = { img: Img; name: string }
+
+function Viewer({ items, index, onIndex, onClose }: { items: Item[]; index: number; onIndex: (n: number) => void; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const n = items.length
-  const cur = items[index]
-  const size = photoSize(cur.image)
+  const { img, name } = items[index]
+  const size = photoSize(img.image)
   useEffect(() => { ref.current?.showModal() }, [])
   const onKey = (e: React.KeyboardEvent) => {
     if ((e.key === 'ArrowRight' || e.key === 'PageDown') && index < n - 1) { e.preventDefault(); onIndex(index + 1) }
@@ -26,62 +29,75 @@ function Viewer({ items, index, onIndex, onClose }: { items: Img[]; index: numbe
     else if (e.key === 'End') { e.preventDefault(); onIndex(n - 1) }
   }
   return (
-    <dialog ref={ref} className="mbv" aria-label={`${cur.caption ?? 'Moodboard'}, enlarged`} onClose={onClose} onCancel={(e) => { e.preventDefault(); ref.current?.close() }} onKeyDown={onKey}
+    <dialog ref={ref} className="mbv" aria-label={`${name}, enlarged`} onClose={onClose} onCancel={(e) => { e.preventDefault(); ref.current?.close() }} onKeyDown={onKey}
       onClick={(e) => { if (e.target === e.currentTarget) ref.current?.close() }}>
       <div className="mbv-bar">
-        <span className="mbv-title">{cur.caption ? <Rich text={cur.caption} /> : 'Moodboard'} <span className="mbv-of">{index + 1} of {n}</span></span>
+        <span className="mbv-title"><Rich text={name} /> <span className="mbv-of">{index + 1} of {n}</span></span>
         {n > 1 && (
           <span className="mbv-group">
-            <button type="button" className="fb-btn" onClick={() => onIndex(index - 1)} disabled={index === 0} aria-label="Previous moodboard"><Icon d="M15 5l-7 7 7 7" /></button>
-            <button type="button" className="fb-btn" onClick={() => onIndex(index + 1)} disabled={index === n - 1} aria-label="Next moodboard"><Icon d="M9 5l7 7-7 7" /></button>
+            <button type="button" className="fb-btn" onClick={() => onIndex(index - 1)} disabled={index === 0} aria-label="Previous image"><Icon d="M15 5l-7 7 7 7" /></button>
+            <button type="button" className="fb-btn" onClick={() => onIndex(index + 1)} disabled={index === n - 1} aria-label="Next image"><Icon d="M9 5l7 7-7 7" /></button>
           </span>
         )}
         <button type="button" className="fb-btn mbv-close" onClick={() => ref.current?.close()} aria-label="Close" autoFocus><Icon d="M6 6l12 12M18 6 6 18" size={22} /></button>
       </div>
       <div className="mbv-view">
-        <img key={cur.image} {...imageProps(cur.image, '100vw')} alt={cur.alt ?? ''} width={size?.width} height={size?.height} draggable={false} decoding="async" />
+        <img key={img.image} {...imageProps(img.image, '100vw')} alt={img.alt ?? ''} width={size?.width} height={size?.height} draggable={false} decoding="async" />
       </div>
-      {/* The full image is one click away for anyone who wants to zoom in the browser or save it. */}
-      <p className="mbv-foot"><a href={cur.image} target="_blank" rel="noreferrer" className="text-link">Open full size (new tab)</a></p>
+      {/* The original file is one click away for anyone who wants to zoom in the browser or save it. */}
+      <p className="mbv-foot"><a href={img.image} target="_blank" rel="noreferrer" className="text-link">Open full size (new tab)</a></p>
     </dialog>
   )
 }
 
-function Thumbs({ items, offset, onOpen, heading }: { items: Img[]; offset: (i: number) => number; onOpen: (n: number) => void; heading?: ReactNode }) {
+// Tiles across on a desktop, so no tile is left alone at the end of a row: 1, 2 or 4 images sit in
+// one or two columns, centred, and everything else in three. Tiles are the same size whatever the count.
+const columns = (n: number) => (n <= 4 && n % 3 ? Math.min(n, 2) : 3)
+
+// The name shown for an image: its caption, else its group's title, else the gallery's label.
+const nameOf = (img: Img, g: Group, label: string) => img.caption ?? g.title ?? label
+
+export default function ThumbGallery({ groups, label = 'Gallery', count = false, wrap }: Props) {
+  const [open, setOpen] = useState<number | null>(null)
+  const shown = groups.map((g) => ({ ...g, images: g.images.filter((i) => i.image) })).filter((g) => g.images.length)
+  if (!shown.length) return null
+  const items: Item[] = shown.flatMap((g) => g.images.map((img) => ({ img, name: nameOf(img, g, label) })))
+  const Title = shown.length > 1 || shown[0].title ? 'h4' : 'span'
+  let offset = 0
   return (
-    <div className="mbg-group">
-      {heading}
-      <ul className="mbg-grid">
-        {items.map((m, i) => (
-          <li key={i}>
-            <button type="button" className="mbg-thumb" onClick={() => onOpen(offset(i))} aria-label={`${m.caption ?? 'Moodboard'}: enlarge`}>
-              <img {...imageProps(m.image, '(max-width: 599px) 50vw, (max-width: 899px) 33vw, 30vw')} alt={m.alt ?? ''} loading="lazy" decoding="async" />
-            </button>
-            {m.caption && <p className="cap"><Rich text={m.caption} /></p>}
-          </li>
-        ))}
-      </ul>
+    <div {...wrap} className={`mbg${(wrap?.className as string | undefined) ? ` ${wrap!.className}` : ''}`}>
+      <span className="lab mbg-label">{label}{count && items.length > 1 ? ` · ${items.length}` : ''}</span>
+      {shown.map((g, gi) => {
+        const start = offset
+        offset += g.images.length
+        return (
+          <section key={gi} className="mbg-group">
+            {g.title && <Title className="mbg-head"><Rich text={g.title} /></Title>}
+            {g.note && <p className="cap mbg-note"><Rich text={g.note} /></p>}
+            <ul className="mbg-grid" data-cols={columns(g.images.length)}>
+              {g.images.map((m, i) => (
+                <li key={i}>
+                  <button type="button" className="mbg-thumb" onClick={() => setOpen(start + i)} aria-label={`${nameOf(m, g, label)}: enlarge`}>
+                    <img {...imageProps(m.image, '(max-width: 599px) 50vw, (max-width: 899px) 33vw, 30vw')} alt={m.alt ?? ''} loading="lazy" decoding="async" />
+                  </button>
+                  {m.caption && <p className="cap"><Rich text={m.caption} /></p>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      })}
+      {open !== null && <Viewer items={items} index={open} onIndex={setOpen} onClose={() => setOpen(null)} />}
     </div>
   )
 }
 
-export default function MoodboardGallery({ items, layout = 'grid', label = 'Moodboards', wrap }: Props) {
-  const [open, setOpen] = useState<number | null>(null)
+// A project's moodboards. With layout 'pairs' they alternate current, proposed, current, proposed and
+// are shown as two matching groups, Current and Proposed, so the k-th board of each sits in the same place.
+export function MoodboardGallery({ items, layout = 'grid', wrap }: { items: Img[]; layout?: 'grid' | 'pairs'; wrap?: Record<string, unknown> }) {
   const shown = items.filter((m) => m.image)
-  if (!shown.length) return null
-  const pairs = layout === 'pairs' && shown.length > 1
-  return (
-    <div {...wrap} className={`moods mbg${pairs ? ' mbg-pairs' : ''}${(wrap?.className as string | undefined) ? ` ${wrap!.className}` : ''}`}>
-      <span className="lab mbg-label">{label}{shown.length > 1 ? ` · ${shown.length}` : ''}</span>
-      {pairs ? (
-        <>
-          <Thumbs items={shown.filter((_, i) => i % 2 === 0)} offset={(i) => i * 2} onOpen={setOpen} heading={<h4 className="mbg-head">Current</h4>} />
-          <Thumbs items={shown.filter((_, i) => i % 2 === 1)} offset={(i) => i * 2 + 1} onOpen={setOpen} heading={<h4 className="mbg-head">Proposed</h4>} />
-        </>
-      ) : (
-        <Thumbs items={shown} offset={(i) => i} onOpen={setOpen} />
-      )}
-      {open !== null && <Viewer items={shown} index={open} onIndex={setOpen} onClose={() => setOpen(null)} />}
-    </div>
-  )
+  const groups: Group[] = layout === 'pairs' && shown.length > 1
+    ? [{ title: 'Current', images: shown.filter((_, i) => i % 2 === 0) }, { title: 'Proposed', images: shown.filter((_, i) => i % 2 === 1) }]
+    : [{ images: shown }]
+  return <ThumbGallery groups={groups} label="Moodboards" count wrap={{ ...wrap, className: ['moods', wrap?.className].filter(Boolean).join(' ') }} />
 }

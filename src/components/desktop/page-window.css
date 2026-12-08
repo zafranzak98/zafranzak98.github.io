@@ -185,6 +185,9 @@
 .page-window-body .mbg-thumb { border: 0; border-radius: var(--win-radius-s); background: var(--win-field); box-shadow: var(--win-inset); }
 .page-window-body .mbg-thumb:hover, .page-window-body .mbg-thumb:focus-visible { outline: 2px solid var(--win-text-2); outline-offset: -2px; }
 .page-window-body .mbg-head { font-size: var(--type-m); }
+/* Galleries keep the text column's width in every section, so thumbnails are one size on every page. */
+.page-window-body .cs-sec-wide .mbg { max-width: var(--pw-text-w); margin-left: auto; margin-right: auto; }
+.page-window-body .mbg { margin-top: 16px; }
 .page-window-body .work-key { margin: 0 0 12px; }
 .page-window-body .work-key + .work-grid { margin-top: 0; }
 .page-window-body .work-grid { gap: 10px; }
