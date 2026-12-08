@@ -13,7 +13,7 @@ cover:
 role: Creative Strategist
 project_type: Individual project
 type_detail: Collaboration proposal for Vans Off The Wall
-when: '2022'
+when: Aug–Nov 2022
 year: 2022
 deliverables:
   - 32-Page Creative Strategy Manual
@@ -36,6 +36,7 @@ what_i_did: |-
 research:
   text: Skateboarding, art and music are the three cultural areas Vans builds on to convey "Off The Wall". The concept draws on skateboarding's underground scene, using scaffold ladders, brutalist architecture and graffiti walls. The audience is skateboarders of all genders and ages, and the line-up brings in Malaysian graffiti artists Kenji Chai and Anokayer, the singer Noh Hujan and Malaysian indie bands Hujan and SOG.
   extra: The moodboards set the vibe (a Vans product showcase, screen printing and shoe customisation workshops, band gigs, graffiti painting and skate obstacles), the audience and location at REXKL, and the branding, from Vans' current social media and promotion to the event poster, logo, lanyards, an enamel pin, a gift card, a tote bag and a T-shirt.
+  moodboard_layout: grid
   moodboards:
     - image: /media/projects/vans-creative-strategy-manual/moodboards/vibes-and-feels.jpg
       alt: 'Vibes/Feels moodboard: a Vans product showcase, screen printing and shoe customisation workshops, music gigs, graffiti painting and skateboarding obstacles'
