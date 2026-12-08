@@ -8,7 +8,7 @@ import { Media } from '#/components/media'
 import OpeningVisual from '#/components/opening-visual'
 import { Rich } from '#/components/rich'
 import { allOrder } from '#/lib/project-colours.js'
-import { caseStudies, categoryName, highlightOnSage, openingOf, yearOf, type Img, type Project } from '#/lib/site'
+import { caseStudies, categoryName, highlightOnSage, openingOf, photoSize, yearOf, type Img, type Project } from '#/lib/site'
 import { designProps, type Design } from './design'
 import { useElement, type Elements } from './elements'
 import { label } from './labels'
@@ -26,13 +26,64 @@ export const SECTIONS: [string, string, string?][] = [
 ]
 export const SECTION_BLOCKS: Record<string, string> = { Overview: 'overview', Research: 'research', Work: 'work', Outcomes: 'outcomes' }
 
+type Board = { title: string; note?: string; images: Img[] }
+const hasBoards = (list?: Board[]) => Boolean(list?.some((g) => g.images.some((i) => i.image)))
+
+// Splits a group into rows whose images share one height, keeping the original order. A row
+// takes images until their combined width-to-height reaches about three landscape pages.
+function boardRows(images: Img[]) {
+  const rows: { img: Img; ratio: number }[][] = []
+  let row: { img: Img; ratio: number }[] = []
+  let sum = 0
+  for (const img of images) {
+    const size = photoSize(img.image)
+    const ratio = size ? size.width / size.height : 1
+    if (row.length && sum + ratio > 3.3) { rows.push(row); row = []; sum = 0 }
+    row.push({ img, ratio })
+    sum += ratio
+  }
+  if (row.length) rows.push(row)
+  return rows
+}
+
+// Titled groups of images that belong together (consecutive report pages, a set of mock-ups),
+// each image whole at its own shape and opening full size when clicked.
+function Boards({ groups, label, id }: { groups?: Board[]; label?: string; id: string }) {
+  const shown = groups?.map((g) => ({ ...g, images: g.images.filter((i) => i.image) })).filter((g) => g.images.length)
+  if (!shown?.length) return null
+  const Title = label ? 'h4' : 'h3'
+  return (
+    <div className="boards" aria-labelledby={label ? `${id}-label` : undefined}>
+      {label && <h3 className="lab boards-label" id={`${id}-label`}>{label}</h3>}
+      {shown.map((g, gi) => (
+        <section key={gi} className="board">
+          <Title className="board-title"><Rich text={g.title} /></Title>
+          {g.note && <p className="cap board-note"><Rich text={g.note} /></p>}
+          {boardRows(g.images).map((row, ri) => (
+            <ul key={ri} className="board-row">
+              {row.map(({ img, ratio }, i) => (
+                <li key={i} style={{ flexGrow: ratio, flexBasis: 0, maxWidth: `calc(${ratio} * 72vh)` }}>
+                  <a href={img.image} target="_blank" rel="noreferrer" aria-label={`${img.caption ?? img.alt ?? g.title}: open full size (opens in a new tab)`}>
+                    <Media img={img} ratio="auto" sizes={row.length > 1 ? '(max-width: 599px) 100vw, 45vw' : '(max-width: 599px) 100vw, 90vw'} />
+                  </a>
+                  {img.caption && <p className="cap"><Rich text={img.caption} /></p>}
+                </li>
+              ))}
+            </ul>
+          ))}
+        </section>
+      ))}
+    </div>
+  )
+}
+
 // A section with nothing in it is left out, so a project never shows empty headings.
 export function isFilled(p: Project, id: string) {
   const r = p.research
   switch (id) {
     case 'overview': return Boolean(p.objective || p.what_i_did || p.what_team_did)
-    case 'research': return Boolean(r?.stats?.length || r?.text || r?.extra || r?.moodboard)
-    case 'work': return Boolean(p.key_piece || p.supporting?.length || p.supporting_note || p.context || p.film || p.gallery?.some((g) => g.image) || p.gallery_note)
+    case 'research': return Boolean(r?.stats?.length || r?.text || r?.extra || r?.moodboard || r?.moodboards?.some((m) => m.image) || hasBoards(p.analysis))
+    case 'work': return Boolean(p.key_piece || p.supporting?.length || p.supporting_note || p.context || p.film || p.gallery?.some((g) => g.image) || p.gallery_note || hasBoards(p.work_groups))
     case 'outcomes': return Boolean(p.results?.length || p.outcome_note || p.skills?.length || p.link)
   }
   return false
@@ -208,6 +259,7 @@ export function Research({ design, elements }: BlockProps) {
           </ul>
         </div>
       ) : null}
+      <Boards groups={p.analysis} label="Analysis" id="analysis" />
     </Sec>
   )
 }
@@ -314,6 +366,7 @@ export function Work({ design, elements }: BlockProps) {
   return (
     <Sec id="work" title={label(p, 'work')} wide design={design} titleProps={el('title', { className: 'c', field: 'labels:work' })}>
       <WorkContent p={p} el={el} />
+      <Boards groups={p.work_groups} id="work-groups" />
       <Gallery key={p.slug} images={p.gallery} note={p.gallery_note} />
       {p.instagram && <InstagramArchive {...p.instagram} />}
     </Sec>

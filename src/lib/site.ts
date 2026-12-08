@@ -29,6 +29,7 @@ const fromBook = (path?: string) => {
 }
 const img = <T extends { image?: string } | undefined>(i: T): T => (i?.image?.startsWith('book:') ? { ...i, image: fromBook(i.image) } : i)
 const imgs = <T extends { image?: string }>(list?: T[]) => list?.map(img)
+const boards = <T extends { images: { image?: string }[] }>(list?: T[]) => list?.map((g) => ({ ...g, images: imgs(g.images) ?? [] }))
 const withBookPages = (p: (typeof allProjects)[number]) => ({
   ...p,
   cover: img(p.cover),
@@ -37,6 +38,8 @@ const withBookPages = (p: (typeof allProjects)[number]) => ({
   supporting: imgs(p.supporting),
   gallery: imgs(p.gallery),
   context: img(p.context),
+  analysis: boards(p.analysis),
+  work_groups: boards(p.work_groups),
   research: p.research && { ...p.research, moodboard: img(p.research.moodboard), moodboards: imgs(p.research.moodboards) },
   seo: p.seo && { ...p.seo, image: fromBook(p.seo.image) },
   desktop: p.desktop && { ...p.desktop, icon: fromBook(p.desktop.icon) },

@@ -12,6 +12,8 @@ const image = z.object({
   caption: z.string().optional(),
 })
 const figure = z.object({ figure: z.string(), label: z.string() })
+// A titled set of images that belong together, such as consecutive pages of a report, shown whole and in order.
+const board = z.object({ title: z.string(), note: z.string().optional(), images: z.array(image) })
 
 // The five approved palette colours. No others.
 export const OPENING_COLOURS = ['Olive', 'Sage', 'Light sage', 'Off-white', 'Terracotta'] as const
@@ -65,6 +67,10 @@ const projects = defineCollection({
         moodboards: z.array(image).optional(),
       })
       .optional(),
+    // Analysis pages (for example a SWOT or a marketing mix), in titled groups, shown after the research.
+    analysis: z.array(board).optional(),
+    // Titled groups of the work, shown after the key piece and supporting images.
+    work_groups: z.array(board).optional(),
     key_piece: image.optional(),
     supporting: z.array(image).max(3).optional(),
     supporting_note: z.string().optional(),

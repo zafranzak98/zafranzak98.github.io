@@ -188,6 +188,16 @@ collections:
           - { name: extra, label: More detail, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
           - { name: moodboard, label: Moodboard, widget: object, required: false, fields: *image }
           - { name: moodboards, label: Moodboards, widget: list, required: false, hint: 'A set of moodboards shown two across, each whole at its own shape (never cropped) and opening larger when clicked. Use the caption for its theme, for example Brands.', fields: *image }
+      - name: analysis
+        label: Analysis
+        widget: list
+        required: false
+        collapsed: true
+        hint: 'Analysis pages, such as a SWOT or a marketing mix, in titled groups shown after the research. Keep pages that belong together in one group, in their original order. Each image is shown whole and opens larger when clicked.'
+        fields: &board
+          - { name: title, label: Group title, widget: string }
+          - { name: note, label: Note, widget: string, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
+          - { name: images, label: Images, widget: list, fields: *image }
 
       # ---- The work
       - { name: key_piece, label: Key piece, widget: object, required: false, hint: The main image of the work., fields: *image }
@@ -222,6 +232,13 @@ collections:
         collapsed: true
         hint: Drag to reorder.
         fields: *image
+      - name: work_groups
+        label: Work groups
+        widget: list
+        required: false
+        collapsed: true
+        hint: 'Titled groups of the work, shown in order after the key piece and supporting images. Keep pages that belong together in one group, in their original order. Each image is shown whole and opens larger when clicked.'
+        fields: *board
       - { name: gallery_note, label: Gallery note, widget: string, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
 
       # ---- Results
