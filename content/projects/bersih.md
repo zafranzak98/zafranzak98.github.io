@@ -39,6 +39,6 @@ skills:
   - Audience-Led Messaging
   - Visual Hierarchy
   - Typography
-  - Working To Brand Guidelines
+  - Working to Brand Guidelines
 design: bersih
 ---

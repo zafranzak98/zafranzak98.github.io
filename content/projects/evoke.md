@@ -42,7 +42,7 @@ skills:
   - Team Leadership
   - Creative Direction
   - Brand Identity
-  - Art Direction For Photography
+  - Art Direction for Photography
   - Client Communication
 design: evoke
 ---
