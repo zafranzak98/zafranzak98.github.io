@@ -50,32 +50,19 @@ key_piece:
 supporting:
   - image: /media/projects/vans-creative-strategy-manual/final-logo.png
     alt: The Xpression Set Free logo in orange and turquoise graffiti lettering, under the Vans Off The Wall logo
-  - image: /media/projects/vans-creative-strategy-manual/poster.jpg
-    alt: 'Poster: Vans Off The Wall presents Xpression Set Free, with skate photographs in pink, blue and purple, the dates 12 and 13 November, REXKL on Jalan Sultan and guest artists Noh Hujan, Hujan, SOG, Kenji Chai and Anokayer'
-  - image: book:creative-strategy-manual-vans-collaboration-proposal/23
-    alt: Merchandise mock-ups with the event logo on a T-shirt, tote bag, cap and badge
-supporting_note: Logo, poster and merchandise · more in the gallery below, and the full manual in Publications
-gallery:
-  - image: /media/projects/vans-creative-strategy-manual/flat-plan.png
-    alt: Flat plan of the manual's spreads, from Runway Ideas and Music to Press Release and Schedule, Promotion and Marketing Materials
   - image: /media/projects/vans-creative-strategy-manual/runway-mock-up.jpg
     alt: Event layout mock-up in a dark industrial warehouse, with a curved graffiti-covered skate obstacle and a large red Vans logo obstacle
+supporting_note: The event logo and the runway mock-up · the poster, flat plan, floor plan and schedule are in the gallery below
+gallery:
+  - image: /media/projects/vans-creative-strategy-manual/poster.jpg
+    alt: 'Poster: Vans Off The Wall presents Xpression Set Free, with skate photographs in pink, blue and purple, the dates 12 and 13 November, REXKL on Jalan Sultan and guest artists Noh Hujan, Hujan, SOG, Kenji Chai and Anokayer'
+  - image: /media/projects/vans-creative-strategy-manual/flat-plan.png
+    alt: Flat plan of the manual's spreads, from Runway Ideas and Music to Press Release and Schedule, Promotion and Marketing Materials
   - image: /media/projects/vans-creative-strategy-manual/location-layout.jpg
     alt: Floor plan of the venue, with the stage and backstage at the top, three skateboard obstacles in the middle, a workshop and product display booths, and the main entrance
   - image: /media/projects/vans-creative-strategy-manual/event-schedule.jpg
     alt: Xpression Set Free event schedule for 12 and 13 November 2022, from registration to skate clinics, graffiti showcases, workshops and band gigs
-  - image: book:creative-strategy-manual-vans-collaboration-proposal/9
-    alt: Spatial Layout page, with photographs of scaffolding, brutalist architecture and graffiti walls beside a floor plan of the event
-  - image: book:creative-strategy-manual-vans-collaboration-proposal/5
-    alt: Concept page explaining Xpression Set Free, with a cut-out photograph of a skater
-  - image: book:creative-strategy-manual-vans-collaboration-proposal/7
-    alt: Typography and colour palette page, with the headline font and five colour swatches from pale yellow to turquoise
-  - image: book:creative-strategy-manual-vans-collaboration-proposal/13
-    alt: Music page, with the Xpression Set Free playlist on a streaming app and a QR code
-  - image: book:creative-strategy-manual-vans-collaboration-proposal/16
-    alt: Press release page for Xpression Set Free, A skateboarder haven
-  - image: book:creative-strategy-manual-vans-collaboration-proposal/21
-    alt: Film page, with a still of skate shoes in front of a graffiti mural on a video player
+gallery_note: The poster, the flat plan of the manual, the floor plan of the venue and the two-day schedule
 outcome_note: The manual closes with a mock-up event review, written as if the proposed weekend had taken place at REXKL on Jalan Sultan. It pictures two days of skateboarding, art, music and street culture, two new skate obstacles and guest artists demonstrating the basics of graffiti, all aimed at helping young people see themselves as artists and creators. The event itself was a proposal and did not take place.
 skills:
   - Creative Strategy
