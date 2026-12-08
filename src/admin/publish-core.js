@@ -61,11 +61,13 @@ export function assess({ branch, head, served, includes, runs = [], now }) {
     if (now - Date.parse(run.updated_at) > SERVE_GRACE) return { ...base, state: 'slow', why: 'not-served' }
     return { ...base, state: 'finishing' }
   }
-  if (age > SLOW) return { ...base, state: 'slow', why: run ? 'running' : 'not-started' }
-  if (!run) return { ...base, state: 'saved' }
-  if (run.status === 'in_progress') return { ...base, state: 'building', since: run.run_started_at || run.created_at }
-  if (RUNNING.includes(run.status)) return { ...base, state: 'waiting' }
-  return { ...base, state: 'building', since: run.run_started_at || run.created_at }
+  if (!run) return age > SLOW ? { ...base, state: 'slow', why: 'not-started' } : { ...base, state: 'saved' }
+  // A save can wait behind a running build (builds run one at a time and are no longer cancelled),
+  // so "taking longer" is measured from when its own build started, not from the save.
+  const since = run.run_started_at || run.created_at
+  if (run.status === 'in_progress') return now - Date.parse(since) > SLOW ? { ...base, state: 'slow', why: 'running' } : { ...base, state: 'building', since }
+  if (RUNNING.includes(run.status)) return age > 2 * SLOW ? { ...base, state: 'slow', why: 'running' } : { ...base, state: 'waiting' }
+  return { ...base, state: 'building', since }
 }
 
 // The words for a state, for the status pill (label), screen readers and the details (detail).
@@ -84,7 +86,7 @@ export function describe(s, now) {
     }
     case 'waiting': return {
       label: 'Saved · waiting for GitHub to start the build', tone: 'busy',
-      detail: `GitHub has ${saved} and will build ${where} as soon as a machine is free.${tag} You can leave the editor.`,
+      detail: `GitHub has ${saved} and will build ${where} as soon as the build before it has finished (builds run one at a time, up to about 8 minutes each).${tag} You can leave the editor.`,
     }
     case 'building': return {
       label: `Building ${where} · ${clock(now - Date.parse(s.since))} (about ${s.where.minutes} min)`, tone: 'busy', ticking: true,
