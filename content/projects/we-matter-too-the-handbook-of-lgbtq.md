@@ -12,7 +12,7 @@ cover:
 role: Researcher & Creative Director
 project_type: University project
 type_detail: Research and editorial zine
-when: Jul–Aug 2022
+when: Apr–Jul 2022
 year: 2022
 deliverables:
   - Fashion Research
