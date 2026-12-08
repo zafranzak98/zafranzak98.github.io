@@ -65,6 +65,8 @@ const projects = defineCollection({
         moodboard: image.optional(),
         // A set of moodboards, each shown whole at its own shape (for example A4 landscape), never cropped.
         moodboards: z.array(image).optional(),
+        // 'pairs' shows the moodboards two by two as Current and Proposed counterparts, each pair in one row at one height.
+        moodboard_layout: z.enum(['grid', 'pairs']).optional(),
       })
       .optional(),
     // Analysis pages (for example a SWOT or a marketing mix), in titled groups, shown after the research.

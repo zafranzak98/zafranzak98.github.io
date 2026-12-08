@@ -27,7 +27,7 @@ objective: Analyse where H&M stands as a fast-fashion brand, from its market and
 what_i_did: |-
   I researched and wrote the whole report, from the brand audit to the recommendations. The audit covers a **PESTLE** and **SWOT** analysis, competitors Zara and Uniqlo, a brand positioning map, the **7Ps** marketing mix, H&M's influencers and ambassadors, and its Instagram, Twitter, Facebook and YouTube. For primary research I ran a **survey with 52 responses** and interviewed a member of H&M's store staff.
 
-  The second half is the proposal: a new brand narrative and branding, a marketing mix, two consumer profiles, a new set of competitors, mock-ups of the brand's profiles on **five social platforms**, ambassadors and illustrated product ideas. I made **11 moodboards** to set out the current brand and the proposal side by side, and four segmentation tables for H&M's current customers.
+  The second half is the proposal: a new brand narrative and branding, a marketing mix, two consumer profiles, a new set of competitors, mock-ups of the brand's profiles on **five social platforms**, ambassadors and illustrated product ideas. I made **12 moodboards** to set out the current brand and the proposal side by side, and four segmentation tables for H&M's current customers.
 research:
   stats:
     - figure: '94'
@@ -38,37 +38,41 @@ research:
       label: social channels audited
   text: Most survey respondents were 18 to 24. 40.4% saw H&M as mid-priced and 32.7% as affordable. The report finds that H&M presents itself as a premium casual brand but is seen as an affordable one, and that its sustainability claims have been criticised as greenwashing, which puts its standing with younger shoppers at risk.
   extra: Four segmentation tables split H&M's current audience into three customers (students aged 18 to 25, working professionals aged 26 to 35, and business owners, retirees and mothers aged 36 and above) and compare shoppers in Malaysia, Sweden and the USA. The staff interview added a view from the shop floor. Shoppers range from adults to parents and senior citizens, campaigns centre on sales, and Monki offers a 50% discount for bringing in old clothes.
+  moodboard_layout: pairs
   moodboards:
     - image: /media/projects/h-and-m-marketing-report/moodboards/current-brand-narrative.jpg
       alt: 'Collage of H&M campaign images: models in bold, colourful outfits in front of the H&M logo'
       caption: Current brand narrative
+    - image: /media/projects/h-and-m-marketing-report/moodboards/proposed-brand-narrative.jpg
+      alt: 'Collage for the proposed brand narrative: models in natural-toned linen and knitwear, H&M Conscious paper bags and the message Time to close the loop'
+      caption: Proposed brand narrative
     - image: /media/projects/h-and-m-marketing-report/moodboards/current-brand-competitors.jpg
       alt: Collage of Zara, Mango and Uniqlo logos, stores and campaign images
       caption: Current brand competitors
+    - image: /media/projects/h-and-m-marketing-report/moodboards/proposed-competitors.jpg
+      alt: Collage of Patagonia, Boden and Brøgger logos, stores and campaign images
+      caption: Proposed brand competitors
     - image: /media/projects/h-and-m-marketing-report/moodboards/current-consumer-demographics.jpg
       alt: Collage of H&M campaign images showing shoppers of different ages, from children to older adults
       caption: Current consumer demographics
+    - image: /media/projects/h-and-m-marketing-report/moodboards/proposed-consumer-demographic.jpg
+      alt: Collage of the proposed eco-conscious shoppers in natural-toned clothing, with Instagram profiles and a rail of neutral clothes
+      caption: Proposed consumer demographics
     - image: /media/projects/h-and-m-marketing-report/moodboards/current-brand-collection-marketing-mix.jpg
       alt: 'Collage of H&M shoppers, price tags, stores and its sister brands COS, Monki, Weekday, & Other Stories and Arket, labelled with the 7Ps: product, price, place, promotion, people, process and physical evidence'
       caption: Current brand collection and marketing mix
-    - image: /media/projects/h-and-m-marketing-report/moodboards/current-brand-ambassadors.jpg
-      alt: 'Collage of current H&M ambassadors: Gigi Hadid, BGYO, NiziU, Maisie Williams and H&M employee ambassadors'
-      caption: Current brand ambassadors
+    - image: /media/projects/h-and-m-marketing-report/moodboards/proposed-brand-marketing.jpg
+      alt: 'Collage for the proposed marketing: fabric rolls, a garment worker, a rib-knit sweater with its price, a sustainable fashion label and a heap of clothing waste'
+      caption: Proposed brand marketing mix
     - image: /media/projects/h-and-m-marketing-report/moodboards/current-social-media.jpg
       alt: Collage of H&M's current Instagram, TikTok, Twitter, YouTube and Facebook profiles
       caption: Current social media presence and identity
-    - image: /media/projects/h-and-m-marketing-report/moodboards/proposed-brand-marketing.jpg
-      alt: 'Collage for the proposed marketing: fabric rolls, a garment worker, a rib-knit sweater with its price, a sustainable fashion label and a heap of clothing waste'
-      caption: Proposed brand marketing
-    - image: /media/projects/h-and-m-marketing-report/moodboards/proposed-consumer-demographic.jpg
-      alt: Collage of the proposed eco-conscious shoppers in natural-toned clothing, with Instagram profiles and a rail of neutral clothes
-      caption: Proposed consumer demographic
-    - image: /media/projects/h-and-m-marketing-report/moodboards/proposed-competitors.jpg
-      alt: Collage of Patagonia, Boden and Brøgger logos, stores and campaign images
-      caption: Proposed competitors
     - image: /media/projects/h-and-m-marketing-report/moodboards/proposed-social-media.jpg
       alt: Collage of the proposed H&M profiles on Instagram, TikTok, YouTube, Twitter and Facebook in natural, earthy colours
-      caption: Proposed social media presence
+      caption: Proposed social media presence and identity
+    - image: /media/projects/h-and-m-marketing-report/moodboards/current-brand-ambassadors.jpg
+      alt: 'Collage of current H&M ambassadors: Gigi Hadid, BGYO, NiziU, Maisie Williams and H&M employee ambassadors'
+      caption: Current brand ambassadors
     - image: /media/projects/h-and-m-marketing-report/moodboards/proposed-brand-ambassadors.jpg
       alt: Collage of the proposed ambassadors Natalie Portman and Selena Gomez and the influencer Aja Barber in outdoor, natural settings
       caption: Proposed brand ambassadors

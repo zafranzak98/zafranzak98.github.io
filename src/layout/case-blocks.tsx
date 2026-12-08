@@ -77,6 +77,37 @@ function Boards({ groups, label, id }: { groups?: Board[]; label?: string; id: s
   )
 }
 
+// Moodboards as Current and Proposed counterparts: one pair per row, both at one height, so the two
+// directions can be compared side by side. On a phone the pair stacks, Current first.
+function MoodboardPairs({ items, el }: { items: Img[]; el: ElementFn }) {
+  const pairs: Img[][] = []
+  for (let i = 0; i < items.length; i += 2) pairs.push(items.slice(i, i + 2))
+  return (
+    <div {...el('moodboards', { className: 'moods moods-pairs' })}>
+      <span className="lab">Moodboards</span>
+      <div className="pair-heads" aria-hidden="true"><span>Current</span><span>Proposed</span></div>
+      <ul>
+        {pairs.map((pair, pi) => (
+          <li key={pi} className="pair">
+            {pair.map((m, i) => {
+              const size = photoSize(m.image)
+              const ratio = size ? size.width / size.height : 1.5
+              return (
+                <figure key={i} style={{ flexGrow: ratio, flexBasis: 0 }}>
+                  <a href={m.image} target="_blank" rel="noreferrer" aria-label={`${m.caption ?? 'Moodboard'}: open full size (opens in a new tab)`}>
+                    <Media img={m} ratio="auto" sizes="(max-width: 899px) 100vw, 34vw" />
+                  </a>
+                  {m.caption && <figcaption className="cap"><Rich text={m.caption} /></figcaption>}
+                </figure>
+              )
+            })}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 // A section with nothing in it is left out, so a project never shows empty headings.
 export function isFilled(p: Project, id: string) {
   const r = p.research
@@ -244,7 +275,9 @@ export function Research({ design, elements }: BlockProps) {
       {r?.text && <p {...el('text', { className: 'lead', field: 'research:text', rich: true })}><Rich text={r.text} /></p>}
       {r?.extra && <p {...el('extra', { className: 'body-text', field: 'research:extra', rich: true })}><Rich text={r.extra} /></p>}
       {r?.moodboard && <div {...el('moodboard', { className: 'mood' })}><Media img={r.moodboard} ratio="21/9" label="moodboard" sizes="(max-width: 899px) 100vw, 67vw" /></div>}
-      {r?.moodboards?.some((m) => m.image) ? (
+      {r?.moodboards?.some((m) => m.image) && r.moodboard_layout === 'pairs' ? (
+        <MoodboardPairs items={r.moodboards.filter((m) => m.image)} el={el} />
+      ) : r?.moodboards?.some((m) => m.image) ? (
         <div {...el('moodboards', { className: 'moods' })}>
           <span className="lab">Moodboards</span>
           <ul>

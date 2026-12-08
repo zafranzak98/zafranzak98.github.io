@@ -863,3 +863,13 @@ h3.free-heading { font-size: var(--h3); }
   .board-row li { max-width: 100% !important; width: 100%; }
 }
 .gallery-cap { margin-top: 0.5rem; text-align: center; }
+/* Moodboards shown as Current / Proposed pairs: each pair is one row at one height. */
+.moods-pairs ul { display: block; }
+.moods-pairs .pair-heads { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.5rem; font-weight: 600; text-align: center; }
+.moods-pairs .pair { display: flex; gap: 1rem; align-items: flex-start; margin-top: 1rem; }
+.moods-pairs .pair figure { margin: 0; min-width: 0; }
+@media (max-width: 899px) {
+  .moods-pairs .pair-heads { display: none; }
+  .moods-pairs .pair { flex-direction: column; }
+  .moods-pairs .pair figure { width: 100%; }
+}
