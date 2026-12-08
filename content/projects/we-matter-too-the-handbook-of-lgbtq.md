@@ -59,12 +59,6 @@ key_piece:
   image: /media/projects/we-matter-too/book-mock-up.jpg
   alt: Mock-up of the printed handbook, showing the cover, the Harlem Renaissance spread, the LGBT Movement in Malaysia spread and the back cover
   caption: The 56-page handbook
-supporting:
-  - image: /media/projects/we-matter-too/harlem.jpg
-    alt: Page titled The Harlem Renaissance in red brush lettering over a black and white photograph of jazz musicians, with the words In Black Queer
-  - image: /media/projects/we-matter-too/stonewall-qa.jpg
-    alt: Page titled Stonewall Inn Riot Q&A, with questions and answers beside archive photographs and a floor plan of the Stonewall Inn
-supporting_note: Pages from the handbook · more spreads in the gallery below
 gallery:
   - image: /media/projects/we-matter-too/spread-history.jpg
     alt: 'Spread: Historical context of LGBTQIA+ movement over an archive photograph, beside the LGBTQIA+ Timeline'
