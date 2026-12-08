@@ -59,19 +59,6 @@ key_piece:
   image: /media/projects/we-matter-too/book-mock-up.jpg
   alt: Mock-up of the printed handbook, showing the cover, the Harlem Renaissance spread, the LGBT Movement in Malaysia spread and the back cover
   caption: The 56-page handbook
-gallery:
-  - image: /media/projects/we-matter-too/spread-history.jpg
-    alt: 'Spread: Historical context of LGBTQIA+ movement over an archive photograph, beside the LGBTQIA+ Timeline'
-  - image: /media/projects/we-matter-too/spread-conversion-therapy.jpg
-    alt: 'Spread: Conversion Therapy 101 as notes on rainbow stripes, beside the title Anti Fashion Movement'
-  - image: /media/projects/we-matter-too/spread-harlem.jpg
-    alt: 'Spread: the opening of The Harlem Renaissance, beside a page of text on its gay and lesbian communities'
-  - image: /media/projects/we-matter-too/spread-stonewall.jpg
-    alt: 'Spread: The Stonewall Inn neon sign in red, beside the Stonewall Inn Riot Q&A'
-  - image: /media/projects/we-matter-too/spread-malaysia.jpg
-    alt: Spread titled LGBT Movement in Malaysia, with six Seksualiti Merdeka posters in a grid of colours and a column of text
-  - image: /media/projects/we-matter-too/spread-diversity.jpg
-    alt: 'Spread: the word Diversity beside rainbow bars, and a Queer Infographic chart on which countries support same-sex marriage'
 outcome_note: The project culminated in a 56-page editorial handbook and a digital archive that brought together historical research, fashion references and LGBTQIA+ cultural narratives. By documenting queer history across different eras and exploring its influence on fashion and society, the project created an accessible visual resource that highlighted the community's contributions to fashion, identity and self-expression, including its history and contemporary presence in Malaysia.
 skills:
   - Historical Research
