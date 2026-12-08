@@ -72,8 +72,8 @@ work_groups:
         alt: Event layout mock-up in a dark industrial warehouse, with a curved graffiti-covered skate obstacle and a large red Vans logo obstacle
   - title: Music
     images:
-      - image: book:creative-strategy-manual-vans-collaboration-proposal/13
-        alt: 'Manual page: the Xpression Set Free event playlist of 10 songs, with a QR code'
+      - image: /media/projects/vans-creative-strategy-manual/playlist.jpg
+        alt: The Xpression Set Free event playlist on Spotify, 10 songs including Sweater Weather, Why'd You Only Call Me When You're High? and Robbers
   - title: Press release and schedule
     images:
       - image: book:creative-strategy-manual-vans-collaboration-proposal/16
