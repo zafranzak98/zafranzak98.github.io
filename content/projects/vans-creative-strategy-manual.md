@@ -13,7 +13,7 @@ cover:
 role: Creative Strategist
 project_type: Individual project
 type_detail: Collaboration proposal for Vans Off The Wall
-when: Oct-Nov 2022
+when: Oct–Nov 2022
 year: 2022
 deliverables:
   - 32-Page Creative Strategy Manual
