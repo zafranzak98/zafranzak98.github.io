@@ -12,6 +12,7 @@ import { execSync } from 'node:child_process'
 import matter from 'gray-matter'
 import { allOrder, assignColours, bandOrder, FOOTER, listings, tooSimilar } from '../src/lib/project-colours.js'
 import { coverFrame, coverSizes, croppedSizesFor } from '../src/lib/cover-image.js'
+import { BOOK_REF, bookPage } from '../src/lib/book-image.js'
 import { isPhoto, variantPath, widthsFor, PHONE_WALL_SIZES } from '../src/lib/image-variants.js'
 import sharp from 'sharp'
 import { parse as parseYaml } from 'yaml'
@@ -102,6 +103,23 @@ for (const p of publications) {
   if (p.kind === 'Article link' && !/^https:\/\//.test(p.url ?? '')) errors.push(`${label}: fill in the article's web address (starting https://).`)
   if (p.project && !projectSlugs.has(p.project)) errors.push(`${label}: the related project "${p.project}" does not exist.`)
 }
+// Book pages used as project images ("book:<publication>/<page>", src/lib/book-image.js): the
+// publication must exist and be published wherever the project is, and the page must be in the book.
+const bookPages = Object.fromEntries(Object.entries(bookIndex).flatMap(([slug, { version }]) => {
+  const file = join(process.env.PUBLICATIONS_CACHE || '.publications', slug, version, 'book.json')
+  return existsSync(file) ? [[slug, { version, pages: JSON.parse(readFileSync(file, 'utf8')).pages.map((pg) => [pg.w, pg.h]) }]] : []
+}))
+const bookRefsIn = (value) => (typeof value === 'string' ? (value.startsWith('book:') ? [value] : []) : value && typeof value === 'object' ? Object.values(value).flatMap(bookRefsIn) : [])
+for (const p of projects) for (const ref of bookRefsIn(p)) {
+  const m = BOOK_REF.exec(ref)
+  const pub = m && publications.find((x) => x.slug === m[1] && x.kind === 'Book')
+  if (!m) errors.push(`Project "${p.slug}": "${ref}" is not a book page. Write it as book:<publication file name>/<page number>, for example book:h-m-marketing-report/1.`)
+  else if (!pub) errors.push(`Project "${p.slug}": "${ref}" names a publication that does not exist.`)
+  else if (pub.status === 'Draft' && p.status !== 'Draft' && !PREVIEW) errors.push(`Project "${p.slug}": "${ref}" uses a page of a draft publication.`)
+  else if (bookPage(ref, bookPages) === null) (bookPages[m[1]] ? errors : warnings).push(`Project "${p.slug}": ${bookPages[m[1]] ? `page ${m[2]} is not in "${pub.title}" (${bookPages[m[1]].pages.length} pages)` : `"${pub.title}" has no page images in this build, so ${ref} shows a placeholder`}.`)
+}
+// A book page's address for sharing images (the phone size, as for a book's own sharing image).
+const sharedImage = (path) => { const pg = bookPage(path, bookPages); return pg === undefined ? path : pg?.phone }
 for (const p of livePubs.filter((p) => p.kind === 'Book')) {
   const v = bookIndex[p.slug]?.version
   const file = v && join(process.env.PUBLICATIONS_CACHE || '.publications', p.slug, v, 'book.json')
@@ -214,7 +232,7 @@ for (const p of live) if (p.page_type === 'Full case study')
   page(pagePath(p.category, addressOf(p)), {
     title: p.seo?.title || p.title,
     description: plain(p.seo?.description || p.summary),
-    image: p.seo?.image || p.cover?.image,
+    image: sharedImage(p.seo?.image || p.cover?.image),
     preload: await coverPreload(p, false),
   }, p.status === 'Draft')
 
