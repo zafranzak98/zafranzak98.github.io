@@ -27,7 +27,7 @@ permissions:
 
 concurrency:
   group: staging
-  cancel-in-progress: true # only the newest push matters on staging
+  cancel-in-progress: false # let the running build finish; only the newest waiting push builds next
 
 env:
   PROJECT: zafran-desktop-staging
