@@ -59,6 +59,19 @@ key_piece:
   image: /media/projects/we-matter-too/book-mock-up.jpg
   alt: Mock-up of the printed handbook, showing the cover, the Harlem Renaissance spread, the LGBT Movement in Malaysia spread and the back cover
   caption: The 56-page handbook
+gallery:
+  - image: /media/projects/we-matter-too/page-03.jpg
+    alt: Page 03, a rainbow-tinted collage of Pride marchers with the words We Will Not Be Erased
+    caption: Page 03
+  - image: /media/projects/we-matter-too/page-05.jpg
+    alt: Page 05, the LGBTQIA+ Timeline as a zigzag of dated milestones on yellow
+    caption: Page 05
+  - image: /media/projects/we-matter-too/page-09.jpg
+    alt: Page 09, Conversion Therapy 101 as question and answer notes over rainbow stripes
+    caption: Page 09
+  - image: /media/projects/we-matter-too/spread-malaysia.jpg
+    alt: Spread titled LGBT Movement in Malaysia, with six Seksualiti Merdeka posters in a grid of colours and a column of text
+    caption: LGBT Movement in Malaysia
 outcome_note: The project culminated in a 56-page editorial handbook and a digital archive that brought together historical research, fashion references and LGBTQIA+ cultural narratives. By documenting queer history across different eras and exploring its influence on fashion and society, the project created an accessible visual resource that highlighted the community's contributions to fashion, identity and self-expression, including its history and contemporary presence in Malaysia.
 skills:
   - Historical Research
