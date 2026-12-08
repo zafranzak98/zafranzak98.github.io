@@ -13,7 +13,7 @@ cover:
 role: Researcher & Strategist
 project_type: University project
 type_detail: BA (Hons) Fashion Management & Communication, INTI International College Subang
-when: Oct 2022
+when: Oct–Nov 2022
 year: 2022
 deliverables:
   - 94-Page Marketing Report
@@ -116,7 +116,7 @@ work_groups:
   - title: Recommendations mind-map
     images:
       - image: /media/projects/h-and-m-marketing-report/work/mind-map.jpg
-        alt: 'Mind-map titled What H&M can improve on, with branches on recyclable and sustainable materials, a capsule collection, sizing, product design, store layout, brand image and the new competitors Patagonia, Boden and Brøgger'
+        alt: Mind-map titled What H&M can improve on, with branches on recyclable and sustainable materials, a capsule collection, sizing, product design, store layout, brand image and the new competitors Patagonia, Boden and Brøgger
   - title: Proposed social media mock-ups
     images:
       - image: /media/projects/h-and-m-marketing-report/social/instagram.png
