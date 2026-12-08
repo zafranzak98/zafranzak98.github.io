@@ -8,7 +8,7 @@ featured: false
 order: 7
 opening_colour: Terracotta
 cover:
-  image: book:h-m-marketing-report/1
+  image: /media/projects/h-and-m-marketing-report/a.webp
   alt: 'H&M Marketing Report cover: two models in bright layered outfits against red, with the word Sustainability running down the side'
 role: Researcher & Strategist
 project_type: University project
@@ -40,55 +40,55 @@ research:
   extra: Four segmentation tables split the audience into three customers (students aged 18 to 25, working professionals aged 26 to 35, and business owners, retirees and mothers aged 36 and above) and compare shoppers in Malaysia, Sweden and the USA. The staff interview added a view from the shop floor. Shoppers range from adults to parents and senior citizens, campaigns centre on sales, and Monki offers a 50% discount for bringing in old clothes.
   moodboards:
     - image: /media/projects/h-and-m-marketing-report/moodboards/current-brand-narrative.jpg
-      alt: "Collage of H&M campaign images: models in bold, colourful outfits in front of the H&M logo"
+      alt: 'Collage of H&M campaign images: models in bold, colourful outfits in front of the H&M logo'
       caption: Current brand narrative
     - image: /media/projects/h-and-m-marketing-report/moodboards/pestle-analysis.jpg
-      alt: "PESTLE analysis chart beside the H&M logo, listing the Xinjiang and Vietnam boycotts, Covid-19, Brexit, wages and safety, e-commerce, the Hamburg data protection case and pollution"
+      alt: PESTLE analysis chart beside the H&M logo, listing the Xinjiang and Vietnam boycotts, Covid-19, Brexit, wages and safety, e-commerce, the Hamburg data protection case and pollution
       caption: PESTLE analysis
     - image: /media/projects/h-and-m-marketing-report/moodboards/current-brand-competitors.jpg
-      alt: "Collage of Zara, Mango and Uniqlo logos, stores and campaign images"
+      alt: Collage of Zara, Mango and Uniqlo logos, stores and campaign images
       caption: Current brand competitors
     - image: /media/projects/h-and-m-marketing-report/moodboards/current-brand-mapping.jpg
-      alt: "Brand map placing H&M among Zara, Gap, Uniqlo, Primark, Forever 21, Mango and others by price and by fashionable or basic"
+      alt: Brand map placing H&M among Zara, Gap, Uniqlo, Primark, Forever 21, Mango and others by price and by fashionable or basic
       caption: Current brand mapping
     - image: /media/projects/h-and-m-marketing-report/moodboards/current-consumer-demographics.jpg
-      alt: "Collage of H&M campaign images showing shoppers of different ages, from children to older adults"
+      alt: Collage of H&M campaign images showing shoppers of different ages, from children to older adults
       caption: Current consumer demographics
     - image: /media/projects/h-and-m-marketing-report/moodboards/current-brand-ambassadors.jpg
-      alt: "Collage of current H&M ambassadors: Gigi Hadid, BGYO, NiziU, Maisie Williams and H&M employee ambassadors"
+      alt: 'Collage of current H&M ambassadors: Gigi Hadid, BGYO, NiziU, Maisie Williams and H&M employee ambassadors'
       caption: Current brand ambassadors
     - image: /media/projects/h-and-m-marketing-report/moodboards/current-social-media.jpg
-      alt: "Collage of H&M's current Instagram, TikTok, Twitter, YouTube and Facebook profiles"
+      alt: Collage of H&M's current Instagram, TikTok, Twitter, YouTube and Facebook profiles
       caption: Current social media presence and identity
     - image: /media/projects/h-and-m-marketing-report/moodboards/proposed-brand-marketing.jpg
-      alt: "Collage for the proposed marketing: fabric rolls, a garment worker, a rib-knit sweater with its price, a sustainable fashion label and a heap of clothing waste"
+      alt: 'Collage for the proposed marketing: fabric rolls, a garment worker, a rib-knit sweater with its price, a sustainable fashion label and a heap of clothing waste'
       caption: Proposed brand marketing
     - image: /media/projects/h-and-m-marketing-report/moodboards/proposed-consumer-demographic.jpg
-      alt: "Collage of the proposed eco-conscious shoppers in natural-toned clothing, with Instagram profiles and a rail of neutral clothes"
+      alt: Collage of the proposed eco-conscious shoppers in natural-toned clothing, with Instagram profiles and a rail of neutral clothes
       caption: Proposed consumer demographic
     - image: /media/projects/h-and-m-marketing-report/segmentation/demographic.jpg
-      alt: "Table comparing three H&M customers by age, gender, income and profession, and what each can afford"
+      alt: Table comparing three H&M customers by age, gender, income and profession, and what each can afford
       caption: 'Segmentation: demographic'
     - image: /media/projects/h-and-m-marketing-report/segmentation/psychographic.jpg
-      alt: "Table comparing three H&M customers by profession, lifestyle and hobbies, and how a sustainable collection suits each"
+      alt: Table comparing three H&M customers by profession, lifestyle and hobbies, and how a sustainable collection suits each
       caption: 'Segmentation: psychographic'
     - image: /media/projects/h-and-m-marketing-report/segmentation/geographic.jpg
-      alt: "Table comparing H&M customers in Malaysia, Sweden and the USA by cultural preferences"
+      alt: Table comparing H&M customers in Malaysia, Sweden and the USA by cultural preferences
       caption: 'Segmentation: geographic'
     - image: /media/projects/h-and-m-marketing-report/segmentation/behavioural.jpg
-      alt: "Table comparing three H&M customers by identity, purchasing habits, income and the items they need"
+      alt: Table comparing three H&M customers by identity, purchasing habits, income and the items they need
       caption: 'Segmentation: behavioural'
     - image: /media/projects/h-and-m-marketing-report/moodboards/proposed-competitors.jpg
-      alt: "Collage of Patagonia, Boden and Brøgger logos, stores and campaign images"
+      alt: Collage of Patagonia, Boden and Brøgger logos, stores and campaign images
       caption: Proposed competitors
     - image: /media/projects/h-and-m-marketing-report/moodboards/proposed-brand-mapping.jpg
-      alt: "Brand map placing H&M among other brands by sustainable or unsustainable and fashionable or basic, with H&M at the sustainable, fashionable end"
+      alt: Brand map placing H&M among other brands by sustainable or unsustainable and fashionable or basic, with H&M at the sustainable, fashionable end
       caption: Proposed brand mapping
     - image: /media/projects/h-and-m-marketing-report/moodboards/proposed-social-media.jpg
-      alt: "Collage of the proposed H&M profiles on Instagram, TikTok, YouTube, Twitter and Facebook in natural, earthy colours"
+      alt: Collage of the proposed H&M profiles on Instagram, TikTok, YouTube, Twitter and Facebook in natural, earthy colours
       caption: Proposed social media presence
     - image: /media/projects/h-and-m-marketing-report/moodboards/proposed-brand-ambassadors.jpg
-      alt: "Collage of the proposed ambassadors Natalie Portman and Selena Gomez and the influencer Aja Barber in outdoor, natural settings"
+      alt: Collage of the proposed ambassadors Natalie Portman and Selena Gomez and the influencer Aja Barber in outdoor, natural settings
       caption: Proposed brand ambassadors
 key_piece:
   image: book:h-m-marketing-report/69
@@ -126,5 +126,5 @@ skills:
   - Social Media Strategy
 link:
   label: Read the full report in Publications
-  url: /publications/h-m-marketing-report/
+  url: https://zafran-desktop-staging.pages.dev/projects/brand-identity/h-and-m-marketing-report/
 ---
