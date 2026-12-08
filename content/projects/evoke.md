@@ -18,10 +18,10 @@ type_detail: team of five, student agency module
 when: Sep–Dec 2023
 year: 2023
 deliverables:
-  - New visual identity
-  - 43 images
+  - New Visual Identity
+  - 43 Images
 tools:
-  - '[Tools used]'
+  - '[Tools Used]'
 objective: Rebrand Forage Vintage as a student-led agency, within a university module.
 what_i_did: Led the five-person team and set the creative direction for the identity and photography. [Add the decisions you made.]
 what_team_did: A new visual identity and 43 images for the store.
@@ -39,10 +39,10 @@ results:
     label: engagement improvement
 outcome_note: '[Where it was measured and over what period.]'
 skills:
-  - Team leadership
-  - Creative direction
-  - Brand identity
-  - Art direction for photography
-  - Client communication
+  - Team Leadership
+  - Creative Direction
+  - Brand Identity
+  - Art Direction For Photography
+  - Client Communication
 design: evoke
 ---

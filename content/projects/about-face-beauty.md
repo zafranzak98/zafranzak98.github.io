@@ -17,7 +17,7 @@ type_detail: Brand collaboration & speculative proposal with About-Face Beauty
 when: Jan–Apr 2024
 year: 2024
 deliverables:
-  - 3 Instagram AR makeup filters
+  - 3 Instagram AR Makeup Filters
 tools:
   - Meta Spark AR
   - Adobe Photoshop
@@ -40,7 +40,7 @@ results:
 skills:
   - Trend-Led Concepting
   - AR-Filter Design
-  - Digital content
+  - Digital Content
   - Brand Collaboration Proposal
 design: about-face
 ---

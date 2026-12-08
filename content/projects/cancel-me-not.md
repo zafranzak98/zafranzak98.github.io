@@ -17,10 +17,10 @@ type_detail: Final Degree Project
 when: Jan–Jun 2025
 year: 2025
 deliverables:
-  - 44-page booklet
-  - postcards
-  - 54 social assets including Reels
-  - short film
+  - 44-Page Booklet
+  - Postcards
+  - 54 Social Assets Including Reels
+  - Short Film
 tools:
   - Adobe InDesign
   - Adobe Photoshop
@@ -76,11 +76,11 @@ results:
     label: Final grade
 outcome_note: A LinkedIn article grew out of the research.
 skills:
-  - Audience research
+  - Audience Research
   - Interviewing
-  - Editorial writing
-  - Publication design
-  - Social content planning
-  - Video editing
+  - Editorial Writing
+  - Publication Design
+  - Social Content Planning
+  - Video Editing
 design: cancel-me-not
 ---

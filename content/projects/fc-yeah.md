@@ -17,9 +17,9 @@ type_detail: Live Collaboration with French Connection UK
 when: Sep–Dec 2024
 year: 2024
 deliverables:
-  - 'Team: 32 campaign visuals, a short film and a live showcase'
+  - 'Team: 32 Campaign Visuals, A Short Film And A Live Showcase'
 tools:
-  - '[Tools used]'
+  - '[Tools Used]'
 objective: Sheffield Hallam students answered a live brief from French Connection UK with a campaign and a showcase event.
 what_i_did: Mood-boarding, casting and coordinating studio photoshoots for the campaign imagery. [Add anything you personally led.]
 what_team_did: 32 final campaign visuals and a short film, used across social, in-event and print, and a live showcase at Kommune, Sheffield, with about 50 guests. Marketing, project management, graphic design and styling teams worked alongside.
@@ -46,10 +46,10 @@ results:
     label: showcase guests
 outcome_note: '[Any response from French Connection UK, or how the work was used.]'
 skills:
-  - Mood-boarding
+  - Mood-Boarding
   - Casting
-  - Shoot coordination
-  - Campaign imagery
-  - Cross-team collaboration
+  - Shoot Coordination
+  - Campaign Imagery
+  - Cross-Team Collaboration
 design: fc-yeah
 ---

@@ -1,3 +1,4 @@
+import { titleCase } from '#/lib/title-case'
 import { PageLink } from '#/components/page-link'
 import type { CSSProperties } from 'react'
 import OpeningVisual from '#/components/opening-visual'
@@ -17,7 +18,7 @@ export default function ProjectBand({ p, number, first = false }: { p: Project; 
   const style: CSSProperties = { background: o.bg, color: o.fg }
   // What the project produced, from its Deliverables, as one short line. Entries still holding a
   // [placeholder] are left out, so unfinished content never shows on the Projects page.
-  const format = (p.deliverables ?? []).filter((d) => d && !d.includes('[')).join(' · ')
+  const format = (p.deliverables ?? []).filter((d) => d && !d.includes('[')).map(titleCase).join(' · ')
   const content = (
     <>
       <div className="band-top">

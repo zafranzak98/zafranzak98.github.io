@@ -3,6 +3,7 @@ import { Fragment, createContext, useContext, useState, type CSSProperties, type
 import CategoryIndex from '#/components/category-index'
 import Gallery from '#/components/gallery'
 import InstagramArchive from '#/components/instagram-archive'
+import { titleCase } from '#/lib/title-case'
 import { Media } from '#/components/media'
 import OpeningVisual from '#/components/opening-visual'
 import { Rich } from '#/components/rich'
@@ -90,8 +91,8 @@ export function Facts({ design, elements }: BlockProps) {
     ['role', p.role],
     ['type', type],
     ['when', p.when],
-    ['deliverables', p.deliverables?.join(', ')],
-    ['tools', p.tools?.join(', ')],
+    ['deliverables', p.deliverables?.map(titleCase).join(', ')],
+    ['tools', p.tools?.map(titleCase).join(', ')],
   ] as const).filter(([, v]) => v)
   const fact = ([k, v]: (typeof facts)[number]) => (
     <div key={k}>
@@ -331,7 +332,7 @@ export function Outcomes({ design, elements }: BlockProps) {
       {p.skills?.length ? (
         <div className="skills">
           <span {...el('skills-label', { className: 'lab', field: 'labels:skills' })}>{label(p, 'skills')}</span>
-          <p {...el('skills', { field: 'skills' })}>{p.skills.map((skill, i) => <Fragment key={skill}>{i > 0 && ' / '}<span>{skill}</span></Fragment>)}</p>
+          <p {...el('skills', { field: 'skills' })}>{p.skills.map((skill, i) => <Fragment key={skill}>{i > 0 && ' / '}<span>{titleCase(skill)}</span></Fragment>)}</p>
         </div>
       ) : null}
       {p.link && <a href={p.link.url} target="_blank" rel="noreferrer" className="text-link ext-link">{p.link.label} ↗</a>}

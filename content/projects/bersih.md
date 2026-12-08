@@ -17,9 +17,9 @@ type_detail: commission
 when: November 2022
 year: 2022
 deliverables:
-  - '[#] campaign posters'
+  - '[#] Campaign Posters'
 tools:
-  - '[Design tools used]'
+  - '[Design Tools Used]'
 objective: Raise awareness of clean and fair elections among young and first-time voters.
 what_i_did: "Designed the poster series to BERSIH's brief: clear visual hierarchy, simple typography and short messages in BERSIH's yellow, white and black."
 research:
@@ -36,9 +36,9 @@ results:
     label: posters used throughout the campaign
 outcome_note: '[Any reach, engagement or feedback from BERSIH.]'
 skills:
-  - Audience-led messaging
-  - Visual hierarchy
+  - Audience-Led Messaging
+  - Visual Hierarchy
   - Typography
-  - Working to brand guidelines
+  - Working To Brand Guidelines
 design: bersih
 ---

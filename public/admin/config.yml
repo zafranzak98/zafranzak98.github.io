@@ -164,8 +164,8 @@ collections:
       - { name: type_detail, label: Project type detail, widget: string, required: false, hint: 'For example "team of five, student agency module".' }
       - { name: when, label: When, widget: string, hint: 'For example "Sep–Dec 2023".' }
       - { name: year, label: Year, widget: number, value_type: int, required: false, hint: Sets the order on the All projects page (newest first) and shows on the homepage. }
-      - { name: deliverables, label: Deliverables, widget: list, required: false, hint: One per line. }
-      - { name: tools, label: Tools, widget: list, required: false, hint: One per line. }
+      - { name: deliverables, label: Deliverables, widget: list, required: false, hint: "One per line, in Title Case (Capital First Letter Of Every Word). The page shows them in Title Case anyway." }
+      - { name: tools, label: Tools, widget: list, required: false, hint: "One per line, in Title Case (Capital First Letter Of Every Word). The page shows them in Title Case anyway." }
 
       # ---- The story
       - { name: objective, label: Objective, widget: text, required: false, hint: 'Wrap words in **double asterisks** to highlight them, or *single asterisks* to make them bold.' }
@@ -228,7 +228,7 @@ collections:
       - { name: results_label, label: Results heading, widget: string, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
       - { name: results, label: Results, widget: list, required: false, max: 4, fields: *figure }
       - { name: outcome_note, label: Outcome note, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
-      - { name: skills, label: Skills shown, widget: list, required: false, hint: One per line. }
+      - { name: skills, label: Skills shown, widget: list, required: false, hint: "One per line, in Title Case (Capital First Letter Of Every Word). The page shows them in Title Case anyway." }
       - name: labels
         label: Section titles and labels
         widget: object
