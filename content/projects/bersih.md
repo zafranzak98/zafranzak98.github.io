@@ -28,7 +28,7 @@ research:
   text: '[What you knew about young and first-time voters, and the key messages the posters carried.]'
 key_piece:
   image: /media/projects/bersih/faq-mock-up.jpg
-  alt: Mock-up of the BERSIH FAQ for GE15, showing the first page beside an open spread of pages 2 and 3, each with questions in yellow Q bubbles and answers alongside
+  alt: Mock-up of the BERSIH FAQ for GE15 as printed booklets at an angle, one closed on the first page and one open at pages 2 and 3, each with questions in yellow Q bubbles and answers alongside
   caption: The nine-page FAQ for GE15
 work_groups:
   - title: Campaign Posters
