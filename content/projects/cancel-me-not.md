@@ -78,6 +78,9 @@ results:
   - figure: First-Class
     label: Final grade
 outcome_note: A LinkedIn article grew out of the research.
+link:
+  label: Read the article on LinkedIn
+  url: https://www.linkedin.com/pulse/does-creativity-help-fashion-brands-recover-from-cancel-zakaria-yibwe/
 skills:
   - Audience Research
   - Interviewing
