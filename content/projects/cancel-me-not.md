@@ -10,7 +10,7 @@ order: 1
 opening_colour: Olive
 cover:
   image: /media/projects/cancel-me-not/front-cover-ver-3.webp
-  alt: "Cancel Me, Not! booklet cover: the title in distressed red type above a face pieced together from torn, red-tinted photographs"
+  alt: 'Cancel Me, Not! booklet cover: the title in distressed red type above a face pieced together from torn, red-tinted photographs'
 role: Lead Creator & Campaigner
 project_type: Individual project
 type_detail: Final Degree Project
@@ -38,46 +38,46 @@ research:
       label: focus group participants
   text: '[The key insight from the research, in one or two sentences.]'
   extra: Cancel culture divides people, so I handled it carefully. The research gives space to different viewpoints, it does not name or shame any individual or brand, and the expert interviewees were offered the final edit to review.
+  moodboard_layout: grid
+  moodboards:
+    - image: /media/projects/cancel-me-not/design-moodboard-1.webp
 key_piece:
   image: /media/projects/cancel-me-not/full.jpg
-  alt: "The booklet laid out: front cover, the “What is cancel culture?” spread, a spread with the word Cancelled in cut-out letters, and the “Out of Order” page"
+  alt: 'The booklet laid out: front cover, the “What is cancel culture?” spread, a spread with the word Cancelled in cut-out letters, and the “Out of Order” page'
   caption: The 44-page booklet
 supporting:
   - image: /media/projects/cancel-me-not/spread-galliano.jpg
-    alt: "Spread with an article on John Galliano and a collage portrait, Cancelled spelt around it in cut-out letters"
+    alt: Spread with an article on John Galliano and a collage portrait, Cancelled spelt around it in cut-out letters
   - image: /media/projects/cancel-me-not/out-of-order.jpg
-    alt: "Page with the words Out of Order hand-lettered in red"
+    alt: Page with the words Out of Order hand-lettered in red
   - image: /media/projects/cancel-me-not/spread-what.jpg
-    alt: "Spread titled “What is cancel culture?”, with strips of cut-up faces beside two columns of red text"
+    alt: Spread titled “What is cancel culture?”, with strips of cut-up faces beside two columns of red text
 supporting_note: Spreads · postcards and social assets are in the gallery below
 gallery:
   - image: /media/projects/cancel-me-not/cover.jpg
-    alt: "The printed booklet's front cover, with the torn-photograph face"
+    alt: The printed booklet's front cover, with the torn-photograph face
   - image: /media/projects/cancel-me-not/full.jpg
-    alt: "The booklet laid out: front cover, the “What is cancel culture?” spread, a spread with the word Cancelled in cut-out letters, and the “Out of Order” page"
+    alt: 'The booklet laid out: front cover, the “What is cancel culture?” spread, a spread with the word Cancelled in cut-out letters, and the “Out of Order” page'
   - image: /media/projects/cancel-me-not/spread-galliano.jpg
-    alt: "Spread with an article on John Galliano and a collage portrait, Cancelled spelt around it in cut-out letters"
+    alt: Spread with an article on John Galliano and a collage portrait, Cancelled spelt around it in cut-out letters
   - image: /media/projects/cancel-me-not/out-of-order.jpg
-    alt: "Page with the words Out of Order hand-lettered in red"
+    alt: Page with the words Out of Order hand-lettered in red
   - image: /media/projects/cancel-me-not/spread-what.jpg
-    alt: "Spread titled “What is cancel culture?”, with strips of cut-up faces beside two columns of red text"
+    alt: Spread titled “What is cancel culture?”, with strips of cut-up faces beside two columns of red text
   - image: /media/projects/cancel-me-not/d-eyes.jpg
-    alt: "Detail: strips of faces cut from photographs, tinted red and orange"
+    alt: 'Detail: strips of faces cut from photographs, tinted red and orange'
   - image: /media/projects/cancel-me-not/d-cancelled.jpg
-    alt: "Detail: a collage portrait with cut-out eyes and mouth pasted over the face, and Cancelled in ransom-note letters on red"
+    alt: 'Detail: a collage portrait with cut-out eyes and mouth pasted over the face, and Cancelled in ransom-note letters on red'
   - image: /media/projects/cancel-me-not/d-title.jpg
-    alt: "Detail: the cover title, Cancel Me, Not!, in distressed red type"
+    alt: 'Detail: the cover title, Cancel Me, Not!, in distressed red type'
   - image: /media/projects/cancel-me-not/d-face.jpg
-    alt: "Detail: the cover face, pieced together from torn, red-tinted photographs"
+    alt: 'Detail: the cover face, pieced together from torn, red-tinted photographs'
   - image: /media/projects/cancel-me-not/d-text.jpg
-    alt: "Detail: two columns of body text printed in red"
+    alt: 'Detail: two columns of body text printed in red'
 results:
   - figure: First-Class
     label: Final grade
 outcome_note: A LinkedIn article grew out of the research.
-link:
-  label: Read the article on LinkedIn
-  url: https://www.linkedin.com/pulse/does-creativity-help-fashion-brands-recover-from-cancel-zakaria-yibwe/
 skills:
   - Audience Research
   - Interviewing
