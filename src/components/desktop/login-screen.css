@@ -195,7 +195,6 @@ html.login-arriving .dock { animation: login-dock .35s ease .3s both; }
 }
 @keyframes about-portfolio-in { from { opacity: 0; scale: .97; } }
 .about-portfolio-lights { display: flex; margin: -4px 0 2px -4px; }
-.about-portfolio-lights .lights:focus-within > * { color: rgba(0, 0, 0, .6); }
 .about-portfolio-lights .light-close:focus-visible { outline: 2px solid var(--select, #2f6fde); outline-offset: -2px; border-radius: 50%; }
 .about-portfolio-memoji { display: block; width: 104px; height: auto; margin: 6px auto 10px; }
 .about-portfolio h2 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.2; font-family: inherit; letter-spacing: -.01em; color: inherit; text-transform: none; }
