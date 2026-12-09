@@ -54,12 +54,12 @@ key_piece:
   image: /media/projects/fc-yeah/campaign/campaign-group.jpg
   alt: 'Campaign image: nine models in a row against a white studio wall, in black, white and denim with a 90s feel'
 supporting:
-  - image: /media/projects/fc-yeah/campaign/campaign-01.jpg
-    alt: 'Two models at Neepsend Social Club: one seated in a burgundy sequin dress, one perched on a table in black satin, against wood panelling'
-  - image: /media/projects/fc-yeah/campaign/campaign-04.jpg
-    alt: 'Two models on an orange velvet sofa in white vests and loose jeans, against wood panelling'
-  - image: /media/projects/fc-yeah/campaign/campaign-08.jpg
-    alt: 'Studio shot: a model crouching in a shaggy faux-fur jacket and black tights on a white backdrop'
+  - image: /media/projects/fc-yeah/vault/vault-09.jpg
+    alt: 'Studio shot: a model in a burgundy shirt standing beside a model in a shaggy faux-fur jacket seated on a chair, against a white backdrop'
+  - image: /media/projects/fc-yeah/vault/vault-10.jpg
+    alt: 'Studio shot: one model seated in a white T-shirt and black blazer, another standing behind him in a white polo and jeans, against a white backdrop'
+  - image: /media/projects/fc-yeah/vault/vault-03.jpg
+    alt: 'Two models at Neepsend Social Club, seated on a chair and a table in burgundy sequins and black satin, on a red carpet'
 work_groups:
   - title: Behind the scenes
     images:
