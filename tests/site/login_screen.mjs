@@ -52,7 +52,7 @@ try {
     const font = await p.locator('.login-clock').evaluate((e) => getComputedStyle(e).fontFamily)
     check('clock uses the Apple system font first', font.startsWith('-apple-system'), font)
     const user = await p.locator('.login-avatar').boundingBox()
-    check('Memoji sits in the centre', Math.abs(user.x + user.width / 2 - 720) < 2 && user.y > 300 && user.y < 450, `${Math.round(user.x)},${Math.round(user.y)}`)
+    check('Memoji sits in the centre', Math.abs(user.x + user.width / 2 - 720) < 2 && user.y > 300 && user.y < 450 && user.width === 96, `${Math.round(user.x)},${Math.round(user.y)}`)
     if (SHOTS) await p.screenshot({ path: `${SHOTS}/login-desktop.png` })
     await p.keyboard.press('Meta')
     await p.waitForTimeout(150)
@@ -67,6 +67,16 @@ try {
     if (SHOTS) await p.screenshot({ path: `${SHOTS}/after-enter-desktop.png` })
     await p.reload(); await p.waitForSelector('.dock'); await p.waitForTimeout(300)
     check('once per visit: not shown again after reload', (await screen(p).count()) === 0)
+    await c.close()
+  }
+  // 2b. Clear space between the clock and the Memoji, on a tall and a short window.
+  for (const height of [900, 669]) {
+    const c = await context({ viewport: { width: 1440, height } }); const p = await c.newPage()
+    await p.goto(BASE + '/'); await screen(p).waitFor()
+    const gap = await p.evaluate(() => document.querySelector('.login-avatar').getBoundingClientRect().top - document.querySelector('.login-clock').getBoundingClientRect().bottom)
+    const pill = await p.evaluate(() => document.querySelector('.login-enter').getBoundingClientRect().bottom)
+    check(`window 1440 x ${height}: at least 48 px between clock and Memoji, prompt on screen`, gap >= 48 && pill < height - 20, `${Math.round(gap)} px`)
+    if (SHOTS) await p.screenshot({ path: `${SHOTS}/login-desktop-${height}.png` })
     await c.close()
   }
   // 3. Click enters.

@@ -46,44 +46,46 @@
 .login-date { font-size: 22px; font-weight: 600; letter-spacing: .01em; opacity: .92; }
 .login-clock { font-size: 112px; font-weight: 600; line-height: 1; margin-top: 4px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 
-/* The Memoji, name and prompt sit in the centre of the screen (Zafran, 9 Dec 15:42). */
+/* The Memoji, name and prompt sit in the centre of the screen (Zafran, 9 Dec 15:42), kept small and with
+   clear space under the clock (Zafran, 9 Dec 16:03): on short windows the group stays at least 56 px below it. */
 .login-user {
-  top: 50%;
-  transform: translateY(-42%);
+  top: max(calc(50% - 50px), 266px);
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 .login-avatar {
   position: relative;
-  width: 156px; height: 156px;
+  width: 96px; height: 96px;
   border-radius: 50%;
   overflow: hidden;
   background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, .55), rgba(255, 255, 255, .22));
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, .28), inset 0 0 0 1px rgba(255, 255, 255, .35);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .25), inset 0 0 0 1px rgba(255, 255, 255, .35);
 }
 .login-avatar img { position: absolute; left: 50%; top: 9%; width: 104%; height: auto; max-width: none; transform: translateX(-50%); }
-.login-name { margin-top: 16px !important; font-size: 20px; font-weight: 600; text-shadow: 0 1px 8px rgba(0, 0, 0, .35); }
+.login-name { margin-top: 12px !important; font-size: 15px; font-weight: 600; text-shadow: 0 1px 8px rgba(0, 0, 0, .35); }
 .login-enter {
-  margin-top: 22px;
-  padding: 9px 18px;
+  margin-top: 14px;
+  padding: 6px 13px;
   border: 0;
   border-radius: 999px;
-  font: 500 13px/1.2 inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
   font-family: inherit;
   color: #fff;
   background: rgba(255, 255, 255, .18);
   -webkit-backdrop-filter: blur(20px) saturate(1.5);
   backdrop-filter: blur(20px) saturate(1.5);
   box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .4);
-  display: inline-flex; gap: 8px; align-items: center;
+  display: inline-flex; gap: 7px; align-items: center;
   cursor: default;
 }
 .login-enter:hover { background: rgba(255, 255, 255, .26); }
 .login-enter:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.login-dot { width: 7px; height: 7px; border-radius: 50%; background: #fff; opacity: .9; animation: login-pulse 2.4s ease-in-out infinite; }
+.login-dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; opacity: .9; animation: login-pulse 2.4s ease-in-out infinite; }
 @keyframes login-pulse { 50% { opacity: .35; } }
 .login-tap { display: none; }
 @media (hover: none) and (pointer: coarse) {
@@ -96,12 +98,13 @@
   .login-time { top: 84px; }
   .login-date { font-size: 19px; }
   .login-clock { font-size: 88px; }
-  .login-avatar { width: 124px; height: 124px; }
+  .login-user { top: max(calc(50% - 40px), 250px); }
+  .login-avatar { width: 84px; height: 84px; }
 }
 @media (max-height: 560px) {
   .login-time { top: 24px; }
   .login-clock { font-size: 72px; }
-  .login-user { transform: translateY(-30%); }
+  .login-user { top: 190px; }
 }
 
 /* ---------- entering ----------
@@ -111,7 +114,7 @@
 .login-screen.is-leaving { pointer-events: none; animation: login-out .6s ease forwards; }
 .login-screen.is-leaving::after { opacity: 0; }
 .login-screen.is-leaving .login-time { opacity: 0; transform: translateY(-16px); }
-.login-screen.is-leaving .login-user { opacity: 0; transform: translateY(calc(-42% - 16px)); }
+.login-screen.is-leaving .login-user { opacity: 0; transform: translateY(-16px); }
 @keyframes login-out { 0%, 40% { opacity: 1; } 100% { opacity: 0; } }
 
 html.login-arriving .menubar { animation: login-menubar .35s ease .25s both; }
@@ -126,7 +129,6 @@ html.login-arriving .dock { animation: login-dock .35s ease .3s both; }
   .login-screen.is-leaving { animation: login-out-plain .2s linear forwards; }
   .login-screen.is-leaving .login-time,
   .login-screen.is-leaving .login-user { transition: none; transform: none; }
-  .login-screen.is-leaving .login-user { transform: translateY(-42%); }
   html.login-arriving .menubar,
   html.login-arriving .desktop-icons,
   html.login-arriving .dock { animation: none; }
