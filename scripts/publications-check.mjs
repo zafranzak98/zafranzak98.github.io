@@ -49,7 +49,7 @@ export function leakCheck(dist, originals = Object.values(readIndex()).map((b) =
     const inFiles = path.startsWith('/files/')
     if (/\.pdf$/i.test(path) && !inFiles) problems.push(`A PDF file is in the website outside /files/: ${path}`)
     else if (!inFiles && startsLikePdf(f)) problems.push(`A file in the website contains a PDF: ${path}`)
-    if (path.startsWith('/books/') && !/\/books\/[a-z0-9-]+\/[a-f0-9]{12}\/(p\d{3}-(thumb|cover|phone|read|zoom)\.webp|book\.json)$/.test(path))
+    if (path.startsWith('/books/') && !/\/books\/[a-z0-9-]+\/[a-f0-9]{12}\/(p\d{3}-(thumb|cover|phone|read|zoom)\.webp|mockup\.webp|book\.json)$/.test(path))
       problems.push(`Unexpected file among the book pages: ${path}`)
     if (known.size && statSync(f).size > 1024) {
       const sum = createHash('sha256').update(readFileSync(f)).digest('hex')

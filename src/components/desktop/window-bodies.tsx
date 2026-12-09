@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { DesktopIcon, WindowInfo } from '#/lib/desktop'
 import { PHOTO_ALBUMS, REFERENCE_SECTIONS, desktopSettings, photoProject } from '#/lib/desktop'
-import { bookOf, pageImage, pageSize, publications } from '#/lib/publications'
+import { MOCKUP, bookOf, mockupImage, publications } from '#/lib/publications'
 import { PageLink } from '#/components/page-link'
 import { Rich, plainText } from '#/components/rich'
 import { useFooterWords } from '#/lib/page-words'
@@ -373,12 +373,11 @@ export function PublicationsBody() {
         <ul className="pubs-shelf">
           {books.map((p) => {
             const book = bookOf(p.slug)!
-            const cover = p.cover_page && p.cover_page <= book.pages.length ? p.cover_page : 1
-            const size = pageSize(book, cover, 'cover')
             return (
               <li key={p.slug}>
                 <PageLink to={`/publications/${p.slug}/`} className="pubs-shelf-book">
-                  <img src={pageImage(p.slug, book, cover, 'cover')} width={size.width} height={size.height} alt="" loading="lazy" decoding="async" />
+                  {/* The cover on Zafran's magazine mock-up (9 Dec 2026), four to a row. */}
+                  <img src={mockupImage(p.slug, book)} width={MOCKUP.width} height={MOCKUP.height} alt="" loading="lazy" decoding="async" />
                   <span className="pubs-shelf-title">{p.title}</span>
                   <span className="pubs-shelf-meta">{book.pages.length} pages{p.year ? ` · ${p.year}` : ''}</span>
                 </PageLink>
@@ -413,30 +412,77 @@ export function PublicationsBody() {
   )
 }
 
+// All projects: a light Finder-style list (Zafran, 9 Dec 2026). A sidebar filters by category or year,
+// the toolbar has the search field, the rows keep the existing Name / Kind / Date list with a small cover
+// thumbnail, and the status bar counts what is shown. Phones get the filters as chips above the list.
+const yearOf = (info: WindowInfo) => info.rows.find((r) => r.label === 'When')?.value.match(/\b(19|20)\d{2}\b/g)?.pop()
 export function AllProjectsBody({ icons, onOpen }: { icons: DesktopIcon[]; onOpen: (icon: DesktopIcon, opener: HTMLElement) => void }) {
+  const [filter, setFilter] = useState<string>('all')
+  const [query, setQuery] = useState('')
+  const categories = [...new Set(icons.map((i) => plainText(i.window!.type.split(' > ')[0])))]
+  const years = [...new Set(icons.map((i) => yearOf(i.window!)).filter((y): y is string => !!y))].sort().reverse()
+  const q = query.trim().toLowerCase()
+  const shown = icons.filter((icon) => {
+    const info = icon.window!
+    const category = plainText(info.type.split(' > ')[0])
+    if (filter.startsWith('cat:') && category !== filter.slice(4)) return false
+    if (filter.startsWith('year:') && yearOf(info) !== filter.slice(5)) return false
+    if (!q) return true
+    return [info.title, info.type, info.summary ?? '', ...info.rows.map((r) => r.value)].some((t) => plainText(t).toLowerCase().includes(q))
+  })
+  const heading = filter === 'all' ? 'All projects' : filter.slice(filter.indexOf(':') + 1)
+  const side = (key: string, label: string) => (
+    <li key={key}>
+      <button type="button" className={`finder-item${filter === key ? ' on' : ''}`} aria-pressed={filter === key} onClick={() => setFilter(key)}>{label}</button>
+    </li>
+  )
   return (
-    <div className="list">
-      <div className="list-head" aria-hidden="true">
-        <span />
-        <span>Name</span>
-        <span>Kind</span>
-        <span>Date</span>
+    <div className="finder">
+      <nav className="finder-side" aria-label="Filter projects">
+        <h3>Favourites</h3>
+        <ul>{side('all', 'All projects')}</ul>
+        <h3>Categories</h3>
+        <ul>{categories.map((c) => side(`cat:${c}`, c))}</ul>
+        {years.length > 0 && <>
+          <h3>Years</h3>
+          <ul>{years.map((y) => side(`year:${y}`, y))}</ul>
+        </>}
+      </nav>
+      <div className="finder-main">
+        <div className="finder-bar">
+          <span className="finder-nav" aria-hidden="true"><span>‹</span><span>›</span></span>
+          <h2 className="finder-title">{heading}</h2>
+          <label className="finder-search">
+            <span className="visually-hidden">Search projects</span>
+            <input type="search" value={query} placeholder="Search" onChange={(e) => setQuery(e.target.value)} />
+          </label>
+        </div>
+        <div className="list">
+          <div className="list-head" aria-hidden="true">
+            <span />
+            <span>Name</span>
+            <span>Kind</span>
+            <span>Date</span>
+          </div>
+          <ul>
+            {shown.map((icon) => {
+              const info = icon.window!
+              return (
+                <li key={icon.id}>
+                  <button type="button" className="list-row" onClick={(e) => onOpen(icon, e.currentTarget)}>
+                    <img {...imageProps(icon.kind === 'document' ? desktopSettings().documentIcon : icon.image, '40px')} alt="" loading="lazy" />
+                    <span><Rich text={info.title} /></span>
+                    <span><Rich text={info.type.split(' > ')[0]} /></span>
+                    <span><Rich text={info.rows.find((r) => r.label === 'When')?.value ?? ''} /></span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+          {shown.length === 0 && <p className="finder-empty">No projects match.</p>}
+        </div>
+        <p className="finder-status" aria-live="polite">{shown.length} {shown.length === 1 ? 'project' : 'projects'}</p>
       </div>
-      <ul>
-        {icons.map((icon) => {
-          const info = icon.window!
-          return (
-            <li key={icon.id}>
-              <button type="button" className="list-row" onClick={(e) => onOpen(icon, e.currentTarget)}>
-                <img {...imageProps(icon.kind === 'document' ? desktopSettings().documentIcon : icon.image, '32px')} alt="" loading="lazy" />
-                <span><Rich text={info.title} /></span>
-                <span><Rich text={info.type.split(' > ')[0]} /></span>
-                <span><Rich text={info.rows.find((r) => r.label === 'When')?.value ?? ''} /></span>
-              </button>
-            </li>
-          )
-        })}
-      </ul>
     </div>
   )
 }

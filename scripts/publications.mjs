@@ -10,6 +10,7 @@
 //
 // What it makes, in .publications/ (never committed; cached between builds):
 //   <book>/<version>/p001-thumb.webp, -cover, -phone, -read, -zoom   five sizes of every page
+//   <book>/<version>/mockup.webp   the cover page on Zafran's magazine mock-up (scripts/assets/magazine)
 //   <book>/<version>/book.json                               page sizes and the text of each page
 //   index.json                                               which version of each book is current
 // postbuild.mjs copies the published books into the website at /books/.
@@ -28,6 +29,7 @@ import { Readable } from 'node:stream'
 import { promisify } from 'node:util'
 import matter from 'gray-matter'
 import sharp from 'sharp'
+import { fileURLToPath } from 'node:url'
 
 const run = promisify(execFile)
 const CONTENT = process.env.PUBLICATIONS_CONTENT || 'content/publications'
@@ -41,7 +43,7 @@ const RELEASE = 'publications'
 // WebP 75 matched AVIF 65 for quality at a fraction of the processing time.
 export const SIZES = { thumb: 240, cover: 500, phone: 1000, read: 1600, zoom: 2400 }
 const QUALITY = 75
-const SETTINGS = 'v2-webp75-240-500-1000-1600-2400' // change this to remake every book with new settings (v2, 9 Dec 2026: cover size for the shelf)
+const SETTINGS = 'v3-webp75-240-500-1000-1600-2400-mockup' // change this to remake every book with new settings (v3, 9 Dec 2026: magazine mock-up of the cover)
 const MAX_PAGES = 400
 const MAX_BYTES = 2 * 1024 ** 3
 const PARALLEL = 4
@@ -272,9 +274,30 @@ async function makePdfPage(pdf, parts, scratch) {
   return out
 }
 
+// The cover on Zafran's magazine mock-up (9 Dec 2026): the paper shading, spine, page mask and drop shadow were
+// taken from the "Mockup 3" cover of his PSD template (P4JQUZ1.psd) and live in scripts/assets/magazine. The cover
+// page is laid on the paper (885 x 1239, cropped to the paper's ratio, never stretched), shaded, masked, set over the
+// shadow on the #F2EDED background every mock-up on the site uses, and saved 680 px wide.
+const MAG = fileURLToPath(new URL('./assets/magazine/', import.meta.url))
+export const MOCKUP = { width: 680, height: 933 }
+async function makeMockup(stage, coverPage) {
+  const cover = join(stage, `p${String(coverPage).padStart(3, '0')}-read.webp`)
+  const paper = await sharp(cover).resize({ width: 885, height: 1239, fit: 'cover', position: 'centre' })
+    .composite([
+      { input: join(MAG, 'shade.png'), blend: 'multiply' },
+      { input: join(MAG, 'spine.png'), blend: 'over' },
+      { input: join(MAG, 'mask.png'), blend: 'dest-in' },
+    ]).png().toBuffer()
+  // Two steps: sharp resizes before it composites, so the full-size sheet is composed first and shrunk after.
+  const sheet = await sharp({ create: { width: 1020, height: 1400, channels: 3, background: '#F2EDED' } })
+    .composite([{ input: join(MAG, 'shadow.png'), left: 42, top: 53 }, { input: paper, left: 39, top: 37 }]).png().toBuffer()
+  const out = await sharp(sheet).resize({ width: MOCKUP.width, height: MOCKUP.height, fit: 'fill' }).webp({ quality: 82, effort: 4 }).toBuffer()
+  writeFileSync(join(stage, 'mockup.webp'), out)
+}
+
 async function makeBook(entry, source, scratch) {
   const name = entry.original
-  const key = source.key(name) && short(`${source.key(name)}|${entry.pdf_layout ?? 'Automatic'}`)
+  const key = source.key(name) && short(`${source.key(name)}|${entry.pdf_layout ?? 'Automatic'}|c${entry.cover_page ?? 1}`)
   const folder = join(OUT, entry.slug)
   const final = join(folder, key)
   if (existsSync(join(final, 'book.json'))) return { status: 'unchanged', version: key, final }
@@ -308,12 +331,14 @@ async function makeBook(entry, source, scratch) {
       }
     }
     await Promise.all(Array.from({ length: Math.min(PARALLEL, groups.length) }, worker))
+    await makeMockup(stage, entry.cover_page && entry.cover_page <= count ? entry.cover_page : 1)
     // Every page must exist in every size before this version replaces the old one.
     for (let n = 1; n <= count; n++)
       for (const s of Object.keys(SIZES)) {
         const f = join(stage, `p${String(n).padStart(3, '0')}-${s}.webp`)
         if (!existsSync(f) || !statSync(f).size) throw new BookError(`page ${n} (${s}) is missing.`)
       }
+    if (!existsSync(join(stage, 'mockup.webp')) || !statSync(join(stage, 'mockup.webp')).size) throw new BookError('the cover mock-up is missing.')
     writeFileSync(join(stage, 'book.json'), JSON.stringify({ version: key, pages }))
     mkdirSync(folder, { recursive: true })
     rmSync(final, { recursive: true, force: true })
