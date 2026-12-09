@@ -374,11 +374,11 @@ export function PublicationsBody() {
           {books.map((p) => {
             const book = bookOf(p.slug)!
             const cover = p.cover_page && p.cover_page <= book.pages.length ? p.cover_page : 1
-            const size = pageSize(book, cover, 'thumb')
+            const size = pageSize(book, cover, 'cover')
             return (
               <li key={p.slug}>
                 <PageLink to={`/publications/${p.slug}/`} className="pubs-shelf-book">
-                  <img src={pageImage(p.slug, book, cover, 'thumb')} width={size.width} height={size.height} alt="" loading="lazy" decoding="async" />
+                  <img src={pageImage(p.slug, book, cover, 'cover')} width={size.width} height={size.height} alt="" loading="lazy" decoding="async" />
                   <span className="pubs-shelf-title">{p.title}</span>
                   <span className="pubs-shelf-meta">{book.pages.length} pages{p.year ? ` · ${p.year}` : ''}</span>
                 </PageLink>

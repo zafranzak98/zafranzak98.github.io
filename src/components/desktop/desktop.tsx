@@ -355,7 +355,9 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   const phoneHeight = phonePosition(icons.length - 1).top + 200
 
   // The wallpaper is an <img> with a srcset, so each screen downloads the smallest copy that stays sharp
-  // (480, 960 and 1600 px wide copies are made by the build); phones get the portrait picture.
+  // (480, 960 and 1600 px wide copies are made by the build); phones get the portrait picture. The desktop
+  // picture is kept at 1440 px wide (Zafran, 9 Dec 2026): under the blur in desktop.css a larger copy looks the
+  // same and weighed 760 KB instead of 267 KB. The 2880 px original is in the project files if the blur ever goes.
   const wallDesktop = imageProps(settings.wallpaper.desktop, '100vw')
   // Phones get at most the 960 px copy: sharp enough to fill a phone screen, a third of the original's weight.
   const wallPhone = imageProps(settings.wallpaper.phone, PHONE_WALL_SIZES)

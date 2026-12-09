@@ -9,7 +9,7 @@
 // - On a computer: PUBLICATIONS_LOCAL=<folder holding the PDFs>.
 //
 // What it makes, in .publications/ (never committed; cached between builds):
-//   <book>/<version>/p001-thumb.webp, -phone, -read, -zoom   four sizes of every page
+//   <book>/<version>/p001-thumb.webp, -cover, -phone, -read, -zoom   five sizes of every page
 //   <book>/<version>/book.json                               page sizes and the text of each page
 //   index.json                                               which version of each book is current
 // postbuild.mjs copies the published books into the website at /books/.
@@ -39,9 +39,9 @@ const REPOSITORY = 'zafranzak98/portfolio-publications'
 const RELEASE = 'publications'
 // Image sizes (longest side in pixels) and quality, chosen by testing on Cancel Me, Not! (25 Nov 2026):
 // WebP 75 matched AVIF 65 for quality at a fraction of the processing time.
-export const SIZES = { thumb: 240, phone: 1000, read: 1600, zoom: 2400 }
+export const SIZES = { thumb: 240, cover: 500, phone: 1000, read: 1600, zoom: 2400 }
 const QUALITY = 75
-const SETTINGS = 'v1-webp75-240-1000-1600-2400' // change this to remake every book with new settings
+const SETTINGS = 'v2-webp75-240-500-1000-1600-2400' // change this to remake every book with new settings (v2, 9 Dec 2026: cover size for the shelf)
 const MAX_PAGES = 400
 const MAX_BYTES = 2 * 1024 ** 3
 const PARALLEL = 4

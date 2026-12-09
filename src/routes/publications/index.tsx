@@ -22,12 +22,12 @@ function Publications() {
           {books.map((p) => {
             const book = bookOf(p.slug)!
             const cover = p.cover_page && p.cover_page <= book.pages.length ? p.cover_page : 1
-            const size = pageSize(book, cover, 'phone')
+            const size = pageSize(book, cover, 'cover')
             const project = relatedProject(p)
             return (
               <li key={p.slug} className="pubs-book">
                 <Link to="/publications/$slug/" params={{ slug: p.slug }} className="pubs-cover" tabIndex={-1} aria-hidden="true">
-                  <img src={pageImage(p.slug, book, cover, 'phone')} width={size.width} height={size.height} alt="" loading="lazy" decoding="async" />
+                  <img src={pageImage(p.slug, book, cover, 'cover')} width={size.width} height={size.height} alt="" loading="lazy" decoding="async" />
                 </Link>
                 <div className="pubs-text">
                   <h2 className="pubs-title">

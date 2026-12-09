@@ -4,9 +4,9 @@ import { asset, projects } from './site'
 
 export type Publication = (typeof allPublications)[number]
 export type Book = { version: string; pages: [number, number][] }
-export type PageSize = 'thumb' | 'phone' | 'read' | 'zoom'
+export type PageSize = 'thumb' | 'cover' | 'phone' | 'read' | 'zoom'
 // Longest side of each image size in pixels (scripts/publications.mjs).
-export const SIZE_PX: Record<PageSize, number> = { thumb: 240, phone: 1000, read: 1600, zoom: 2400 }
+export const SIZE_PX: Record<PageSize, number> = { thumb: 240, cover: 500, phone: 1000, read: 1600, zoom: 2400 }
 
 const byOrder = (a: Publication, b: Publication) => (a.order ?? 999) - (b.order ?? 999) || a.title.localeCompare(b.title)
 // Books appear only once their pages have been made; article links always appear.
