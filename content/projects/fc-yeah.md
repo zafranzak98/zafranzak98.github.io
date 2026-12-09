@@ -82,7 +82,7 @@ gallery:
   - image: /media/projects/fc-yeah/campaign/campaign-05.jpg
     alt: 'A model playing table football, seen past the shoulder of a second model in the foreground'
   - image: /media/projects/fc-yeah/campaign/campaign-06.jpg
-    alt: 'A model in a white crop top and low-rise jeans leaning on the table football, seen past another model's shoulder'
+    alt: 'A model in a white crop top and low-rise jeans leaning on the table football, seen past another model''s shoulder'
   - image: /media/projects/fc-yeah/campaign/campaign-07.jpg
     alt: 'Studio shot: a model in a shaggy faux-fur jacket beside a model in a burgundy suit, against a white backdrop'
   - image: /media/projects/fc-yeah/campaign/campaign-08.jpg
