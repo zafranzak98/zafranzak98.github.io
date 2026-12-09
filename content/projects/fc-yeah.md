@@ -89,6 +89,26 @@ work_groups:
         alt: Models walking out through the red-lips entrance as the audience watches from both sides of the runway
       - image: /media/projects/fc-yeah/event/event-cohort.jpg
         alt: The whole cohort together in front of the red-lips entrance at the end of the night
+  - title: From the vault
+    slideshow: true
+    note: Shots that didn't make the final cut
+    images:
+      - image: /media/projects/fc-yeah/vault/vault-01.jpg
+        alt: 'Outtake: a model in a black waistcoat and white shirt perched on a table against wood panelling'
+      - image: /media/projects/fc-yeah/vault/vault-02.jpg
+        alt: 'Outtake: two models on a chair and a table at Neepsend Social Club, in burgundy sequins and black satin'
+      - image: /media/projects/fc-yeah/vault/vault-03.jpg
+        alt: 'Outtake: the same pair from a lower angle, both seated, on the red carpet'
+      - image: /media/projects/fc-yeah/vault/vault-04.jpg
+        alt: 'Outtake: two models on an orange velvet sofa in white vests and jeans, a red curtain behind'
+      - image: /media/projects/fc-yeah/vault/vault-05.jpg
+        alt: 'Outtake: models gathered around the table football, shot through the glass'
+      - image: /media/projects/fc-yeah/vault/vault-06.jpg
+        alt: 'Outtake: a model at the table football in the dark games room, another model across the table'
+      - image: /media/projects/fc-yeah/vault/vault-07.jpg
+        alt: 'Outtake: the cast of nine in the studio, close group framing'
+      - image: /media/projects/fc-yeah/vault/vault-08.jpg
+        alt: 'Outtake: the cast of nine in the studio, full length against a white wall'
 film:
   url: https://youtu.be/R_pRtat13zs?si=3dAw4o_BSa15nQDo
   thumbnail: /media/projects/fc-yeah/film-thumbnail.jpg
