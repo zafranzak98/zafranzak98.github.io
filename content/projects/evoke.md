@@ -28,6 +28,20 @@ what_i_did: Led the five-person team and set the creative direction for the iden
 what_team_did: A new visual identity and 43 images for the store.
 research:
   text: '[What you learned about Forage Vintage and its audience, and the direction it led to.]'
+analysis:
+  - title: Research & development
+    note: Sketchbook pages, September to October 2023
+    images:
+      - image: /media/projects/evoke/research/brands-we-can-work-with.jpg
+        alt: Hand-drawn mind map headed Brands we can work with, linking Sheffield vintage shops and brands such as Thrifty, Bolts & Hearts, Kilo Vintage, Drop Dead and Forage Vintage
+      - image: /media/projects/evoke/research/evoke-logo-sketches.jpg
+        alt: Sketchbook page of Evoke logo ideas, with notes that the O should resemble the moon and a drawn crescent moon
+      - image: /media/projects/evoke/research/swot-forage-vintage.jpg
+        alt: Handwritten SWOT analysis of Forage Vintage listing strengths, weaknesses and opportunities
+      - image: /media/projects/evoke/research/swot-bray-vintage.jpg
+        alt: Handwritten SWOT notes on a competing Sheffield vintage shop, with threats, strengths, weaknesses and opportunities
+      - image: /media/projects/evoke/research/swot-thrifty-store.jpg
+        alt: Handwritten SWOT analysis of Thrifty Store with strengths, weaknesses, threats and opportunities
 key_piece:
   image: /media/projects/evoke/book-mock-up.jpg
   alt: Mock-up of the printed report, showing the cover, the 3.1 Brand Identity spread, the 3.7 Pose Board spread and the Forage Vintage logo page
