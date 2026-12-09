@@ -51,14 +51,16 @@ function Card({ iv, onPlay, index }: { iv: Interview; onPlay: (start?: string) =
           <span className="iv-play"><PlayIcon size={18} /></span>
           {iv.duration && <span className="iv-dur">{iv.duration}</span>}
         </button>
+        <div className="iv-body">
         <div className="iv-text">
           {iv.name && <span className="iv-kicker">{iv.title}</span>}
           <h4 className="iv-name">{heading}</h4>
-          {iv.role && <p className="iv-role">{iv.role}</p>}
         </div>
+        {iv.role && <p className="iv-role">{iv.role}</p>}
         {iv.takeaways?.length ? (
           <ul className="iv-points">{iv.takeaways.map((t, i) => <li key={i}><Rich text={t} /></li>)}</ul>
         ) : null}
+        </div>
       </div>
       <div className="iv-actions">
         {iv.moments?.length ? (

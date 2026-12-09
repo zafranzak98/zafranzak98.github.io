@@ -887,10 +887,8 @@ h3.free-heading { font-size: var(--h3); }
 .iv-count { font-size: var(--t-meta); color: var(--win-text-2, var(--olive)); }
 .iv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .iv-card { background: var(--win-field, #fff); box-shadow: var(--win-inset, none); border-radius: var(--win-radius-s, 8px); padding: 14px; }
-.iv-main { display: grid; grid-template-columns: 216px minmax(0, 1fr); grid-template-areas: 'thumb text' 'thumb points'; column-gap: 16px; align-items: center; }
-.iv-thumb { grid-area: thumb; }
-.iv-text { grid-area: text; align-self: end; }
-.iv-main:not(:has(.iv-points)) .iv-text { grid-row: 1 / 3; align-self: center; }
+.iv-main { display: grid; grid-template-columns: 216px minmax(0, 1fr); column-gap: 16px; align-items: center; }
+.iv-text { grid-area: text; }
 .iv-thumb { position: relative; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; padding: 0; overflow: hidden; background: var(--olive); color: var(--olive); cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .iv-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .iv-play { position: relative; width: 44px; height: 44px; border-radius: 50%; background: var(--off); display: flex; align-items: center; justify-content: center; }
@@ -898,7 +896,7 @@ h3.free-heading { font-size: var(--h3); }
 .iv-dur { position: absolute; right: 6px; bottom: 6px; padding: 1px 6px; border-radius: 4px; background: rgba(0, 0, 0, 0.72); color: #fff; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .iv-kicker { display: block; font-size: var(--t-meta); color: var(--win-text-2, var(--olive)); }
 .iv-name { margin: 0; font-size: var(--t-lead); line-height: 1.3; font-weight: 700; }
-.iv-role { margin: 2px 0 0; font-size: var(--t-meta); color: var(--win-text-2, var(--olive)); }
+.iv-role { grid-area: role; margin: 2px 0 0; font-size: var(--t-meta); color: var(--win-text-2, var(--olive)); }
 .iv-points { grid-area: points; align-self: start; margin: 8px 0 0; padding-left: 18px; list-style: disc; font-size: var(--t-small); line-height: 1.5; }
 .iv-points li { display: list-item; }
 .iv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--win-divider, var(--lsage)); }
@@ -917,15 +915,20 @@ h3.free-heading { font-size: var(--h3); }
 .iv-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 .iv-dialog-note { margin: 0; padding: 8px 12px; font-size: var(--t-meta); color: var(--win-text-2, var(--olive)); }
 @container page (max-width: 560px) {
-  .iv-main { grid-template-columns: 120px minmax(0, 1fr); grid-template-areas: 'thumb text' 'points points'; column-gap: 12px; }
+  .iv-main { grid-template-columns: 120px minmax(0, 1fr); grid-template-areas: 'thumb text' 'role role' 'points points'; column-gap: 12px; }
+  .iv-body { display: contents; }
+  .iv-thumb { grid-area: thumb; }
   .iv-text { align-self: center; }
+  .iv-role { margin-top: 10px; }
   .iv-points { margin-top: 10px; }
   .iv-play { width: 30px; height: 30px; }
   .iv-play svg { width: 13px; height: 13px; }
   .iv-btn { min-height: 44px; }
 }
 @media (max-width: 560px) {
-  .iv-main { grid-template-columns: 120px minmax(0, 1fr); grid-template-areas: 'thumb text' 'points points'; column-gap: 12px; }
+  .iv-main { grid-template-columns: 120px minmax(0, 1fr); grid-template-areas: 'thumb text' 'role role' 'points points'; column-gap: 12px; }
+  .iv-body { display: contents; }
+  .iv-thumb { grid-area: thumb; }
   .iv-text { align-self: center; }
   .iv-btn { min-height: 44px; }
   .iv-dialog { width: 100vw; max-height: 100dvh; border-radius: 0; }
