@@ -24,6 +24,8 @@ deliverables:
 tools:
   - Adobe InDesign
   - Adobe Photoshop
+  - Microsoft Word
+  - Google Drive
 objective: Rebrand Forage Vintage as a student-led agency, within a university module.
 what_i_did: Led the five-person team and set the creative direction for the identity and photography. [Add the decisions you made.]
 what_team_did: A new visual identity and 43 images for the store.
