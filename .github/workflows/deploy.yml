@@ -140,9 +140,13 @@ jobs:
         with:
           bun-version: 1.4.4
       - run: bun install --frozen-lockfile
+      # The two book steps run only once the site has the publications script (the desktop redesign brings
+      # it); until then the old site is built exactly as before.
       - name: Poppler (makes the book pages from the PDFs)
+        if: hashFiles('scripts/publications.mjs') != ''
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils > /dev/null && pdftoppm -v 2>&1 | head -1
       - name: Book pages from the private PDFs (read-only key PUBLICATIONS_TOKEN)
+        if: hashFiles('scripts/publications.mjs') != ''
         env:
           PUBLICATIONS_TOKEN: ${{ secrets.PUBLICATIONS_TOKEN }}
         run: node scripts/publications.mjs
