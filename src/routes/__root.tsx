@@ -4,6 +4,7 @@ import '@fontsource-variable/instrument-sans/wdth.css'
 import '../styles.css'
 import { NotFound, PageError } from '#/components/error-page'
 import { Desktop } from '#/components/desktop/desktop'
+import { LoginScreen } from '#/components/desktop/login-screen'
 
 export const Route = createRootRoute({
   // A fault while showing a page shows the plain error page, without the desktop, so a fault in the
@@ -37,6 +38,7 @@ function RootComponent() {
       <a href={home ? '#main' : '#page-content'} className="skip">Skip to content</a>
       <Desktop page={home ? null : { path, visit, kind: pageKind(path, notFound), body: <Outlet /> }} />
       {home && <Outlet />}
+      <LoginScreen />
     </div>
   )
 }

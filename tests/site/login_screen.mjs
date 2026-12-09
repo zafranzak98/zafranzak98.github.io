@@ -1,0 +1,130 @@
+// Checks the login screen (src/components/desktop/login-screen.tsx) against the built site.
+//   bun run build && (cd dist && python3 -m http.server 4411 &) && node tests/site/login_screen.mjs
+// BASE (default http://localhost:4411) and SHOTS (a folder for screenshots, optional) can be set.
+// Playwright browsers report navigator.webdriver, which the screen skips on purpose; each test that wants
+// to see it hides that flag first, as a visitor's browser would.
+import { createRequire } from 'node:module'
+const require = createRequire(import.meta.url)
+let playwright
+try { playwright = require('playwright') } catch { playwright = require('/opt/node-tools/node_modules/playwright') }
+const { chromium, devices } = playwright
+
+const BASE = process.env.BASE ?? 'http://localhost:4411'
+const SHOTS = process.env.SHOTS
+const human = () => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false })
+const results = []
+const check = (name, ok, detail = '') => { results.push(ok); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? `  (${detail})` : ''}`) }
+const screen = (page) => page.locator('[data-testid="login-screen"]')
+
+const browser = await chromium.launch()
+const context = async (options = {}, visitor = true) => {
+  const c = await browser.newContext({ viewport: { width: 1440, height: 900 }, ...options })
+  if (visitor) await c.addInitScript(human)
+  return c
+}
+const errors = []
+
+try {
+  // 1. Automated browsers (the site's checks) never see it.
+  {
+    const c = await context({}, false); const p = await c.newPage()
+    await p.goto(BASE + '/'); await p.waitForSelector('.dock')
+    check('automated browser: no login screen on the homepage', (await screen(p).count()) === 0)
+    await c.close()
+  }
+  // 2. Desktop visitor on the homepage.
+  {
+    const c = await context(); const p = await c.newPage()
+    p.on('pageerror', (e) => errors.push(String(e)))
+    await p.goto(BASE + '/'); await screen(p).waitFor()
+    const clock = await p.locator('.login-clock').innerText()
+    const date = await p.locator('.login-date').innerText()
+    const memoji = await p.locator('.login-avatar img').evaluate((img) => img.complete && img.naturalWidth > 0)
+    check('homepage shows the login screen', true)
+    const wall = await p.waitForFunction(() => { const i = document.querySelector('.login-wall img'); return i?.complete && i.naturalWidth > 0 }, null, { timeout: 5000 }).then(() => true, () => false)
+    check('blurred wallpaper loads behind it', wall)
+    check('clock shows the time as HH:MM', /^\d{2}:\d{2}$/.test(clock), clock)
+    check('date reads like "Wednesday 9 December"', /^[A-Z][a-z]+day \d{1,2} [A-Z][a-z]+$/.test(date), date)
+    check('name is shown', (await p.locator('.login-name').innerText()) === 'Zafran Zakaria')
+    check('Memoji image loads', memoji)
+    check('prompt says "Click or press any key to enter"', (await p.locator('.login-click').isVisible()) && (await p.getByText('Click or press any key to enter').isVisible()))
+    check('no password field', (await p.locator('.login-screen input').count()) === 0)
+    const font = await p.locator('.login-clock').evaluate((e) => getComputedStyle(e).fontFamily)
+    check('clock uses the Apple system font first', font.startsWith('-apple-system'), font)
+    const user = await p.locator('.login-avatar').boundingBox()
+    check('Memoji sits in the centre', Math.abs(user.x + user.width / 2 - 720) < 2 && user.y > 300 && user.y < 450, `${Math.round(user.x)},${Math.round(user.y)}`)
+    if (SHOTS) await p.screenshot({ path: `${SHOTS}/login-desktop.png` })
+    await p.keyboard.press('Meta')
+    await p.waitForTimeout(150)
+    check('a modifier key alone does not enter', (await screen(p).count()) === 1)
+    const t0 = Date.now()
+    await p.keyboard.press('a')
+    await screen(p).waitFor({ state: 'detached', timeout: 2000 })
+    check('any key enters, screen gone in under 1 s', Date.now() - t0 < 1000, `${Date.now() - t0} ms`)
+    await p.waitForTimeout(500)
+    check('desktop is usable after entering (Dock visible)', await p.locator('.dock').isVisible())
+    check('arrival animation class removed', !(await p.evaluate(() => document.documentElement.classList.contains('login-arriving'))))
+    if (SHOTS) await p.screenshot({ path: `${SHOTS}/after-enter-desktop.png` })
+    await p.reload(); await p.waitForSelector('.dock'); await p.waitForTimeout(300)
+    check('once per visit: not shown again after reload', (await screen(p).count()) === 0)
+    await c.close()
+  }
+  // 3. Click enters.
+  {
+    const c = await context(); const p = await c.newPage()
+    await p.goto(BASE + '/'); await screen(p).waitFor()
+    await p.mouse.click(200, 700)
+    await screen(p).waitFor({ state: 'detached', timeout: 2000 })
+    check('a click anywhere enters', true)
+    await c.close()
+  }
+  // 4. Direct links skip it, and the homepage after a direct link does too.
+  {
+    const c = await context(); const p = await c.newPage()
+    await p.goto(BASE + '/publications/'); await p.waitForSelector('.dock'); await p.waitForTimeout(300)
+    check('direct link to Publications: no login screen', (await screen(p).count()) === 0)
+    const project = await p.evaluate(() => [...document.querySelectorAll('a[href^="/projects/"]')].map((a) => a.getAttribute('href')).find((h) => h.split('/').filter(Boolean).length === 3))
+    if (project) {
+      const q = await c.newPage(); await q.goto(BASE + project); await q.waitForSelector('.dock'); await q.waitForTimeout(300)
+      check('direct link to a project: no login screen', (await screen(q).count()) === 0, project)
+    }
+    await p.goto(BASE + '/'); await p.waitForSelector('.dock'); await p.waitForTimeout(300)
+    check('homepage later in the same visit: no login screen', (await screen(p).count()) === 0)
+    await c.close()
+  }
+  // 5. Phone: one tap.
+  {
+    const c = await context({ ...devices['iPhone 13'] }); const p = await c.newPage()
+    await p.goto(BASE + '/'); await screen(p).waitFor()
+    check('phone prompt says "Tap anywhere to enter"', await p.getByText('Tap anywhere to enter').isVisible())
+    if (SHOTS) await p.screenshot({ path: `${SHOTS}/login-phone.png` })
+    await p.tap('.login-clock')
+    await screen(p).waitFor({ state: 'detached', timeout: 2000 })
+    check('phone: one tap enters', true)
+    await c.close()
+  }
+  // 6. Reduce Motion: a short plain fade.
+  {
+    const c = await context({ reducedMotion: 'reduce' }); const p = await c.newPage()
+    await p.goto(BASE + '/'); await screen(p).waitFor()
+    const t0 = Date.now(); await p.keyboard.press('Enter')
+    await screen(p).waitFor({ state: 'detached', timeout: 2000 })
+    check('Reduce Motion: gone in under 0.5 s', Date.now() - t0 < 500, `${Date.now() - t0} ms`)
+    await c.close()
+  }
+  // 7. ?login shows it even in an automated browser (for reviews).
+  {
+    const c = await context({}, false); const p = await c.newPage()
+    await p.goto(BASE + '/?login'); await screen(p).waitFor({ timeout: 3000 })
+    check('?login forces the screen', true)
+    await c.close()
+  }
+  check('no page errors', errors.length === 0, errors.join(' | '))
+} catch (e) {
+  check('test run', false, String(e))
+} finally {
+  await browser.close()
+}
+const failed = results.filter((r) => !r).length
+console.log(`\n${results.length - failed} of ${results.length} passed`)
+process.exit(failed ? 1 : 0)
