@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
+import { createPortal } from 'react-dom'
 import { about, asset, projects, site } from '#/lib/site'
 import { allPublications } from '../../../.content-collections/generated'
 import { lockScreen } from './login-screen'
@@ -106,11 +107,14 @@ export function LogoMenu({ onAbout }: { onAbout?: () => void }) {
           )}
         </ul>
       )}
-      {aboutOpen && (
+      {/* Rendered into <body>: inside the menu bar its frosted glass would not blur (a backdrop filter inside
+          another one sees nothing behind it). */}
+      {aboutOpen && createPortal(
         <AboutPortfolio
           onClose={() => { setAboutOpen(false); button.current?.focus() }}
           onMore={() => { setAboutOpen(false); onAbout?.() }}
-        />
+        />,
+        document.body,
       )}
     </span>
   )

@@ -188,16 +188,17 @@ html.login-arriving .dock { animation: login-dock .35s ease .3s both; }
   font: 13px/1.35 -apple-system, BlinkMacSystemFont, 'Instrument Sans Variable', system-ui, sans-serif;
   color: #1d1d1f;
   text-align: center;
-  outline: none;
+  outline: none !important;
+  -webkit-font-smoothing: antialiased;
   animation: about-portfolio-in .18s ease both;
 }
 @keyframes about-portfolio-in { from { opacity: 0; scale: .97; } }
 .about-portfolio-lights { display: flex; gap: 8px; margin-bottom: 6px; }
 .about-portfolio-lights > * { width: 12px; height: 12px; border-radius: 50%; background: #d7d7d7; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .15); }
 .about-portfolio-close { padding: 0; border: 0; background: #ff5f57 !important; cursor: default; }
-.about-portfolio-close:focus-visible { outline: 2px solid var(--select); outline-offset: 2px; }
+.about-portfolio-close:focus-visible { outline: 2px solid var(--select, #2f6fde); outline-offset: 2px; }
 .about-portfolio-memoji { display: block; width: 104px; height: auto; margin: 6px auto 10px; }
-.about-portfolio h2 { margin: 0; font: 700 22px/1.2 inherit; font-family: inherit; letter-spacing: -.01em; color: inherit; text-transform: none; }
+.about-portfolio h2 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.2; font-family: inherit; letter-spacing: -.01em; color: inherit; text-transform: none; }
 .about-portfolio-sub { margin: 2px 0 0; color: #6e6e73; }
 .about-portfolio dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 16px 0; text-align: left; }
 .about-portfolio dl > div { display: contents; }
@@ -208,7 +209,7 @@ html.login-arriving .dock { animation: login-dock .35s ease .3s both; }
   box-shadow: 0 0 0 .5px rgba(0, 0, 0, .2), 0 1px 1px rgba(0, 0, 0, .08);
 }
 .about-portfolio-more:hover { background: #f2f2f2; }
-.about-portfolio-more:focus-visible { outline: 2px solid var(--select); outline-offset: 2px; }
+.about-portfolio-more:focus-visible { outline: 2px solid var(--select, #2f6fde); outline-offset: 2px; }
 @media (max-width: 599px) {
   .about-portfolio { left: 12px; right: 12px; top: 44px; width: auto; transform: none; }
 }

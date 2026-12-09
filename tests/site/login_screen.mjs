@@ -148,7 +148,7 @@ try {
     const rows = Object.fromEntries((await about.locator('dl > div').allInnerTexts()).map((t) => t.split('\n')))
     check('About This Portfolio shows real facts', /^\d+$/.test(rows.Projects ?? '') && /^[1-9]\d*$/.test(rows.Publications ?? '') && !!rows['Based in'] && !!rows['Last updated'], JSON.stringify(rows))
     check('no copyright line in About This Portfolio', !(await about.innerText()).includes('©'))
-    if (SHOTS) await p.screenshot({ path: `${SHOTS}/about-portfolio.png` })
+    if (SHOTS) { await p.waitForTimeout(400); await p.screenshot({ path: `${SHOTS}/about-portfolio.png` }) }
     await about.getByRole('button', { name: 'Close' }).click()
     check('red button closes it', (await about.count()) === 0)
     await p.click('[data-testid="logo-menu-button"]'); await menu.getByText('About This Portfolio').click()
