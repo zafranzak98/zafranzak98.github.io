@@ -197,36 +197,27 @@
 /* A zoomed window fills the space between the menu bar and the Dock, as on a Mac, so nothing sits under the Dock. */
 .window.zoomed { inset: 28px 0 94px; max-height: none; border-radius: 0 0 10px 10px; }
 .window-bar { flex: none; display: flex; align-items: center; gap: 10px; height: 28px; padding: 0 10px; user-select: none; touch-action: none; }
-/* Window buttons: 12 px circles as on a Mac, each inside a 24 px target so they are easy to hit. */
-.lights { display: flex; gap: 0; margin-left: -6px; }
-.lights button { position: relative; width: 24px; height: 24px; padding: 0; border: 0; background: none; color: transparent; }
-.lights button::before {
-  content: '';
-  position: absolute;
-  left: 6px; top: 6px;
-  width: 12px; height: 12px;
-  border-radius: 50%;
-  background: var(--light);
-  box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .18);
-}
-.lights button::after { position: absolute; inset: 0; font: 700 9px/24px Helvetica, Arial, sans-serif; text-align: center; }
-.light-close { --light: #ff5f57; }
-.light-min { --light: #febc2e; }
-.light-zoom { --light: #28c840; }
-.light-close::after { content: '×'; }
-.light-min::after { content: '−'; }
-.light-zoom::after { content: '+'; }
-.lights:hover button, .lights:focus-within button { color: rgba(0, 0, 0, .55); }
-.window:not(.focus) .lights button { --light: #d3d6d2; }
+/* Window buttons (Zafran, 9 Dec 2026: identical in every window): 12 px circles 8 px apart as on a Mac, the
+   same colours, a hairline inside each, and the Mac glyphs (close, minimise, full screen) shown while the
+   pointer is over them. Each circle sits in a 20 x 24 px target so it is easy to hit. */
+.lights { display: flex; gap: 0; margin-left: -4px; }
+.lights > * { position: relative; width: 20px; height: 24px; padding: 0; border: 0; background: none; color: transparent; }
+.lights > *::before, .lights > *::after { content: ''; position: absolute; left: 4px; top: 6px; width: 12px; height: 12px; border-radius: 50%; }
+.lights > *::before { background: var(--light); box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .18); }
+.lights > *::after { background: currentColor; -webkit-mask: var(--glyph) center / 12px 12px no-repeat; mask: var(--glyph) center / 12px 12px no-repeat; }
+.light-close { --light: #ff5f57; --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.6 3.6l4.8 4.8M8.4 3.6L3.6 8.4' stroke='%23000' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.light-min { --light: #febc2e; --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6h6' stroke='%23000' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.light-zoom { --light: #28c840; --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 9V4.8L7.2 9zM9 3v4.2L4.8 3z' fill='%23000'/%3E%3C/svg%3E"); }
+.lights:hover > *, .lights:focus-within > * { color: rgba(0, 0, 0, .6); }
+.window:not(.focus) .lights > * { --light: #d3d6d2; }
 /* Touch screens: each button gets a 44 px target (the size Apple and WCAG ask for a finger), with the
    same 12 px circle in its centre. The targets sit side by side, so the circles are spaced further
    apart than with a mouse, and the bar grows to 44 px to hold them. */
 @media (pointer: coarse) {
   .window-bar { height: 44px; }
   .lights { margin-left: -16px; }
-  .lights button { width: 44px; height: 44px; }
-  .lights button::before { left: 16px; top: 16px; }
-  .lights button::after { line-height: 44px; }
+  .lights > * { width: 44px; height: 44px; }
+  .lights > *::before, .lights > *::after { left: 16px; top: 16px; }
 }
 .window-title { overflow: hidden; font: 500 13px/1 var(--ui); white-space: nowrap; text-overflow: ellipsis; }
 .window:not(.focus) .window-title { opacity: .5; }

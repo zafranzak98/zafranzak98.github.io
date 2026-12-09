@@ -149,10 +149,13 @@ function AboutPortfolio({ onClose, onMore }: { onClose: () => void; onMore: () =
   }, [onClose])
   return (
     <div className="about-portfolio" role="dialog" aria-label="About This Portfolio" tabIndex={-1} ref={box} data-testid="about-portfolio">
+      {/* The same window buttons as every window (Zafran, 9 Dec 2026); only Close does anything here, as on a Mac. */}
       <div className="about-portfolio-lights">
-        <button type="button" className="about-portfolio-close" aria-label="Close" onClick={onClose} />
-        <span aria-hidden="true" />
-        <span aria-hidden="true" />
+        <span className="lights">
+          <button type="button" className="light-close" aria-label="Close" onClick={onClose} />
+          <span className="light-min" aria-hidden="true" />
+          <span className="light-zoom" aria-hidden="true" />
+        </span>
       </div>
       <img className="about-portfolio-memoji" src={asset('/login/memoji.webp')} width="398" height="472" alt="" />
       <h2>{site.name}</h2>
