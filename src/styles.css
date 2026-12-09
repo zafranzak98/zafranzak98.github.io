@@ -435,15 +435,13 @@ a.band:hover .band-visual { transform: translateY(-0.375rem); }
 .mbg { container-type: inline-size; margin-top: 1.75rem; }
 .cs-sec-wide .mbg { max-width: calc(9 * var(--col) + 8 * var(--gut)); margin-left: auto; margin-right: auto; } /* the text column's width */
 .mbg-grid { list-style: none; margin: 0.5rem auto 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--mbg-gap); --mbg-gap: 1rem; --mbg-tile: calc((100cqw - 2 * var(--mbg-gap)) / 3); }
-/* Tiles take each image's own shape at a shared row height, so portrait images get no white side
-   bars (Zafran, 9 Dec 22:53). Nothing is cropped: images wider than 3:2 shrink to the tile width. */
-.mbg-grid li { min-width: 0; flex: 0 0 auto; max-width: var(--mbg-tile); }
+.mbg-grid li { min-width: 0; flex: 0 0 var(--mbg-tile); }
 /* Tiles keep one size; a group of 1, 2 or 4 takes one or two columns, centred, so no tile stands alone. */
 .mbg-grid[data-cols="1"] { max-width: var(--mbg-tile); }
 .mbg-grid[data-cols="2"] { max-width: calc(2 * var(--mbg-tile) + var(--mbg-gap)); }
-.mbg-thumb { display: flex; align-items: center; justify-content: center; height: calc(var(--mbg-tile) * 2 / 3); margin: 0; padding: 0; border: 0; background: none; cursor: zoom-in; }
-.mbg-thumb img { display: block; width: auto; height: auto; max-width: var(--mbg-tile); max-height: 100%; border: 1px solid var(--sage); border-radius: 0.375rem; }
-.mbg-thumb:hover img, .mbg-thumb:focus-visible img { border-color: var(--olive); }
+.mbg-thumb { display: block; width: 100%; aspect-ratio: 3 / 2; margin: 0; padding: 0.25rem; border: 1px solid var(--sage); border-radius: 0.375rem; background: #fff; cursor: zoom-in; }
+.mbg-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.mbg-thumb:hover, .mbg-thumb:focus-visible { border-color: var(--olive); }
 .mbg .cap { margin-top: 0.375rem; text-align: center; }
 @media (max-width: 599px) {
   .mbg-grid { --mbg-gap: 0.75rem; --mbg-tile: calc((100cqw - var(--mbg-gap)) / 2); }
