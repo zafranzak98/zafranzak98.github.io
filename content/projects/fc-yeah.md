@@ -42,10 +42,12 @@ key_piece:
   image: /media/projects/fc-yeah/campaign/campaign-group.jpg
   alt: 'Campaign image: nine models in a row against a white studio wall, in black, white and denim with a 90s feel'
 supporting:
-  - image: /media/projects/fc-yeah/campaign/campaign-seated-and-standing.jpg
-    alt: 'Black-and-white campaign image: one model seated on a chair, another standing behind him, both in white tops and jeans'
-  - alt: Campaign visual
-  - alt: Campaign visual
+  - image: /media/projects/fc-yeah/campaign/campaign-01.jpg
+    alt: 'Two models at Neepsend Social Club: one seated in a burgundy sequin dress, one perched on a table in black satin, against wood panelling'
+  - image: /media/projects/fc-yeah/campaign/campaign-04.jpg
+    alt: 'Two models on an orange velvet sofa in white vests and loose jeans, against wood panelling'
+  - image: /media/projects/fc-yeah/campaign/campaign-08.jpg
+    alt: 'Studio shot: a model crouching in a shaggy faux-fur jacket and black tights on a white backdrop'
 work_groups:
   - title: Behind the scenes
     images:
@@ -69,11 +71,23 @@ film:
   thumbnail: /media/projects/fc-yeah/film-thumbnail.jpg
   caption: The short film
 gallery:
-  - image: /media/projects/fc-yeah/campaign/campaign-group.jpg
-    alt: 'Campaign image: nine models in a row against a white studio wall, in black, white and denim with a 90s feel'
-  - image: /media/projects/fc-yeah/campaign/campaign-seated-and-standing.jpg
-    alt: 'Black-and-white campaign image: one model seated on a chair, another standing behind him, both in white tops and jeans'
-gallery_note: 32 campaign visuals
+  - image: /media/projects/fc-yeah/campaign/campaign-01.jpg
+    alt: 'Two models at Neepsend Social Club: one seated in a burgundy sequin dress, one perched on a table in black satin, against wood panelling'
+  - image: /media/projects/fc-yeah/campaign/campaign-02.jpg
+    alt: 'Close-up of a model in a burgundy sequin dress leaning on a table, a second model in black satin beside her'
+  - image: /media/projects/fc-yeah/campaign/campaign-03.jpg
+    alt: 'A model in a black satin slip dress reclining on a wooden bench in front of framed football photos'
+  - image: /media/projects/fc-yeah/campaign/campaign-04.jpg
+    alt: 'Two models on an orange velvet sofa in white vests and loose jeans, against wood panelling'
+  - image: /media/projects/fc-yeah/campaign/campaign-05.jpg
+    alt: 'A model playing table football, seen past the shoulder of a second model in the foreground'
+  - image: /media/projects/fc-yeah/campaign/campaign-06.jpg
+    alt: 'A model in a white crop top and low-rise jeans leaning on the table football, seen past another model's shoulder'
+  - image: /media/projects/fc-yeah/campaign/campaign-07.jpg
+    alt: 'Studio shot: a model in a shaggy faux-fur jacket beside a model in a burgundy suit, against a white backdrop'
+  - image: /media/projects/fc-yeah/campaign/campaign-08.jpg
+    alt: 'Studio shot: a model crouching in a shaggy faux-fur jacket and black tights on a white backdrop'
+gallery_note: 'My 8 campaign images. The team made 32: 8 from each of us four photographers.'
 results_label: Team results
 results:
   - figure: '32'
