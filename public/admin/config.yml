@@ -189,6 +189,26 @@ collections:
           - { name: moodboard, label: Moodboard, widget: object, required: false, fields: *image }
           - { name: moodboard_layout, label: Moodboards layout, widget: select, required: false, options: [{ label: 'Grid', value: grid }, { label: 'Pairs: Current and Proposed side by side', value: pairs }], default: grid, hint: 'Pairs: list the moodboards in order current, proposed, current, proposed. The gallery then shows two matching groups, Current and Proposed, with each pair in the same position.' }
           - { name: moodboards, label: Moodboards, widget: list, required: false, hint: 'A set of moodboards shown as a compact gallery of equal thumbnails, each board whole (never cropped) and opening enlarged when clicked. Use the caption for its theme, for example Brands.', fields: *image }
+      - name: related_research
+        label: Earlier research (my own)
+        widget: object
+        required: false
+        collapsed: true
+        hint: 'Optional. Your own earlier research that is not part of this project, shown as a separate labelled box at the end of Research & thinking. Text only: no images, quotes or participant names.'
+        fields:
+          - { name: tag, label: Label, widget: string, required: false, hint: 'Small label above the heading, for example "My own study · Nov 2024".' }
+          - { name: title, label: Heading, widget: string }
+          - { name: text, label: Summary, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
+          - { name: themes, label: Themes, widget: list, required: false }
+          - { name: project, label: Related project, widget: relation, required: false, collection: projects, value_field: '{{slug}}', search_fields: [title], display_fields: [title], hint: 'Optional. Adds a link to the project this research led to.' }
+          - { name: project_label, label: Related project link text, widget: string, required: false, hint: 'Leave empty for "How it led to <project title>".' }
+          - name: links
+            label: Other links
+            widget: list
+            required: false
+            fields:
+              - { name: label, label: Link text, widget: string }
+              - { name: url, label: Web address, widget: string, pattern: ['^(https://\S+|/\S*)$', 'Start with https:// for another website, or with / for a page on this site'] }
       - name: analysis
         label: Analysis
         widget: list

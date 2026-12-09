@@ -35,7 +35,7 @@ export function isFilled(p: Project, id: string) {
   const r = p.research
   switch (id) {
     case 'overview': return Boolean(p.objective || p.what_i_did || p.what_team_did)
-    case 'research': return Boolean(r?.stats?.length || r?.text || r?.extra || r?.moodboard || r?.moodboards?.some((m) => m.image) || hasBoards(p.analysis) || Boolean(p.interviews?.some((i) => i.url)))
+    case 'research': return Boolean(r?.stats?.length || r?.text || r?.extra || r?.moodboard || r?.moodboards?.some((m) => m.image) || hasBoards(p.analysis) || Boolean(p.interviews?.some((i) => i.url)) || Boolean(p.related_research?.title))
     case 'work': return Boolean(p.key_piece || p.supporting?.length || p.supporting_note || p.context || p.film || p.gallery?.some((g) => g.image) || p.gallery_note || hasBoards(p.work_groups))
     case 'outcomes': return Boolean(p.results?.length || p.outcome_note || p.skills?.length || p.link)
   }
@@ -200,7 +200,30 @@ export function Research({ design, elements }: BlockProps) {
       {r?.moodboard && <div {...el('moodboard', { className: 'mood' })}><Media img={r.moodboard} ratio="21/9" label="moodboard" sizes="(max-width: 899px) 100vw, 67vw" /></div>}
       {r?.moodboards?.some((m) => m.image) && <MoodboardGallery items={r.moodboards} layout={r.moodboard_layout} wrap={el('moodboards')} />}
       {p.analysis && <ThumbGallery groups={p.analysis} label="Analysis" wrap={el('analysis')} />}
+      {p.related_research?.title && <RelatedResearch r={p.related_research} el={el} />}
     </Sec>
+  )
+}
+
+// Earlier research of Zafran's own, kept visibly apart from the project's main (often team) work:
+// a labelled box with a short summary, its themes and links, never images (9 Dec 22:23).
+function RelatedResearch({ r, el }: { r: NonNullable<Project['related_research']>; el: ElementFn }) {
+  const related = r.project ? caseStudies.find((x) => x.slug === r.project) : undefined
+  return (
+    <aside {...el('related', { className: 'rr' })} aria-labelledby="rr-title">
+      {r.tag && <span className="rr-tag">{r.tag}</span>}
+      <h3 id="rr-title" className="rr-title">{r.title}</h3>
+      {r.text && <p className="rr-text"><Rich text={r.text} /></p>}
+      {r.themes?.length ? <ul className="rr-themes" aria-label="Themes">{r.themes.map((t) => <li key={t}>{t}</li>)}</ul> : null}
+      {(related || r.links?.length) ? (
+        <p className="rr-links">
+          {related && <PageLink to={`/projects/${related.category}/${related.address}/`} className="text-link">{r.project_label || `How it led to ${related.title}`} →</PageLink>}
+          {r.links?.map((l) => l.url.startsWith('/')
+            ? <PageLink key={l.url} to={l.url} className="text-link">{l.label} →</PageLink>
+            : <a key={l.url} href={l.url} className="text-link" target="_blank" rel="noopener">{l.label} <span aria-hidden="true">↗</span></a>)}
+        </p>
+      ) : null}
+    </aside>
   )
 }
 

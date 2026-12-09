@@ -21,12 +21,23 @@ deliverables:
 tools:
   - '[Tools Used]'
 objective: Sheffield Hallam students answered a live brief from French Connection UK with a campaign and a showcase event.
-what_i_did: Mood-boarding, casting and coordinating studio photoshoots for the campaign imagery. [Add anything you personally led.]
+what_i_did: 'Photography and art direction for the campaign shoots on location and in the studio. My retro-modern concept for the Neepsend Social Club location shoot, a reinvention of 90s minimalism and casual luxury, shaped the campaign''s look. I also helped cast the models with the Styling Team, shot extra footage for the film during rehearsals, and was the event photographer on the night.'
 what_team_did: 32 final campaign visuals and a short film, used across social, in-event and print, and a live showcase at Kommune, Sheffield, with about 50 guests. Marketing, project management, graphic design and styling teams worked alongside.
 research:
-  text: '[The brief, the audience it targeted and the creative idea behind the imagery.]'
+  text: 'The cohort''s concept, "The New 90s Rebellion", looked back at French Connection''s 90s golden era. The Image-Making Team drew on the black-and-white and vintage-tinted campaigns of the period to make imagery that was bold, modern and true to the brand''s roots.'
   moodboard:
     alt: Moodboard
+related_research:
+  tag: My own study · Nov 2024
+  title: 'Earlier research: cancel culture in fashion'
+  text: 'Alongside the live project, I researched how fashion brands respond to cancel culture, through secondary research and a 90-minute focus group with four participants. It became the starting point for my final degree project.'
+  themes:
+    - Brand Accountability
+    - Social Media and Public Perception
+    - Digital Activism
+    - Creativity as Redemption
+  project: cancel-me-not
+  project_label: How it became Cancel Me, Not!
 key_piece:
   alt: Hero campaign visual
 supporting:
@@ -34,6 +45,7 @@ supporting:
   - alt: Campaign visual
   - alt: Campaign visual
 film:
+  url: https://youtu.be/R_pRtat13zs?si=3dAw4o_BSa15nQDo
   caption: The short film
 gallery_note: 32 campaign visuals
 results_label: Team results
@@ -44,12 +56,15 @@ results:
     label: short film
   - figure: ~50
     label: showcase guests
-outcome_note: '[Any response from French Connection UK, or how the work was used.]'
+outcome_note: 'Our 30 printed campaign images, including life-size cut-outs and a large window print, were displayed across the runway and communal rooms on the night. The project sharpened my photography and art direction, and taught me to set out roles and responsibilities clearly from the start of a team project.'
 skills:
+  - Photography
+  - Art Direction
   - Mood-Boarding
   - Casting
   - Shoot Coordination
   - Campaign Imagery
+  - Event Photography
   - Cross-Team Collaboration
 design: fc-yeah
 ---

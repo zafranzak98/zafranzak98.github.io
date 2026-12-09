@@ -69,6 +69,20 @@ const projects = defineCollection({
         moodboard_layout: z.enum(['grid', 'pairs']).optional(),
       })
       .optional(),
+    // Earlier or related research of the person's own that is not part of this project's main work,
+    // shown as a separate labelled box at the end of Research & thinking (Zafran, 9 Dec 22:23).
+    // Text only; `project` is the file name of a related project, linked by its current address.
+    related_research: z
+      .object({
+        tag: z.string().optional(),
+        title: z.string(),
+        text: z.string().optional(),
+        themes: z.array(z.string()).optional(),
+        project: z.string().optional(),
+        project_label: z.string().optional(),
+        links: z.array(z.object({ label: z.string(), url: z.string() })).optional(),
+      })
+      .optional(),
     // Analysis pages (for example a SWOT or a marketing mix), in titled groups, shown after the research.
     analysis: z.array(board).optional(),
     // Titled groups of the work, shown after the key piece and supporting images.
