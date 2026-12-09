@@ -19,7 +19,8 @@ function pageKind(path: string, notFound: boolean) {
   if (notFound) return 'notfound'
   if (path.startsWith('/about')) return 'about'
   if (path.startsWith('/contact')) return 'contact'
-  if (path.startsWith('/publications')) return 'publications'
+  if (/^\/publications\/?$/.test(path)) return 'publications' // the Apple Books-style list; a book's reader is 'publication'
+  if (path.startsWith('/publications')) return 'publication'
   if (/^\/projects\/[^/]+\/[^/]+/.test(path)) return 'project'
   return 'projects'
 }
