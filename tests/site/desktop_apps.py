@@ -165,20 +165,21 @@ def t_photos(pg, w, h):
     p.locator("button[aria-label^='Close']").first.click(); settle(pg)
 
 def t_publications(pg, w, h):
-    dock(pg, "publications").click(); settle(pg)
-    p = win(pg, "publications")
-    if not check(f"{w}: Publications opens from the Dock", p.count() and p.first.is_visible()): return
-    books = p.locator(".pubs-shelf-book")
-    names = [" ".join(t.split()) for t in p.locator(".pubs-shelf-title").all_inner_texts()]
+    # 9 Dec 2026 (Zafran): the Dock icon opens the Publications page itself (sidebar + covers), no small window.
+    dock(pg, "publications").click(); settle(pg, 900)
+    p = win(pg, "page")
+    if not check(f"{w}: Publications opens the Publications page from the Dock", p.count() and p.first.is_visible() and pg.evaluate("location.pathname") == "/publications/", pg.evaluate("location.pathname")): return
+    check(f"{w}: no small Publications window", win(pg, "publications").count() == 0)
+    books = p.locator(".pubs-books:not(.pubs-articles-grid) li")
+    names = [" ".join(t.split()) for t in p.locator(".pubs-books:not(.pubs-articles-grid) li .pubs-title").all_inner_texts()]
     built = os.path.isdir(os.path.join(REPO, "dist/books/cancel-me-not"))
     if built:
-        check(f"{w}: Cancel Me, Not! is on the shelf with its real cover", "Cancel Me, Not!" in names and books.first.locator("img").evaluate("i => i.complete && i.naturalWidth > 0 && i.src.includes('/books/cancel-me-not/')"), names)
-        books.first.click(); settle(pg, 900)
+        check(f"{w}: Cancel Me, Not! is on the page with its real cover", "Cancel Me, Not!" in names and books.first.locator("img").evaluate("i => i.complete && i.naturalWidth > 0 && i.src.includes('/books/cancel-me-not/')"), names)
+        books.first.locator("a").first.click(); settle(pg, 900)
         check(f"{w}: the cover opens the flipbook in the page window", pg.evaluate("location.pathname").rstrip("/").endswith("/publications/cancel-me-not") and win(pg, "page").count() == 1, pg.evaluate("location.pathname"))
-        pg.goto(BASE + "/", wait_until="networkidle"); settle(pg)
     else:
         check(f"{w}: without the book's pages, no stand-in book is shown", books.count() == 0, names)
-    if win(pg, "publications").count(): win(pg, "publications").locator("button[aria-label^='Close']").first.click(); settle(pg)
+    pg.goto(BASE + "/", wait_until="networkidle"); settle(pg)
 
 def t_dock(pg, w):
     keys = pg.evaluate("[...document.querySelectorAll('[data-dock]')].map(e => e.dataset.dock)")

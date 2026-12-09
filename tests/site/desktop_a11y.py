@@ -86,7 +86,7 @@ with sync_playwright() as p:
             got = q.evaluate("document.activeElement?.closest('[data-desktop-icon]')?.dataset.desktopIcon || null")
             if got: break
         if not check("Tab reaches a desktop icon", got, "60 Tab presses did not reach one"): q.context.close(); return
-        wid = got if got in ("publications", "photos") else f"project:{got}"
+        wid = "page" if got == "publications" else got if got == "photos" else f"project:{got}"
         q.keyboard.press("Enter"); q.wait_for_timeout(450)
         check(f"Enter opens the {wid} window", is_open(q, wid))
         inside = q.evaluate(f"!!document.activeElement?.closest(\"[data-window='{wid}']\")")

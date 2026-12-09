@@ -11,7 +11,7 @@ import { useWindows, type WindowSize } from './use-windows'
 import { WindowFrame } from './window-frame'
 import { CalendarBody } from './calendar'
 import { Stickies, newSticky, type Sticky } from './stickies'
-import { AllProjectsBody, ContactBody, ErrorBody, HelpBody, NotesBody, ProjectBody, PhotosBody, PublicationsBody, ReferencesBody } from './window-bodies'
+import { AllProjectsBody, ContactBody, ErrorBody, HelpBody, NotesBody, ProjectBody, PhotosBody, ReferencesBody } from './window-bodies'
 import './desktop.css'
 import './page-window.css'
 
@@ -80,7 +80,6 @@ const SIZES: Record<Variant, WindowSize> = {
 // Windows with little in them are as tall as their content.
 const OWN_SIZE: Record<string, WindowSize> = {
   contact: { w: 720, h: null },
-  publications: { w: 520, h: null },
   'all-projects': { w: 860, h: 540 }, // the Finder list with its sidebar (Zafran, 9 Dec 2026): room for Name, Kind and Date on one line
   calendar: { w: 680, h: 520 },
   photos: { w: 900, h: 620 }, // the archive opens large; it never covers the menu bar or the Dock
@@ -170,6 +169,9 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   const openProject = (icon: DesktopIcon, opener?: HTMLElement) => openWindow(`project:${icon.id}`, 'info', opener)
   const openNamed = (name: string, opener?: HTMLElement) => {
     if (name === 'stickies') return addNote() // each click on Stickies adds a note
+    // Publications (Zafran, 9 Dec 2026): no small information window; the Dock icon and the desktop folder
+    // open the Publications page itself, with its sidebar.
+    if (name === 'publications') { if (!showPageIfCurrent('/publications/')) navigate({ to: '/publications/' }); return }
     const variant: Variant = name === 'about' || name === 'cv' ? 'notes' : name === 'all-projects' ? 'list' : name === 'bin' ? 'list' : name === 'error' || name === 'help' ? 'dialog' : 'info'
     openWindow(name, variant, opener)
   }
@@ -287,8 +289,6 @@ export function Desktop({ page }: { page: ShellPage | null }) {
         return { title: 'Calendar', variant: 'info', body: <CalendarBody /> }
       case 'contact':
         return { title: 'Contacts', variant: 'info', body: <ContactBody /> }
-      case 'publications':
-        return { title: 'Information about: Publications', variant: 'info', body: <PublicationsBody /> }
       case 'all-projects':
         return { title: 'All projects', variant: 'list', body: <AllProjectsBody icons={projects} onOpen={openProject} /> }
       case 'error':
@@ -426,7 +426,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
 
       <Stickies notes={notes} focusId={newNote} onChange={changeNote} onFront={frontNote} onDelete={deleteNote} />
 
-      <Dock items={dock} isOpen={(opens) => (opens === 'stickies' ? notes.length > 0 : windows.some((w) => w.id === opens))} onOpen={(opens, opener) => openNamed(opens, opener)} binEmpty={binEmpty} />
+      <Dock items={dock} isOpen={(opens) => (opens === 'stickies' ? notes.length > 0 : opens === 'publications' ? !!pagePath?.startsWith('/publications') : windows.some((w) => w.id === opens))} onOpen={(opens, opener) => openNamed(opens, opener)} binEmpty={binEmpty} />
     </div>
   )
 }

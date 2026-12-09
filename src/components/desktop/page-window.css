@@ -394,6 +394,8 @@
 .pubs-main .listing-intro { margin-top: 8px; }
 .pubs-empty { margin: 24px 0; font-size: var(--type-m); color: var(--win-text-2); }
 .page-window-body .pubs-books { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; margin: 22px 0 28px; padding: 0; }
+.page-window-body[data-page='publications'] .listing > * { margin-left: 0; margin-right: 0; }
+.page-window-body .pubs-main .pubs-articles { margin: 8px 0 28px; }
 .page-window-body .pubs-articles { margin-top: 8px; }
 .page-window-body .pubs-articles .lab { margin: 0; font-size: var(--type-s); font-weight: 600; color: var(--win-text-2); }
 .page-window-body .pubs-articles-grid { margin-top: 12px; }
@@ -523,7 +525,7 @@
   .page-window-body :is(.ix-row, .edu-row) { grid-template-columns: minmax(0, 1fr); }
   .page-window-body :is(.ix-row > .lab, .edu-key) { grid-row: auto; }
   .page-window-body :is(.ix-row-title, .ix-row-note, .edu-val, .edu-note) { grid-column: 1; }
-  .page-window-body .pubs-books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; padding: 12px; }
+  .page-window-body .pubs-books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; padding: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

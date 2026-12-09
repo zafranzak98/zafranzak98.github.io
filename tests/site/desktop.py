@@ -29,7 +29,8 @@ def published_projects():
 
 PROJECTS = published_projects()
 FOLDERS = ["publications", "photos"]
-DOCK_WINDOWS = {"publications": "publications", "all-projects": "all-projects", "error": "error",
+DOCK_WINDOWS = {"publications": "page",  # 9 Dec 2026: Publications opens the page itself, no small window
+                 "all-projects": "all-projects", "error": "error",
                 "notes": "about", "calendar": "calendar", "photos": "photos", "mail": "contact", "bin": "bin"}
 DOCK_GONE = ["instagram", "linkedin"]  # removed from the Dock 6 Dec (both are in Contacts)
 
@@ -165,7 +166,7 @@ with sync_playwright() as p:
             if len(ids) == 3: break
             if clickable(pg, i): open_icon(pg, i); ids.append(i)
         if not check("Three icons can be clicked in turn (not hidden behind the windows they open)", len(ids) == 3, ids): return
-        wids = [f"project:{i}" if i in PROJECTS else i for i in ids]
+        wids = [f"project:{i}" if i in PROJECTS else "page" if i == "publications" else i for i in ids]
         check("Three windows open at once", all(is_open(pg, w) for w in wids), [is_open(pg, w) for w in wids])
         zs = [zindex(pg, w) for w in wids]
         check("The last one opened is on top and the only one focused",
@@ -402,7 +403,7 @@ with sync_playwright() as p:
         free = [i for i in PROJECTS + FOLDERS if clickable(pg, i)]
         if check("Some desktop icons stay uncovered beside the page window", free, "every icon is under a window"):
             other = next((i for i in free if i != slug), free[0]); open_icon(pg, other)
-            check("Clicking a desktop icon while a page window is open opens its window", is_focused(pg, f"project:{other}" if other in PROJECTS else other))
+            check("Clicking a desktop icon while a page window is open opens its window", is_focused(pg, f"project:{other}" if other in PROJECTS else "page" if other == "publications" else other))
             close_all_but_page = [w for w in pg.locator("[data-window]").all() if w.get_attribute("data-window") not in ("page", wid)]
             for w in close_all_but_page: w.locator("button[aria-label^='Close']").first.click(); settle(pg, 250)
         pg.go_back(); settle(pg)

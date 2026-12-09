@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { DesktopIcon, WindowInfo } from '#/lib/desktop'
 import { PHOTO_ALBUMS, REFERENCE_SECTIONS, desktopSettings, photoProject } from '#/lib/desktop'
-import { MOCKUP, bookOf, mockupImage, publications } from '#/lib/publications'
 import { PageLink } from '#/components/page-link'
 import { Rich, plainText } from '#/components/rich'
 import { useFooterWords } from '#/lib/page-words'
@@ -357,58 +356,6 @@ function ContactGlyph({ kind }: { kind: string }) {
       <rect x="3.5" y="7.5" width="17" height="12" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
       <path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 12.5h17" fill="none" stroke="currentColor" strokeWidth="1.6" />
     </svg>
-  )
-}
-
-// Publications (Zafran, 6 Dec 17:54): the books, each shown by its real cover, opening its flipbook. A book
-// appears only once its pages have been made from its PDF (scripts/publications.mjs); there are no stand-ins.
-export function PublicationsBody() {
-  const books = publications.filter((p) => p.kind === 'Book')
-  const articles = publications.filter((p) => p.kind === 'Article link')
-  return (
-    <>
-      {/* No folder icon in the window (Zafran, 6 Dec 2026): the title and book count only. */}
-      <Header title="Publications" subtitle={books.length ? `${books.length} ${books.length === 1 ? 'book' : 'books'}` : undefined} contain />
-      {books.length > 0 && (
-        <ul className="pubs-shelf">
-          {books.map((p) => {
-            const book = bookOf(p.slug)!
-            return (
-              <li key={p.slug}>
-                <PageLink to={`/publications/${p.slug}/`} className="pubs-shelf-book">
-                  {/* The cover on Zafran's magazine mock-up (9 Dec 2026), four to a row. */}
-                  <img src={mockupImage(p.slug, book)} width={MOCKUP.width} height={MOCKUP.height} alt="" loading="lazy" decoding="async" />
-                  <span className="pubs-shelf-title">{p.title}</span>
-                  <span className="pubs-shelf-meta">{book.pages.length} pages{p.year ? ` · ${p.year}` : ''}</span>
-                </PageLink>
-                {/* An article about this book (Zafran, 9 Dec 2026, 12:46): a plain-text link directly under the book. */}
-                {articles.filter((a) => a.project && a.project === p.project).map((a) => (
-                  <a key={a.slug} className="info-link pubs-shelf-article" href={a.url} target="_blank" rel="noopener noreferrer">
-                    Read {a.source ? `${a.source} ` : 'the '}Article<span className="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span>
-                  </a>
-                ))}
-              </li>
-            )
-          })}
-        </ul>
-      )}
-      {/* Articles with no book of their own (Zafran, 9 Dec 2026): one plain-text row each beneath the shelf. */}
-      {articles.filter((a) => !books.some((b) => b.project && b.project === a.project)).length > 0 && (
-        <ul className="pubs-articles-rows" aria-label="Articles">
-          {articles.filter((a) => !books.some((b) => b.project && b.project === a.project)).map((p) => (
-            <li key={p.slug} className="pubs-article-row">
-              <span className="pubs-shelf-title">{p.title}</span>
-              <a className="info-link" href={p.url} target="_blank" rel="noopener noreferrer">
-                Read {p.source ? `${p.source} ` : 'the '}Article<span className="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-      <div className="window-buttons">
-        <PageLink to="/publications/" className={`btn${books.length ? '' : ' btn-primary'}`}>Open Publications</PageLink>
-      </div>
-    </>
   )
 }
 
