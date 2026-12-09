@@ -371,11 +371,11 @@
    sidebar's top), and the covers straight on the white page, four to a row. */
 .page-window-body .pub { margin-left: max(var(--pw-pad), (100% - var(--pw-wide-w)) / 2); margin-right: max(var(--pw-pad), (100% - var(--pw-wide-w)) / 2); }
 .page-window-body[data-page='publications'] { padding: 0; }
-.page-window-body[data-page='publications'] .listing { display: grid; grid-template-columns: 196px minmax(0, 1fr); min-height: 100%; }
+.page-window-body[data-page='publications'] .listing { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100%; }
 .pubs-side { display: flex; flex-direction: column; padding: 52px 10px 12px; background: #f3f3f1; border-right: 1px solid var(--win-divider); font-family: var(--ui); color: var(--win-text); }
 .pubs-side ul { margin: 0; padding: 0; list-style: none; }
 .pubs-side-heading { margin: 14px 10px 4px; font-size: var(--type-s); font-weight: 700; }
-.pubs-side-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 10px; border-radius: 8px; font: inherit; font-size: var(--type-m); text-align: left; color: inherit; }
+.pubs-side-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 10px; border-radius: 8px; font: inherit; font-size: var(--type-m); text-align: left; color: inherit; white-space: nowrap; }
 .pubs-side-item svg { flex: none; color: #6e6e73; }
 .pubs-side-item:hover { background: var(--win-hover); }
 .pubs-side-item.on { background: #2b2b2e; color: #fff; font-weight: 600; }
@@ -396,7 +396,7 @@
 .page-window-body .pubs-books { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; margin: 22px 0 28px; padding: 0; }
 .page-window-body .pubs-articles { margin-top: 8px; }
 /* The window bar becomes the top of the sidebar: the lights stay, the title goes, dragging still works there. */
-.window[data-kind='publications'] .window-bar { position: absolute; top: 0; left: 0; z-index: 2; width: 196px; height: 48px; padding-left: 14px; background: none; }
+.window[data-kind='publications'] .window-bar { position: absolute; top: 0; left: 0; z-index: 2; width: 232px; height: 48px; padding-left: 14px; background: none; }
 .window[data-kind='publications'] .window-title { display: none; }
 .page-window-body .pubs-book { gap: 8px; }
 .page-window-body .pubs-cover { display: block; background: none; }
@@ -564,14 +564,14 @@
   .page-window-body[data-page='publications'] .listing { grid-template-columns: 1fr; }
   .window[data-kind='publications'] .window-bar { position: static; width: auto; height: 44px; padding-left: 10px; }
   .window[data-kind='publications'] .window-title { display: block; }
-  .pubs-side { padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--win-divider); }
+  .pubs-side { padding: 12px 14px 14px; border-right: 0; border-bottom: 1px solid var(--win-divider); }
   .pubs-side-heading, .pubs-side ul.pubs-side-top, .pubs-side-me { display: none; }
-  .pubs-side ul { display: flex; flex-wrap: wrap; gap: 6px; }
-  .pubs-side ul + ul { margin-top: 6px; }
-  .pubs-search { display: block !important; margin: 0 0 8px; }
-  .pubs-side-item { width: auto; padding: 4px 10px; border-radius: 999px; background: rgba(0, 0, 0, .06); font-size: var(--type-s); }
+  .pubs-side ul { display: flex; flex-wrap: wrap; gap: 10px 8px; margin: 0 0 12px; }
+  .pubs-side ul:last-of-type { margin-bottom: 2px; }
+  .pubs-search { display: block !important; margin: 0 0 12px; }
+  .pubs-side-item { width: auto; padding: 6px 12px; border-radius: 999px; background: rgba(0, 0, 0, .06); font-size: var(--type-s); line-height: 1.2; }
   .pubs-side-item svg { display: none; }
-  .pubs-side-count { margin-left: 4px; }
+  .pubs-side-count { margin-left: 6px; }
   .pubs-main { padding: 0 16px 20px; }
   .page-window-body h1.pubs-heading { margin-top: 18px; font-size: 26px; }
   .page-window-body .pubs-books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
