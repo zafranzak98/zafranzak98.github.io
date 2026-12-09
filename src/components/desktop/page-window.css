@@ -595,3 +595,18 @@
 .case-fc-yeah .mbg-thumb:hover, .case-fc-yeah .mbg-thumb:focus-visible { outline: 0; }
 .case-fc-yeah .mbg-thumb:hover img, .case-fc-yeah .mbg-thumb:focus-visible img { outline: 2px solid var(--win-text-2, var(--olive)); outline-offset: -2px; }
 .page-window-body .case-fc-yeah .gallery-frame, .case-fc-yeah .gallery-frame { background: none; box-shadow: none; padding: 0; }
+
+/* Visual presentation changes approved by Zafran (9 Dec 23:43). Every image stays whole; nothing is cropped. */
+/* FC Yeah!: the single behind-the-scenes photo shown larger, at its own shape. */
+.case-fc-yeah .mbg-row[data-n='1'] li { flex: 0 1 400px; }
+.case-fc-yeah .mbg-row .mbg-thumb { display: block; width: 100%; height: auto; }
+.case-fc-yeah .mbg-row .mbg-thumb img { width: 100%; max-width: none; max-height: none; }
+/* BERSIH: the square posters in square tiles, so they are no longer shrunk inside 3:2 frames. */
+.case-bersih .mbg-thumb { aspect-ratio: 1 / 1; }
+@container page (width < 560px) {
+  /* Carousels on phones: a taller frame, so portrait photos are no longer capped at about 215px. */
+  .page-window-body .gallery-frame { height: min(70vh, 125cqi); }
+  /* BERSIH FAQ: every page is the same A4 shape, so it fills the width at its own height. */
+  .page-window-body .case-bersih .gallery-frame { height: auto; }
+  .page-window-body .case-bersih .gallery-frame img { width: 100%; height: auto; max-height: none; }
+}

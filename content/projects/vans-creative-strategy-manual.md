@@ -58,28 +58,36 @@ film:
   url: https://www.youtube.com/watch?v=QSTwrY8hawA
   thumbnail: /media/projects/vans-creative-strategy-manual/film-thumbnail.jpg
   caption: Xpression Set Free short film
-gallery:
-  - image: /media/projects/vans-creative-strategy-manual/final-logo.png
-    alt: The Xpression Set Free logo in orange and turquoise graffiti lettering, under the Vans Off The Wall logo
-    caption: Concept and logo
-  - image: /media/projects/vans-creative-strategy-manual/location-layout.jpg
-    alt: Floor plan of the venue, with the stage and backstage at the top, three skateboard obstacles in the middle, a workshop and product display booths, and the main entrance
-    caption: Spatial layout
-  - image: /media/projects/vans-creative-strategy-manual/runway-mock-up.jpg
-    alt: Event layout mock-up in a dark industrial warehouse, with a curved graffiti-covered skate obstacle and a large red Vans logo obstacle
-    caption: Runway ideas
-  - image: /media/projects/vans-creative-strategy-manual/event-schedule.jpg
-    alt: Xpression Set Free event schedule for 12 and 13 November 2022, from registration to skate clinics, graffiti showcases, workshops and band gigs
-    caption: Event schedule
-  - image: /media/projects/vans-creative-strategy-manual/poster.jpg
-    alt: 'Poster: Vans Off The Wall presents Xpression Set Free, with skate photographs in pink, blue and purple, the dates 12 and 13 November, REXKL on Jalan Sultan and guest artists Noh Hujan, Hujan, SOG, Kenji Chai and Anokayer'
-    caption: Poster
-  - image: /media/projects/vans-creative-strategy-manual/playlist.jpg
-    alt: The Xpression Set Free event playlist on Spotify, 10 songs including Sweater Weather, Why'd You Only Call Me When You're High? and Robbers
-    caption: Music
-  - image: /media/projects/vans-creative-strategy-manual/merchandise-mock-up.jpg
-    alt: Merchandise mock-ups with the Xpression Set Free logo on a white T-shirt, a tote bag, a round badge and a cap
-    caption: Marketing materials
+work_groups:
+  - title: Identity
+    rows: [3]
+    images:
+      - image: /media/projects/vans-creative-strategy-manual/final-logo.png
+        alt: "The Xpression Set Free logo in orange and turquoise graffiti lettering, under the Vans Off The Wall logo"
+        caption: "Concept and logo"
+      - image: /media/projects/vans-creative-strategy-manual/poster.jpg
+        alt: "Poster: Vans Off The Wall presents Xpression Set Free, with skate photographs in pink, blue and purple, the dates 12 and 13 November, REXKL on Jalan Sultan and guest artists Noh Hujan, Hujan, SOG, Kenji Chai and Anokayer"
+        caption: "Poster"
+      - image: /media/projects/vans-creative-strategy-manual/merchandise-mock-up.jpg
+        alt: "Merchandise mock-ups with the Xpression Set Free logo on a white T-shirt, a tote bag, a round badge and a cap"
+        caption: "Marketing materials"
+  - title: Event design
+    rows: [3]
+    images:
+      - image: /media/projects/vans-creative-strategy-manual/location-layout.jpg
+        alt: "Floor plan of the venue, with the stage and backstage at the top, three skateboard obstacles in the middle, a workshop and product display booths, and the main entrance"
+        caption: "Spatial layout"
+      - image: /media/projects/vans-creative-strategy-manual/runway-mock-up.jpg
+        alt: "Event layout mock-up in a dark industrial warehouse, with a curved graffiti-covered skate obstacle and a large red Vans logo obstacle"
+        caption: "Runway ideas"
+      - image: /media/projects/vans-creative-strategy-manual/event-schedule.jpg
+        alt: "Xpression Set Free event schedule for 12 and 13 November 2022, from registration to skate clinics, graffiti showcases, workshops and band gigs"
+        caption: "Event schedule"
+  - title: Music
+    rows: [1]
+    images:
+      - image: /media/projects/vans-creative-strategy-manual/playlist.jpg
+        alt: "The Xpression Set Free event playlist on Spotify, 10 songs including Sweater Weather, Why'd You Only Call Me When You're High? and Robbers"
 outcome_note: The manual closes with a mock-up event review, written as if the proposed weekend had taken place at REXKL on Jalan Sultan. It pictures two days of skateboarding, art, music and street culture, two new skate obstacles and guest artists demonstrating the basics of graffiti, all aimed at helping young people see themselves as artists and creators. The event itself was a proposal and did not take place.
 skills:
   - Creative Strategy

@@ -82,16 +82,19 @@ key_piece:
   caption: The 94-page marketing report
 work_groups:
   - title: Marketing mix (7Ps)
+    rows: [2]
     images:
       - image: /media/projects/h-and-m-marketing-report/analysis/7ps-1.jpg
         alt: 'Marketing mix page: product, price, place and promotion, each in its own coloured panel'
       - image: /media/projects/h-and-m-marketing-report/analysis/7ps-2.jpg
         alt: 'Marketing mix page: people, process and physical evidence, each in its own coloured panel'
   - title: PESTLE analysis
+    rows: [1]
     images:
       - image: /media/projects/h-and-m-marketing-report/moodboards/pestle-analysis.jpg
         alt: PESTLE analysis chart beside the H&M logo, listing the Xinjiang and Vietnam boycotts, Covid-19, Brexit, wages and safety, e-commerce, the Hamburg data protection case and pollution
   - title: Brand positioning maps
+    rows: [2]
     images:
       - image: /media/projects/h-and-m-marketing-report/moodboards/current-brand-mapping.jpg
         alt: Brand map placing H&M among Zara, Gap, Uniqlo, Primark, Forever 21, Mango and others by price and by fashionable or basic
@@ -100,6 +103,7 @@ work_groups:
         alt: Brand map placing H&M among other brands by sustainable or unsustainable and fashionable or basic, with H&M at the sustainable, fashionable end
         caption: Proposed
   - title: Consumer segmentation of current customers
+    rows: [2]
     images:
       - image: /media/projects/h-and-m-marketing-report/segmentation/demographic.jpg
         alt: Table comparing three H&M customers by age, gender, income and profession, and what each can afford
@@ -114,10 +118,12 @@ work_groups:
         alt: Table comparing three H&M customers by identity, purchasing habits, income and the items they need
         caption: Behavioural
   - title: Recommendations mind-map
+    rows: [1]
     images:
       - image: /media/projects/h-and-m-marketing-report/work/mind-map.jpg
         alt: Mind-map titled What H&M can improve on, with branches on recyclable and sustainable materials, a capsule collection, sizing, product design, store layout, brand image and the new competitors Patagonia, Boden and Brøgger
   - title: Proposed social media mock-ups
+    rows: [3, 2]
     images:
       - image: /media/projects/h-and-m-marketing-report/social/instagram.png
         alt: Proposed H&M Instagram mock-up on two phones, a profile of natural, earthy images with the bio Sustainability and Eco-concious fashion, and a post of linen clothing
@@ -135,6 +141,7 @@ work_groups:
         alt: Proposed H&M YouTube channel on a phone, featuring a video titled H&M Conscious Collection 2022, Eco-friendly Fashion
         caption: YouTube
   - title: Proposed product ideas
+    rows: [3]
     images:
       - image: /media/projects/h-and-m-marketing-report/product-ideas/product-ideas-1.jpg
         alt: Fashion illustrations of two minimalist outfits, a pink cropped top with wide-leg trousers and a pink top with shorts, beside a palette of cream, beige and pink
