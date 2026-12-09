@@ -358,16 +358,26 @@ if (!PREVIEW) {
 // Smaller WebP copies of every published photo (see src/lib/image-variants.js). Made after the
 // step above, so only photos the website uses get copies. The originals are not changed.
 const photos = existsSync(join(DIST, 'media')) ? walk(join(DIST, 'media')).filter(isPhoto) : []
+// Four photos at a time (GitHub's runners have 4 cores); each photo's copies are the same as when they
+// were made one at a time. Problems are reported in the order of the photos, as before.
 let copies = 0
-for (const file of photos) {
-  const path = `/${relative(DIST, file).split('\\').join('/')}`
-  const { width } = await sharp(file).metadata()
-  if (!width) { errors.push(`Could not read the size of ${path}`); continue }
-  for (const w of widthsFor(width)) {
-    await sharp(file).resize({ width: w }).webp({ quality: 82, effort: 5 }).toFile(join(DIST, variantPath(path, w)))
-    copies++
+const unreadable = new Array(photos.length)
+let nextPhoto = 0
+const makeCopies = async () => {
+  while (nextPhoto < photos.length) {
+    const i = nextPhoto++
+    const file = photos[i]
+    const path = `/${relative(DIST, file).split('\\').join('/')}`
+    const { width } = await sharp(file).metadata()
+    if (!width) { unreadable[i] = `Could not read the size of ${path}`; continue }
+    for (const w of widthsFor(width)) {
+      await sharp(file).resize({ width: w }).webp({ quality: 82, effort: 5 }).toFile(join(DIST, variantPath(path, w)))
+      copies++
+    }
   }
 }
+await Promise.all(Array.from({ length: Math.min(4, photos.length) }, makeCopies))
+for (const e of unreadable) if (e) errors.push(e)
 
 // ---- 3. the website editor (Sveltia CMS) at /admin
 // Served from this website rather than a third-party CDN, at the exact version pinned in
