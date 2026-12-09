@@ -103,7 +103,7 @@ with sync_playwright() as p:
     gh.run('b', 'queued'); pg.wait_for_timeout(10500)
     check('1e queued: waiting for GitHub', 'waiting for GitHub' in label(pg), label(pg))
     gh.run('b', 'in_progress', started=time.time() - 75); pg.wait_for_timeout(10500)
-    check('1f running: "Building staging" with a timer and the usual time', re.match(r'^Building staging · \d+:\d\d \(about 4 min\)$', label(pg)), label(pg))
+    check('1f running: "Building staging" with a timer and the usual time', re.match(r'^Building staging · \d+:\d\d \(about 2 min, or 10 if a PDF changed\)$', label(pg)), label(pg))
     a = label(pg); pg.wait_for_timeout(2100)
     check('1g the timer moves without asking GitHub', label(pg) != a, f'{a} / {label(pg)}')
     gh.run('b', 'completed', 'success'); pg.wait_for_timeout(10500)

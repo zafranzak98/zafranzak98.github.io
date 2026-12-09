@@ -28,8 +28,9 @@ export function place(branch) {
     live,
     name: live ? 'your website' : 'staging',
     workflow: live ? 'deploy.yml' : 'staging.yml',
-    // Typical build time, shown as a guide while building.
-    minutes: live ? 2 : 4,
+    // Typical build time, shown as a guide while building. Staging keeps the book pages in an encrypted
+    // cache (9 Dec 2026), so a save builds in about 1.5 minutes; only a changed PDF forces the full ~10-minute rebuild.
+    minutes: live ? 2 : 2,
     after: live ? '' : 'The live website is unchanged until launch.',
   }
 }
@@ -86,10 +87,10 @@ export function describe(s, now) {
     }
     case 'waiting': return {
       label: 'Saved · waiting for GitHub to start the build', tone: 'busy',
-      detail: `GitHub has ${saved} and will build ${where} as soon as the build before it has finished (builds run one at a time, up to about 8 minutes each).${tag} You can leave the editor.`,
+      detail: `GitHub has ${saved} and will build ${where} as soon as the build before it has finished (builds run one at a time, usually about 2 minutes each, up to 10 when a PDF changed).${tag} You can leave the editor.`,
     }
     case 'building': return {
-      label: `Building ${where} · ${clock(now - Date.parse(s.since))} (about ${s.where.minutes} min)`, tone: 'busy', ticking: true,
+      label: `Building ${where} · ${clock(now - Date.parse(s.since))} (about ${s.where.minutes} min, or 10 if a PDF changed)`, tone: 'busy', ticking: true,
       detail: `Building ${where} from ${saved}.${tag} You can leave the editor: the build finishes on its own, and this shows the result when you come back.`,
     }
     case 'finishing': return {
