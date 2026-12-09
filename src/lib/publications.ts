@@ -18,6 +18,10 @@ export const publicationBySlug = (slug: string) => publications.find((p) => p.sl
 export const relatedProject = (p: Publication) => (p.project ? projects.find((x) => x.slug === p.project) : undefined)
 
 // The address of page n (1-based) at a given size.
+// The cover on the magazine mock-up (scripts/publications.mjs makeMockup), one per book, 680 x 933.
+export const MOCKUP = { width: 680, height: 933 }
+export const mockupImage = (slug: string, book: Book) => asset(`/books/${slug}/${book.version}/mockup.webp`)!
+
 export const pageImage = (slug: string, book: Book, n: number, size: PageSize) =>
   asset(`/books/${slug}/${book.version}/p${String(n).padStart(3, '0')}-${size}.webp`)!
 

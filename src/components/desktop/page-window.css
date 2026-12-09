@@ -366,15 +366,41 @@
 .page-window-body .edu-note { grid-column: 2; margin: 4px 0 0; font-size: var(--type-m); line-height: 1.5; color: var(--win-text-2); }
 .page-window-body .edu + .edu { margin-top: 14px; }
 
-/* ---------- Publications: the covers on a white shelf ---------- */
-.page-window-body[data-page='publications'] .listing { min-height: 100%; }
-.page-window-body[data-page='publications'] .listing > *,
+/* ---------- Publications: Apple Books-style window (Zafran, 9 Dec 2026) ----------
+   A sidebar the full height of the window, the traffic lights inside it (the window bar shrinks to the
+   sidebar's top), and the covers straight on the white page, four to a row. */
 .page-window-body .pub { margin-left: max(var(--pw-pad), (100% - var(--pw-wide-w)) / 2); margin-right: max(var(--pw-pad), (100% - var(--pw-wide-w)) / 2); }
-.page-window-body[data-page='publications'] .listing-head { padding: 0; }
-.page-window-body .pubs-books { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 24px 20px; margin-top: 16px; margin-bottom: 28px; padding: 16px; border-radius: var(--win-radius-s); background: var(--win-field); box-shadow: var(--win-inset); }
+.page-window-body[data-page='publications'] { padding: 0; }
+.page-window-body[data-page='publications'] .listing { display: grid; grid-template-columns: 196px minmax(0, 1fr); min-height: 100%; }
+.pubs-side { display: flex; flex-direction: column; padding: 52px 10px 12px; background: #f3f3f1; border-right: 1px solid var(--win-divider); font-family: var(--ui); color: var(--win-text); }
+.pubs-side ul { margin: 0; padding: 0; list-style: none; }
+.pubs-side-heading { margin: 14px 10px 4px; font-size: var(--type-s); font-weight: 700; }
+.pubs-side-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 10px; border-radius: 8px; font: inherit; font-size: var(--type-m); text-align: left; color: inherit; }
+.pubs-side-item svg { flex: none; color: #6e6e73; }
+.pubs-side-item:hover { background: var(--win-hover); }
+.pubs-side-item.on { background: #2b2b2e; color: #fff; font-weight: 600; }
+.pubs-side-item.on svg { color: #fff; }
+.pubs-side-count { margin-left: auto; font-size: var(--type-xs); color: var(--win-text-2); }
+.pubs-side-item.on .pubs-side-count { color: rgba(255, 255, 255, .75); }
+.pubs-search { display: block; margin: 4px 0 2px; }
+.pubs-search[hidden] { display: none; }
+.pubs-search input { width: 100%; padding: 5px 10px; border: 0; border-radius: 8px; background: #fff; box-shadow: var(--win-inset); font: inherit; font-size: var(--type-m); color: var(--win-text); }
+.pubs-side-me { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; font-size: var(--type-m); font-weight: 600; color: inherit; text-decoration: none; }
+.pubs-side-me:hover { background: var(--win-hover); }
+.pubs-side-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; background: #dfe3ea; }
+.pubs-main { min-width: 0; padding: 0 28px 28px; background: #fff; }
+.pubs-main .listing-head { padding: 0; }
+.page-window-body h1.pubs-heading { margin: 44px 0 0; font-family: 'New York', Georgia, 'Times New Roman', 'Liberation Serif', serif; font-size: 34px; line-height: 1.15; letter-spacing: -0.01em; font-weight: 700; color: var(--win-text); }
+.pubs-main .listing-intro { margin-top: 8px; }
+.pubs-empty { margin: 24px 0; font-size: var(--type-m); color: var(--win-text-2); }
+.page-window-body .pubs-books { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; margin: 22px 0 28px; padding: 0; }
+.page-window-body .pubs-articles { margin-top: 8px; }
+/* The window bar becomes the top of the sidebar: the lights stay, the title goes, dragging still works there. */
+.window[data-kind='publications'] .window-bar { position: absolute; top: 0; left: 0; z-index: 2; width: 196px; height: 48px; padding-left: 14px; background: none; }
+.window[data-kind='publications'] .window-title { display: none; }
 .page-window-body .pubs-book { gap: 8px; }
 .page-window-body .pubs-cover { display: block; background: none; }
-.page-window-body .pubs-cover img { border-radius: 2px 4px 4px 2px; box-shadow: 0 1px 3px rgba(48, 46, 24, .35); }
+.page-window-body .pubs-cover img { border-radius: 0; box-shadow: none; }
 .page-window-body .pubs-title { font-size: var(--type-m); line-height: 1.35; font-weight: 600; color: var(--win-text); }
 .page-window-body .pubs-meta { margin-top: 1px; font-size: var(--type-s); font-weight: 400; color: var(--win-text-2); }
 .page-window-body .pubs-desc { margin-top: 6px; font-size: var(--type-s); line-height: 1.45; }
@@ -492,7 +518,7 @@
   .page-window-body :is(.ix-row, .edu-row) { grid-template-columns: minmax(0, 1fr); }
   .page-window-body :is(.ix-row > .lab, .edu-key) { grid-row: auto; }
   .page-window-body :is(.ix-row-title, .ix-row-note, .edu-val, .edu-note) { grid-column: 1; }
-  .page-window-body .pubs-books { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 20px 14px; padding: 12px; }
+  .page-window-body .pubs-books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; padding: 12px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -532,4 +558,21 @@
   .page-window-body .band-visual { grid-column: 1; grid-row: 1 / span 5; margin: 0; aspect-ratio: 1; padding: 6px; }
   .page-window-body .band-title { justify-self: start; padding-inline: 0; }
   .page-window-body a.band:is(:hover, :focus-visible) .band-title { padding-inline: 5px; margin-left: -5px; }
+}
+
+@media (max-width: 599px) {
+  .page-window-body[data-page='publications'] .listing { grid-template-columns: 1fr; }
+  .window[data-kind='publications'] .window-bar { position: static; width: auto; height: 44px; padding-left: 10px; }
+  .window[data-kind='publications'] .window-title { display: block; }
+  .pubs-side { padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--win-divider); }
+  .pubs-side-heading, .pubs-side ul.pubs-side-top, .pubs-side-me { display: none; }
+  .pubs-side ul { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pubs-side ul + ul { margin-top: 6px; }
+  .pubs-search { display: block !important; margin: 0 0 8px; }
+  .pubs-side-item { width: auto; padding: 4px 10px; border-radius: 999px; background: rgba(0, 0, 0, .06); font-size: var(--type-s); }
+  .pubs-side-item svg { display: none; }
+  .pubs-side-count { margin-left: 4px; }
+  .pubs-main { padding: 0 16px 20px; }
+  .page-window-body h1.pubs-heading { margin-top: 18px; font-size: 26px; }
+  .page-window-body .pubs-books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
 }
