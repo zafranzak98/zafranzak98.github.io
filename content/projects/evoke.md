@@ -92,7 +92,6 @@ work_groups:
         alt: The Evoke logo in navy lettering
       - image: /media/projects/evoke/branding/evoke-agency-poster.jpg
         alt: 'Evoke Creative Brand Agency poster with About Us and Our Services on a marbled lilac background'
-gallery_note: 43 images
 results:
   - figure: ~20%
     label: engagement improvement
