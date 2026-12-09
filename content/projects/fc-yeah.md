@@ -39,15 +39,40 @@ related_research:
   project: cancel-me-not
   project_label: How it became Cancel Me, Not!
 key_piece:
-  alt: Hero campaign visual
+  image: /media/projects/fc-yeah/campaign/campaign-group.jpg
+  alt: 'Campaign image: nine models in a row against a white studio wall, in black, white and denim with a 90s feel'
 supporting:
+  - image: /media/projects/fc-yeah/campaign/campaign-seated-and-standing.jpg
+    alt: 'Black-and-white campaign image: one model seated on a chair, another standing behind him, both in white tops and jeans'
   - alt: Campaign visual
   - alt: Campaign visual
-  - alt: Campaign visual
+work_groups:
+  - title: Behind the scenes
+    images:
+      - image: /media/projects/fc-yeah/bts/bts-studio-shoot.jpg
+        alt: 'Studio shoot in progress: two models pose on a chair in front of a white backdrop while the team looks on'
+  - title: The event night
+    note: Kommune, Sheffield · 19 November 2024
+    images:
+      - image: /media/projects/fc-yeah/event/event-life-size-cut-out.jpg
+        alt: Life-size black-and-white cut-out of two models from the campaign, standing in the venue entrance
+      - image: /media/projects/fc-yeah/event/event-print-1.jpg
+        alt: A colour campaign print of two models, hung on a clip hanger against a navy wall
+      - image: /media/projects/fc-yeah/event/event-prints-2.jpg
+        alt: Three colour campaign prints hung side by side on a navy wall
+      - image: /media/projects/fc-yeah/event/event-hanging-prints.jpg
+        alt: Large campaign prints hanging from the ceiling above the empty runway seating before guests arrived
+      - image: /media/projects/fc-yeah/event/event-runway-show.jpg
+        alt: The runway show at Kommune, with the audience seated along the runway and campaign images projected at the end
 film:
   url: https://youtu.be/R_pRtat13zs?si=3dAw4o_BSa15nQDo
   thumbnail: /media/projects/fc-yeah/film-thumbnail.jpg
   caption: The short film
+gallery:
+  - image: /media/projects/fc-yeah/campaign/campaign-group.jpg
+    alt: 'Campaign image: nine models in a row against a white studio wall, in black, white and denim with a 90s feel'
+  - image: /media/projects/fc-yeah/campaign/campaign-seated-and-standing.jpg
+    alt: 'Black-and-white campaign image: one model seated on a chair, another standing behind him, both in white tops and jeans'
 gallery_note: 32 campaign visuals
 results_label: Team results
 results:
