@@ -25,6 +25,8 @@ export default function OpeningVisual({ p, inBand = false, priority = !inBand }:
     case 'cancel-me-not':
       return <div className="tilt"><Media priority={priority} img={p.cover} ratio={frame} sizes={sizes} /></div>
     case 'evoke':
+      // Before/after pair only once a "before" image exists; until then the cover is shown on its own.
+      if (!p.cover_before?.image) return <Tilt deg={1.75}><Media priority={priority} img={p.cover} ratio={frame} label="after" sizes={sizes} /></Tilt>
       return (
         <div className="pair">
           <Tilt deg={-1.5}><Media priority={priority} img={p.cover_before} ratio={frameOf(p.cover_before)} label="before" sizes={sizes} /></Tilt>
