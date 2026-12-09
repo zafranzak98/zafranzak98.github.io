@@ -36,6 +36,12 @@ function Publications() {
                   </h2>
                   <p className="pubs-meta">{book.pages.length} pages{p.year ? ` · ${p.year}` : ''}</p>
                   {p.description && <p className="pubs-desc"><Rich text={p.description} /></p>}
+                  {/* An article about this book (Zafran, 9 Dec 2026, 12:46): a plain-text link directly under the book. */}
+                  {articles.filter((a) => a.project && a.project === p.project).map((a) => (
+                    <a key={a.slug} href={a.url} target="_blank" rel="noreferrer" className="pubs-article text-link">
+                      Read {a.source ? `${a.source} ` : 'the '}Article<span className="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span>
+                    </a>
+                  ))}
                   {project && project.page_type === 'Full case study' && (
                     <p className="pubs-project">From the project <Link to="/projects/$projectCat/$projectId/" params={{ projectCat: project.category, projectId: project.address }}>{project.title}</Link></p>
                   )}
@@ -45,11 +51,11 @@ function Publications() {
           })}
         </ul>
       )}
-      {articles.length > 0 && (
+      {articles.filter((a) => !books.some((b) => b.project && b.project === a.project)).length > 0 && (
         <section className="pubs-articles" aria-labelledby="pubs-articles">
           <h2 id="pubs-articles" className="lab">Articles</h2>
           <ul>
-            {articles.map((p) => (
+            {articles.filter((a) => !books.some((b) => b.project && b.project === a.project)).map((p) => (
               <li key={p.slug}>
                 {/* Plain text row (Zafran, 9 Dec 2026): the title, then a "Read LinkedIn Article" link. */}
                 <span className="pubs-title">{p.title}</span>

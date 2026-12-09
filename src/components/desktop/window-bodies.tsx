@@ -382,16 +382,21 @@ export function PublicationsBody() {
                   <span className="pubs-shelf-title">{p.title}</span>
                   <span className="pubs-shelf-meta">{book.pages.length} pages{p.year ? ` · ${p.year}` : ''}</span>
                 </PageLink>
+                {/* An article about this book (Zafran, 9 Dec 2026, 12:46): a plain-text link directly under the book. */}
+                {articles.filter((a) => a.project && a.project === p.project).map((a) => (
+                  <a key={a.slug} className="info-link pubs-shelf-article" href={a.url} target="_blank" rel="noopener noreferrer">
+                    Read {a.source ? `${a.source} ` : 'the '}Article<span className="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
               </li>
             )
           })}
         </ul>
       )}
-      {/* Articles published elsewhere (Zafran, 9 Dec 2026): one plain-text row each beneath the shelf, the title
-          then a "Read LinkedIn Article" link styled like the other window links. No preview card or embed. */}
-      {articles.length > 0 && (
+      {/* Articles with no book of their own (Zafran, 9 Dec 2026): one plain-text row each beneath the shelf. */}
+      {articles.filter((a) => !books.some((b) => b.project && b.project === a.project)).length > 0 && (
         <ul className="pubs-articles-rows" aria-label="Articles">
-          {articles.map((p) => (
+          {articles.filter((a) => !books.some((b) => b.project && b.project === a.project)).map((p) => (
             <li key={p.slug} className="pubs-article-row">
               <span className="pubs-shelf-title">{p.title}</span>
               <a className="info-link" href={p.url} target="_blank" rel="noopener noreferrer">
