@@ -25,8 +25,16 @@ what_i_did: 'Photography and art direction for the campaign shoots on location a
 what_team_did: 32 final campaign visuals and a short film, used across social, in-event and print, and a live showcase at Kommune, Sheffield, with about 50 guests. Marketing, project management, graphic design and styling teams worked alongside.
 research:
   text: 'The cohort''s concept, "The New 90s Rebellion", looked back at French Connection''s 90s golden era. The Image-Making Team drew on the black-and-white and vintage-tinted campaigns of the period to make imagery that was bold, modern and true to the brand''s roots.'
-  moodboard:
-    alt: Moodboard
+  moodboards:
+    - image: /media/projects/fc-yeah/moodboards/moodboard-initial-behind-the-scenes.jpg
+      alt: 'Initial moodboard: black-and-white backstage and studio scenes, contact sheets, a digital camera and a laptop editing a shoot'
+      caption: Initial concept, before the venue was chosen (1 of 2)
+    - image: /media/projects/fc-yeah/moodboards/moodboard-initial-90s.jpg
+      alt: 'Initial moodboard: provocative 90s fashion advertising, with denim, bare legs, white vests and tailored trousers'
+      caption: Initial concept, before the venue was chosen (2 of 2)
+    - image: /media/projects/fc-yeah/moodboards/moodboard-final-location.jpg
+      alt: 'Final moodboard: editorial shoots set against wood panelling, with leather sofas, retro chairs and muted 70s and 90s styling'
+      caption: Final concept, for the Neepsend Social Club location
 related_research:
   tag: My own study · Nov 2024
   title: 'Earlier research: cancel culture in fashion'
