@@ -281,7 +281,8 @@ function WorkContent({ p, el }: { p: Project; el: ElementFn }) {
     case 'evoke':
       return <>{key}{grid(true)}{note}</>
     default:
-      return <>{key}{grid()}{note}<Film p={p} el={el} /></>
+      // Cancel Me, Not!: the postcards and Instagram groups sit after the spreads, before the film (Zafran, 9 Dec 23:12).
+      return <>{key}{grid()}{note}{p.design === 'cancel-me-not' && p.work_groups && <ThumbGallery groups={p.work_groups} label="Gallery" wrap={el('work-groups')} />}<Film p={p} el={el} /></>
   }
 }
 
@@ -347,7 +348,7 @@ export function Work({ design, elements }: BlockProps) {
       {/* BERSIH: the posters come first, then the FAQ mock-up (Zafran, 9 Dec). */}
       {p.design === 'bersih' && p.work_groups && <ThumbGallery groups={p.work_groups} label="Gallery" wrap={el('work-groups')} />}
       <WorkContent p={p} el={el} />
-      {p.design !== 'bersih' && p.work_groups && <ThumbGallery groups={p.work_groups} label="Gallery" wrap={el('work-groups')} />}
+      {p.design !== 'bersih' && p.design !== 'cancel-me-not' && p.work_groups && <ThumbGallery groups={p.work_groups} label="Gallery" wrap={el('work-groups')} />}
       <Gallery key={p.slug} images={p.gallery} note={p.gallery_note} />
       {p.instagram && <InstagramArchive {...p.instagram} />}
     </Sec>

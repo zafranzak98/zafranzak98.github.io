@@ -7,7 +7,9 @@ import { Rich } from '#/components/rich'
 // through the whole gallery. Images come in titled groups that belong together (a set of
 // moodboards, consecutive report pages, a set of mock-ups), each under its own heading.
 
-export type Group = { title?: string; note?: string; images: Img[] }
+// `rows` (optional) lays a group out in rows of the given sizes instead of equal tiles: each image keeps
+// its own shape and the images in a row share one height, filling the row (Cancel Me, Not!, Zafran 9 Dec 23:12).
+export type Group = { title?: string; note?: string; images: Img[]; rows?: number[] }
 type Props = { groups: Group[]; label?: string; count?: boolean; wrap?: Record<string, unknown> }
 
 const Icon = ({ d, size = 20 }: { d: string; size?: number }) => (
@@ -54,6 +56,18 @@ function Viewer({ items, index, onIndex, onClose }: { items: Item[]; index: numb
 // one or two columns, centred, and everything else in three. Tiles are the same size whatever the count.
 const columns = (n: number) => (n <= 4 && n % 3 ? Math.min(n, 2) : 3)
 
+// Splits a group's images into rows of the given sizes; images left over go in rows of the last size.
+const rowsOf = (images: Img[], sizes: number[]) => {
+  const out: { m: Img; i: number }[][] = []
+  let i = 0
+  for (let r = 0; i < images.length; r++) {
+    const n = Math.max(1, sizes[Math.min(r, sizes.length - 1)])
+    out.push(images.slice(i, i + n).map((m, k) => ({ m, i: i + k })))
+    i += n
+  }
+  return out
+}
+
 // The name shown for an image: its caption, else its group's title, else the gallery's label.
 const nameOf = (img: Img, g: Group, label: string) => img.caption ?? g.title ?? label
 
@@ -74,6 +88,23 @@ export default function ThumbGallery({ groups, label = 'Gallery', count = false,
           <section key={gi} className="mbg-group">
             {g.title && <Title className="mbg-head"><Rich text={g.title} /></Title>}
             {g.note && <p className="cap mbg-note"><Rich text={g.note} /></p>}
+            {g.rows?.length ? (
+              rowsOf(g.images, g.rows).map((row, ri) => (
+                <ul key={ri} className="mbg-row" data-n={row.length}>
+                  {row.map(({ m, i }) => {
+                    const size = photoSize(m.image)
+                    return (
+                      <li key={i} style={size ? { flexGrow: size.width / size.height } : undefined}>
+                        <button type="button" className="mbg-thumb mbg-whole" onClick={() => setOpen(start + i)} aria-label={`${nameOf(m, g, label)}: enlarge`}>
+                          <img {...imageProps(m.image, row.length > 1 ? '(max-width: 599px) 50vw, 40vw' : '(max-width: 899px) 100vw, 70vw')} alt={m.alt ?? ''} width={size?.width} height={size?.height} loading="lazy" decoding="async" />
+                        </button>
+                        {m.caption && <p className="cap"><Rich text={m.caption} /></p>}
+                      </li>
+                    )
+                  })}
+                </ul>
+              ))
+            ) : (
             <ul className="mbg-grid" data-cols={columns(g.images.length)}>
               {g.images.map((m, i) => (
                 <li key={i}>
@@ -84,6 +115,7 @@ export default function ThumbGallery({ groups, label = 'Gallery', count = false,
                 </li>
               ))}
             </ul>
+            )}
           </section>
         )
       })}

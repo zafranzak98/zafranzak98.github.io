@@ -41,6 +41,8 @@ research:
   moodboard_layout: grid
   moodboards:
     - image: /media/projects/cancel-me-not/design-moodboard-1.webp
+    - image: /media/projects/cancel-me-not/design-moodboard-2.jpg
+      alt: 'Primary research moodboard: street photos of layered, torn posters, stickers and graffiti on walls and utility boxes, captioned ripped posters aesthetics, distressed, grunge'
 key_piece:
   image: /media/projects/cancel-me-not/full.jpg
   alt: 'The booklet laid out: front cover, the “What is cancel culture?” spread, a spread with the word Cancelled in cut-out letters, and the “Out of Order” page'
@@ -53,6 +55,39 @@ supporting:
   - image: /media/projects/cancel-me-not/spread-what.jpg
     alt: Spread titled “What is cancel culture?”, with strips of cut-up faces beside two columns of red text
 supporting_note: Spreads · postcards and social assets are in the gallery below
+work_groups:
+  - title: Postcards
+    note: Six A6 postcards, each with the same back
+    rows: [1, 3, 3]
+    images:
+      - image: /media/projects/cancel-me-not/postcards/postcard-mock-up.jpg
+        alt: 'Mock-up of a Cancel Me, Not! postcard: the front with strips of cut-up faces lying on the back, which has a QR code and Design by Zafran Zakaria'
+      - image: /media/projects/cancel-me-not/postcards/postcard-1.jpg
+        alt: 'Postcard 1: strips of eyes and faces cut from photographs, tinted red and orange, with Cancel Me, Not! in distressed red type'
+      - image: /media/projects/cancel-me-not/postcards/postcard-2.jpg
+        alt: 'Postcard 2: a collage portrait with cut-out eyes and mouth, Cancelled spelt in ransom-note letters on red'
+      - image: /media/projects/cancel-me-not/postcards/postcard-3.jpg
+        alt: 'Postcard 3: a smiling face in red halftone on an orange background, its eyes covered by a torn strip'
+      - image: /media/projects/cancel-me-not/postcards/postcard-4.jpg
+        alt: 'Postcard 4: a black-and-white face pieced together from torn magazine letters and colour scraps'
+      - image: /media/projects/cancel-me-not/postcards/postcard-5.jpg
+        alt: 'Postcard 5: torn layers of red, black and white photographs with a figure in a suit'
+      - image: /media/projects/cancel-me-not/postcards/postcard-6.jpg
+        alt: 'Postcard 6: a collage of fashion controversy headlines and photos of the people involved'
+  - title: Instagram campaign
+    note: Posts and profile from the campaign's own Instagram account
+    rows: [2, 3]
+    images:
+      - image: /media/projects/cancel-me-not/instagram/instagram-three-phones.jpg
+        alt: 'Three phones showing Cancel Me, Not! Instagram posts in orange and red: What is, a text post, and Cancel culture?'
+      - image: /media/projects/cancel-me-not/instagram/instagram-phones-on-wall.jpg
+        alt: 'Three phones leaning against a grey wall, showing Instagram posts headed Impact, The fashion industry and Industry'
+      - image: /media/projects/cancel-me-not/instagram/profile-grid.png
+        alt: 'The cancel_me_not Instagram profile on a phone: 54 posts, the bio and a grid of collage posts'
+      - image: /media/projects/cancel-me-not/instagram/post-positive-or-negative.png
+        alt: 'Instagram post on a phone asking: Is cancel culture more of a positive force or a negative force?'
+      - image: /media/projects/cancel-me-not/instagram/post-social-media.png
+        alt: 'Instagram post on a phone asking: Do you think social media plays a big role in shaping cancel culture?'
 film:
   url: https://youtu.be/357zvUh26Aw?si=Z7Uykcgn8qot8hmM
   thumbnail: /media/projects/cancel-me-not/film-thumbnail.jpg
@@ -117,6 +152,18 @@ gallery:
     alt: 'Detail: the cover face, pieced together from torn, red-tinted photographs'
   - image: /media/projects/cancel-me-not/d-text.jpg
     alt: 'Detail: two columns of body text printed in red'
+  - image: /media/projects/cancel-me-not/postcards/postcard-1.jpg
+    alt: 'Postcard 1: strips of eyes and faces cut from photographs, tinted red and orange, with Cancel Me, Not! in distressed red type'
+  - image: /media/projects/cancel-me-not/postcards/postcard-2.jpg
+    alt: 'Postcard 2: a collage portrait with cut-out eyes and mouth, Cancelled spelt in ransom-note letters on red'
+  - image: /media/projects/cancel-me-not/postcards/postcard-3.jpg
+    alt: 'Postcard 3: a smiling face in red halftone on an orange background, its eyes covered by a torn strip'
+  - image: /media/projects/cancel-me-not/postcards/postcard-4.jpg
+    alt: 'Postcard 4: a black-and-white face pieced together from torn magazine letters and colour scraps'
+  - image: /media/projects/cancel-me-not/postcards/postcard-5.jpg
+    alt: 'Postcard 5: torn layers of red, black and white photographs with a figure in a suit'
+  - image: /media/projects/cancel-me-not/postcards/postcard-6.jpg
+    alt: 'Postcard 6: a collage of fashion controversy headlines and photos of the people involved'
 results:
   - figure: First-Class
     label: Final grade
