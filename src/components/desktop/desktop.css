@@ -491,6 +491,9 @@ a.contacts-row:hover { background: rgba(0, 0, 0, .04); }
 .pubs-shelf-book:hover img { transform: translateY(-2px); }
 .pubs-shelf-title { font-weight: 600; }
 .pubs-shelf-meta { font-size: var(--type-s); color: var(--win-text-2); }
+.pubs-articles-rows { margin: 0; padding: 10px 16px 4px; list-style: none; border-top: 1px solid rgba(0, 0, 0, .1); }
+.pubs-article-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 4px 0; }
+.info-head ~ .pubs-articles-rows { padding-left: 0; padding-right: 0; }
 
 /* ---------- Calendar: month view, like the Mac Calendar app (Zafran, 6 Dec) ---------- */
 .window[data-window='calendar'] .window-body { display: flex; padding: 0; background: var(--win-field); }

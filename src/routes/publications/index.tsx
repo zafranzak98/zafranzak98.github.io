@@ -51,9 +51,10 @@ function Publications() {
           <ul>
             {articles.map((p) => (
               <li key={p.slug}>
-                <a href={p.url} target="_blank" rel="noreferrer" className="pubs-article">
-                  <span className="pubs-title">{p.title}</span>
-                  <span className="pubs-meta">{[p.source, p.year].filter(Boolean).join(' · ')}<span className="visually-hidden"> (opens in a new tab)</span></span>
+                {/* Plain text row (Zafran, 9 Dec 2026): the title, then a "Read LinkedIn Article" link. */}
+                <span className="pubs-title">{p.title}</span>
+                <a href={p.url} target="_blank" rel="noreferrer" className="pubs-article text-link">
+                  Read {p.source ? `${p.source} ` : 'the '}Article<span className="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span>
                 </a>
                 {p.status === 'Draft' && <span className="draft-badge">Draft</span>}
                 {p.description && <p className="pubs-desc"><Rich text={p.description} /></p>}

@@ -387,7 +387,20 @@ export function PublicationsBody() {
           })}
         </ul>
       )}
-      {articles.length > 0 && <p className="info-empty">{articles.length} {articles.length === 1 ? 'article' : 'articles'} published elsewhere.</p>}
+      {/* Articles published elsewhere (Zafran, 9 Dec 2026): one plain-text row each beneath the shelf, the title
+          then a "Read LinkedIn Article" link styled like the other window links. No preview card or embed. */}
+      {articles.length > 0 && (
+        <ul className="pubs-articles-rows" aria-label="Articles">
+          {articles.map((p) => (
+            <li key={p.slug} className="pubs-article-row">
+              <span className="pubs-shelf-title">{p.title}</span>
+              <a className="info-link" href={p.url} target="_blank" rel="noopener noreferrer">
+                Read {p.source ? `${p.source} ` : 'the '}Article<span className="visually-hidden"> (opens in a new tab)</span> <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
       <div className="window-buttons">
         <PageLink to="/publications/" className={`btn${books.length ? '' : ' btn-primary'}`}>Open Publications</PageLink>
       </div>
