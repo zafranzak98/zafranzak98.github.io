@@ -1,6 +1,6 @@
 ---
 title: H&M Marketing Report
-status: Draft
+status: Published
 page_type: Full case study
 category: brand-identity
 summary: A 94-page marketing report on H&M that audits the brand's market, customers and social media, then proposes a sustainability-led rebrand.
