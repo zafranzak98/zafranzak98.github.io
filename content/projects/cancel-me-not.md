@@ -63,6 +63,8 @@ interviews:
     role: Fashion Management and Communication lecturer at INTI Subang and Fashion Consultant at AA Collective
   - title: Expert Series 2
     url: https://youtu.be/GBTJIhgORKc?si=mWMCxnKJ_vDusTPb
+    name: Marcella Mia
+    role: First-Class Honours graduate in Fashion Management and Communication at INTI Subang, currently working in Executive and Operations Support at NEER, a talent agency representing directors and cinematographers across advertising and film
 gallery:
   - image: /media/projects/cancel-me-not/cover.jpg
     alt: The printed booklet's front cover, with the torn-photograph face
