@@ -81,6 +81,7 @@ const SIZES: Record<Variant, WindowSize> = {
 const OWN_SIZE: Record<string, WindowSize> = {
   contact: { w: 720, h: null },
   publications: { w: 520, h: null },
+  'all-projects': { w: 860, h: 540 }, // the Finder list with its sidebar (Zafran, 9 Dec 2026): room for Name, Kind and Date on one line
   calendar: { w: 680, h: 520 },
   photos: { w: 900, h: 620 }, // the archive opens large; it never covers the menu bar or the Dock
   bin: { w: 900, h: 620 }, // Bin of References & Ideas, as large as Photos

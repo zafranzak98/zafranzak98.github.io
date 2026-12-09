@@ -285,11 +285,11 @@
 
 /* All projects (light Finder structure; the row typography below is unchanged) */
 .window-list .window-body { padding: 0; }
-.finder { display: grid; grid-template-columns: 150px 1fr; height: 100%; min-height: 0; }
+.finder { display: grid; grid-template-columns: 186px 1fr; height: 100%; min-height: 0; }
 .finder-side { padding: 8px 6px; overflow: auto; background: var(--win-side); border-right: 1px solid var(--win-divider); }
 .finder-side h3 { margin: 8px 8px 2px; font-size: var(--type-xs); font-weight: 600; color: var(--win-text-2); text-transform: none; letter-spacing: 0; }
 .finder-side ul { margin: 0 0 4px; padding: 0; list-style: none; }
-.finder-item { display: block; width: 100%; padding: 4px 8px; border-radius: 5px; font-size: var(--type-m); text-align: left; }
+.finder-item { display: block; width: 100%; padding: 4px 8px; border-radius: 5px; font-size: var(--type-m); text-align: left; white-space: nowrap; }
 .finder-item:hover { background: var(--win-hover); }
 .finder-item.on { background: rgba(0, 0, 0, .09); font-weight: 600; }
 .finder-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
@@ -301,13 +301,13 @@
 .finder-main .list-head { top: 0; }
 .finder-empty { margin: 0; padding: 14px 12px; font-size: 12.5px; opacity: .7; }
 .finder-status { margin: 0; padding: 4px 12px; font-size: var(--type-xs); text-align: center; color: var(--win-text-2); border-top: 1px solid rgba(0, 0, 0, .1); background: rgba(246, 246, 248, .97); }
-.list-head, .list-row { display: grid; grid-template-columns: 34px 1.6fr 1.3fr max-content; gap: 10px; align-items: center; width: 100%; padding: 4px 12px; text-align: left; }
+.list-head, .list-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) 160px 118px; gap: 10px; align-items: center; width: 100%; padding: 4px 12px; text-align: left; }
 .list-head { position: sticky; top: 0; font-size: 12px; font-weight: 600; background: rgba(246, 246, 248, .97); border-bottom: 1px solid rgba(72, 69, 39, .15); }
 .list li:nth-child(odd) .list-row { background: rgba(0, 0, 0, .035); }
 .list-row img { width: 30px; height: 40px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .15); }
 .list-row img[src*='document'] { object-fit: contain; box-shadow: none; }
 .list-row span:nth-child(3), .list-row span:nth-child(4) { opacity: .7; }
-.list-row span:nth-child(4) { white-space: nowrap; }
+.list-row span:nth-child(3), .list-row span:nth-child(4) { white-space: nowrap; }
 
 /* Error and Bin dialogs */
 .window-dialog .window-title { margin: 0 auto; padding-right: 50px; font-size: 12px; }
@@ -603,10 +603,10 @@ a.contacts-row:hover { background: rgba(0, 0, 0, .04); }
 
 @media (max-width: 599px) {
   .finder { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr auto; }
-  .finder-side { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; border-right: 0; border-bottom: 1px solid rgba(0, 0, 0, .1); }
+  .finder-side { display: flex; flex-wrap: wrap; gap: 10px 8px; padding: 12px 14px 14px; border-right: 0; border-bottom: 1px solid rgba(0, 0, 0, .1); }
   .finder-side h3 { display: none; }
   .finder-side ul { display: contents; }
-  .finder-item { width: auto; padding: 3px 10px; border-radius: 999px; background: rgba(0, 0, 0, .06); font-size: 12px; }
+  .finder-item { width: auto; padding: 6px 12px; border-radius: 999px; background: rgba(0, 0, 0, .06); font-size: 12px; line-height: 1.2; }
   .finder-item.on { background: rgba(0, 0, 0, .14); }
   .finder-main { display: contents; }
   .finder-nav { display: none; }
