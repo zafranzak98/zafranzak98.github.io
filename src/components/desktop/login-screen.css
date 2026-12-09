@@ -149,7 +149,7 @@ html.login-arriving .dock { animation: login-dock .35s ease .3s both; }
 }
 
 /* ---------- the menu behind Zafran's mark (logo-menu.tsx) ---------- */
-.logo-menu-wrap { position: relative; display: inline-flex; margin: 0 2px 0 -8px; }
+.logo-menu-wrap { position: relative; display: inline-flex; margin: 0 0 0 -8px; }
 .logo-menu-button {
   display: inline-flex; align-items: center; justify-content: center;
   width: 30px; height: 22px; padding: 0; border: 0; border-radius: 5px;
@@ -213,3 +213,7 @@ html.login-arriving .dock { animation: login-dock .35s ease .3s both; }
 @media (max-width: 599px) {
   .about-portfolio { left: 12px; right: 12px; top: 44px; width: auto; transform: none; }
 }
+
+/* The name beside Zafran's mark gets the same rounded grey highlight as the menus (Zafran, 9 Dec 16:30). */
+.menubar .menubar-about { box-sizing: border-box; height: 22px; padding: 0 8px; border-radius: 5px; }
+.menubar .menubar-about:hover, .menubar .menubar-about:active { background: rgba(0, 0, 0, .1); }
