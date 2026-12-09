@@ -25,7 +25,8 @@ tools:
 objective: Raise awareness of clean and fair elections among young and first-time voters.
 what_i_did: "Designed the poster series to BERSIH's brief: clear visual hierarchy, simple typography and short messages in BERSIH's yellow, white and black."
 research:
-  text: "GE15 was the first general election after Undi18 and automatic voter registration, so many young people were voting for the first time and weren't sure how the process worked. Some people were on the fence and unsure which parties to vote for. Each poster carries one clear action: check your polling station, report vote buying, check whether your constituency changed, and support BERSIH's election observers. The FAQ answers the questions behind those actions in more detail."
+  text: "GE15 was Malaysia's first general election following the introduction of Undi18 and automatic voter registration, meaning many young people were voting for the first time and needed clear, accessible information about the electoral process. The campaign addressed practical voter concerns and encouraged public accountability during the election period."
+  extra: "My posters focused on clear, actionable information: checking polling stations, reporting vote buying, checking constituency changes and supporting BERSIH's election observers. Other campaign visuals, produced by fellow contributors, highlighted political accountability, including a _Hall of Shame_ that drew attention to politicians who breached campaign rules and restrictions. The accompanying FAQ provided further detail to help voters understand the issues and take informed action."
 key_piece:
   image: /media/projects/bersih/faq-mock-up.jpg
   alt: Mock-up of the BERSIH FAQ for GE15 as printed booklets at an angle, one closed on the first page and one open at pages 2 and 3, each with questions in yellow Q bubbles and answers alongside
