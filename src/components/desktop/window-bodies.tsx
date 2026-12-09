@@ -3,7 +3,6 @@ import type { DesktopIcon, WindowInfo } from '#/lib/desktop'
 import { PHOTO_ALBUMS, REFERENCE_SECTIONS, desktopSettings, photoProject } from '#/lib/desktop'
 import { PageLink } from '#/components/page-link'
 import { Rich, plainText } from '#/components/rich'
-import { useFooterWords } from '#/lib/page-words'
 import { about, cvFileName, cvUrl, imageProps, mailto, site } from '#/lib/site'
 
 // The contents of each kind of window. The frame (title bar, buttons) is in window-frame.tsx.
@@ -253,7 +252,6 @@ const handle = (url?: string) => (url ? '@' + url.replace(/\/+$/, '').split('/')
 // sidebar with the one contact, and a card with initial, name, a descriptor line and three rows.
 // Brand icon images are optional slots in content/desktop.yml; without them, simple drawn icons show.
 export function ContactBody() {
-  const words = useFooterWords()
   const { contact } = desktopSettings()
   const first = site.name.split(' ')[0]
   const rows = [
@@ -266,15 +264,13 @@ export function ContactBody() {
       <aside className="contacts-side">
         <p className="contacts-heading">Contacts</p>
         <p className="contacts-person"><PersonGlyph />{first}</p>
-        <p className="contacts-credit">
-          © {new Date().getFullYear()} {words.credit}
-          {site.credit_name && (
-            <>
-              {' '}Original website development by{' '}
-              <a href={site.credit_url} target="_blank" rel="noopener noreferrer">{site.credit_name}</a>
-            </>
-          )}
-        </p>
+        {/* No copyright line (Zafran, 9 Dec 17:40: none anywhere on the site). The developer credit stays if one is set. */}
+        {site.credit_name && (
+          <p className="contacts-credit">
+            Original website development by{' '}
+            <a href={site.credit_url} target="_blank" rel="noopener noreferrer">{site.credit_name}</a>
+          </p>
+        )}
       </aside>
       <div className="contacts-card">
         {/* The photo from Site settings > Contacts assets, cropped to the circle; until one is
