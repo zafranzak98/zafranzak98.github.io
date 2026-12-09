@@ -343,12 +343,16 @@ export function Work({ design, elements }: BlockProps) {
   const { p, shown } = useCase()
   const el = useElement(elements)
   if (!shown.includes('work')) return null
+  const tiles = p.work_groups?.filter((g) => !g.slideshow)
+  const slides = p.work_groups?.filter((g) => g.slideshow)
   return (
     <Sec id="work" title={label(p, 'work')} wide design={design} titleProps={el('title', { className: 'c', field: 'labels:work' })}>
       {/* BERSIH: the posters come first, then the FAQ mock-up (Zafran, 9 Dec). */}
       {p.design === 'bersih' && p.work_groups && <ThumbGallery groups={p.work_groups} label="Gallery" wrap={el('work-groups')} />}
       <WorkContent p={p} el={el} />
-      {p.design !== 'bersih' && p.design !== 'cancel-me-not' && p.work_groups && <ThumbGallery groups={p.work_groups} label="Gallery" wrap={el('work-groups')} />}
+      {p.design !== 'bersih' && p.design !== 'cancel-me-not' && tiles?.length ? <ThumbGallery groups={tiles} label="Gallery" wrap={el('work-groups')} /> : null}
+      {/* Groups marked slideshow show one image at a time, like the Full gallery (FC Yeah!, Zafran 9 Dec 23:23). */}
+      {p.design !== 'bersih' && p.design !== 'cancel-me-not' && slides?.map((g, k) => <Gallery key={`${p.slug}-slides-${k}`} images={g.images} note={g.note} title={g.title || 'Gallery'} />)}
       <Gallery key={p.slug} images={p.gallery} note={p.gallery_note} />
       {p.instagram && <InstagramArchive {...p.instagram} />}
     </Sec>

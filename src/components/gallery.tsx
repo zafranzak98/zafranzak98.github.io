@@ -14,7 +14,8 @@ function Chevron({ dir, enabled, onClick }: { dir: 'l' | 'r'; enabled: boolean; 
 }
 
 // The full gallery, based on Liana's original image carousel: arrows, one image at a time, dots.
-export default function Gallery({ images = [], note }: { images?: Img[]; note?: string }) {
+// `title` names a gallery other than the Full gallery (for example a slideshow group in The work).
+export default function Gallery({ images = [], note, title = 'Full gallery' }: { images?: Img[]; note?: string; title?: string }) {
   const [i, setI] = useState(0)
   const shown = images.filter((g) => g.image)
   if (!shown.length && !note) return null
@@ -23,7 +24,7 @@ export default function Gallery({ images = [], note }: { images?: Img[]; note?: 
   return (
     <div className="gallery">
       <div className="gallery-head">
-        <span className="lab">Full gallery{n ? ` · ${n} images` : note ? ` · ${note}` : ''}</span>
+        <span className="lab">{title}{n ? ` · ${n} images` : note ? ` · ${note}` : ''}</span>
         {n > 1 && (
           <div className="gallery-arrows">
             <Chevron dir="l" enabled={i > 0} onClick={() => setI(i - 1)} />

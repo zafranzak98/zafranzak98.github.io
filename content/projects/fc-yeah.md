@@ -62,6 +62,7 @@ work_groups:
       - image: /media/projects/fc-yeah/bts/bts-studio-shoot.jpg
         alt: 'Studio shoot in progress: two models pose on a chair in front of a white backdrop while the team looks on'
   - title: The event night
+    slideshow: true
     note: Kommune, Sheffield · 19 November 2024
     images:
       - image: /media/projects/fc-yeah/event/event-life-size-cut-out.jpg

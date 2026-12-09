@@ -219,6 +219,7 @@ collections:
           - { name: title, label: Group title, widget: string, required: false }
           - { name: note, label: Note, widget: string, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
           - { name: rows, label: Row sizes, widget: list, field: { name: size, label: Images in row, widget: number, value_type: int, min: 1 }, required: false, hint: 'Optional. Leave empty for equal thumbnails. To show each image at its own shape in rows instead, list how many images go in each row, for example 1, 3, 3.' }
+          - { name: slideshow, label: Show as a slideshow, widget: boolean, required: false, default: false, hint: 'The Work groups only. On: the group is shown one image at a time with arrows, like the Full gallery, instead of thumbnails.' }
           - { name: images, label: Images, widget: list, fields: *image }
 
       # ---- The work
