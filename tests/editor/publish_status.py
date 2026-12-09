@@ -157,8 +157,9 @@ with sync_playwright() as p:
     check('3f a safety-check failure says Claude Code needs to act', 'Claude Code needs to act' in details(pg), details(pg))
     ctx.close()
 
-    # 4. Stuck: queued for 11 minutes -> "Taking longer than usual", never Published.
-    gh = GitHub(); gh.save('b', time.time() - 660); gh.run('b', 'queued', started=time.time() - 650)
+    # 4. Stuck: queued for 21 minutes -> "Taking longer than usual", never Published. (A queued save gets
+    # twice the usual patience, 20 minutes, because staging builds run one at a time: cdcb8db.)
+    gh = GitHub(); gh.save('b', time.time() - 1260); gh.run('b', 'queued', started=time.time() - 1250)
     ctx, pg, errs = page_with(b, gh)
     check('4a stuck build: taking longer than usual', wait_label(pg, '^Taking longer than usual$'), label(pg))
     check('4b with what to do, and nobody at fault yet', 'Nobody needs to act' in details(pg) and 'githubstatus.com' in details(pg), details(pg))
