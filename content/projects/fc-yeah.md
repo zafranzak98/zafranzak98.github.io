@@ -72,8 +72,18 @@ work_groups:
         alt: Large campaign prints hanging from the ceiling above the empty runway seating before guests arrived
       - image: /media/projects/fc-yeah/event/event-runway-show.jpg
         alt: The runway show at Kommune, with the audience seated along the runway and campaign images projected at the end
+      - image: /media/projects/fc-yeah/event/event-team-entrance.jpg
+        alt: Members of the cohort posing in front of the giant red-lips entrance on the event night
       - image: /media/projects/fc-yeah/event/event-prints-2.jpg
         alt: Three colour campaign prints hung side by side on a navy wall
+      - image: /media/projects/fc-yeah/event/event-window-print.jpg
+        alt: The large black-and-white window print of the campaign models, across the venue's glass doors
+      - image: /media/projects/fc-yeah/event/event-entrance.jpg
+        alt: The runway entrance, a giant pair of red lips with FC YEAH! in the mouth, lit by two studio lights
+      - image: /media/projects/fc-yeah/event/event-runway-walk.jpg
+        alt: Models walking out through the red-lips entrance as the audience watches from both sides of the runway
+      - image: /media/projects/fc-yeah/event/event-cohort.jpg
+        alt: The whole cohort together in front of the red-lips entrance at the end of the night
 film:
   url: https://youtu.be/R_pRtat13zs?si=3dAw4o_BSa15nQDo
   thumbnail: /media/projects/fc-yeah/film-thumbnail.jpg
