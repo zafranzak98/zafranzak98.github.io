@@ -217,6 +217,29 @@ collections:
         fields:
           - { name: url, label: Video link, widget: string, required: false, hint: A YouTube or Vimeo link. }
           - { name: caption, label: Caption, widget: string, required: false }
+      - name: interviews
+        label: Expert interviews
+        widget: list
+        required: false
+        collapsed: true
+        hint: 'Long recordings, such as hour-long interviews, shown in Research & thinking as compact cards instead of full players. Visitors read the main points and can play the video in a window or open it on YouTube.'
+        fields:
+          - { name: title, label: Title, widget: string, hint: 'For example Expert Series 1.' }
+          - { name: url, label: Video link, widget: string, hint: 'The YouTube link, kept exactly as entered.' }
+          - { name: name, label: Expert name, widget: string, required: false }
+          - { name: role, label: Role and organisation, widget: string, required: false }
+          - { name: duration, label: Running time, widget: string, required: false, hint: 'For example 1:04:12.' }
+          - { name: thumbnail, label: Thumbnail, widget: image, required: false, hint: 'Optional still from the video. Left empty, a plain tile with a play button is shown.' }
+          - { name: alt, label: Thumbnail description, widget: string, required: false }
+          - { name: takeaways, label: Key takeaways, widget: list, required: false, field: { name: point, label: Point, widget: string }, hint: 'Up to three short sentences, so visitors get the value without watching.' }
+          - name: moments
+            label: Key moments
+            widget: list
+            required: false
+            hint: 'Times in the video, for example 18:45 or 1:02:05. Each one opens the video at that point.'
+            fields:
+              - { name: time, label: Time, widget: string, pattern: ['^\d{1,2}(:\d{2}){1,2}$', 'A time such as 18:45 or 1:02:05'] }
+              - { name: label, label: What it covers, widget: string }
       - name: context
         label: In context
         widget: object

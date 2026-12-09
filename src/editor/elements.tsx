@@ -77,6 +77,7 @@ const NAMES: [RegExp, string][] = [
   [/^context$/, 'Context image'],
   [/^context-text$/, 'Context text'],
   [/^film$/, 'Film'],
+  [/^interviews$/, 'Expert interviews'],
   [/^results-label$/, 'Results heading'],
   [/^figure-(\d+)$/, 'Figure'],
   [/^figure-label-(\d+)$/, 'Figure label'],

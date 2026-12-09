@@ -77,6 +77,23 @@ const projects = defineCollection({
     supporting: z.array(image).max(3).optional(),
     supporting_note: z.string().optional(),
     film: z.object({ url: z.string().optional(), caption: z.string().optional() }).optional(),
+    // Long recordings (for example expert interviews) shown as compact cards in Research & thinking,
+    // not as full players. The link is kept exactly as entered.
+    interviews: z
+      .array(
+        z.object({
+          title: z.string(),
+          url: z.string(),
+          name: z.string().optional(),
+          role: z.string().optional(),
+          duration: z.string().optional(),
+          thumbnail: z.string().optional(),
+          alt: z.string().optional(),
+          takeaways: z.array(z.string()).optional(),
+          moments: z.array(z.object({ time: z.string().regex(/^\d{1,2}(:\d{2}){1,2}$/, 'A time such as 18:45 or 1:02:05'), label: z.string() })).optional(),
+        }),
+      )
+      .optional(),
     context: z.object({ image: z.string().optional(), alt: z.string().optional(), text: z.string().optional() }).optional(),
     gallery: z.array(image).optional(),
     gallery_note: z.string().optional(),

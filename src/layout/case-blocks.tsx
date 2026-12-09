@@ -3,6 +3,7 @@ import { Fragment, createContext, useContext, useState, type CSSProperties, type
 import CategoryIndex from '#/components/category-index'
 import Gallery from '#/components/gallery'
 import InstagramArchive from '#/components/instagram-archive'
+import VideoInterviews from '#/components/video-interviews'
 import ThumbGallery, { MoodboardGallery, type Group } from '#/components/moodboard-gallery'
 import { titleCase } from '#/lib/title-case'
 import { Media } from '#/components/media'
@@ -34,7 +35,7 @@ export function isFilled(p: Project, id: string) {
   const r = p.research
   switch (id) {
     case 'overview': return Boolean(p.objective || p.what_i_did || p.what_team_did)
-    case 'research': return Boolean(r?.stats?.length || r?.text || r?.extra || r?.moodboard || r?.moodboards?.some((m) => m.image) || hasBoards(p.analysis))
+    case 'research': return Boolean(r?.stats?.length || r?.text || r?.extra || r?.moodboard || r?.moodboards?.some((m) => m.image) || hasBoards(p.analysis) || Boolean(p.interviews?.some((i) => i.url)))
     case 'work': return Boolean(p.key_piece || p.supporting?.length || p.supporting_note || p.context || p.film || p.gallery?.some((g) => g.image) || p.gallery_note || hasBoards(p.work_groups))
     case 'outcomes': return Boolean(p.results?.length || p.outcome_note || p.skills?.length || p.link)
   }
@@ -195,6 +196,7 @@ export function Research({ design, elements }: BlockProps) {
       {r?.stats?.length ? <Figures items={r.stats} el={el} field="research:stats" /> : null}
       {r?.text && <p {...el('text', { className: 'lead', field: 'research:text', rich: true })}><Rich text={r.text} /></p>}
       {r?.extra && <p {...el('extra', { className: 'body-text', field: 'research:extra', rich: true })}><Rich text={r.extra} /></p>}
+      {p.interviews?.length ? <VideoInterviews items={p.interviews} wrap={el('interviews')} /> : null}
       {r?.moodboard && <div {...el('moodboard', { className: 'mood' })}><Media img={r.moodboard} ratio="21/9" label="moodboard" sizes="(max-width: 899px) 100vw, 67vw" /></div>}
       {r?.moodboards?.some((m) => m.image) && <MoodboardGallery items={r.moodboards} layout={r.moodboard_layout} wrap={el('moodboards')} />}
       {p.analysis && <ThumbGallery groups={p.analysis} label="Analysis" wrap={el('analysis')} />}
@@ -271,7 +273,9 @@ function Film({ p, el }: { p: Project; el: ElementFn }) {
   const url = p.film.url
   const embed = url && embedUrl(url)
   const title = p.film.caption ?? `${p.title} film`
+  const interviews = p.interviews?.some((i) => i.url)
   return (
+    <>
     <figure {...el('film', { className: 'film' })}>
       {url ? (
         embed ? (
@@ -294,6 +298,14 @@ function Film({ p, el }: { p: Project; el: ElementFn }) {
         </div>
       )}
     </figure>
+    {embed && (
+      <p className="cap film-cap">
+        {p.film.caption && <span className="film-cap-title">{p.film.caption}</span>}
+        <a href={url} target="_blank" rel="noopener">Watch on {embed.includes('vimeo') ? 'Vimeo' : 'YouTube'} <span aria-hidden="true">↗</span></a>
+        {interviews && <a href="#research">Full expert interviews in Research &amp; thinking <span aria-hidden="true">↑</span></a>}
+      </p>
+    )}
+    </>
   )
 }
 

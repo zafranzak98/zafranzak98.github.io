@@ -874,3 +874,59 @@ h3.free-heading { font-size: var(--h3); }
   .contact-ways a { row-gap: 0.625rem; }
 }
 .gallery-cap { margin-top: 0.5rem; text-align: center; }
+
+/* Film caption, under every project film: what it is and the original link (9 Dec). */
+.film-cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; justify-content: center; text-align: center; }
+.film-cap-title { font-weight: 600; }
+.film-cap a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Expert interviews: compact cards in Research & thinking, never full players (Zafran, 9 Dec 21:55). */
+.iv { margin: 20px 0 8px; }
+.iv-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 10px; }
+.iv-h { margin: 0; font-size: var(--t-body); font-weight: 700; }
+.iv-count { font-size: var(--t-meta); color: var(--win-text-2, var(--olive)); }
+.iv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.iv-card { background: var(--win-field, #fff); box-shadow: var(--win-inset, none); border-radius: var(--win-radius-s, 8px); padding: 14px; }
+.iv-main { display: grid; grid-template-columns: 216px minmax(0, 1fr); grid-template-areas: 'thumb text' 'thumb points'; column-gap: 16px; align-items: center; }
+.iv-thumb { grid-area: thumb; }
+.iv-text { grid-area: text; align-self: end; }
+.iv-main:not(:has(.iv-points)) .iv-text { grid-row: 1 / 3; align-self: center; }
+.iv-thumb { position: relative; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; padding: 0; overflow: hidden; background: var(--olive); color: var(--olive); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.iv-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.iv-play { position: relative; width: 44px; height: 44px; border-radius: 50%; background: var(--off); display: flex; align-items: center; justify-content: center; }
+.iv-thumb:hover .iv-play, .iv-thumb:focus-visible .iv-play { background: var(--lsage); }
+.iv-dur { position: absolute; right: 6px; bottom: 6px; padding: 1px 6px; border-radius: 4px; background: rgba(0, 0, 0, 0.72); color: #fff; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.iv-kicker { display: block; font-size: var(--t-meta); color: var(--win-text-2, var(--olive)); }
+.iv-name { margin: 0; font-size: var(--t-lead); line-height: 1.3; font-weight: 700; }
+.iv-role { margin: 2px 0 0; font-size: var(--t-meta); color: var(--win-text-2, var(--olive)); }
+.iv-points { grid-area: points; align-self: start; margin: 8px 0 0; padding-left: 18px; list-style: disc; font-size: var(--t-small); line-height: 1.5; }
+.iv-points li { display: list-item; }
+.iv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--win-divider, var(--lsage)); }
+.iv-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 12px; border: 1px solid var(--win-divider, var(--sage)); border-radius: 6px; background: transparent; color: inherit; font: inherit; font-size: var(--t-meta); cursor: pointer; }
+.iv-btn:hover { background: rgba(0, 0, 0, 0.05); }
+.iv-yt { margin-left: auto; font-size: var(--t-meta); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.iv-moments { list-style: none; margin: 8px 0 0; padding: 0; }
+.iv-moments li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; padding: 6px 0; font-size: var(--t-small); border-bottom: 1px solid var(--win-divider, var(--lsage)); }
+.iv-moments li:last-child { border-bottom: 0; }
+.iv-moments a { font-variant-numeric: tabular-nums; }
+.iv-dialog { width: min(960px, 94vw); max-width: none; margin: auto; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--win-field, #fff); color: inherit; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35); }
+.iv-dialog::backdrop { background: rgba(20, 20, 22, 0.55); }
+.iv-dialog-bar { display: flex; align-items: center; gap: 12px; padding: 8px 12px; }
+.iv-dialog-title { font-size: var(--t-small); font-weight: 600; margin-right: auto; }
+.iv-frame { aspect-ratio: 16 / 9; background: var(--olive); }
+.iv-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.iv-dialog-note { margin: 0; padding: 8px 12px; font-size: var(--t-meta); color: var(--win-text-2, var(--olive)); }
+@container page (max-width: 560px) {
+  .iv-main { grid-template-columns: 120px minmax(0, 1fr); grid-template-areas: 'thumb text' 'points points'; column-gap: 12px; }
+  .iv-text { align-self: center; }
+  .iv-points { margin-top: 10px; }
+  .iv-play { width: 30px; height: 30px; }
+  .iv-play svg { width: 13px; height: 13px; }
+  .iv-btn { min-height: 44px; }
+}
+@media (max-width: 560px) {
+  .iv-main { grid-template-columns: 120px minmax(0, 1fr); grid-template-areas: 'thumb text' 'points points'; column-gap: 12px; }
+  .iv-text { align-self: center; }
+  .iv-btn { min-height: 44px; }
+  .iv-dialog { width: 100vw; max-height: 100dvh; border-radius: 0; }
+}

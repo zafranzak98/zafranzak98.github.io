@@ -53,6 +53,16 @@ supporting:
   - image: /media/projects/cancel-me-not/spread-what.jpg
     alt: Spread titled “What is cancel culture?”, with strips of cut-up faces beside two columns of red text
 supporting_note: Spreads · postcards and social assets are in the gallery below
+film:
+  url: https://youtu.be/357zvUh26Aw?si=Z7Uykcgn8qot8hmM
+  caption: 'Short film: a montage of footage from all the interviews'
+interviews:
+  - title: Expert Series 1
+    url: https://youtu.be/POn_U-VgpJg?si=lGP0PMsbDk-sKBTX
+    name: Adleena Aishah
+    role: Fashion Management and Communication lecturer at INTI Subang and Fashion Consultant at AA Collective
+  - title: Expert Series 2
+    url: https://youtu.be/GBTJIhgORKc?si=mWMCxnKJ_vDusTPb
 gallery:
   - image: /media/projects/cancel-me-not/cover.jpg
     alt: The printed booklet's front cover, with the torn-photograph face

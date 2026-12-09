@@ -201,6 +201,8 @@
 .page-window-body .film { margin: 16px 0 0; overflow: hidden; border-radius: var(--win-radius-s); background: #1d1d1f; }
 .page-window-body .play { width: 56px; height: 56px; background: rgba(255, 255, 255, .92); color: #1d1d1f; }
 .page-window-body .film-start:hover .play { background: #fff; }
+.page-window-body :is(.iv-thumb, .iv-frame) { background: #1d1d1f; }
+.page-window-body .iv-thumb:hover .iv-play, .page-window-body .iv-thumb:focus-visible .iv-play { background: #fff; }
 .page-window-body :is(.film-ph-label, .film-note) { font-size: var(--type-s); color: rgba(255, 255, 255, .88); }
 
 /* The gallery: one picture at a time in a white field, with small push buttons. */
