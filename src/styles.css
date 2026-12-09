@@ -941,3 +941,9 @@ h3.free-heading { font-size: var(--h3); }
   .iv-btn { min-height: 44px; }
   .iv-dialog { width: 100vw; max-height: 100dvh; border-radius: 0; }
 }
+
+/* A film's thumbnail (its YouTube still, saved with the site) sits under the play button (Zafran, 9 Dec 22:35). */
+.film-thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film-start.has-thumb .play { position: relative; }
+.film-start.has-thumb .film-ph-label { display: none; }
+.film-start.has-thumb .film-note { right: auto; max-width: calc(100% - 2rem); padding: 4px 8px; border-radius: 4px; background: rgba(0, 0, 0, 0.62); color: #fff; }

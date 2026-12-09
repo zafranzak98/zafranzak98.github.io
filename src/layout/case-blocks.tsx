@@ -254,7 +254,8 @@ function WorkContent({ p, el }: { p: Project; el: ElementFn }) {
     )
   const key = p.key_piece && (
     <figure {...el('key', { className: 'work-key' })}>
-      <Media img={p.key_piece} ratio={whole ? 'auto' : '16/9'} sizes="(max-width: 899px) 100vw, 90vw" />
+      {/* The key piece is always shown whole at its own shape, never cropped to 16:9 (Zafran, 9 Dec 22:36). */}
+      <Media img={p.key_piece} ratio={whole || p.key_piece.image ? 'auto' : '16/9'} sizes="(max-width: 899px) 100vw, 90vw" />
       {caption(p.key_piece, el, 'key-caption', 'key_piece:caption')}
     </figure>
   )
@@ -305,7 +306,8 @@ function Film({ p, el }: { p: Project; el: ElementFn }) {
           playing ? (
             <iframe src={`${embed}${embed.includes('?') ? '&' : '?'}autoplay=1`} title={title} allow="autoplay; fullscreen; picture-in-picture" ref={(f) => f?.focus()} />
           ) : (
-            <button type="button" className="film-ph film-start" onClick={() => setPlaying(true)}>
+            <button type="button" className={`film-ph film-start${p.film.thumbnail ? ' has-thumb' : ''}`} onClick={() => setPlaying(true)} aria-label={p.film.thumbnail ? `Play ${title}` : undefined}>
+              {p.film.thumbnail && <img className="film-thumb" src={p.film.thumbnail} alt={p.film.alt ?? ''} loading="lazy" />}
               <span className="play" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
               <span className="film-ph-label">Play {title}</span>
               <span className="film-note">Plays from {embed.includes('vimeo') ? 'Vimeo' : 'YouTube'}, which may collect information or store data once it starts.</span>

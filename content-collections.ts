@@ -90,7 +90,7 @@ const projects = defineCollection({
     key_piece: image.optional(),
     supporting: z.array(image).max(3).optional(),
     supporting_note: z.string().optional(),
-    film: z.object({ url: z.string().optional(), caption: z.string().optional() }).optional(),
+    film: z.object({ url: z.string().optional(), caption: z.string().optional(), thumbnail: z.string().optional(), alt: z.string().optional() }).optional(),
     // Long recordings (for example expert interviews) shown as compact cards in Research & thinking,
     // not as full players. The link is kept exactly as entered.
     interviews: z

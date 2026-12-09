@@ -17,5 +17,6 @@ when: Jan–Apr 2024
 year: 2024
 film:
   url: https://www.youtube.com/watch?v=myOnlugSQbc
+  thumbnail: /media/projects/ss25-forecast/film-thumbnail.jpg
   caption: Beyond Binary Spring/Summer 2025 Trend Film
 ---

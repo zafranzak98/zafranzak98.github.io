@@ -237,6 +237,8 @@ collections:
         fields:
           - { name: url, label: Video link, widget: string, required: false, hint: A YouTube or Vimeo link. }
           - { name: caption, label: Caption, widget: string, required: false }
+          - { name: thumbnail, label: Thumbnail, widget: image, required: false, hint: 'A still shown before the film plays, ideally 16:9 (for example the YouTube thumbnail). Nothing loads from YouTube until the visitor presses play.' }
+          - { name: alt, label: Thumbnail description, widget: string, required: false }
       - name: interviews
         label: Expert interviews
         widget: list

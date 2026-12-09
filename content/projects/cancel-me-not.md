@@ -55,6 +55,7 @@ supporting:
 supporting_note: Spreads · postcards and social assets are in the gallery below
 film:
   url: https://youtu.be/357zvUh26Aw?si=Z7Uykcgn8qot8hmM
+  thumbnail: /media/projects/cancel-me-not/film-thumbnail.jpg
   caption: 'Short film: a montage of footage from all the interviews'
 interviews:
   - title: Expert Series 1

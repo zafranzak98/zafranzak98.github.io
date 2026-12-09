@@ -46,6 +46,7 @@ supporting:
   - alt: Campaign visual
 film:
   url: https://youtu.be/R_pRtat13zs?si=3dAw4o_BSa15nQDo
+  thumbnail: /media/projects/fc-yeah/film-thumbnail.jpg
   caption: The short film
 gallery_note: 32 campaign visuals
 results_label: Team results

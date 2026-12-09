@@ -56,6 +56,7 @@ key_piece:
   caption: The 32-page Creative Strategy Manual
 film:
   url: https://www.youtube.com/watch?v=QSTwrY8hawA
+  thumbnail: /media/projects/vans-creative-strategy-manual/film-thumbnail.jpg
   caption: Xpression Set Free short film
 gallery:
   - image: /media/projects/vans-creative-strategy-manual/final-logo.png
