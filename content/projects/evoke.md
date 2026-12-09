@@ -28,7 +28,9 @@ what_team_did: A new visual identity and 43 images for the store.
 research:
   text: '[What you learned about Forage Vintage and its audience, and the direction it led to.]'
 key_piece:
-  alt: 'Identity overview: logo, colours, type on one sheet'
+  image: /media/projects/evoke/book-mock-up.jpg
+  alt: Mock-up of the printed report, showing the cover, the 3.1 Brand Identity spread, the 3.7 Pose Board spread and the Forage Vintage logo page
+  caption: The 63-page creative consultancy report
 supporting:
   - alt: Photography
   - alt: Photography
