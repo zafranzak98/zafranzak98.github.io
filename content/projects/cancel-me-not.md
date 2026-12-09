@@ -36,7 +36,7 @@ research:
       label: survey respondents
     - figure: '4'
       label: focus group participants
-  text: '[The key insight from the research, in one or two sentences.]'
+  text: Consumers can forgive a cancelled brand, but only when its response is transparent and sincere and is followed by real change, not just an apology.
   extra: Cancel culture divides people, so I handled it carefully. The research gives space to different viewpoints, it does not name or shame any individual or brand, and the expert interviewees were offered the final edit to review.
   moodboard_layout: grid
   moodboards:
@@ -61,11 +61,39 @@ interviews:
     url: https://youtu.be/POn_U-VgpJg?si=lGP0PMsbDk-sKBTX
     name: Adleena Aishah
     duration: '39:20'
+    thumbnail: /media/projects/cancel-me-not/expert-series-1.jpg
+    alt: Video call with Adleena Aishah on the left and Zafran on the right
+    takeaways:
+      - Cancel culture can hold people and brands to account, but it can also turn into bullying and a fear of getting things wrong that holds back creativity.
+      - 'Consumers can forgive a brand when its response is transparent, sincere and genuine: own up quickly, explain what went wrong and show the steps taken so it does not happen again.'
+      - Lasting trust needs real change, such as new leadership, more diverse teams and principles applied consistently. Surface-level PR is performative, even if it slowly moves brands in the right direction.
+    moments:
+      - { time: '2:13', label: What cancel culture means }
+      - { time: '4:26', label: Accountability or a threat to creativity? }
+      - { time: '8:44', label: Do consumers really forgive brands? }
+      - { time: '15:21', label: How brands can manage backlash }
+      - { time: '20:34', label: Media bias and social media algorithms }
+      - { time: '25:25', label: Real change or performative? }
+      - { time: '30:31', label: New leadership and diverse teams }
     role: Fashion Management and Communication lecturer at INTI Subang and Fashion Consultant at AA Collective
   - title: Expert Series 2
     url: https://youtu.be/GBTJIhgORKc?si=mWMCxnKJ_vDusTPb
     name: Marcella Mia
     duration: '48:40'
+    thumbnail: /media/projects/cancel-me-not/expert-series-2.jpg
+    alt: Video call with Marcella Mia on the left and Zafran on the right
+    takeaways:
+      - 'Cancel culture is roughly 60% positive and 40% negative: it holds brands to account for real offence, but online outrage can also shut down honest opinions.'
+      - Outrage is often short-lived. An apology alone rarely rebuilds trust, and many shoppers come back once the moment has passed.
+      - Transparency earns forgiveness. A brand that shows where its materials come from and how it works is trusted more than one that greenwashes.
+    moments:
+      - { time: '2:03', label: What cancel culture means }
+      - { time: '3:43', label: Accountability or a threat to creativity? }
+      - { time: '10:03', label: Real forgiveness or short-term outrage? }
+      - { time: '21:06', label: Two brand responses compared }
+      - { time: '26:19', label: Social media and media bias }
+      - { time: '33:56', label: Real change or performative? }
+      - { time: '46:02', label: Transparency and trust }
     role: First-Class Honours graduate in Fashion Management and Communication at INTI Subang, currently working in Executive and Operations Support at NEER, a talent agency representing directors and cinematographers across advertising and film
 gallery:
   - image: /media/projects/cancel-me-not/cover.jpg

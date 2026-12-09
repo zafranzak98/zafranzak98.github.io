@@ -97,7 +97,7 @@ export default function VideoInterviews({ items, wrap }: { items: Interview[]; w
   return (
     <div {...wrap} className={`iv ${(wrap?.className as string) ?? ''}`.trim()}>
       <div className="iv-head">
-        <h3 className="iv-h">Expert interviews</h3>
+        <h3 className="iv-h">Expert Interviews</h3>
         <span className="iv-count">{list.length === 1 ? 'Full-length recording' : `${list.length} full-length recordings`}</span>
       </div>
       <ul className="iv-list">

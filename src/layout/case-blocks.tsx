@@ -302,7 +302,7 @@ function Film({ p, el }: { p: Project; el: ElementFn }) {
       <p className="cap film-cap">
         {p.film.caption && <span className="film-cap-title">{p.film.caption}</span>}
         <a href={url} target="_blank" rel="noopener">Watch on {embed.includes('vimeo') ? 'Vimeo' : 'YouTube'} <span aria-hidden="true">↗</span></a>
-        {interviews && <a href="#research">Full expert interviews in Research &amp; thinking <span aria-hidden="true">↑</span></a>}
+        {interviews && <a href="#research">Full Expert Interviews in Research &amp; thinking <span aria-hidden="true">↑</span></a>}
       </p>
     )}
     </>
