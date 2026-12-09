@@ -129,6 +129,41 @@ try {
     check('?login forces the screen', true)
     await c.close()
   }
+  // 8. The menu behind Zafran's mark: About This Portfolio and Lock Screen work, the rest do nothing.
+  {
+    const c = await context({}, false); const p = await c.newPage()
+    p.on('pageerror', (e) => errors.push(String(e)))
+    await p.goto(BASE + '/'); await p.waitForSelector('.dock')
+    const menu = p.locator('.logo-menu')
+    await p.click('[data-testid="logo-menu-button"]')
+    const labels = await menu.locator('[role="menuitem"]').allInnerTexts()
+    check('Z menu opens with About This Portfolio first and Lock Screen', labels[0]?.startsWith('About This Portfolio') && labels.some((l) => l.startsWith('Lock Screen')), `${labels.length} items`)
+    await menu.getByText('Restart…').click({ force: true })
+    await p.waitForTimeout(200)
+    check('display-only item does nothing (no navigation, no lock)', p.url() === BASE + '/' && (await screen(p).count()) === 0)
+    await p.keyboard.press('Escape')
+    check('Escape closes the Z menu', (await menu.count()) === 0)
+    await p.click('[data-testid="logo-menu-button"]'); await menu.getByText('About This Portfolio').click()
+    const about = p.locator('[data-testid="about-portfolio"]'); await about.waitFor()
+    const rows = Object.fromEntries((await about.locator('dl > div').allInnerTexts()).map((t) => t.split('\n')))
+    check('About This Portfolio shows real facts', /^\d+$/.test(rows.Projects ?? '') && /^[1-9]\d*$/.test(rows.Publications ?? '') && !!rows['Based in'] && !!rows['Last updated'], JSON.stringify(rows))
+    if (SHOTS) await p.screenshot({ path: `${SHOTS}/about-portfolio.png` })
+    await about.getByRole('button', { name: 'Close' }).click()
+    check('red button closes it', (await about.count()) === 0)
+    await p.click('[data-testid="logo-menu-button"]'); await menu.getByText('About This Portfolio').click()
+    await about.getByText('More Info…').click()
+    await p.waitForURL('**/about/'); await p.waitForTimeout(300)
+    check('More Info… opens the About page', (await about.count()) === 0 && p.url().endsWith('/about/'))
+    // Lock while a page window is open; unlocking leaves it exactly as it was.
+    await p.click('[data-testid="logo-menu-button"]'); await menu.getByText('Lock Screen').click()
+    await screen(p).waitFor({ timeout: 2000 })
+    check('Lock Screen brings back the login screen', true)
+    if (SHOTS) { await p.waitForTimeout(500); await p.screenshot({ path: `${SHOTS}/locked.png` }) }
+    await p.keyboard.press('Enter')
+    await screen(p).waitFor({ state: 'detached', timeout: 2000 })
+    check('any key unlocks, page window still open on /about/', p.url().endsWith('/about/') && (await p.locator('[data-page="about"]').count()) > 0)
+    await c.close()
+  }
   check('no page errors', errors.length === 0, errors.join(' | '))
 } catch (e) {
   check('test run', false, String(e))

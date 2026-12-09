@@ -52,13 +52,23 @@ function useNow() {
   return now
 }
 
+// "Lock Screen" in the menu behind Zafran's mark (logo-menu.tsx) brings the screen back over the desktop,
+// which stays exactly as it was underneath (open windows, moved icons, Stickies, the page address).
+const LOCK = 'portfolio:lock'
+export const lockScreen = () => window.dispatchEvent(new Event(LOCK))
+
 export function LoginScreen() {
-  const [state, setState] = useState<'hidden' | 'shown' | 'leaving'>(() => (shouldShow() ? 'shown' : 'hidden'))
+  const [state, setState] = useState<'hidden' | 'shown' | 'locking' | 'leaving'>(() => (shouldShow() ? 'shown' : 'hidden'))
+  useEffect(() => {
+    const lock = () => setState((s) => (s === 'hidden' ? 'locking' : s))
+    window.addEventListener(LOCK, lock)
+    return () => window.removeEventListener(LOCK, lock)
+  }, [])
   if (state === 'hidden') return null
-  return <Screen leaving={state === 'leaving'} onEnter={() => setState('leaving')} onGone={() => setState('hidden')} />
+  return <Screen locking={state === 'locking'} leaving={state === 'leaving'} onEnter={() => setState('leaving')} onGone={() => setState('hidden')} />
 }
 
-function Screen({ leaving, onEnter, onGone }: { leaving: boolean; onEnter: () => void; onGone: () => void }) {
+function Screen({ locking, leaving, onEnter, onGone }: { locking: boolean; leaving: boolean; onEnter: () => void; onGone: () => void }) {
   const now = useNow()
   const root = useRef<HTMLDivElement>(null)
   const settings = desktopSettings()
@@ -96,7 +106,7 @@ function Screen({ leaving, onEnter, onGone }: { leaving: boolean; onEnter: () =>
   return (
     <div
       ref={root}
-      className={`login-screen${leaving ? ' is-leaving' : ''}`}
+      className={`login-screen${leaving ? ' is-leaving' : locking ? ' is-locking' : ''}`}
       role="dialog"
       aria-modal="true"
       aria-label={`Welcome to ${site.name}'s portfolio`}

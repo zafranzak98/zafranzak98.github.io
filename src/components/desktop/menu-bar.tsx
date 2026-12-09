@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
-import { asset, site } from '#/lib/site'
+import { site } from '#/lib/site'
 import { Clock } from './clock'
 import { MenuWeather } from './menu-weather'
+import { LogoMenu } from './logo-menu'
 
 // The bar across the top of the desktop, laid out like a Mac menu bar: Zafran's mark where the Apple
 // logo would be, the name of the front window, six menus, decorative status icons and the clock.
@@ -57,10 +58,13 @@ export function MenuBar({ appName, menus, compact, onAbout }: { appName: string;
 
   return (
     <div className={`menubar${compact ? ' menubar-compact' : ''}`} data-testid="menubar" ref={bar} onKeyDown={onKey}>
-      {/* Zafran's mark and the name beside it are one button that opens About (Zafran, 6 Dec 2026). The name is
-          the front window's, as on a Mac, or Zafran's own when no window is in front. */}
+      {/* Zafran's mark opens its own menu, like the Apple menu, with About This Portfolio and Lock Screen
+          (logo-menu.tsx; Zafran, 9 Dec 2026). The name beside it is a button that opens About (Zafran, 6 Dec 2026):
+          the front window's name, as on a Mac, or Zafran's own when no window is in front. */}
+      <span style={{ display: 'contents' }} onPointerDown={() => setOpenIndex(null)}>
+        <LogoMenu onAbout={onAbout} />
+      </span>
       <button type="button" className="menubar-about" onClick={onAbout} title={`About ${site.name}`}>
-        <img className="menubar-mark" src={asset('/brand-mark-48.png?v=2')} width="16" height="16" alt="" />
         {/* Read aloud as "About Zafran Zakaria" (or "<window name>, About Zafran Zakaria"), keeping the visible words. */}
         {appName === site.name && <span className="visually-hidden">About </span>}
         <span className="menubar-app">{appName}</span>
