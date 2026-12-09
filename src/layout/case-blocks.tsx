@@ -250,7 +250,8 @@ function WorkContent({ p, el }: { p: Project; el: ElementFn }) {
       <div className={`work-grid cols-${sup.length}${framed ? ' work-grid-framed' : ''}`}>
         {sup.map((s, i) => (
           <figure key={i} {...el(`image-${i}`)}>
-            <Media img={s} ratio={whole ? 'auto' : '4/5'} sizes={GRID_SIZES[sup.length] ?? GRID_SIZES[3]} />
+            {/* Supporting images are shown whole at their own shape, never trimmed to 4:5 (Zafran, 9 Dec 23:37). */}
+            <Media img={s} ratio={whole || s.image ? 'auto' : '4/5'} sizes={GRID_SIZES[sup.length] ?? GRID_SIZES[3]} />
             {caption(s, el, `caption-${i}`, `supporting:${i}:caption`)}
           </figure>
         ))}
