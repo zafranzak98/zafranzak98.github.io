@@ -9,12 +9,23 @@
 #                               Not the live site's PUBLICATIONS_TOKEN.
 #   CLOUDFLARE_API_TOKEN        Cloudflare token with "Cloudflare Pages: Edit" only.
 #   CLOUDFLARE_ACCOUNT_ID       Cloudflare account id (not secret, kept beside the token).
+#   STAGING_BOOKS_CACHE_KEY     random passphrase that encrypts the book cache (below). Optional: without it,
+#                               every run makes every book from the PDFs, as before 9 Dec 2026.
 # Without the Cloudflare token nothing is published and the run says so (Cloudflare's own build keeps
 # serving staging until it is paused). Without the publications key, staging is built without books.
 #
 # Safety, in this order: books are published only when staging answers with a Cloudflare Access
 # sign-in; the built site must not contain any original PDF or the key; the key is passed to the build
 # through the environment only and GitHub masks it in the log.
+#
+# Book cache (Zafran approved 9 Dec 2026, 10:52): the book page images made by one run are kept for the
+# next, so only a book whose PDF or page settings changed is made again (scripts/publications.mjs
+# already skips a book whose current version is present). Because this repository is public and a pull
+# request can read the branch's caches, the cache is ENCRYPTED (GnuPG, AES-256, with a tamper check)
+# with STAGING_BOOKS_CACHE_KEY, which only this environment can use. A cache that cannot be unlocked or
+# holds anything outside .publications/ is thrown away and every book is made from the PDFs, as before.
+# A new cache is saved only after the "Nothing private" check passes and only when a book changed.
+# To switch it off: delete the secret (or revert this file). Changing the secret also discards old caches.
 name: Staging (desktop-redesign)
 
 on:
@@ -47,9 +58,11 @@ jobs:
         env:
           CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           BOOKS: ${{ secrets.STAGING_PUBLICATIONS_TOKEN }}
+          CACHE_KEY: ${{ secrets.STAGING_BOOKS_CACHE_KEY }}
         run: |
           echo "cloudflare=$([ -n "$CF" ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
           echo "books=$([ -n "$BOOKS" ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+          echo "bookcache=$([ -n "$CACHE_KEY" ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
           [ -n "$CF" ] || echo "::notice::No CLOUDFLARE_API_TOKEN in the staging environment yet, so this run builds and checks staging but publishes nothing."
           [ -n "$BOOKS" ] || echo "::notice::No STAGING_PUBLICATIONS_TOKEN yet, so staging is built without books."
 
@@ -73,6 +86,44 @@ jobs:
         if: steps.has.outputs.books == 'yes' && steps.access.outputs.protected == 'yes'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils > /dev/null && pdftoppm -v 2>&1 | head -1
       - run: bun install --frozen-lockfile
+
+      # ---- book cache, part 1: fetch the newest encrypted cache and unlock it (see the note at the top)
+      - name: Fetch the book cache (encrypted)
+        id: bookcache
+        if: steps.has.outputs.books == 'yes' && steps.access.outputs.protected == 'yes' && steps.has.outputs.bookcache == 'yes'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/staging-books.tar.gpg
+          key: staging-books-${{ github.run_id }}
+          restore-keys: staging-books-
+      - name: Unlock the book cache
+        id: unlock
+        if: steps.bookcache.outputs.cache-matched-key != ''
+        env:
+          CACHE_KEY: ${{ secrets.STAGING_BOOKS_CACHE_KEY }}
+        run: |
+          set -uo pipefail
+          enc="$RUNNER_TEMP/staging-books.tar.gpg"; tarball="$RUNNER_TEMP/staging-books.tar"
+          use=no
+          # gpg fails if the passphrase is wrong or the file was changed (tamper check).
+          if gpg --batch --quiet --pinentry-mode loopback --passphrase-file <(printf '%s' "$CACHE_KEY") \
+               --output "$tarball" --decrypt "$enc" 2>/dev/null; then
+            # Only plain files and folders inside .publications/ are accepted.
+            if tar -tvf "$tarball" > "$RUNNER_TEMP/list.txt" \
+               && ! awk '{print substr($1,1,1)}' "$RUNNER_TEMP/list.txt" | grep -qv '[-d]' \
+               && ! tar -tf "$tarball" | grep -qvE '^\.publications(/|$)' \
+               && ! tar -tf "$tarball" | grep -qE '(^|/)\.\.(/|$)'; then
+              rm -rf .publications && tar -xf "$tarball" --no-same-owner && use=yes
+            fi
+          fi
+          rm -f "$enc" "$tarball" "$RUNNER_TEMP/list.txt"
+          if [ "$use" = yes ] && [ -f .publications/index.json ]; then
+            echo "index=$(sha256sum .publications/index.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+            echo "Book cache unlocked ($(du -sh .publications | cut -f1)): unchanged books are reused."
+          else
+            rm -rf .publications
+            echo "::warning::The book cache could not be unlocked or did not pass the checks, so it was not used. Every book is made from the PDFs (as before the cache)."
+          fi
 
       - name: Preview build (editors save to desktop-redesign only)
         env:
@@ -101,6 +152,35 @@ jobs:
           grep -qE "^[[:space:]]+branch:[[:space:]]*${GITHUB_REF_NAME}[[:space:]]*$" dist/admin/config.yml || { echo "::error::The staging website editor does not save to ${GITHUB_REF_NAME}."; exit 1; }
           echo "Checked: no original PDF, no key, editor saves to ${GITHUB_REF_NAME}. Books: $(ls dist/books 2>/dev/null | tr '\n' ' ')"
 
+      # ---- book cache, part 2: only after the checks above pass, and only when a book changed
+      - name: Lock the book cache (only when a book changed)
+        id: lock
+        continue-on-error: true # a cache problem never stops staging from being published
+        if: steps.has.outputs.bookcache == 'yes' && steps.access.outputs.protected == 'yes'
+        env:
+          CACHE_KEY: ${{ secrets.STAGING_BOOKS_CACHE_KEY }}
+          BEFORE: ${{ steps.unlock.outputs.index }}
+        run: |
+          set -euo pipefail
+          if [ ! -f .publications/index.json ]; then echo "No books in this build, so there is nothing to save."; echo "save=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          now=$(sha256sum .publications/index.json | cut -d' ' -f1)
+          if [ "$now" = "$BEFORE" ]; then echo "No book changed, so the cache is not saved again."; echo "save=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # Nothing but page images, page text and the index may be in it (never a PDF).
+          if find .publications -type f ! \( -name '*.webp' -o -name '*.json' \) | grep -q .; then
+            echo "::warning::.publications holds a file that is not a page image or index, so the book cache is not saved."; echo "save=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          tar -cf - .publications | gpg --batch --yes --quiet --pinentry-mode loopback --passphrase-file <(printf '%s' "$CACHE_KEY") \
+            --symmetric --cipher-algo AES256 --compress-algo none --output "$RUNNER_TEMP/staging-books.tar.gpg"
+          echo "Book cache locked: $(du -h "$RUNNER_TEMP/staging-books.tar.gpg" | cut -f1)."
+          echo "save=yes" >> "$GITHUB_OUTPUT"
+      - name: Save the book cache
+        if: steps.lock.outputs.save == 'yes'
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/staging-books.tar.gpg
+          key: staging-books-${{ github.run_id }}-${{ github.run_attempt }}
+
       - name: Publish to Cloudflare Pages (staging only)
         if: steps.has.outputs.cloudflare == 'yes'
         env:
@@ -113,3 +193,4 @@ jobs:
           --commit-hash="$GITHUB_SHA"
           --commit-message="$(git log -1 --format=%s | cut -c1-200)"
           --commit-dirty=true
+          
