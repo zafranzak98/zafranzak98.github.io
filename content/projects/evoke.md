@@ -9,7 +9,8 @@ homepage_label: Team Leader, student agency
 order: 3
 opening_colour: Sage
 cover:
-  alt: After the rebrand
+  image: book:evoke-creative-consultancy-report/1
+  alt: 'Evoke report cover: a model in a skull T-shirt and orange tartan against a graffiti shutter, with the Forage Vintage logo and the title Fashion Management 2 - Final Report'
 cover_before:
   alt: Before the rebrand
 role: Team Leader & Creative Director
