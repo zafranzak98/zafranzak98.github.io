@@ -68,12 +68,12 @@ work_groups:
         alt: Life-size black-and-white cut-out of two models from the campaign, standing in the venue entrance
       - image: /media/projects/fc-yeah/event/event-print-1.jpg
         alt: A colour campaign print of two models, hung on a clip hanger against a navy wall
-      - image: /media/projects/fc-yeah/event/event-prints-2.jpg
-        alt: Three colour campaign prints hung side by side on a navy wall
       - image: /media/projects/fc-yeah/event/event-hanging-prints.jpg
         alt: Large campaign prints hanging from the ceiling above the empty runway seating before guests arrived
       - image: /media/projects/fc-yeah/event/event-runway-show.jpg
         alt: The runway show at Kommune, with the audience seated along the runway and campaign images projected at the end
+      - image: /media/projects/fc-yeah/event/event-prints-2.jpg
+        alt: Three colour campaign prints hung side by side on a navy wall
 film:
   url: https://youtu.be/R_pRtat13zs?si=3dAw4o_BSa15nQDo
   thumbnail: /media/projects/fc-yeah/film-thumbnail.jpg
