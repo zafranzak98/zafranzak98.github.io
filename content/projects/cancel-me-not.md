@@ -36,8 +36,8 @@ research:
       label: survey respondents
     - figure: '4'
       label: focus group participants
-  text: Consumers can forgive a cancelled brand, but only when its response is transparent and sincere and is followed by real change, not just an apology.
-  extra: Cancel culture divides people, so I handled it carefully. The research gives space to different viewpoints, it does not name or shame any individual or brand, and the expert interviewees were offered the final edit to review.
+  text: "I've always been fascinated by cancel culture and how collective public opinion can shape the reputations of prominent figures. Taylor Swift's Reputation era particularly caught my attention: how she turned widespread public backlash into a defining creative and commercial comeback. I was also interested in how similar controversies affect the fashion industry, from John Galliano and Dolce & Gabbana to Prada and Alexander Wang, raising questions about accountability, consumer values and brand reputation."
+  extra: "My research explored whether consumers can forgive a brand following controversy, and what influences their willingness to continue supporting it. I looked at how public perception, personal values and brand responses shape consumer attitudes, particularly whether a sincere apology, transparency and meaningful action can rebuild trust, or whether some controversies cause lasting damage to a brand's reputation.\n\nCancel culture divides people, so I handled it carefully. The research gives space to different viewpoints, presents these cases as context, without shaming, and the expert interviewees were offered the final edit to review."
   moodboard_layout: grid
   moodboards:
     - image: /media/projects/cancel-me-not/design-moodboard-1.webp

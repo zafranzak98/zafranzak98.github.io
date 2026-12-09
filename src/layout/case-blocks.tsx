@@ -195,7 +195,11 @@ export function Research({ design, elements }: BlockProps) {
     <Sec id="research" title={label(p, 'research')} design={design} titleProps={el('title', { className: 'c', field: 'labels:research' })}>
       {r?.stats?.length ? <Figures items={r.stats} el={el} field="research:stats" /> : null}
       {r?.text && <p {...el('text', { className: 'lead', field: 'research:text', rich: true })}><Rich text={r.text} /></p>}
-      {r?.extra && <p {...el('extra', { className: 'body-text', field: 'research:extra', rich: true })}><Rich text={r.extra} /></p>}
+      {/* A blank line in "More detail" starts a new paragraph. Several paragraphs are edited in the
+          website editor, not typed over in the design editor, so one edit can't drop the others. */}
+      {r?.extra && (/\n\s*\n/.test(r.extra)
+        ? <div {...el('extra', { className: 'body-paras' })}>{r.extra.split(/\n\s*\n/).map((para, i) => <p key={i} className="body-text"><Rich text={para} /></p>)}</div>
+        : <p {...el('extra', { className: 'body-text', field: 'research:extra', rich: true })}><Rich text={r.extra} /></p>)}
       {p.interviews?.length ? <VideoInterviews items={p.interviews} wrap={el('interviews')} /> : null}
       {r?.moodboard && <div {...el('moodboard', { className: 'mood' })}><Media img={r.moodboard} ratio="21/9" label="moodboard" sizes="(max-width: 899px) 100vw, 67vw" /></div>}
       {r?.moodboards?.some((m) => m.image) && <MoodboardGallery items={r.moodboards} layout={r.moodboard_layout} wrap={el('moodboards')} />}
