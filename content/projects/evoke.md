@@ -65,16 +65,12 @@ work_groups:
       - image: /media/projects/evoke/shoot/final-edit-5.jpg
         alt: A model in round sunglasses, a red jacket and a Dickies T-shirt, standing in front of a graffiti wall
   - title: Advertising concept
-    note: A clothes swap with Hallam Students' Union, promoted with posters around campus and on Instagram, plus in-store posters.
+    note: A clothes swap with Hallam Students' Union, promoted with posters around campus and on Instagram, plus an in-store poster.
     images:
-      - image: /media/projects/evoke/branding/clothes-swap-poster.jpg
-        alt: "Clothes Swap poster for Forage Vintage in collaboration with HSU: four shoot photos, Wednesday 6th December 2023, Hallam Students' Union, 12pm to 4pm"
       - image: /media/projects/evoke/branding/clothes-swap-poster-mock-up.jpg
         alt: The Clothes Swap poster pasted on a graffiti-covered wall
       - image: /media/projects/evoke/branding/clothes-swap-instagram-mock-up.jpg
         alt: The Clothes Swap poster as an Instagram post on a phone
-      - image: /media/projects/evoke/branding/youth-culture-poster.jpg
-        alt: 'Forage Vintage poster reading Youth, Culture, Fashion, Shop Today, Hagglers Corner, Sheffield, with crops of a shoot photo and sage colour blocks'
       - image: /media/projects/evoke/branding/youth-culture-a-board.jpg
         alt: The Youth Culture Fashion poster on a pavement A-board
   - title: Brand collaboration
