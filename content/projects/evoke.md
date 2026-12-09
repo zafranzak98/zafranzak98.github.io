@@ -22,12 +22,16 @@ deliverables:
   - New Visual Identity
   - 43 Images
 tools:
-  - '[Tools Used]'
+  - Adobe InDesign
+  - Adobe Photoshop
 objective: Rebrand Forage Vintage as a student-led agency, within a university module.
 what_i_did: Led the five-person team and set the creative direction for the identity and photography. [Add the decisions you made.]
 what_team_did: A new visual identity and 43 images for the store.
 research:
-  text: '[What you learned about Forage Vintage and its audience, and the direction it led to.]'
+  text: |-
+    Forage Vintage opened in Hagglers Corner, Sheffield, in June 2023. When we interviewed the owners, Meg and Amy, they told us they wanted to reach more students and young people, both in store and on social media. Our questionnaire showed the gap: asked which Sheffield vintage shop they were most likely to visit, nobody chose Forage, and **82%** said Instagram was the platform they used most.
+
+    I wrote the market size, market growth and PESTLE sections. Second-hand fashion is growing fast, led by Gen Z and Millennials: the market grew **28% to $177 billion** in 2022 and is forecast to double by 2027 (thredUP, 2023). That pointed us towards students. I proposed a clothes swap with Hallam Students' Union, promoted on campus and on Instagram, and a collaboration with SAYiT, a Sheffield charity for young LGBTQ+ people, as **94%** of Gen Z look for brands that share their values (Handshake UK, 2023).
 analysis:
   - title: Research & development
     note: Sketchbook pages, September to October 2023
