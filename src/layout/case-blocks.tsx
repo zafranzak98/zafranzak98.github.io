@@ -303,8 +303,10 @@ export function Work({ design, elements }: BlockProps) {
   if (!shown.includes('work')) return null
   return (
     <Sec id="work" title={label(p, 'work')} wide design={design} titleProps={el('title', { className: 'c', field: 'labels:work' })}>
+      {/* BERSIH: the posters come first, then the FAQ mock-up (Zafran, 9 Dec). */}
+      {p.design === 'bersih' && p.work_groups && <ThumbGallery groups={p.work_groups} label="Gallery" wrap={el('work-groups')} />}
       <WorkContent p={p} el={el} />
-      {p.work_groups && <ThumbGallery groups={p.work_groups} label="Gallery" wrap={el('work-groups')} />}
+      {p.design !== 'bersih' && p.work_groups && <ThumbGallery groups={p.work_groups} label="Gallery" wrap={el('work-groups')} />}
       <Gallery key={p.slug} images={p.gallery} note={p.gallery_note} />
       {p.instagram && <InstagramArchive {...p.instagram} />}
     </Sec>

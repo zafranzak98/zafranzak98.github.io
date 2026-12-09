@@ -39,6 +39,7 @@ export default function Gallery({ images = [], note }: { images?: Img[]; note?: 
             <img {...imageProps(cur.image, '(max-width: 899px) 100vw, 90vw')} alt={cur.alt ?? ''} style={photoSize(cur.image) && { maxWidth: `min(100%, ${photoSize(cur.image)!.width}px)` }} />
           </div>
           {cur.caption && <p className="cap gallery-cap"><Rich text={cur.caption} /></p>}
+          <p className="cap gallery-cap"><a href={cur.image} target="_blank" rel="noreferrer" className="text-link">Open full size (new tab)</a></p>
           {n > 1 && (
             <div className="dots" role="group" aria-label="Choose an image">
               {shown.map((_, k) => (
