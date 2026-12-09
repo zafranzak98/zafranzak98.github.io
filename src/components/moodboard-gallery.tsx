@@ -126,10 +126,12 @@ export default function ThumbGallery({ groups, label = 'Gallery', count = false,
 
 // A project's moodboards. With layout 'pairs' they alternate current, proposed, current, proposed and
 // are shown as two matching groups, Current and Proposed, so the k-th board of each sits in the same place.
-export function MoodboardGallery({ items, layout = 'grid', wrap }: { items: Img[]; layout?: 'grid' | 'pairs'; wrap?: Record<string, unknown> }) {
+export function MoodboardGallery({ items, layout = 'grid', wrap }: { items: Img[]; layout?: 'grid' | 'pairs' | 'row'; wrap?: Record<string, unknown> }) {
   const shown = items.filter((m) => m.image)
   const groups: Group[] = layout === 'pairs' && shown.length > 1
     ? [{ title: 'Current', images: shown.filter((_, i) => i % 2 === 0) }, { title: 'Proposed', images: shown.filter((_, i) => i % 2 === 1) }]
+    // Row: the boards side by side at one height, each whole at its own shape (Cancel Me, Not!, Zafran 9 Dec 23:28).
+    : layout === 'row' ? [{ images: shown, rows: [Math.min(shown.length, 3)] }]
     : [{ images: shown }]
   return <ThumbGallery groups={groups} label="Moodboards" count wrap={{ ...wrap, className: ['moods', wrap?.className].filter(Boolean).join(' ') }} />
 }

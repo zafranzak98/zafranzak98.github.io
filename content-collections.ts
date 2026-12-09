@@ -66,7 +66,7 @@ const projects = defineCollection({
         // A set of moodboards, each shown whole at its own shape (for example A4 landscape), never cropped.
         moodboards: z.array(image).optional(),
         // 'pairs': the boards alternate current, proposed, and the gallery shows them as two matching groups.
-        moodboard_layout: z.enum(['grid', 'pairs']).optional(),
+        moodboard_layout: z.enum(['grid', 'pairs', 'row']).optional(),
       })
       .optional(),
     // Earlier or related research of the person's own that is not part of this project's main work,
