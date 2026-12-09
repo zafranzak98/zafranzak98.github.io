@@ -23,7 +23,7 @@ deliverables:
 tools:
   - Canva
 objective: Raise awareness of clean and fair elections among young and first-time voters.
-what_i_did: "Designed the poster series to BERSIH's brief: clear visual hierarchy, simple typography and short messages in BERSIH's yellow, white and black."
+what_i_did: "Designed the poster series to BERSIH's brief: clear visual hierarchy, simple typography and short messages in BERSIH's yellow, white and black, written mainly in Bahasa Malaysia, Malaysia's official and national language."
 research:
   text: "GE15 was Malaysia's first general election following the introduction of Undi18 and automatic voter registration, meaning many young people were voting for the first time and needed clear, accessible information about the electoral process. The campaign addressed practical voter concerns and encouraged public accountability during the election period."
   extra: "My posters focused on clear, actionable information: checking polling stations, reporting vote buying, checking constituency changes and supporting BERSIH's election observers. Other campaign visuals, produced by fellow contributors, highlighted political accountability, including a _Hall of Shame_ that drew attention to politicians who breached campaign rules and restrictions. The accompanying FAQ provided further detail to help voters understand the issues and take informed action."
