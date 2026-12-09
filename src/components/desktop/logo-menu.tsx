@@ -158,8 +158,8 @@ function AboutPortfolio({ onClose, onMore }: { onClose: () => void; onMore: () =
           <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
         ))}
       </dl>
+      {/* No copyright line: the window borrows Apple's design (Zafran, 9 Dec 16:25). */}
       <button type="button" className="about-portfolio-more" onClick={onMore}>More Info…</button>
-      <p className="about-portfolio-note">© {builtAt.getFullYear()} {site.name}. All rights reserved.</p>
     </div>
   )
 }

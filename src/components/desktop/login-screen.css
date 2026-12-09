@@ -209,7 +209,6 @@ html.login-arriving .dock { animation: login-dock .35s ease .3s both; }
 }
 .about-portfolio-more:hover { background: #f2f2f2; }
 .about-portfolio-more:focus-visible { outline: 2px solid var(--select); outline-offset: 2px; }
-.about-portfolio-note { margin: 14px 0 0; color: #6e6e73; font-size: 11px; }
 @media (max-width: 599px) {
   .about-portfolio { left: 12px; right: 12px; top: 44px; width: auto; transform: none; }
 }
