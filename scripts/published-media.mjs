@@ -38,7 +38,10 @@ export function publishedMedia(preview) {
   const siteText = readFileSync('content/site.yml', 'utf8')
   // Desktop homepage: every Dock and folder icon, the wallpapers and the Photos window.
   const desktop = existsSync('content/desktop.yml') ? parse(readFileSync('content/desktop.yml', 'utf8')) : {}
-  return new Set([...live.flatMap((p) => [...mediaIn(p)]), ...mediaIn(publishedLayouts(preview)), ...mediaIn(about), ...(siteText.match(/\/(media|files)\/[^\s"']+/g) ?? []), ...mediaIn(desktop)])
+  // Publications: an article link's cover image (books have no uploaded images; their pages come from the PDF).
+  const pubDir = process.env.PUBLICATIONS_CONTENT || 'content/publications'
+  const pubs = existsSync(pubDir) ? readdirSync(pubDir).filter((f) => f.endsWith('.md')).map((f) => matter(readFileSync(join(pubDir, f), 'utf8')).data).filter((p) => preview || p.status !== 'Draft') : []
+  return new Set([...live.flatMap((p) => [...mediaIn(p)]), ...mediaIn(publishedLayouts(preview)), ...mediaIn(about), ...(siteText.match(/\/(media|files)\/[^\s"']+/g) ?? []), ...mediaIn(desktop), ...pubs.flatMap((p) => [...mediaIn(p)])])
 }
 
 // Publications being published: books (not article links) and, in production, not drafts.

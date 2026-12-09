@@ -395,6 +395,10 @@
 .pubs-empty { margin: 24px 0; font-size: var(--type-m); color: var(--win-text-2); }
 .page-window-body .pubs-books { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; margin: 22px 0 28px; padding: 0; }
 .page-window-body .pubs-articles { margin-top: 8px; }
+.page-window-body .pubs-articles .lab { margin: 0; font-size: var(--type-s); font-weight: 600; color: var(--win-text-2); }
+.page-window-body .pubs-articles-grid { margin-top: 12px; }
+.page-window-body .pubs-articles-grid li { padding: 0; border: 0; }
+.page-window-body .pubs-cover-article img { display: block; width: 100%; height: auto; box-shadow: 0 1px 3px rgba(48, 46, 24, .3); }
 /* The window bar becomes the top of the sidebar: the lights stay, the title goes, dragging still works there. */
 .window[data-kind='publications'] .window-bar { position: absolute; top: 0; left: 0; z-index: 2; width: 232px; height: 48px; padding-left: 14px; background: none; }
 .window[data-kind='publications'] .window-title { display: none; }
@@ -408,6 +412,7 @@
 .page-window-body .pubs-articles { margin-bottom: 28px; padding-top: 16px; border-top: 1px solid var(--win-divider); }
 .page-window-body .pubs-articles ul { gap: 0; margin-top: 6px; }
 .page-window-body .pubs-articles li { padding: 8px 0; border-bottom: 1px solid var(--win-divider); }
+.page-window-body .pubs-articles-grid li { padding: 0; border: 0; }
 
 /* One book (the flipbook) and Read as text. */
 .page-window-body .pub { padding: 20px 0 28px; }
@@ -561,7 +566,7 @@
 }
 
 @media (max-width: 599px) {
-  .page-window-body[data-page='publications'] .listing { grid-template-columns: 1fr; }
+  .page-window-body[data-page='publications'] .listing { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .window[data-kind='publications'] .window-bar { position: static; width: auto; height: 44px; padding-left: 10px; }
   .window[data-kind='publications'] .window-title { display: block; }
   .pubs-side { padding: 12px 14px 14px; border-right: 0; border-bottom: 1px solid var(--win-divider); }

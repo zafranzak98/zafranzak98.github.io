@@ -382,6 +382,7 @@ collections:
       - { name: cover_page, label: Cover page (books only), widget: number, value_type: int, required: false, min: 1, hint: The page shown on the Publications page. Leave empty for page 1. }
       - { name: url, label: Article web address (article links only), widget: string, required: false, hint: 'The full address, starting https://' }
       - { name: source, label: Published on (article links only), widget: string, required: false, hint: For example LinkedIn. }
+      - { name: cover, label: Cover image (article links only), widget: image, required: false, media_folder: /public/media/publications, public_folder: /media/publications, hint: 'The picture shown for the article under Articles in Publications.' }
       - name: pages
         label: Page descriptions and text corrections (books only)
         label_singular: Page

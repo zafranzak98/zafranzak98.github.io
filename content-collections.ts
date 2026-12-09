@@ -190,6 +190,7 @@ const publications = defineCollection({
     cover_page: z.number().int().min(1).optional(),
     url: z.string().optional(),
     source: z.string().optional(),
+    cover: z.string().optional(), // article links: an image shown as the article's cover in Publications
     pages: z
       .array(z.object({ page: z.number().int().min(1), description: z.string().optional(), text: z.string().optional() }))
       .optional(),

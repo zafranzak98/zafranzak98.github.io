@@ -122,14 +122,24 @@ function Publications() {
         )}
         {shownArticles.length > 0 && (
           <section className="pubs-articles" aria-labelledby="pubs-articles">
-            <h2 id="pubs-articles" className="lab">Articles</h2>
-            <ul>
+            <h2 id="pubs-articles" className={`lab${filter === 'articles' ? ' visually-hidden' : ''}`}>Articles</h2>
+            {/* Zafran, 9 Dec 2026 16:42: an article with a cover image is a card like a book, with the article's own picture. */}
+            <ul className="pubs-books pubs-articles-grid">
               {shownArticles.map((p) => (
-                <li key={p.slug}>
-                  <span className="pubs-title">{p.title}</span>
-                  {article(p)}
-                  {p.status === 'Draft' && <span className="draft-badge">Draft</span>}
-                  {p.description && <p className="pubs-desc"><Rich text={p.description} /></p>}
+                <li key={p.slug} className="pubs-book">
+                  {p.cover && (
+                    <a href={p.url} target="_blank" rel="noreferrer" className="pubs-cover pubs-cover-article" tabIndex={-1} aria-hidden="true">
+                      <img {...imageProps(p.cover, '(max-width: 599px) 50vw, 240px')} alt="" loading="lazy" decoding="async" />
+                    </a>
+                  )}
+                  <div className="pubs-text">
+                    <h2 className="pubs-title">
+                      <a href={p.url} target="_blank" rel="noreferrer">{p.title}<span className="visually-hidden"> (opens in a new tab)</span></a>
+                      {p.status === 'Draft' && <span className="draft-badge">Draft</span>}
+                    </h2>
+                    <p className="pubs-meta">{[p.source, p.year].filter(Boolean).join(' · ')}</p>
+                    {article(p)}
+                  </div>
                 </li>
               ))}
             </ul>
