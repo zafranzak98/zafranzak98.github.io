@@ -19,7 +19,11 @@ year: 2024
 deliverables:
   - A Short Film and a Live Showcase
 tools:
-  - '[Tools Used]'
+  - Adobe Photoshop
+  - Adobe Lightroom
+  - Adobe InDesign
+  - Canva
+  - Nikon Z50
 objective: Sheffield Hallam students answered a live brief from French Connection UK with a campaign and a showcase event.
 what_i_did: 'Photography and art direction for the campaign shoots on location and in the studio. My retro-modern concept for the Neepsend Social Club location shoot, a reinvention of 90s minimalism and casual luxury, shaped the campaign''s look. I also helped cast the models with the Styling Team, shot extra footage for the film during rehearsals, and was the event photographer on the night.'
 what_team_did: 32 final campaign visuals and a short film, used across social, in-event and print, and a live showcase at Kommune, Sheffield, with about 50 guests. Marketing, project management, graphic design and styling teams worked alongside.
