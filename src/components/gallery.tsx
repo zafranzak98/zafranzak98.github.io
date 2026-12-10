@@ -15,7 +15,8 @@ function Chevron({ dir, enabled, onClick }: { dir: 'l' | 'r'; enabled: boolean; 
 
 // The full gallery, based on Liana's original image carousel: arrows, one image at a time, dots.
 // `title` names a gallery other than the Full gallery (for example a slideshow group in The work).
-export default function Gallery({ images = [], note, title = 'Full gallery' }: { images?: Img[]; note?: string; title?: string }) {
+// `fullSize={false}` hides the "Open full size" link (research spreads with third-party images, Zafran 10 Dec).
+export default function Gallery({ images = [], note, title = 'Full gallery', fullSize = true }: { images?: Img[]; note?: string; title?: string; fullSize?: boolean }) {
   const [i, setI] = useState(0)
   const shown = images.filter((g) => g.image)
   if (!shown.length && !note) return null
@@ -40,7 +41,7 @@ export default function Gallery({ images = [], note, title = 'Full gallery' }: {
             <img {...imageProps(cur.image, '(max-width: 899px) 100vw, 90vw')} alt={cur.alt ?? ''} style={photoSize(cur.image) && { maxWidth: `min(100%, ${photoSize(cur.image)!.width}px)` }} />
           </div>
           {cur.caption && <p className="cap gallery-cap"><Rich text={cur.caption} /></p>}
-          <p className="cap gallery-cap"><a href={cur.image} target="_blank" rel="noreferrer" className="text-link">Open full size (new tab)</a></p>
+          {fullSize && <p className="cap gallery-cap"><a href={cur.image} target="_blank" rel="noreferrer" className="text-link">Open full size (new tab)</a></p>}
           {n > 1 && (
             <div className="dots" role="group" aria-label="Choose an image">
               {shown.map((_, k) => (

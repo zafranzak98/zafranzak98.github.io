@@ -50,9 +50,25 @@ related_research:
     - Creativity as Redemption
   project: cancel-me-not
   project_label: How it became Cancel Me, Not!
+  spreads:
+    title: Research spreads
+    note: 'Writing, editorial design and layout by me. The collaged press photographs, campaign images and social media screenshots belong to their original owners and are shown for commentary. Some private individuals are blurred.'
+    images:
+      - image: /media/projects/fc-yeah/research/spread-32-33-brand-accountability.jpg
+        alt: 'Research spread on brand accountability: a text page beside a collage of brand apologies and controversial products'
+        caption: 'Brand Accountability: how brands answer for missteps, and what their apologies say about them.'
+      - image: /media/projects/fc-yeah/research/spread-34-35-social-media.jpg
+        alt: 'Research spread on social media and public perception: a collage of headlines and social posts beside a text page'
+        caption: 'Social Media and Public Perception: how a post or a screenshot can turn opinion against a brand within hours.'
+      - image: /media/projects/fc-yeah/research/spread-36-37-digital-activism.jpg
+        alt: 'Research spread on digital activism: a text page beside a collage of campaigns, protests and public statements'
+        caption: 'Digital Activism: how consumers, campaigners and public figures use their platforms to hold brands to account.'
+      - image: /media/projects/fc-yeah/research/spread-38-39-creativity-as-redemption.jpg
+        alt: 'Research spread on creativity as redemption: a collage of runway images and brand announcements beside a text page'
+        caption: 'Creativity as Redemption: whether new creative work can help a brand recover its reputation.'
 key_piece:
-  image: /media/projects/fc-yeah/campaign/campaign-group.jpg
-  alt: 'Campaign image: nine models in a row against a white studio wall, in black, white and denim with a 90s feel'
+  image: /media/projects/fc-yeah/contemporary-practice-book-mock-up.jpg
+  alt: 'Book mock-up of my Contemporary Practice publication: the cover, two open spreads and the back cover on a pale pink background'
 supporting:
   - image: /media/projects/fc-yeah/vault/vault-09.jpg
     alt: 'Studio shot: a model in a burgundy shirt standing beside a model in a shaggy faux-fur jacket seated on a chair, against a white backdrop'

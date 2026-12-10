@@ -81,6 +81,8 @@ const projects = defineCollection({
         project: z.string().optional(),
         project_label: z.string().optional(),
         links: z.array(z.object({ label: z.string(), url: z.string() })).optional(),
+        // Research spreads shown as a slideshow under the box, at screen size with no full-size link (Zafran 10 Dec 08:20).
+        spreads: board.optional(),
       })
       .optional(),
     // Analysis pages (for example a SWOT or a marketing mix), in titled groups, shown after the research.
