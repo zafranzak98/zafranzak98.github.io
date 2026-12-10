@@ -3,6 +3,7 @@ import { Fragment, createContext, useContext, useState, type CSSProperties, type
 import CategoryIndex from '#/components/category-index'
 import Gallery from '#/components/gallery'
 import SpreadFlipbook from '#/components/spread-flipbook'
+import ResearchSlideshow from '#/components/research-slideshow'
 import InstagramArchive from '#/components/instagram-archive'
 import VideoInterviews from '#/components/video-interviews'
 import ThumbGallery, { MoodboardGallery, type Group } from '#/components/moodboard-gallery'
@@ -36,7 +37,7 @@ export function isFilled(p: Project, id: string) {
   const r = p.research
   switch (id) {
     case 'overview': return Boolean(p.objective || p.what_i_did || p.what_team_did)
-    case 'research': return Boolean(r?.stats?.length || r?.text || r?.extra || r?.moodboard || r?.moodboards?.some((m) => m.image) || Boolean(r?.spreads?.images.length) || hasBoards(p.analysis) || Boolean(p.interviews?.some((i) => i.url)) || Boolean(p.related_research?.title))
+    case 'research': return Boolean(r?.stats?.length || r?.text || r?.extra || r?.moodboard || r?.moodboards?.some((m) => m.image) || Boolean(r?.slides?.images.some((s) => s.image)) || hasBoards(p.analysis) || Boolean(p.interviews?.some((i) => i.url)) || Boolean(p.related_research?.title))
     case 'work': return Boolean(p.key_piece || p.supporting?.length || p.supporting_note || p.context || p.film || p.gallery?.some((g) => g.image) || p.gallery_note || hasBoards(p.work_groups))
     case 'outcomes': return Boolean(p.results?.length || p.outcome_note || p.skills?.length || p.link || p.publication_link)
   }
@@ -205,7 +206,7 @@ export function Research({ design, elements }: BlockProps) {
       {r?.moodboard && <div {...el('moodboard', { className: 'mood' })}><Media img={r.moodboard} ratio="21/9" label="moodboard" sizes="(max-width: 899px) 100vw, 67vw" /></div>}
       {r?.moodboards?.some((m) => m.image) && <MoodboardGallery items={r.moodboards} layout={r.moodboard_layout} wrap={el('moodboards')} />}
       {p.analysis && <ThumbGallery groups={p.analysis} label="Analysis" wrap={el('analysis')} />}
-      {r?.spreads?.images.length ? <SpreadFlipbook key={`${p.slug}-research-spreads`} pages={r.spreads.images} note={r.spreads.note} title={r.spreads.title || 'Research spreads'} ratio={r.spreads.ratio} /> : null}
+      {r?.slides?.images.length ? <ResearchSlideshow key={`${p.slug}-research-slides`} slides={r.slides.images} note={r.slides.note} title={r.slides.title || 'Research slides'} /> : null}
       {p.related_research?.title && <RelatedResearch r={p.related_research} el={el} />}
       {p.related_research?.title && p.related_research.spreads?.images.length ? <SpreadFlipbook key={`${p.slug}-spreads`} pages={p.related_research.spreads.images} note={p.related_research.spreads.note} title={p.related_research.spreads.title || 'Research spreads'} /> : null}
     </Sec>

@@ -13,9 +13,7 @@ const DURATION = 600
 
 type Turn = { to: number; dir: 1 | -1 }
 
-// `ratio` (width / height of a whole spread, for example '16 / 9') sizes the frame to the pages; without it the frame stays
-// A4 landscape, as for FC Yeah! (Beyond Binary R&D slides are 16:9, Zafran 10 Dec 17:53).
-export default function SpreadFlipbook({ pages, note, title = 'Research spreads', ratio }: { pages: Img[]; note?: string; title?: string; ratio?: string }) {
+export default function SpreadFlipbook({ pages, note, title = 'Research spreads' }: { pages: Img[]; note?: string; title?: string }) {
   const shown = pages.filter((p) => p.image)
   const spreads: Img[][] = []
   for (let k = 0; k < shown.length; k += 2) spreads.push(shown.slice(k, k + 2))
@@ -81,7 +79,7 @@ export default function SpreadFlipbook({ pages, note, title = 'Research spreads'
       </div>
       {note && <p className="gallery-note"><Rich text={note} /></p>}
       <div className="sfb-stage" onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => (swipe.current = null)}>
-        <div className="sfb-spread" style={ratio ? { aspectRatio: ratio } : undefined}>
+        <div className="sfb-spread">
           {page(under[0], 'l')}
           {page(under[1], 'r')}
           {turn && next && (

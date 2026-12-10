@@ -69,8 +69,9 @@ const projects = defineCollection({
         moodboards: z.array(image).optional(),
         // 'pairs': the boards alternate current, proposed, and the gallery shows them as two matching groups.
         moodboard_layout: z.enum(['grid', 'pairs', 'row']).optional(),
-        // Research pages in order (left, right...), shown at the end of Research & thinking as the small spread flipbook (Beyond Binary R&D, Zafran 10 Dec 17:48).
-        spreads: board.extend({ ratio: z.string().regex(/^\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?$/).optional() }).optional(),
+        // Research slides (for example a 16:9 R&D presentation), each whole, shown at the end of Research & thinking as a
+        // carousel with arrows on the slide and a full-size viewer (Beyond Binary, AF-Binary; Zafran 10 Dec 18:08).
+        slides: board.optional(),
       })
       .optional(),
     // Earlier or related research of the person's own that is not part of this project's main work,
