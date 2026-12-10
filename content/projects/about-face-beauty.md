@@ -33,12 +33,31 @@ key_piece:
   alt: Mock-up of the printed proposal, showing the AF-Binary cover, the Introduction spread, the Creative Outcomes spread and the back cover
   caption: The AF-Binary collaboration proposal
 supporting:
-  - alt: AR filter on a face
+  - image: /media/projects/about-face-beauty/filter-01-story-mock-up.webp
+    alt: Instagram story on a phone showing the AF-Binary filter, a white face mask with burnt-orange eyeshadow and red lips, on a model in a red coat and silk scarf
     caption: Filter 01
-  - alt: AR filter on a face
+  - image: /media/projects/about-face-beauty/filter-02-story-mock-up.webp
+    alt: Instagram story on a phone showing the AF-Binary filter, a white face mask with hot-pink eyeshadow, blush and lips
     caption: Filter 02
-  - alt: AR filter on a face
+  - image: /media/projects/about-face-beauty/filter-03-story-mock-up.webp
+    alt: Instagram story on a phone showing the AF-Binary filter, a white face mask with purple eyeshadow and smudged red lips
     caption: Filter 03
+supporting_note: Instagram story mock-ups of the three AR filters, which I designed and built in Meta Spark AR.
+work_groups:
+  - title: Filter textures
+    note: Face textures for the three filters, painted in Adobe Photoshop over Meta's face template
+    images:
+      - image: /media/projects/about-face-beauty/filter-01-texture.webp
+        alt: Filter 01 texture on Meta's face mesh, burnt-orange eyeshadow sweeping down the cheeks and red lips
+      - image: /media/projects/about-face-beauty/filter-02-texture.webp
+        alt: Filter 02 texture, a white painted face with hot-pink eyeshadow, rose blush and pink lips
+      - image: /media/projects/about-face-beauty/filter-03-texture.webp
+        alt: Filter 03 texture, a white painted face with smudged purple eyeshadow, peach blush and pink lips
+  - title: Instagram post
+    note: Mock-up About-Face Beauty Instagram post launching the AF-Binary filters with the Matte Fluid Eye Paint, using the filter shoot
+    images:
+      - image: /media/projects/about-face-beauty/instagram-post-mock-up.webp
+        alt: Mock-up of an aboutfacebeauty Instagram post on a phone, a collage of the filtered model with purple Matte Fluid Eye Paint tubes, paint swirls and the AF-Binary logo over newsprint
 results:
   - figure: '3'
     label: AR filters built
