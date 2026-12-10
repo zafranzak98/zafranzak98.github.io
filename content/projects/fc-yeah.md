@@ -129,10 +129,22 @@ work_groups:
         alt: Three colour campaign prints hung side by side on a navy wall
       - image: /media/projects/fc-yeah/event/event-window-print.jpg
         alt: The large black-and-white window print of the campaign models, across the venue's glass doors
+      - image: /media/projects/fc-yeah/event/event-guests-arriving.jpg
+        alt: Guests arriving and looking around the venue, with campaign prints on the walls
+      - image: /media/projects/fc-yeah/event/event-guests-crowd.jpg
+        alt: A crowd of guests mingling under the hanging prints, with the campaign portraits lining the back wall
+      - image: /media/projects/fc-yeah/event/event-display-table.jpg
+        alt: Guests at a table dressed in red tinsel, in front of a wall of black-and-white campaign portraits
+      - image: /media/projects/fc-yeah/event/event-cut-out-guests.jpg
+        alt: Guests walking past a life-size black-and-white cut-out of a campaign model
+      - image: /media/projects/fc-yeah/event/event-guest-board.jpg
+        alt: Guests writing on a chalkboard easel at the event
       - image: /media/projects/fc-yeah/event/event-entrance.jpg
         alt: The runway entrance, a giant pair of red lips with FC YEAH! in the mouth, lit by two studio lights
       - image: /media/projects/fc-yeah/event/event-runway-walk.jpg
         alt: Models walking out through the red-lips entrance as the audience watches from both sides of the runway
+      - image: /media/projects/fc-yeah/event/event-runway-audience.jpg
+        alt: A packed audience on both sides of the runway, facing the red-lips entrance
       - image: /media/projects/fc-yeah/event/event-cohort.jpg
         alt: The whole cohort together in front of the red-lips entrance at the end of the night
   - title: From the vault
