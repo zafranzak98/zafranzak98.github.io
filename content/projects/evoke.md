@@ -38,8 +38,8 @@ research:
   moodboard_layout: row
   moodboards:
     - image: /media/projects/evoke/moodboards/youth-culture.jpg
-      alt: 'Youth Culture moodboard: black-and-white and film photos of young people, a figure reading a newspaper against a brick wall, braided hair, a pink 90s tweed suit, and a palette from black through greys to white'
-      caption: Youth Culture in Monochrome
+      alt: 'Youth Culture photography moodboard: a black-and-white back shot of four friends walking, a figure reading a newspaper in front of a Sheffield photo exhibition, a sun-washed portrait, beaded braids, a pink 90s tweed suit and a grainy street portrait, with handwritten notes Back Shot, Vintage Glow Effect, Grainy Texture and Half Body Shot, and a palette from black through greys to white'
+      caption: Youth Culture Photography
     - image: /media/projects/evoke/moodboards/poses.jpg
       alt: 'Poses moodboard: young people in bright 90s-inspired streetwear posing, leaning, reaching towards the camera and sitting on a chair, with rainbow stripes, crochet, mesh and tie-dye, and the hand-written words Poses, Close-up and Moodboard'
       caption: Poses and Close-Ups in Colour
@@ -75,6 +75,18 @@ work_groups:
         alt: A model with bleached hair in sunglasses and a purple satin blazer, looking over one shoulder
       - image: /media/projects/evoke/shoot/final-edit-5.jpg
         alt: A model in round sunglasses, a red jacket and a Dickies T-shirt, standing in front of a graffiti wall
+  - title: Test shoot
+    images:
+      - image: /media/projects/evoke/shoot/test-shoot-1.jpg
+        alt: Two models in sunglasses leaning against a graffiti wall, one in a tartan dress with a corset belt, the other in a black and red track jacket and cargo jeans
+      - image: /media/projects/evoke/shoot/test-shoot-2.jpg
+        alt: A fisheye shot of a model in a tartan dress adjusting cat-eye sunglasses in a white and yellow underpass
+      - image: /media/projects/evoke/shoot/test-shoot-3.jpg
+        alt: A model in a tartan dress and wide black belt, seen from behind with a hand in her hair, against red graffiti
+      - image: /media/projects/evoke/shoot/test-shoot-4.jpg
+        alt: A fisheye shot of a model in a track jacket and cargo jeans standing in a long graffiti-covered underpass
+      - image: /media/projects/evoke/shoot/test-shoot-5.jpg
+        alt: Two models in white shirts and corsets walking along a street, seen through a round window
   - title: Advertising concept
     note: A clothes swap with Hallam Students' Union, promoted with posters around campus and on Instagram, plus an in-store poster.
     images:
