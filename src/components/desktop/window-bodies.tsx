@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import type { DesktopIcon, WindowInfo } from '#/lib/desktop'
-import { PHOTO_ALBUMS, REFERENCE_SECTIONS, desktopSettings, photoProject } from '#/lib/desktop'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import type { DesktopIcon, Photo, WindowInfo } from '#/lib/desktop'
+import { PHOTO_ALBUMS, PHOTO_MONTHS, REFERENCE_SECTIONS, desktopSettings, photoProject } from '#/lib/desktop'
 import { PageLink } from '#/components/page-link'
 import { Rich, plainText } from '#/components/rich'
 import { about, cvFileName, cvUrl, imageProps, mailto, site } from '#/lib/site'
@@ -154,45 +154,139 @@ export function NotesBody({ start }: { start: NotesTab }) {
   )
 }
 
-// Photos (Zafran, 6 Dec 17:54): an archive of visual material from Zafran's work, laid out like the Mac
-// Photos app. A sidebar lists the albums that have photos; the grid shows square thumbnails; a photo opens
-// large inside the window, never cropped, with its title, year and project. Order is the editor's order.
+// Photos (Zafran, 6 Dec 17:54; layout 10 Dec 09:00): an archive of visual material from Zafran's work,
+// laid out exactly like the Mac Photos app. A full-height sidebar holds the traffic lights, Library and the
+// albums. The toolbar has the title and date range, zoom − / +, Years · Months · All Photos and Search.
+// Years and Months are cover tiles that lead into the next view; All Photos is a grid of whole photos,
+// each at its own proportions inside a square cell. A photo opens large in the window, never cropped.
+const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const photoAlbum = (p: Photo) => p.album ?? ''
+const photoYear = (p: Photo) => (p.year ? String(p.year).trim() : '')
+const photoMonth = (p: Photo) => (p.month ? PHOTO_MONTHS.indexOf(p.month as (typeof PHOTO_MONTHS)[number]) : -1)
+const photoWhen = (p: Photo) => [photoMonth(p) >= 0 ? PHOTO_MONTHS[photoMonth(p)] : '', photoYear(p)].filter(Boolean).join(' ')
+
+// "Jun – Jul 2022", "2021 – 2022" or "2022", from the photos that carry a date.
+function dateRange(list: Photo[]) {
+  const dated = list.filter(photoYear)
+  if (!dated.length) return ''
+  const key = (p: Photo) => Number(photoYear(p)) * 12 + Math.max(0, photoMonth(p))
+  const sorted = [...dated].sort((a, b) => key(a) - key(b))
+  const a = sorted[0]
+  const b = sorted[sorted.length - 1]
+  if (photoYear(a) !== photoYear(b)) return `${photoYear(a)} – ${photoYear(b)}`
+  if (dated.every((p) => photoMonth(p) >= 0)) return photoMonth(a) === photoMonth(b) ? `${PHOTO_MONTHS[photoMonth(a)]} ${photoYear(a)}` : `${MONTH_SHORT[photoMonth(a)]} – ${MONTH_SHORT[photoMonth(b)]} ${photoYear(a)}`
+  return photoYear(a)
+}
+
+const PhotosIcon = ({ d }: { d: ReactNode }) => (
+  <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
+)
+const ICON_LIBRARY = <><rect x="2.5" y="4.5" width="13" height="11" rx="2" /><path d="M5.5 2.5h11a1.5 1.5 0 0 1 1.5 1.5v9" /><path d="M4.5 13.5 8 10l2.5 2.5L12 11l2.5 2.5" /></>
+const ICON_YEAR = <><rect x="3" y="4.5" width="14" height="12" rx="2" /><path d="M3 8.5h14M7 2.5v3M13 2.5v3" /></>
+const ICON_SEARCH = <><circle cx="8.5" cy="8.5" r="5" /><path d="m12.5 12.5 4 4" /></>
+
+type View = 'Years' | 'Months' | 'All Photos'
+
 export function PhotosBody() {
   const { photos } = desktopSettings()
-  const albums = PHOTO_ALBUMS.filter((a) => photos.some((p) => (p.album ?? 'Other creative work') === a))
-  const [album, setAlbum] = useState<string>('All photos')
+  const pinned = [...new Set(photos.map(photoYear).filter(Boolean))].sort() // Pinned: one entry per year (Zafran, 10 Dec 09:02)
+  const [album, setAlbum] = useState<string>('Library')
+  const [view, setView] = useState<View>('All Photos')
+  const [cols, setCols] = useState(() => (typeof window !== 'undefined' && window.innerWidth < 600 ? 3 : 5))
+  const [searching, setSearching] = useState(false)
+  const [query, setQuery] = useState('')
   const [open, setOpen] = useState<number | null>(null) // index in the shown list
-  const shown = album === 'All photos' ? photos : photos.filter((p) => (p.album ?? 'Other creative work') === album)
+  const [jump, setJump] = useState<string | null>(null) // after a Years/Months tile: scroll to this group
   const lastThumb = useRef<number | null>(null)
-  const grid = useRef<HTMLDivElement>(null)
+  const main = useRef<HTMLDivElement>(null)
+
+  const q = query.trim().toLowerCase()
+  // `album` is the sidebar choice: Library, a year under Pinned, or an album.
+  const inAlbum = album === 'Library' ? photos : pinned.includes(album) ? photos.filter((p) => photoYear(p) === album) : photos.filter((p) => photoAlbum(p) === album)
+  const shown = q ? inAlbum.filter((p) => [p.title, p.alt, photoAlbum(p), photoWhen(p), p.credit].some((t) => t && plainText(t).toLowerCase().includes(q))) : inAlbum
+  const library = album === 'Library' && !q
+  const sub = q ? `${shown.length} ${shown.length === 1 ? 'result' : 'results'}` : !shown.length ? 'No photos yet' : dateRange(shown)
+
   useEffect(() => {
     // Back to the grid: focus returns to the photo that was open.
     if (open === null && lastThumb.current !== null) {
-      grid.current?.querySelectorAll<HTMLButtonElement>('.photos-thumb')[lastThumb.current]?.focus()
+      main.current?.querySelectorAll<HTMLButtonElement>('.photos-thumb')[lastThumb.current]?.focus()
       lastThumb.current = null
     }
   }, [open])
+  useEffect(() => {
+    if (!jump) return
+    const el = main.current?.querySelector<HTMLElement>(`[data-group="${jump}"]`)
+    if (el) { el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }) }
+    setJump(null)
+  }, [jump, view])
 
   if (!photos.length) return <p className="info-empty photos-empty">Photos will appear here.</p>
 
   const photo = open !== null ? shown[open] : undefined
   const project = photo && photoProject(photo.project)
   const step = (d: number) => setOpen((i) => (i === null ? i : (i + d + shown.length) % shown.length))
+  const pick = (a: string) => { setAlbum(a); setOpen(null); setQuery(''); setSearching(false); if (a === 'Library') setView('All Photos') }
+
+  // Groups for the Years and Months tiles, oldest first like Photos. Photos without a year come last.
+  const group = (by: (p: Photo) => string) => {
+    const out: { key: string; items: Photo[]; first: number }[] = []
+    shown.forEach((p, i) => {
+      const k = by(p)
+      const g = out.find((x) => x.key === k)
+      if (g) g.items.push(p)
+      else out.push({ key: k, items: [p], first: i })
+    })
+    const rank = (k: string) => { const [y, m] = k.split('-'); return (y ? Number(y) : 1e6) * 13 + (m ? Number(m) : 12) }
+    return out.sort((a, b) => rank(a.key) - rank(b.key))
+  }
+  const years = group(photoYear)
+  const months = group((p) => (photoYear(p) ? `${photoYear(p)}${photoMonth(p) >= 0 ? '-' + photoMonth(p) : ''}` : ''))
+  const monthLabel = (k: string) => { if (!k) return 'No date'; const [y, m] = k.split('-'); return m === undefined ? `More from ${y}` : `${PHOTO_MONTHS[Number(m)]} ${y}` }
+  const groupOfPhoto = (p: Photo) => (photoYear(p) ? `${photoYear(p)}${photoMonth(p) >= 0 ? '-' + photoMonth(p) : ''}` : '')
+  const title = album
+
+  const tile = (key: string, label: string, items: Photo[], onOpen: () => void, big?: boolean) => (
+    <li key={key || 'none'}>
+      <button type="button" className={`photos-tile${big ? ' big' : ''}`} data-group={big ? undefined : key} onClick={onOpen} aria-label={`${label}, ${items.length} ${items.length === 1 ? 'photo' : 'photos'}`}>
+        <img {...imageProps(items[0].image, big ? '(max-width: 599px) 100vw, 700px' : '(max-width: 599px) 50vw, 360px')} alt="" loading="lazy" decoding="async" />
+        <span className="photos-tile-label"><b>{label}</b><span>{items.length} {items.length === 1 ? 'photo' : 'photos'}</span></span>
+      </button>
+    </li>
+  )
 
   return (
     <div className="photos-app">
-      <nav className="photos-side" aria-label="Albums">
-        <p className="photos-side-heading">Library</p>
-        {['All photos', ...albums].map((a) => {
-          const count = a === 'All photos' ? photos.length : photos.filter((p) => (p.album ?? 'Other creative work') === a).length
-          return (
-            <button key={a} type="button" className="photos-album" aria-pressed={album === a} onClick={() => { setAlbum(a); setOpen(null) }}>
-              <span>{a}</span><span className="photos-count">{count}</span>
-            </button>
-          )
-        })}
+      <nav className="photos-side" aria-label="Photos library">
+        <button type="button" className={`photos-side-item${album === 'Library' ? ' on' : ''}`} aria-pressed={album === 'Library'} onClick={() => pick('Library')}>
+          <PhotosIcon d={ICON_LIBRARY} /><span>Library</span>
+        </button>
+        <p className="photos-side-heading">Pinned</p>
+        <ul>
+          {pinned.map((y) => (
+            <li key={y}>
+              <button type="button" className={`photos-side-item${album === y ? ' on' : ''}`} aria-pressed={album === y} onClick={() => pick(y)}>
+                <PhotosIcon d={ICON_YEAR} /><span>{y}</span><span className="photos-count">{photos.filter((p) => photoYear(p) === y).length}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <p className="photos-side-heading">Albums</p>
+        <ul>
+          {PHOTO_ALBUMS.map((a) => {
+            const items = photos.filter((p) => photoAlbum(p) === a)
+            return (
+              <li key={a}>
+                <button type="button" className={`photos-side-item${album === a ? ' on' : ''}`} aria-pressed={album === a} onClick={() => pick(a)}>
+                  {items.length ? <img className="photos-side-thumb" {...imageProps(items[0].image, '28px')} alt="" /> : <span className="photos-side-thumb empty" aria-hidden="true" />}
+                  <span>{a}</span><span className="photos-count">{items.length}</span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
       </nav>
-      <div className="photos-main">
+      <div className="photos-main" ref={main}>
         {photo ? (
           <div
             className="photos-viewer"
@@ -203,13 +297,13 @@ export function PhotosBody() {
               if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1) }
             }}
           >
-            <div className="photos-viewer-bar">
-              <button type="button" className="btn" autoFocus onClick={() => setOpen(null)}>‹ {album}</button>
-              <span className="photos-viewer-count" aria-hidden="true">{open! + 1} of {shown.length}</span>
+            <div className="photos-toolbar">
+              <button type="button" className="photos-tool photos-back" autoFocus onClick={() => setOpen(null)}>‹ {title}</button>
+              <span className="photos-title"><b>{photo.title ? plainText(photo.title) : photoWhen(photo) || photoAlbum(photo)}</b><span>{open! + 1} of {shown.length}</span></span>
               {shown.length > 1 && (
-                <span className="photos-viewer-steps">
-                  <button type="button" className="btn" aria-label="Previous photo" onClick={() => step(-1)}>‹</button>
-                  <button type="button" className="btn" aria-label="Next photo" onClick={() => step(1)}>›</button>
+                <span className="photos-tools">
+                  <button type="button" className="photos-tool" aria-label="Previous photo" onClick={() => step(-1)}>‹</button>
+                  <button type="button" className="photos-tool" aria-label="Next photo" onClick={() => step(1)}>›</button>
                 </span>
               )}
             </div>
@@ -217,7 +311,7 @@ export function PhotosBody() {
               <img {...imageProps(photo.image, '(max-width: 599px) 100vw, 900px')} alt={photo.alt} decoding="async" />
               <figcaption>
                 {photo.title && <b><Rich text={photo.title} /></b>}
-                <span>{[photo.album ?? 'Other creative work', photo.year].filter(Boolean).join(' · ')}</span>
+                <span>{[photoAlbum(photo), photoWhen(photo)].filter(Boolean).join(' · ')}</span>
                 {photo.credit && <span>{photo.credit}</span>}
                 {project && <PageLink to={project.href} className="info-link">Open the project: {plainText(project.title)}</PageLink>}
               </figcaption>
@@ -225,20 +319,57 @@ export function PhotosBody() {
           </div>
         ) : (
           <>
-            <h3 className="photos-heading">{album}</h3>
-            <div className="photos-grid" ref={grid}>
-              {shown.map((p, i) => (
-                <button
-                  key={`${album}-${i}`}
-                  type="button"
-                  className="photos-thumb"
-                  aria-label={`${p.title ? plainText(p.title) + ': ' : ''}${p.alt}`}
-                  onClick={() => { lastThumb.current = i; setOpen(i) }}
-                >
-                  <img {...imageProps(p.image, '(max-width: 599px) 33vw, 180px')} alt="" loading="lazy" decoding="async" />
+            <div className="photos-toolbar">
+              <h3 className="photos-title"><b>{title}</b><span>{sub}</span></h3>
+              {view === 'All Photos' || !library ? (
+                <span className="photos-tools photos-zoom">
+                  <button type="button" className="photos-tool" aria-label="Zoom out (smaller photos)" disabled={cols >= 9} onClick={() => setCols(cols + 1)}>−</button>
+                  <button type="button" className="photos-tool" aria-label="Zoom in (larger photos)" disabled={cols <= 2} onClick={() => setCols(cols - 1)}>+</button>
+                </span>
+              ) : <span className="photos-tools photos-zoom" aria-hidden="true" />}
+              {library && (
+                <span className="photos-views" role="group" aria-label="View">
+                  {(['Years', 'Months', 'All Photos'] as View[]).map((v) => (
+                    <button key={v} type="button" className="photos-view" aria-pressed={view === v} onClick={() => setView(v)}>{v}</button>
+                  ))}
+                </span>
+              )}
+              <span className={`photos-tools photos-find${searching ? ' open' : ''}`}>
+                {searching && (
+                  <label className="photos-search">
+                    <span className="visually-hidden">Search photos</span>
+                    <input type="search" placeholder="Search" value={query} autoFocus onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => { if (e.key === 'Escape') { setQuery(''); setSearching(false) } }} />
+                  </label>
+                )}
+                <button type="button" className="photos-tool" aria-label={searching ? 'Close search' : 'Search photos'} aria-expanded={searching} onClick={() => { setSearching(!searching); if (searching) setQuery('') }}>
+                  <PhotosIcon d={ICON_SEARCH} />
                 </button>
-              ))}
+              </span>
             </div>
+            {!shown.length && <p className="photos-none">{q ? `No photos match “${query.trim()}”.` : 'Photos added to this album in the editor will appear here.'}</p>}
+            {library && view === 'Years' && (
+              <ul className="photos-tiles years">{years.map((g) => tile(g.key, g.key || 'No date', g.items, () => { setView('Months'); setJump(months.find((m) => m.key.split('-')[0] === g.key)?.key ?? null) }, true))}</ul>
+            )}
+            {library && view === 'Months' && (
+              <ul className="photos-tiles months">{months.map((g) => tile(g.key, monthLabel(g.key), g.items, () => { setView('All Photos'); lastThumb.current = null; setJump(`p${g.first}`) }))}</ul>
+            )}
+            {(!library || view === 'All Photos') && (
+              <div className="photos-grid" style={{ '--photos-cols': cols } as CSSProperties}>
+                {shown.map((p, i) => (
+                  <button
+                    key={`${album}-${i}`}
+                    type="button"
+                    className="photos-thumb"
+                    data-group={`p${i}`}
+                    title={[p.title && plainText(p.title), photoWhen(p)].filter(Boolean).join(' · ') || undefined}
+                    aria-label={`${p.title ? plainText(p.title) + ': ' : ''}${p.alt}${groupOfPhoto(p) ? ', ' + photoWhen(p) : ''}`}
+                    onClick={() => { lastThumb.current = i; setOpen(i) }}
+                  >
+                    <img {...imageProps(p.image, `(max-width: 599px) 33vw, ${Math.round(1000 / cols)}px`)} alt="" loading="lazy" decoding="async" />
+                  </button>
+                ))}
+              </div>
+            )}
           </>
         )}
       </div>

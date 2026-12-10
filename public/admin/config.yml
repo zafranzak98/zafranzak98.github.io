@@ -638,12 +638,13 @@ collections:
             widget: list
             required: false
             summary: '{{fields.album}} · {{fields.title}}'
-            hint: 'Visual material from your work: university projects, campaigns, photoshoots, events and other creative work. Add a photo with Add Photo, choose its album, and drag photos up or down to change their order. The window shows them in this order, grouped by album.'
+            hint: 'Your photo dump, laid out like the Mac Photos app. Add a photo with Add Photo, give it a year (and a month if you know it) and an album. Each year appears under Pinned in the sidebar; Years, Months and All Photos group photos by date. Within a year, photos show in the order of this list: drag them up or down to change it.'
             fields:
               - { name: image, label: Photo, widget: image, media_folder: /public/media/desktop/photos, public_folder: /media/desktop/photos, hint: 'JPG, PNG or WebP. Any shape; it is never cropped in the large view.' }
-              - { name: album, label: Album, widget: select, required: false, default: Other creative work, options: [University projects, Campaigns, Photoshoots, Events, Other creative work] }
+              - { name: album, label: Album, widget: select, required: false, options: [INTI Subang, Sheffield Hallam University], hint: 'Where the photo is from. The sidebar lists both albums; photos without an album still show in Library and under their year.' }
               - { name: title, label: Title, widget: string, required: false, hint: 'Shown under the photo, for example "Cancel Me, Not! launch event".' }
-              - { name: year, label: Year, widget: string, required: false }
+              - { name: year, label: Year, widget: string, required: false, hint: 'For example 2022. The Years view groups photos by this.' }
+              - { name: month, label: Month, widget: select, required: false, options: [January, February, March, April, May, June, July, August, September, October, November, December], hint: 'Optional. The Months view groups photos by month and year. Leave empty if you are not sure.' }
               - { name: project, label: Related project, widget: relation, required: false, collection: projects, value_field: '{{slug}}', search_fields: [title], display_fields: [title], hint: 'Optional. Adds an "Open the project" link under the photo.' }
               - { name: alt, label: Description (for screen readers), widget: string }
               - { name: credit, label: Credit, widget: string, required: false }

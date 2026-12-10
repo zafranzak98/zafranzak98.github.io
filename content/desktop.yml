@@ -55,6 +55,46 @@ wallpaper:
   desktop: /media/desktop/wallpaper-desktop.webp
   phone: /media/desktop/wallpaper-phone.webp
   alt: Zafran sitting on a hill above Sheffield, looking out over the city
+photos:
+  - image: /media/desktop/photos/2022-01.jpg
+    album: INTI Subang
+    year: '2022'
+    month: June
+    alt: 'Notes on an iPad and in a notebook at a studio desk'
+  - image: /media/desktop/photos/2022-02.jpg
+    album: INTI Subang
+    year: '2022'
+    month: June
+    alt: 'A Prada window display model in a glass case at the INTI ICAD campus'
+  - image: /media/desktop/photos/2022-03.jpg
+    album: INTI Subang
+    year: '2022'
+    month: June
+    alt: 'A selfie in a black face mask in the studio, with a classmate smiling in the background'
+  - image: /media/desktop/photos/2022-04.jpg
+    album: INTI Subang
+    year: '2022'
+    month: July
+    project: we-matter-too-the-handbook-of-lgbtq
+    alt: 'A hand holding a printed copy of We Matter Too: The Handbook of LGBTQIA+, Issue 1'
+  - image: /media/desktop/photos/2022-05.jpg
+    album: INTI Subang
+    year: '2022'
+    month: July
+    alt: 'Eight classmates dressed in black, standing together in the INTI ICAD foyer'
+  - image: /media/desktop/photos/2022-06.jpg
+    album: INTI Subang
+    year: '2022'
+    project: we-matter-too-the-handbook-of-lgbtq
+    alt: 'Standing behind the We Matter Too stand, with a rainbow flag, zines and postcards on the table'
+  - image: /media/desktop/photos/2022-07.jpg
+    album: INTI Subang
+    year: '2022'
+    alt: 'Wearing a patchwork tote bag made from denim, red fabric and tartan'
+  - image: /media/desktop/photos/2022-08.jpg
+    album: INTI Subang
+    year: '2022'
+    alt: 'Classmates in the studio holding up the patchwork denim tote bag'
 interests:
   - 'New music: Halsey, Hozier, NIKI, FKA twigs'
   - Festivals
