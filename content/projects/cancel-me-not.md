@@ -48,14 +48,6 @@ key_piece:
   image: /media/projects/cancel-me-not/full.jpg
   alt: 'The booklet laid out: front cover, the “What is cancel culture?” spread, a spread with the word Cancelled in cut-out letters, and the “Out of Order” page'
   caption: The 44-page booklet
-supporting:
-  - image: /media/projects/cancel-me-not/spread-galliano.jpg
-    alt: Spread with an article on John Galliano and a collage portrait, Cancelled spelt around it in cut-out letters
-  - image: /media/projects/cancel-me-not/out-of-order.jpg
-    alt: Page with the words Out of Order hand-lettered in red
-  - image: /media/projects/cancel-me-not/spread-what.jpg
-    alt: Spread titled “What is cancel culture?”, with strips of cut-up faces beside two columns of red text
-supporting_note: Spreads · postcards and social assets are in the gallery below
 work_groups:
   - title: Postcards
     note: Six A6 postcards, each with the same back
@@ -132,39 +124,6 @@ interviews:
       - { time: '33:56', label: Real change or performative? }
       - { time: '46:02', label: Transparency and trust }
     role: First-Class Honours graduate in Fashion Management and Communication at INTI Subang, currently working in Executive and Operations Support at NEER, a talent agency representing directors and cinematographers across advertising and film
-gallery:
-  - image: /media/projects/cancel-me-not/cover.jpg
-    alt: The printed booklet's front cover, with the torn-photograph face
-  - image: /media/projects/cancel-me-not/full.jpg
-    alt: 'The booklet laid out: front cover, the “What is cancel culture?” spread, a spread with the word Cancelled in cut-out letters, and the “Out of Order” page'
-  - image: /media/projects/cancel-me-not/spread-galliano.jpg
-    alt: Spread with an article on John Galliano and a collage portrait, Cancelled spelt around it in cut-out letters
-  - image: /media/projects/cancel-me-not/out-of-order.jpg
-    alt: Page with the words Out of Order hand-lettered in red
-  - image: /media/projects/cancel-me-not/spread-what.jpg
-    alt: Spread titled “What is cancel culture?”, with strips of cut-up faces beside two columns of red text
-  - image: /media/projects/cancel-me-not/d-eyes.jpg
-    alt: 'Detail: strips of faces cut from photographs, tinted red and orange'
-  - image: /media/projects/cancel-me-not/d-cancelled.jpg
-    alt: 'Detail: a collage portrait with cut-out eyes and mouth pasted over the face, and Cancelled in ransom-note letters on red'
-  - image: /media/projects/cancel-me-not/d-title.jpg
-    alt: 'Detail: the cover title, Cancel Me, Not!, in distressed red type'
-  - image: /media/projects/cancel-me-not/d-face.jpg
-    alt: 'Detail: the cover face, pieced together from torn, red-tinted photographs'
-  - image: /media/projects/cancel-me-not/d-text.jpg
-    alt: 'Detail: two columns of body text printed in red'
-  - image: /media/projects/cancel-me-not/postcards/postcard-1.jpg
-    alt: 'Postcard 1: strips of eyes and faces cut from photographs, tinted red and orange, with Cancel Me, Not! in distressed red type'
-  - image: /media/projects/cancel-me-not/postcards/postcard-2.jpg
-    alt: 'Postcard 2: a collage portrait with cut-out eyes and mouth, Cancelled spelt in ransom-note letters on red'
-  - image: /media/projects/cancel-me-not/postcards/postcard-3.jpg
-    alt: 'Postcard 3: a smiling face in red halftone on an orange background, its eyes covered by a torn strip'
-  - image: /media/projects/cancel-me-not/postcards/postcard-4.jpg
-    alt: 'Postcard 4: a black-and-white face pieced together from torn magazine letters and colour scraps'
-  - image: /media/projects/cancel-me-not/postcards/postcard-5.jpg
-    alt: 'Postcard 5: torn layers of red, black and white photographs with a figure in a suit'
-  - image: /media/projects/cancel-me-not/postcards/postcard-6.jpg
-    alt: 'Postcard 6: a collage of fashion controversy headlines and photos of the people involved'
 results:
   - figure: First-Class
     label: Final grade
