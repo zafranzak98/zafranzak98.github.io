@@ -465,6 +465,12 @@ a.band:hover .band-visual { transform: translateY(-0.375rem); }
   .mbg-row li { flex: 0 0 calc((100% - var(--mbg-gap)) / 2) !important; }
   .mbg-row[data-n="1"] li, .mbg-row[data-n="2"] li { flex-basis: 100% !important; }
 }
+/* Evoke Test shoot (Zafran, 10 Dec): rows keep one shared height on phones too, so the mixed
+   portrait and landscape photos never stack at different sizes. */
+@media (max-width: 599px) {
+  .case-evoke #work .mbg-row { flex-wrap: nowrap; --mbg-gap: 0.5rem; }
+  .case-evoke #work .mbg-row li { flex: var(--grow, 1) 1 0 !important; }
+}
 /* The viewer: one board at a time, fitted to the screen. */
 .mbv { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--off); color: var(--olive); display: flex; flex-direction: column; }
 .mbv:not([open]) { display: none; }

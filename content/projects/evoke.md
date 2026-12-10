@@ -76,6 +76,9 @@ work_groups:
       - image: /media/projects/evoke/shoot/final-edit-5.jpg
         alt: A model in round sunglasses, a red jacket and a Dickies T-shirt, standing in front of a graffiti wall
   - title: Test shoot
+    rows:
+      - 3
+      - 2
     images:
       - image: /media/projects/evoke/shoot/test-shoot-1.jpg
         alt: Two models in sunglasses leaning against a graffiti wall, one in a tartan dress with a corset belt, the other in a black and red track jacket and cargo jeans
@@ -110,11 +113,14 @@ work_groups:
       - image: /media/projects/evoke/branding/tote-bag-sage.jpg
         alt: A canvas tote bag printed with the sage Forage flower and F
   - title: Evoke, our student agency
+    note: Our logo, agency poster and template letter. The letter is a mock-up of the first contact email we sent to Forage Vintage.
     images:
       - image: /media/projects/evoke/branding/evoke-logo.png
         alt: The Evoke logo in navy lettering
       - image: /media/projects/evoke/branding/evoke-agency-poster.jpg
         alt: 'Evoke Creative Brand Agency poster with About Us and Our Services on a marbled lilac background'
+      - image: /media/projects/evoke/branding/agency-letter.jpg
+        alt: 'Evoke template letter to Forage Vintage on agency letterhead, introducing the student agency, its values and services, and signed by Ella, Hannah, Jodie, Katie and Zafran'
 outcome_note: The project delivered a refreshed visual identity and a collection of campaign imagery to support Forage Vintage's brand presentation and promotional activity.
 skills:
   - Team Leadership
