@@ -28,6 +28,10 @@ objective: To propose a **creative collaboration with About-Face Beauty**, align
 what_i_did: Developed an individual creative collaboration proposal for About-Face Beauty, designing three Instagram AR makeup filters. Created initial filter layouts in Adobe Photoshop using Meta Spark AR templates, then built the interactive experiences in Meta Spark AR.
 research:
   text: Explored how the "Beyond Binary" trend challenged traditional beauty norms, informing inclusive filter concepts that embraced self-expression, individuality and gender fluidity.
+key_piece:
+  image: /media/projects/about-face-beauty/book-mock-up.jpg
+  alt: Mock-up of the printed proposal, showing the AF-Binary cover, the Introduction spread, the Creative Outcomes spread and the back cover
+  caption: The AF-Binary collaboration proposal
 supporting:
   - alt: AR filter on a face
     caption: Filter 01
