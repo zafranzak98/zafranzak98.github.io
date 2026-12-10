@@ -145,8 +145,8 @@ def t_photos(pg, w, h):
         albums = ["INTI Subang", "Sheffield Hallam University"]
         btns = [" ".join(t.split()) for t in p.locator(".photos-side-item").all_inner_texts()]
         check(f"{w}: the sidebar lists Library, each year (Pinned) and both albums", [re.sub(r" \d+$", "", b) for b in btns] == ["Library"] + sorted({str(x.get("year")) for x in PHOTOS if x.get("year")}) + albums, btns)
-        imgs = p.locator(".photos-thumb img").evaluate_all("els => els.map(i => { const r = i.getBoundingClientRect(), c = i.parentElement.getBoundingClientRect(); return [Math.abs(r.width / r.height - i.naturalWidth / i.naturalHeight) < 0.03, r.width <= c.width + 1 && r.height <= c.height + 1] })")
-        check(f"{w}: grid photos keep their own proportions, whole inside their cells", all(a and b for a, b in imgs), imgs)
+        sizes = p.locator(".photos-thumb img").evaluate_all("els => els.map(i => { const r = i.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)] })")
+        check(f"{w}: every grid photo is the same size, square", len({tuple(x) for x in sizes}) == 1 and abs(sizes[0][0] - sizes[0][1]) <= 1, sizes)
         years = sorted({str(x.get("year")) for x in PHOTOS if x.get("year")})
         p.locator(".photos-view", has_text="Years").click(); settle(pg, 150)
         tiles = [" ".join(t.split()) for t in p.locator(".photos-tile-label b").all_inner_texts()]

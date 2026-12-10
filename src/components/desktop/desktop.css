@@ -471,7 +471,7 @@ a.contacts-row:hover { background: rgba(0, 0, 0, .04); }
 .window[data-window='photos'] .window-body { padding: 0; }
 /* Photos: laid out like the Mac Photos app (Zafran's reference, 10 Dec 09:00). A sidebar the full height of
    the window with the traffic lights inside it, a toolbar (title and dates, zoom, Years · Months · All Photos),
-   and whole photos at their own proportions, each centred in a square cell. */
+   and a grid of equal square tiles. */
 .window[data-window='photos'] .window-body { padding: 0; overflow: hidden; }
 .photos-app { display: grid; grid-template-columns: 276px minmax(0, 1fr); height: 100%; font-family: var(--ui); }
 .photos-side { display: flex; flex-direction: column; gap: 2px; overflow: auto; padding: 52px 10px 12px; background: #f3f3f1; border-right: 1px solid var(--win-divider); }
@@ -504,9 +504,10 @@ a.contacts-row:hover { background: rgba(0, 0, 0, .04); }
 .photos-view { padding: 5px 16px; border-radius: 999px; font: inherit; font-size: var(--type-m); color: var(--win-text); white-space: nowrap; }
 .photos-view:hover { background: var(--win-hover); }
 .photos-view[aria-pressed='true'] { background: rgba(0, 0, 0, .08); font-weight: 600; }
-.photos-grid { --photos-cols: 5; display: grid; grid-template-columns: repeat(var(--photos-cols), minmax(0, 1fr)); gap: calc(80px / var(--photos-cols) + 8px); }
-.photos-thumb { position: relative; display: block; aspect-ratio: 1; padding: 0; background: none; border-radius: 4px; }
-.photos-thumb img { position: absolute; inset: 0; display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; margin: auto; border-radius: 4px; transition: opacity .15s; }
+.photos-grid { --photos-cols: 5; display: grid; grid-template-columns: repeat(var(--photos-cols), minmax(0, 1fr)); gap: 4px; }
+.photos-thumb { position: relative; display: block; aspect-ratio: 1; padding: 0; overflow: hidden; background: #e6e6e3; border-radius: 4px; }
+/* Every tile the same square size, filled edge to edge (Zafran, 10 Dec 09:13). The large view stays uncropped. */
+.photos-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity .15s; }
 .photos-thumb:hover img { opacity: .88; }
 .photos-thumb:focus-visible, .photos-tile:focus-visible { outline: 3px solid var(--select); outline-offset: 2px; }
 .photos-tiles { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
