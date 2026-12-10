@@ -70,7 +70,7 @@ const projects = defineCollection({
         // 'pairs': the boards alternate current, proposed, and the gallery shows them as two matching groups.
         moodboard_layout: z.enum(['grid', 'pairs', 'row']).optional(),
         // Research pages in order (left, right...), shown at the end of Research & thinking as the small spread flipbook (Beyond Binary R&D, Zafran 10 Dec 17:48).
-        spreads: board.optional(),
+        spreads: board.extend({ ratio: z.string().regex(/^\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?$/).optional() }).optional(),
       })
       .optional(),
     // Earlier or related research of the person's own that is not part of this project's main work,

@@ -205,7 +205,7 @@ export function Research({ design, elements }: BlockProps) {
       {r?.moodboard && <div {...el('moodboard', { className: 'mood' })}><Media img={r.moodboard} ratio="21/9" label="moodboard" sizes="(max-width: 899px) 100vw, 67vw" /></div>}
       {r?.moodboards?.some((m) => m.image) && <MoodboardGallery items={r.moodboards} layout={r.moodboard_layout} wrap={el('moodboards')} />}
       {p.analysis && <ThumbGallery groups={p.analysis} label="Analysis" wrap={el('analysis')} />}
-      {r?.spreads?.images.length ? <SpreadFlipbook key={`${p.slug}-research-spreads`} pages={r.spreads.images} note={r.spreads.note} title={r.spreads.title || 'Research spreads'} /> : null}
+      {r?.spreads?.images.length ? <SpreadFlipbook key={`${p.slug}-research-spreads`} pages={r.spreads.images} note={r.spreads.note} title={r.spreads.title || 'Research spreads'} ratio={r.spreads.ratio} /> : null}
       {p.related_research?.title && <RelatedResearch r={p.related_research} el={el} />}
       {p.related_research?.title && p.related_research.spreads?.images.length ? <SpreadFlipbook key={`${p.slug}-spreads`} pages={p.related_research.spreads.images} note={p.related_research.spreads.note} title={p.related_research.spreads.title || 'Research spreads'} /> : null}
     </Sec>

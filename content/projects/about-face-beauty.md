@@ -28,6 +28,36 @@ objective: To propose a **creative collaboration with About-Face Beauty**, align
 what_i_did: Developed an individual creative collaboration proposal for About-Face Beauty, designing three Instagram AR makeup filters. Created initial filter layouts in Adobe Photoshop using Meta Spark AR templates, then built the interactive experiences in Meta Spark AR.
 research:
   text: Explored how the "Beyond Binary" trend challenged traditional beauty norms, informing inclusive filter concepts that embraced self-expression, individuality and gender fluidity.
+  spreads:
+    title: Research & development
+    ratio: 16 / 9
+    note: 'My research and development for AF-Binary: designing and building the AR filters, testing them on Instagram, and drafting the proposal.'
+    images:
+      - image: /media/projects/about-face-beauty/research-spreads/slide-1-left.jpg
+        alt: 'Designing Instagram AR filters: handwritten concept notes and the reasons for choosing AR filters with About-Face Beauty'
+        caption: Designing Instagram AR Filters
+      - image: /media/projects/about-face-beauty/research-spreads/slide-1-right.jpg
+        alt: 'Screenshots of a first filter test in Meta Spark Studio, notes on learning the software, and a make-up look used as inspiration'
+      - image: /media/projects/about-face-beauty/research-spreads/slide-2-left.jpg
+        alt: 'Photoshop and Meta Spark Studio screenshots of the purple make-up texture being painted on the face template'
+        caption: Building the Filters in Meta Spark Studio
+      - image: /media/projects/about-face-beauty/research-spreads/slide-2-right.jpg
+        alt: 'Meta Spark Studio screenshot of the finished texture on a face, with notes on exporting and fine-tuning the filters'
+      - image: /media/projects/about-face-beauty/research-spreads/slide-3-left.jpg
+        alt: 'Three Instagram story test screenshots of the orange, purple and pink AR make-up filters on a face'
+        caption: Instagram Make-up AR Filters
+      - image: /media/projects/about-face-beauty/research-spreads/slide-3-right.jpg
+        alt: 'Notes on testing the three filters, each a different eye look in orange, purple and pink'
+      - image: /media/projects/about-face-beauty/research-spreads/slide-4-left.jpg
+        alt: 'Handwritten outline of the report sections, with notes on structuring the proposal'
+        caption: Brand Concept Proposal Report Writing
+      - image: /media/projects/about-face-beauty/research-spreads/slide-4-right.jpg
+        alt: 'Notes on a tutorial about the brand choice, and a handwritten page of next steps'
+      - image: /media/projects/about-face-beauty/research-spreads/slide-5-left.jpg
+        alt: 'Two handwritten notebook pages of the first report draft'
+        caption: Report Draft
+      - image: /media/projects/about-face-beauty/research-spreads/slide-5-right.jpg
+        alt: 'A third handwritten draft page, with notes on expanding the draft into paragraphs'
 key_piece:
   image: /media/projects/about-face-beauty/book-mock-up.jpg
   alt: Mock-up of the printed proposal, showing the AF-Binary cover, the Introduction spread, the Creative Outcomes spread and the back cover

@@ -204,6 +204,7 @@ collections:
             fields:
               - { name: title, label: Flipbook title, widget: string, required: false }
               - { name: note, label: Note, widget: string, required: false }
+              - { name: ratio, label: Spread shape, widget: string, required: false, pattern: ['^\d+(\.\d+)?\s*/\s*\d+(\.\d+)?$', 'Width / height, for example 16 / 9'], hint: 'Optional. The shape of one whole spread, width / height, for example 16 / 9 for slides. Leave empty for A4 landscape.' }
               - name: images
                 label: Pages (in order, left then right)
                 widget: list

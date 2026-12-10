@@ -48,6 +48,7 @@ research:
       caption: The Future Is Queer
   spreads:
     title: Research & development
+    ratio: 16 / 9
     note: 'My Fashion Communication 2 research and development: the S/S25 macro trends, the Joyconomy trend, its drivers and moodboard. Quoted articles and collaged images belong to their original owners.'
     images:
       - image: /media/projects/ss25-forecast/research-spreads/slide-1-left.jpg
