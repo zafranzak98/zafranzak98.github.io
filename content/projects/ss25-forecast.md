@@ -20,6 +20,19 @@ key_piece:
   image: /media/projects/ss25-forecast/book-mock-up.jpg
   alt: Mock-up of the printed trend book, showing the cover, the Beyond Binary opening spread, the Consumer Profile spread and the back cover
   caption: The Beyond Binary S/S25 trend research book
+work_groups:
+  - title: Shoot outtakes
+    note: Outtakes from the Beyond Binary shoot, April 2024
+    rows: [4]
+    images:
+      - image: /media/projects/ss25-forecast/shoot/outtake-1.jpg
+        alt: A model with tousled hair and bold eye make-up in a red jacket, purple T-shirt and floral neck scarf, one hand raised to the head, against a graffiti wall
+      - image: /media/projects/ss25-forecast/shoot/outtake-2.jpg
+        alt: Low-angle shot of the model with both arms raised above the head, in a red jacket, purple T-shirt and pale yellow trousers, in front of colourful graffiti
+      - image: /media/projects/ss25-forecast/shoot/outtake-3.jpg
+        alt: Close-up of the model in a red jacket and printed neck scarf, looking into the camera, with blurred blue and yellow graffiti behind
+      - image: /media/projects/ss25-forecast/shoot/outtake-4.jpg
+        alt: The model leaning against a bright graffiti wall, hands on the chest, in a red jacket, purple T-shirt, neck scarf and pale yellow trousers
 film:
   url: https://www.youtube.com/watch?v=myOnlugSQbc
   thumbnail: /media/projects/ss25-forecast/film-thumbnail.jpg
@@ -36,6 +49,7 @@ research:
 analysis:
   - title: Research & development
     note: Sketchbook notes and field research, February 2024
+    rows: [4]
     images:
       - image: /media/projects/ss25-forecast/research/micro-trend-notes.jpg
         alt: "Handwritten sketchbook page headed Beyond Binary micro-trend, noting its core message, trend evolution, target audience of Gen Z and Millennials, gender norms, trend drivers, New Romantics influences and accessories such as hats, gloves and jewellery"
