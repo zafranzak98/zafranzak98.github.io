@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { imageProps, photoSize, type Img } from '#/lib/site'
 import { Rich } from '#/components/rich'
 
@@ -94,7 +94,7 @@ export default function ThumbGallery({ groups, label = 'Gallery', count = false,
                   {row.map(({ m, i }) => {
                     const size = photoSize(m.image)
                     return (
-                      <li key={i} style={size ? { flexGrow: size.width / size.height } : undefined}>
+                      <li key={i} style={size ? ({ flexGrow: size.width / size.height, '--grow': size.width / size.height } as CSSProperties) : undefined}>
                         <button type="button" className="mbg-thumb mbg-whole" onClick={() => setOpen(start + i)} aria-label={`${nameOf(m, g, label)}: enlarge`}>
                           <img {...imageProps(m.image, row.length > 1 ? '(max-width: 599px) 50vw, 40vw' : '(max-width: 899px) 100vw, 70vw')} alt={m.alt ?? ''} width={size?.width} height={size?.height} loading="lazy" decoding="async" />
                         </button>
