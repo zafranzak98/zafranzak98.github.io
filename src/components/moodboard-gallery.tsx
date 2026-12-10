@@ -133,5 +133,5 @@ export function MoodboardGallery({ items, layout = 'grid', wrap }: { items: Img[
     // Row: the boards side by side at one height, each whole at its own shape (Cancel Me, Not!, Zafran 9 Dec 23:28).
     : layout === 'row' ? [{ images: shown, rows: [Math.min(shown.length, 3)] }]
     : [{ images: shown }]
-  return <ThumbGallery groups={groups} label="Moodboards" count wrap={{ ...wrap, className: ['moods', wrap?.className].filter(Boolean).join(' ') }} />
+  return <ThumbGallery groups={groups} label={shown.length === 1 ? 'Moodboard' : 'Moodboards'} count wrap={{ ...wrap, className: ['moods', wrap?.className].filter(Boolean).join(' ') }} />
 }
