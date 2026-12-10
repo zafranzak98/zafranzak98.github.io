@@ -23,7 +23,9 @@ def published_projects():
     out = []
     for f in sorted(glob.glob(os.path.join(REPO, "content/projects/*.md"))):
         fm = open(f, encoding="utf-8").read().split("---")[1]
-        if (yaml.safe_load(fm) or {}).get("status") == "Published":
+        # Only the status line is needed; the full front matter has flow-style values that PyYAML is stricter about than the site's parser.
+        m = re.search(r"^status:\s*(.+)$", fm, re.M)
+        if m and m.group(1).strip().strip("'\"") == "Published":
             out.append(os.path.splitext(os.path.basename(f))[0])
     return out
 

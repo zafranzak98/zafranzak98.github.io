@@ -50,7 +50,7 @@ export type DockItem = { key: string; label: string; opens: string; icon: string
 // Icon centres as a percentage of the screen, given to projects in the site's project order.
 const LAYOUT: [number, number][] = [
   [38.9, 13.3], [53.5, 19.6], [67.1, 12.4], [79.9, 21.8], [47.9, 39.1], [52.8, 61.8],
-  [66.7, 52.2], [79.9, 62.2], [90.3, 46.7], [60, 30], [72, 36], [85, 30],
+  [66.7, 52.2], [83, 68.5], [90.3, 46.7], [60, 30], [72, 36], [85, 30],
 ]
 const FOLDERS = { publications: [92.4, 11.1], photos: [70.1, 73.3] } as const
 

@@ -25,7 +25,7 @@ import { label } from './labels'
 export const SECTIONS: [string, string, string?][] = [
   ['overview', 'Overview'],
   ['research', 'Research & thinking', 'Research'],
-  ['work', 'The work'],
+  ['work', 'The Work'],
   ['outcomes', 'Outcomes'],
 ]
 export const SECTION_BLOCKS: Record<string, string> = { Overview: 'overview', Research: 'research', Work: 'work', Outcomes: 'outcomes' }
@@ -244,7 +244,7 @@ const GRID_SIZES: Record<number, string> = {
   3: '(max-width: 899px) 50vw, 30vw',
 }
 
-// The work: the same section on every project, laid out as approved for each one.
+// The Work: the same section on every project, laid out as approved for each one.
 function WorkContent({ p, el }: { p: Project; el: ElementFn }) {
   const sup = p.supporting ?? []
   // Projects without a design of their own (publications such as We Matter Too) show pages whole: never cropped.
