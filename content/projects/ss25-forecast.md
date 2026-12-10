@@ -29,6 +29,22 @@ research:
     - image: /media/projects/ss25-forecast/moodboards/the-future-is-queer.jpg
       alt: "The Future Is Queer moodboard: a hand-drawn arrow reading 'The future is queer', a 'Who are you?' sign and a Gender.exe pop-up, punk hair, heavy blusher, red and blue eyeshadow, and a Pantone palette of Pink Flambé, Paradise Pink, Very Peri and Tawny Orange"
       caption: The Future Is Queer
+analysis:
+  - title: Research & development
+    note: Sketchbook notes and field research, February 2024
+    images:
+      - image: /media/projects/ss25-forecast/research/micro-trend-notes.jpg
+        alt: "Handwritten sketchbook page headed Beyond Binary micro-trend, noting its core message, trend evolution, target audience of Gen Z and Millennials, gender norms, trend drivers, New Romantics influences and accessories such as hats, gloves and jewellery"
+        caption: Micro-trend Notes
+      - image: /media/projects/ss25-forecast/research/beyond-binaries-poster.jpg
+        alt: "Street poster in Sheffield for a talk called Beyond Binaries: How can we win trans and non-binary liberation?, in pink, blue and black"
+        caption: Beyond Binaries Poster, Sheffield
+      - image: /media/projects/ss25-forecast/research/beyond-binaries-pamphlet.jpg
+        alt: "Page 16 of a printed pamphlet with the heading Has oppression always existed?, discussing societies that recognised more than two genders"
+        caption: "Pamphlet Page: Has Oppression Always Existed?"
+      - image: /media/projects/ss25-forecast/research/subculture-notes.jpg
+        alt: "Handwritten sketchbook page on Beyond Binary: bold psychedelic colours and patterns, the trend influencing existing subcultures rather than forming a new one, and the example of babygirl men embracing a feminine aesthetic"
+        caption: Influence on Existing Subcultures
 publication_link:
   label: Read the full report in Publications
   url: /publications/beyond-binary-s-s25-trend-research/
