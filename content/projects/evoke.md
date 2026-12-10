@@ -35,6 +35,10 @@ research:
     Forage Vintage opened in Hagglers Corner, Sheffield, in June 2023. When we interviewed the owners, Meg and Amy, they told us they wanted to reach more students and young people, both in store and on social media. Our questionnaire showed the gap: asked which Sheffield vintage shop they were most likely to visit, nobody chose Forage, and **82%** said Instagram was the platform they used most.
   extra: |-
     I wrote the market size, market growth and PESTLE sections. Second-hand fashion is growing fast, led by Gen Z and Millennials: the market grew **28% to $177 billion** in 2022 and is forecast to double by 2027 (thredUP, 2023). That pointed us towards students. I proposed a clothes swap with Hallam Students' Union, promoted on campus and on Instagram, and a collaboration with SAYiT, a Sheffield charity for young LGBTQ+ people, as **94%** of Gen Z look for brands that share their values (Handshake UK, 2023).
+  moodboards:
+    - image: /media/projects/evoke/moodboards/youth-culture.jpg
+      alt: 'Youth Culture moodboard: black-and-white and film photos of young people, a figure reading a newspaper against a brick wall, braided hair, a pink 90s tweed suit, and a palette from black through greys to white'
+      caption: Youth Culture concept
 analysis:
   - title: Research & development
     note: Sketchbook pages, September to October 2023
