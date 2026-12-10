@@ -261,7 +261,7 @@ const site = defineSingleton({
 
 // Desktop homepage (desktop-redesign): one image file per Dock slot, so each icon can be replaced on its own.
 // Photos window albums, in the order the window lists them (also in public/admin/config.yml and src/lib/desktop.ts).
-const PHOTO_ALBUMS = ['University projects', 'Campaigns', 'Photoshoots', 'Events', 'Other creative work'] as const
+const PHOTO_ALBUMS = ['INTI Subang', 'Sheffield Hallam University'] as const
 // Bin of References & Ideas (the Bin's window): other people's work Zafran admires (Zafran, 6 Dec 2026). Same list as src/lib/desktop.ts.
 // Each value is "<category>: <type>", so a reference's type always belongs to its category.
 const REFERENCE_TYPES = ['Music: Album artwork', 'Music: Music videos', 'Music: Visual eras', 'Fashion: Campaigns', 'Fashion: Editorials', 'Fashion: Styling', 'Photography: Composition', 'Photography: Lighting', 'Photography: Visual storytelling', 'Design: Typography', 'Design: Layouts', 'Design: Visual identities', 'Culture: Films', 'Culture: Art', 'Culture: Publications', 'Other: Interesting creative ideas', 'Other: Miscellaneous references and inspiration'] as const
@@ -290,6 +290,7 @@ const desktop = defineSingleton({
           title: z.string().optional(),
           album: z.enum(PHOTO_ALBUMS).optional(),
           year: z.union([z.string(), z.number()]).optional(),
+          month: z.enum(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']).optional(),
           project: z.string().optional(),
           credit: z.string().optional(),
         }),

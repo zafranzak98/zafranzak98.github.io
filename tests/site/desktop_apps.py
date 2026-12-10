@@ -142,14 +142,24 @@ def t_photos(pg, w, h):
     else:
         thumbs = p.locator(".photos-thumb")
         check(f"{w}: every photo is in the grid", thumbs.count() == len(PHOTOS), thumbs.count())
-        albums = [a for a in ["University projects", "Campaigns", "Photoshoots", "Events", "Other creative work"] if any((x.get("album") or "Other creative work") == a for x in PHOTOS)]
-        btns = [" ".join(t.split()) for t in p.locator(".photos-album").all_inner_texts()]
-        check(f"{w}: the sidebar lists All photos and each album that has photos", [re.sub(r" \d+$", "", b) for b in btns] == ["All photos"] + albums, btns)
+        albums = ["INTI Subang", "Sheffield Hallam University"]
+        btns = [" ".join(t.split()) for t in p.locator(".photos-side-item").all_inner_texts()]
+        check(f"{w}: the sidebar lists Library, each year (Pinned) and both albums", [re.sub(r" \d+$", "", b) for b in btns] == ["Library"] + sorted({str(x.get("year")) for x in PHOTOS if x.get("year")}) + albums, btns)
+        imgs = p.locator(".photos-thumb img").evaluate_all("els => els.map(i => { const r = i.getBoundingClientRect(), c = i.parentElement.getBoundingClientRect(); return [Math.abs(r.width / r.height - i.naturalWidth / i.naturalHeight) < 0.03, r.width <= c.width + 1 && r.height <= c.height + 1] })")
+        check(f"{w}: grid photos keep their own proportions, whole inside their cells", all(a and b for a, b in imgs), imgs)
+        years = sorted({str(x.get("year")) for x in PHOTOS if x.get("year")})
+        p.locator(".photos-view", has_text="Years").click(); settle(pg, 150)
+        tiles = [" ".join(t.split()) for t in p.locator(".photos-tile-label b").all_inner_texts()]
+        check(f"{w}: Years shows one tile per year", tiles[:len(years)] == years, tiles)
+        p.locator(".photos-tile").first.click(); settle(pg, 200)
+        check(f"{w}: a year tile opens Months", p.locator(".photos-view[aria-pressed='true']").inner_text() == "Months")
+        p.locator(".photos-tile").first.click(); settle(pg, 200)
+        check(f"{w}: a month tile opens All Photos", p.locator(".photos-view[aria-pressed='true']").inner_text() == "All Photos" and thumbs.count() == len(PHOTOS))
         if albums:
-            a = albums[0]; p.locator(".photos-album", has_text=a).click(); settle(pg, 150)
-            want = sum((x.get("album") or "Other creative work") == a for x in PHOTOS)
+            a = albums[0]; p.locator(".photos-side-item", has_text=a).click(); settle(pg, 150)
+            want = sum(x.get("album") == a for x in PHOTOS)
             check(f"{w}: choosing an album shows only its photos", thumbs.count() == want, thumbs.count())
-            p.locator(".photos-album", has_text="All photos").click(); settle(pg, 150)
+            p.locator(".photos-side-item", has_text="Library").click(); settle(pg, 150)
         thumbs.first.click(); settle(pg, 300)
         big = p.locator(".photos-large img")
         check(f"{w}: a photo opens large inside the window", big.count() == 1 and big.first.evaluate("i => i.complete && i.naturalWidth > 0"))
@@ -158,7 +168,7 @@ def t_photos(pg, w, h):
         if len(PHOTOS) > 1:
             src0 = big.first.get_attribute("src"); pg.keyboard.press("ArrowRight"); settle(pg, 150)
             check(f"{w}: the right arrow key shows the next photo", big.first.get_attribute("src") != src0)
-        p.locator(".photos-viewer-bar .btn").first.click(); settle(pg, 150)
+        p.locator(".photos-back").click(); settle(pg, 150)
         check(f"{w}: Back returns to the grid, focus on the photo that was open", thumbs.count() == len(PHOTOS) and pg.evaluate("document.activeElement?.classList.contains('photos-thumb')"))
     sw = pg.evaluate("Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth")
     check(f"{w}: no sideways scroll with Photos open", sw <= 1, f"{sw}px")

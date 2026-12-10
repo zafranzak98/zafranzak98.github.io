@@ -29,8 +29,10 @@ export type DesktopIcon = {
   opens?: 'publications' | 'photos'
   window?: WindowInfo
 }
-// Photos window albums, in the order the window lists them (the same list as content-collections.ts and the editor).
-export const PHOTO_ALBUMS = ['University projects', 'Campaigns', 'Photoshoots', 'Events', 'Other creative work'] as const
+// Photos window albums (Zafran, 10 Dec 09:02), in the order the window lists them (the same list as content-collections.ts and the editor).
+export const PHOTO_ALBUMS = ['INTI Subang', 'Sheffield Hallam University'] as const
+// A photo's month (optional, for the Months view). Same list as content-collections.ts and the editor.
+export const PHOTO_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] as const
 // References (the Bin in the Dock): other people's work Zafran admires, each credited. Same list as content-collections.ts.
 // Six sections, each with its own types (Zafran, 6 Dec 2026). A reference's type is stored as "<section>: <type>".
 export const REFERENCE_SECTIONS = [
@@ -42,7 +44,7 @@ export const REFERENCE_SECTIONS = [
   { name: 'Other', types: ['Interesting creative ideas', 'Miscellaneous references and inspiration'] },
 ] as const
 export type Reference = { image: string; alt: string; title: string; type: string; by: string; year?: string | number; note?: string; link?: string }
-export type Photo = { image: string; alt: string; title?: string; album?: string; year?: string | number; project?: string; credit?: string }
+export type Photo = { image: string; alt: string; title?: string; album?: string; year?: string | number; month?: string; project?: string; credit?: string }
 export type DockItem = { key: string; label: string; opens: string; icon: string; iconEmpty?: string; group: number }
 
 // Icon centres as a percentage of the screen, given to projects in the site's project order.

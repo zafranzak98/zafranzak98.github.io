@@ -82,7 +82,7 @@ const OWN_SIZE: Record<string, WindowSize> = {
   contact: { w: 720, h: null },
   'all-projects': { w: 860, h: 540 }, // the Finder list with its sidebar (Zafran, 9 Dec 2026): room for Name, Kind and Date on one line
   calendar: { w: 680, h: 520 },
-  photos: { w: 900, h: 620 }, // the archive opens large; it never covers the menu bar or the Dock
+  photos: { w: 1080, h: 680 }, // the archive opens large; it never covers the menu bar or the Dock
   bin: { w: 900, h: 620 }, // Bin of References & Ideas, as large as Photos
 }
 const fit = ({ w, h }: WindowSize): WindowSize => ({ w: Math.min(w, window.innerWidth - 24), h: h === null ? null : Math.min(h, window.innerHeight - 144) })
