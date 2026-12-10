@@ -42,7 +42,7 @@ research:
       caption: Final concept, for the Neepsend Social Club location
 related_research:
   tag: Subject Contextualisation · Nov 2024
-  title: 'Earlier research: cancel culture in fashion'
+  title: 'Earlier Research: Cancel Culture in Fashion'
   text: 'Alongside the live project, I researched how fashion brands respond to cancel culture, through secondary research and a 90-minute focus group with four participants. It became the starting point for my final degree project.'
   themes:
     - Brand Accountability
