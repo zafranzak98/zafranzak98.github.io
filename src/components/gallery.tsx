@@ -14,7 +14,7 @@ function Chevron({ dir, enabled, onClick }: { dir: 'l' | 'r'; enabled: boolean; 
 }
 
 // The full gallery, based on Liana's original image carousel: arrows, one image at a time, dots.
-// `title` names a gallery other than the Full gallery (for example a slideshow group in The work).
+// `title` names a gallery other than the Full gallery (for example a slideshow group in The Work).
 // `fullSize={false}` hides the "Open full size" link (research spreads with third-party images, Zafran 10 Dec).
 export default function Gallery({ images = [], note, title = 'Full gallery', fullSize = true }: { images?: Img[]; note?: string; title?: string; fullSize?: boolean }) {
   const [i, setI] = useState(0)

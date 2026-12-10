@@ -33,7 +33,7 @@ key_piece:
   alt: Mock-up of the BERSIH FAQ for GE15 as printed booklets at an angle, one closed on the first page and one open at pages 2 and 3, each with questions in yellow Q bubbles and answers alongside
   caption: The nine-page FAQ for GE15
 work_groups:
-  - title: Campaign Posters
+  - title: Campaign posters
     images:
       - image: /media/projects/bersih/posters/beli-undi-adalah-rasuah.jpg
         alt: 'Yellow and white poster headed Beli Undi Adalah Rasuah (vote buying is corruption), with photos of cash crossed out with SALAH and a QR code for reporting'

@@ -260,7 +260,7 @@ collections:
           - { name: slideshow, label: Show as a slideshow, widget: boolean, required: false, default: false, hint: 'The Work groups only. On: the group is shown one image at a time with arrows, like the Full gallery, instead of thumbnails.' }
           - { name: images, label: Images, widget: list, fields: *image }
 
-      # ---- The work
+      # ---- The Work
       - { name: key_piece, label: Key piece, widget: object, required: false, hint: The main image of the work., fields: *image }
       - name: supporting
         label: Supporting images
@@ -341,7 +341,7 @@ collections:
         fields:
           - { name: overview, label: 'Overview', widget: string, required: false, hint: 'Leave empty for "Overview".' }
           - { name: research, label: 'Research & thinking', widget: string, required: false, hint: 'Leave empty for "Research & thinking".' }
-          - { name: work, label: 'The work', widget: string, required: false, hint: 'Leave empty for "The work".' }
+          - { name: work, label: 'The Work', widget: string, required: false, hint: 'Leave empty for "The Work".' }
           - { name: outcomes, label: 'Outcomes', widget: string, required: false, hint: 'Leave empty for "Outcomes".' }
           - { name: role, label: 'My role', widget: string, required: false, hint: 'Leave empty for "My role".' }
           - { name: type, label: 'Type', widget: string, required: false, hint: 'Leave empty for "Type".' }

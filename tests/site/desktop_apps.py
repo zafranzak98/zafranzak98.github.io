@@ -184,8 +184,10 @@ def t_publications(pg, w, h):
     names = [" ".join(t.split()) for t in p.locator(".pubs-books:not(.pubs-articles-grid) li .pubs-title").all_inner_texts()]
     built = os.path.isdir(os.path.join(REPO, "dist/books/cancel-me-not"))
     if built:
-        check(f"{w}: Cancel Me, Not! is on the page with its real cover", "Cancel Me, Not!" in names and books.first.locator("img").evaluate("i => i.complete && i.naturalWidth > 0 && i.src.includes('/books/cancel-me-not/')"), names)
-        books.first.locator("a").first.click(); settle(pg, 900)
+        # The shelf follows Zafran's publication order (10 Dec), so find Cancel Me, Not! by its title, not its place.
+        cmn = books.filter(has_text="Cancel Me, Not!").first
+        check(f"{w}: Cancel Me, Not! is on the page with its real cover", "Cancel Me, Not!" in names and cmn.locator("img").evaluate("i => i.complete && i.naturalWidth > 0 && i.src.includes('/books/cancel-me-not/')"), names)
+        cmn.locator("a").first.click(); settle(pg, 900)
         check(f"{w}: the cover opens the flipbook in the page window", pg.evaluate("location.pathname").rstrip("/").endswith("/publications/cancel-me-not") and win(pg, "page").count() == 1, pg.evaluate("location.pathname"))
     else:
         check(f"{w}: without the book's pages, no stand-in book is shown", books.count() == 0, names)

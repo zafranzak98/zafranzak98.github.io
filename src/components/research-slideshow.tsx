@@ -57,6 +57,7 @@ export default function ResearchSlideshow({ slides, note, title = 'Research slid
   const [said, setSaid] = useState('')
   const [open, setOpen] = useState<number | null>(null)
   const swipe = useRef<{ x: number; y: number } | null>(null)
+  const stage = useRef<HTMLDivElement>(null)
   useEffect(() => { if (at > n - 1) setAt(Math.max(n - 1, 0)) }, [n, at])
   if (!n) return null
 
@@ -86,7 +87,7 @@ export default function ResearchSlideshow({ slides, note, title = 'Research slid
         <span className="cap rsl-count" aria-hidden="true">{at + 1} / {n}</span>
       </div>
       {note && <p className="rsl-note"><Rich text={note} /></p>}
-      <div className="rsl-stage" onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => (swipe.current = null)}>
+      <div className="rsl-stage" ref={stage} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => (swipe.current = null)}>
         <div className="rsl-viewport">
           <div className="rsl-track" style={{ transform: `translateX(${-100 * at}%)` }}>
             {shown.map((s, k) => (
@@ -109,7 +110,11 @@ export default function ResearchSlideshow({ slides, note, title = 'Research slid
       )}
       <p className="cap rsl-tip">Tap a slide to view it full size.</p>
       <span className="visually-hidden" aria-live="polite">{said}</span>
-      {open !== null && <Viewer slides={shown} index={open} onIndex={(k) => { setOpen(k); setAt(k) }} onClose={() => setOpen(null)} />}
+      {open !== null && <Viewer slides={shown} index={open} onIndex={(k) => { setOpen(k); setAt(k) }} onClose={() => {
+        // The dialog gives focus back to the slide that opened it, which may now be hidden: move it to the slide on show.
+        setOpen(null)
+        requestAnimationFrame(() => stage.current?.querySelectorAll<HTMLElement>('.rsl-link')[at]?.focus({ preventScroll: true }))
+      }} />}
     </section>
   )
 }

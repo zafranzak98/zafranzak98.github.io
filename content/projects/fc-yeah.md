@@ -77,7 +77,7 @@ related_research:
         alt: 'Page 39, research on creativity as redemption: a text page'
 key_piece:
   image: /media/projects/fc-yeah/contemporary-practice-book-mock-up.jpg
-  alt: 'Book mock-up of my Contemporary Practice publication: the cover, two open spreads and the back cover on a pale pink background'
+  alt: 'Book mock-up of my FC Yeah! report: the cover, two open spreads and the back cover on a pale pink background'
 supporting:
   - image: /media/projects/fc-yeah/vault/vault-09.jpg
     alt: 'Studio shot: a model in a burgundy shirt standing beside a model in a shaggy faux-fur jacket seated on a chair, against a white backdrop'
@@ -190,7 +190,4 @@ skills:
   - Event Photography
   - Cross-Team Collaboration
 design: fc-yeah
-publication_link:
-  label: Read the full report in Publications
-  url: /publications/contemporary-practice/
 ---

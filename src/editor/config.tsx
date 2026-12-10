@@ -96,7 +96,7 @@ export function editorConfig(p: Project): Config {
       Gap: block('Gap before sections', caseBlocks.Gap),
       Overview: block('Overview', caseBlocks.Overview, { fields: { elements: elementsField(p) } }),
       Research: block('Research & thinking', caseBlocks.Research, { fields: { elements: elementsField(p) } }),
-      Work: block('The work', caseBlocks.Work, { fields: { elements: elementsField(p) } }),
+      Work: block('The Work', caseBlocks.Work, { fields: { elements: elementsField(p) } }),
       Outcomes: block('Outcomes', caseBlocks.Outcomes, { fields: { elements: elementsField(p) } }),
       AlsoIn: block('Also in this category', caseBlocks.AlsoIn, { fields: { elements: elementsField(p) } }),
       PrevNext: block('Previous and next', caseBlocks.PrevNext),

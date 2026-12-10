@@ -37,7 +37,23 @@ function useMedia(query: string) {
 const phonePosition = (i: number) => {
   const col = i % 2
   const row = Math.floor(i / 2)
-  return { left: 66 + col * 132 + (row % 2 ? 10 : 0), top: 92 + row * 124 + (col ? 52 : 0) }
+  // 152 px between rows of a column leaves room for a four-line label (Zafran's final QA, 10 Dec 2026).
+  return { left: 66 + col * 132 + (row % 2 ? 10 : 0), top: 92 + row * 152 + (col ? 52 : 0) }
+}
+
+// Tablet icon positions (600 to 1023 px, final QA 10 Dec 2026): the desktop's scattered layout cannot fit eleven
+// icons at these widths without overlaps, so they sit in even rows across the screen, in the same order (px, icon centre).
+const tabletPosition = (i: number, vw: number) => {
+  const cols = Math.max(3, Math.min(7, Math.floor((vw - 24) / 124)))
+  const colW = (vw - 24) / cols
+  return { left: Math.round(12 + colW * ((i % cols) + 0.5)), top: 96 + Math.floor(i / cols) * 168 }
+}
+function useViewportWidth() {
+  return useSyncExternalStore(
+    (change) => { window.addEventListener('resize', change); return () => window.removeEventListener('resize', change) },
+    () => window.innerWidth,
+    () => 1440,
+  )
 }
 
 // The page window's title is the document title the page sets (useTitle in src/lib/title.ts), without the
@@ -90,6 +106,7 @@ const fit = ({ w, h }: WindowSize): WindowSize => ({ w: Math.min(w, window.inner
 export function Desktop({ page }: { page: ShellPage | null }) {
   const phone = useMedia('(max-width: 599px)')
   const wide = useMedia('(min-width: 1024px)')
+  const vw = useViewportWidth()
   const [icons] = useState(desktopIcons)
   const [dock] = useState(dockItems)
   const settings = desktopSettings()
@@ -172,7 +189,11 @@ export function Desktop({ page }: { page: ShellPage | null }) {
     if (name === 'stickies') return addNote() // each click on Stickies adds a note
     // Publications (Zafran, 9 Dec 2026): no small information window; the Dock icon and the desktop folder
     // open the Publications page itself, with its sidebar.
-    if (name === 'publications') { if (!showPageIfCurrent('/publications/')) navigate({ to: '/publications/' }); return }
+    if (name === 'publications') {
+      if (opener) openers.current.set('page', opener) // closing the page from here gives focus back to the Dock icon
+      if (!showPageIfCurrent('/publications/')) navigate({ to: '/publications/' })
+      return
+    }
     const variant: Variant = name === 'about' || name === 'cv' ? 'notes' : name === 'all-projects' ? 'list' : name === 'bin' ? 'list' : name === 'error' || name === 'help' ? 'dialog' : 'info'
     openWindow(name, variant, opener)
   }
@@ -197,6 +218,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   const lastKind = useRef<string | undefined>(undefined)
   useEffect(() => {
     if (pagePath) {
+      if (!pagePath.includes('/publications')) openers.current.delete('page') // that opener belongs to Publications only
       // Moving between a short page (Contact, Not found) and a long one: reopen at the right size.
       const short = (k?: string) => k === 'contact' || k === 'notfound'
       if (windows.some((w) => w.id === 'page') && short(page?.kind) !== short(lastKind.current)) close('page')
@@ -204,7 +226,8 @@ export function Desktop({ page }: { page: ShellPage | null }) {
       openWindow('page', 'info')
     } else if (windows.some((w) => w.id === 'page')) {
       close('page')
-      pendingFocus.current = 'page' // the next window takes focus
+      pendingFocus.current = openers.current.get('page') ?? 'page' // back to what opened it, or the next window takes focus
+      openers.current.delete('page')
       onHome.current() // leaving a page for the homepage also closes the project windows that lent their address
     }
   }, [pagePath, page?.visit]) // every visit, even to the same page, brings the window back (also from minimised)
@@ -350,6 +373,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
 
   const iconStyle = (icon: DesktopIcon, i: number): CSSProperties => {
     if (phone) return phonePosition(i)
+    if (!wide && !moved[icon.id]) return tabletPosition(i, vw)
     const at = moved[icon.id] ?? icon
     return { left: `${at.x}%`, top: `${at.y}%` }
   }
