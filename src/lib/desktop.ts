@@ -6,7 +6,7 @@
 // or asset() from site.ts when drawing them. Text may contain the editor's bold and italic marks:
 // draw it with <Rich>.
 import { desktop } from '../../.content-collections/generated'
-import { categoryName, projects, type Img, type Project } from './site'
+import { categoryName, homepageProjects, projects, type Img, type Project } from './site'
 import { pagePath } from './project-urls.js'
 import { plainText } from '#/components/rich'
 
@@ -114,7 +114,7 @@ export function desktopIcons(): DesktopIcon[] {
     p.desktop?.x != null && p.desktop?.y != null ? [p.desktop.x, p.desktop.y] : undefined
   // Folders and hand-placed icons keep their places. The layout's points are used in order, skipping
   // any that would sit on one of those; every icon placed so far is avoided by the grid beyond it.
-  const reserved: [number, number][] = [[...FOLDERS.publications], [...FOLDERS.photos], ...projects.map(placed).filter((x): x is [number, number] => !!x)]
+  const reserved: [number, number][] = [[...FOLDERS.publications], [...FOLDERS.photos], ...homepageProjects.map(placed).filter((x): x is [number, number] => !!x)]
   const used = [...reserved]
   let slot = 0
   const position = (p: Project): [number, number] => {
@@ -132,7 +132,7 @@ export function desktopIcons(): DesktopIcon[] {
     return free
   }
 
-  const icons: DesktopIcon[] = projects.map((p) => {
+  const icons: DesktopIcon[] = homepageProjects.map((p) => {
     const [x, y] = position(p)
     const image = p.desktop?.icon || p.cover?.image
     return {

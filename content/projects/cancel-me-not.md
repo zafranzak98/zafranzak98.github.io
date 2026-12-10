@@ -1,12 +1,13 @@
 ---
 title: Cancel Me, Not!
 status: Published
+order: 1
+homepage_order: 1
 page_type: Full case study
 category: editorial
 summary: A research-led editorial and social campaign on cancel culture in fashion.
 featured: true
 homepage_label: Lead Creator, solo project
-order: 1
 opening_colour: Olive
 cover:
   image: /media/projects/cancel-me-not/front-cover-ver-3.webp

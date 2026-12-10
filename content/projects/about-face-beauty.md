@@ -1,12 +1,13 @@
 ---
 title: AF-Binary
 status: Published
+order: 4
+homepage_order: 4
 page_type: Full case study
 category: brand-communications
 summary: Three Instagram AR makeup filters for a speculative brand collaboration proposal.
 featured: true
 homepage_label: AR filters, collaboration proposal
-order: 4
 opening_colour: Terracotta
 cover:
   image: /media/projects/about-face-beauty/brand-proposal-cover-art.webp

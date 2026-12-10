@@ -1,6 +1,8 @@
 ---
 title: 'We Matter Too: The Handbook of LGBTQ+'
 status: Published
+order: 9
+homepage_order: 9
 page_type: Full case study
 category: editorial
 summary: How LGBTQ+ communities have influenced fashion, through trends, gender norms and inclusivity. The research became a zine on the people and moments that mattered.

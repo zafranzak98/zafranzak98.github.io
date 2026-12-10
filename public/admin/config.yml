@@ -131,7 +131,13 @@ collections:
         widget: number
         value_type: int
         required: false
-        hint: Lower numbers come first on category pages. On the All projects page, projects are shown newest Year first, and this number orders projects from the same year. Projects without a number come last, in alphabetical order.
+        hint: Lower numbers come first in All projects, on the Projects and category pages. Projects without a number come last, in alphabetical order.
+      - name: homepage_order
+        label: Homepage order
+        widget: number
+        value_type: int
+        required: false
+        hint: Order of the project icons on the desktop homepage and in Selected projects. Lower numbers come first. Leave empty to follow Order.
 
       # ---- Opening
       - name: opening_colour

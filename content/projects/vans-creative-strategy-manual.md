@@ -1,11 +1,12 @@
 ---
 title: 'Vans Creative Strategy Manual: Xpression Set Free'
 status: Published
+order: 7
+homepage_order: 8
 page_type: Full case study
 category: brand-communications
 summary: A creative strategy manual for Xpression Set Free, a proposed Vans Off The Wall event where skateboarding, graffiti and music meet.
 featured: false
-order: 8
 opening_colour: Light sage
 cover:
   image: book:creative-strategy-manual-vans-collaboration-proposal/1

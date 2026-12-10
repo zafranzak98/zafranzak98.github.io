@@ -42,6 +42,8 @@ const projects = defineCollection({
     featured: z.boolean().optional(),
     homepage_label: z.string().max(70).optional(),
     order: z.number().optional(),
+    // The homepage (desktop icons and Selected projects) keeps its own order, so reordering the lists does not move it.
+    homepage_order: z.number().optional(),
     design: z.enum(DESIGNS).optional(),
     summary: z.string().min(1).max(220),
     opening_colour: z.enum(OPENING_COLOURS),

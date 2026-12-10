@@ -46,6 +46,14 @@ const withBookPages = (p: (typeof allProjects)[number]) => ({
 })
 
 export const projects: Project[] = [...allProjects].map(withBookPages).sort(byOrder)
+// The homepage's own order (Zafran, 10 Dec 2026): Publications and All projects follow `order`, the homepage follows `homepage_order`.
+export const homepageProjects: Project[] = [...projects].sort(
+  (a, b) => (a.homepage_order ?? a.order ?? 999) - (b.homepage_order ?? b.order ?? 999) || a.title.localeCompare(b.title),
+)
+export const listIndex = (slug: string) => {
+  const i = projects.findIndex((p) => p.slug === slug)
+  return i < 0 ? projects.length : i
+}
 export const caseStudies = projects.filter((p) => p.page_type === 'Full case study')
 
 export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug)

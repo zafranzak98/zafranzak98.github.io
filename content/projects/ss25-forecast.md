@@ -2,11 +2,12 @@
 title: 'Beyond Binary: S/S25 Trend Research'
 url: beyondbinary
 status: Published
+order: 3
+homepage_order: 6
 page_type: Full case study
 category: trend-research
 summary: A Spring/Summer 2025 forecast built around inclusivity and self-expression.
 featured: false
-order: 6
 opening_colour: Terracotta
 cover:
   image: /media/projects/ss25-forecast/test-image-cover.webp

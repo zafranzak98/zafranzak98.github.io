@@ -2,12 +2,13 @@
 title: BERSIH Malaysia
 url: bersihmalaysia
 status: Published
+order: 8
+homepage_order: 5
 page_type: Full case study
 category: brand-communications
 summary: Freelance campaign posters encouraging young and first-time voters during Malaysia's 15th General Election.
 featured: true
 homepage_label: Freelance, election campaign posters
-order: 5
 opening_colour: Off-white
 cover:
   image: /media/projects/bersih/posters/tempat-mengundi-sudah-diumumkan.jpg

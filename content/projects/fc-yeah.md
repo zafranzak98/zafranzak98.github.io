@@ -1,12 +1,13 @@
 ---
 title: FC Yeah!
 status: Published
+order: 2
+homepage_order: 2
 page_type: Full case study
 category: brand-communications
 summary: 'A live brief for French Connection UK: campaign imagery, a short film and a showcase.'
 featured: true
 homepage_label: Image-Making Team, French Connection UK brief
-order: 2
 opening_colour: Off-white
 cover:
   image: /media/projects/fc-yeah/logo-mouth.webp

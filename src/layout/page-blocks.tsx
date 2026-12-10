@@ -8,7 +8,7 @@ import { Rich } from '#/components/rich'
 import { Weather, useWeather } from '#/components/weather'
 import { frameFor } from '#/lib/cover-image.js'
 import { aboutWords, categoryWords, homeWords, projectsWords, usePageWords, type ListingWords } from '#/lib/page-words'
-import { croppedSizes, cvUrl, imageProps, photoSize, projects, projectsIn, site, yearOf } from '#/lib/site'
+import { croppedSizes, cvUrl, homepageProjects, imageProps, photoSize, projects, projectsIn, site, yearOf } from '#/lib/site'
 import { designProps, type Design } from './design'
 import { Editing, lookOnly, useElement, type Elements } from './elements'
 
@@ -17,7 +17,7 @@ import { Editing, lookOnly, useElement, type Elements } from './elements'
 // real page. Each one renders exactly the markup the page always had.
 
 type BlockProps = { design?: Design; elements?: Elements }
-const featured = projects.filter((p) => p.featured && p.page_type === 'Full case study')
+const featured = homepageProjects.filter((p) => p.featured && p.page_type === 'Full case study')
 
 // ---- Homepage
 

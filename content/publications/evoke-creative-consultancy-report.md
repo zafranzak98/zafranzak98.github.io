@@ -1,6 +1,7 @@
 ---
 title: Evoke - Creative Consultancy Report
 status: Published
+order: 60
 kind: Book
 project: evoke
 year: 2023

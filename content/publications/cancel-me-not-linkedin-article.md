@@ -1,8 +1,8 @@
 ---
 title: 'Does Creativity Help Fashion Brands Recover From Cancel Culture?'
 status: Published
+order: 25
 kind: Article link
-order: 2
 project: cancel-me-not
 year: 2025
 source: LinkedIn

@@ -1,6 +1,7 @@
 ---
 title: H&M - Marketing Report
 status: Published
+order: 70
 kind: Book
 pdf_layout: Automatic
 project: h-and-m-marketing-report

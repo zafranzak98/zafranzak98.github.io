@@ -1,8 +1,8 @@
 ---
 title: AF-Binary - A collaboration proposal with About-Face Beauty
 status: Published
+order: 50
 kind: Book
-order: 3
 description: "A speculative campaign proposal for About-Face Beauty, reimagining its Matte Fluid Eye Paint through gender-fluid makeup looks and Instagram AR filters."
 project: about-face-beauty
 year: 2024

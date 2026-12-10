@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { desktopIcons, desktopSettings, dockItems, type DesktopIcon } from '#/lib/desktop'
-import { asset, imageProps, site } from '#/lib/site'
+import { asset, imageProps, listIndex, site } from '#/lib/site'
 import { PHONE_WALL_SIZES } from '#/lib/image-variants'
 import { plainText } from '#/components/rich'
 import { MenuBar, type Menu } from './menu-bar'
@@ -147,7 +147,8 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   }, [])
 
   const dockIcon = (opens: string) => dock.find((d) => d.opens === opens)?.icon
-  const projects = icons.filter((i) => i.window)
+  // The All projects window lists projects in the site's project order, not the homepage's.
+  const projects = icons.filter((i) => i.window).sort((a, b) => listIndex(a.id) - listIndex(b.id))
 
   const openWindow = (id: string, variant: Variant, opener?: HTMLElement) => {
     if (opener) openers.current.set(id, opener)

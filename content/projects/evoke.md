@@ -1,12 +1,13 @@
 ---
 title: Evoke
 status: Published
+order: 5
+homepage_order: 3
 page_type: Full case study
 category: brand-identity
 summary: A student agency rebrand of Forage Vintage, a Sheffield vintage store.
 featured: true
 homepage_label: Team Leader, student agency
-order: 3
 opening_colour: Sage
 cover:
   image: book:evoke-creative-consultancy-report/1
