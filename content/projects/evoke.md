@@ -94,10 +94,7 @@ work_groups:
         alt: The Evoke logo in navy lettering
       - image: /media/projects/evoke/branding/evoke-agency-poster.jpg
         alt: 'Evoke Creative Brand Agency poster with About Us and Our Services on a marbled lilac background'
-results:
-  - figure: ~20%
-    label: engagement improvement
-outcome_note: '[Where it was measured and over what period.]'
+outcome_note: The project delivered a refreshed visual identity and a collection of campaign imagery to support Forage Vintage's brand presentation and promotional activity.
 skills:
   - Team Leadership
   - Creative Direction
