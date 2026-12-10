@@ -16,6 +16,10 @@ role: Trend researcher
 project_type: University project
 when: Jan–Apr 2024
 year: 2024
+key_piece:
+  image: /media/projects/ss25-forecast/book-mock-up.jpg
+  alt: Mock-up of the printed trend book, showing the cover, the Beyond Binary opening spread, the Consumer Profile spread and the back cover
+  caption: The Beyond Binary S/S25 trend research book
 film:
   url: https://www.youtube.com/watch?v=myOnlugSQbc
   thumbnail: /media/projects/ss25-forecast/film-thumbnail.jpg

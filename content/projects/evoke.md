@@ -39,10 +39,10 @@ research:
   moodboards:
     - image: /media/projects/evoke/moodboards/youth-culture.jpg
       alt: 'Youth Culture moodboard: black-and-white and film photos of young people, a figure reading a newspaper against a brick wall, braided hair, a pink 90s tweed suit, and a palette from black through greys to white'
-      caption: Youth Culture
+      caption: Youth Culture in Monochrome
     - image: /media/projects/evoke/moodboards/poses.jpg
       alt: 'Poses moodboard: young people in bright 90s-inspired streetwear posing, leaning, reaching towards the camera and sitting on a chair, with rainbow stripes, crochet, mesh and tie-dye, and the hand-written words Poses, Close-up and Moodboard'
-      caption: Poses
+      caption: Poses and Close-Ups in Colour
 analysis:
   - title: Research & development
     note: Sketchbook pages, September to October 2023
