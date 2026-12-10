@@ -964,3 +964,29 @@ h3.free-heading { font-size: var(--h3); }
 .film-start.has-thumb .play { position: relative; }
 .film-start.has-thumb .film-ph-label { display: none; }
 .film-start.has-thumb .film-note { right: auto; max-width: calc(100% - 2rem); padding: 4px 8px; border-radius: 4px; background: rgba(0, 0, 0, 0.62); color: #fff; }
+
+/* Research spreads flipbook (src/components/spread-flipbook.tsx), FC Yeah! 10 Dec. Separate from the
+   Publications flipbook: every rule here is prefixed sfb- and touches nothing else. Spreads stay whole. */
+.sfb-stage { margin-top: 1rem; perspective: 2400px; touch-action: pan-y; }
+.sfb-spread { position: relative; display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: 1600 / 1131; }
+.sfb-img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; user-select: none; -webkit-user-select: none; }
+.sfb-spread > .sfb-l { grid-column: 1; grid-row: 1; }
+.sfb-spread > .sfb-r { grid-column: 2; grid-row: 1; }
+.sfb-leaf { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 1; transform-style: preserve-3d; animation-timing-function: ease-in-out; animation-fill-mode: forwards; }
+.sfb-leaf-fwd { left: 50%; transform-origin: left center; animation-name: sfb-fwd; }
+.sfb-leaf-back { left: 0; transform-origin: right center; animation-name: sfb-back; }
+@keyframes sfb-fwd { from { transform: rotateY(0deg); } to { transform: rotateY(-180deg); } }
+@keyframes sfb-back { from { transform: rotateY(0deg); } to { transform: rotateY(180deg); } }
+.sfb-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.sfb-back { transform: rotateY(180deg); }
+.sfb-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; }
+.sfb-zoom { background: none; border: 0; padding: 0; font: inherit; font-size: var(--t-meta); cursor: pointer; }
+.sfb-tip { display: none; margin-top: 0.25rem; }
+@media (max-width: 899px) { .sfb-tip { display: block; } }
+.sfb-dialog { width: min(96vw, 1640px); max-width: none; max-height: 92vh; padding: 0; border: 0; border-radius: 10px; background: #fff; }
+.sfb-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+.sfb-dialog-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; }
+.sfb-dialog-bar button { background: none; border: 0; font: inherit; cursor: pointer; }
+.sfb-dialog-scroll { overflow: auto; max-height: calc(92vh - 48px); }
+.sfb-dialog-spread { display: flex; width: 1600px; margin: 0 auto; }
+.sfb-dialog-spread img { display: block; width: 800px; height: auto; }

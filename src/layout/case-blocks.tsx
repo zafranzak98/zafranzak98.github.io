@@ -2,6 +2,7 @@ import { PageLink } from '#/components/page-link'
 import { Fragment, createContext, useContext, useState, type CSSProperties, type ReactNode } from 'react'
 import CategoryIndex from '#/components/category-index'
 import Gallery from '#/components/gallery'
+import SpreadFlipbook from '#/components/spread-flipbook'
 import InstagramArchive from '#/components/instagram-archive'
 import VideoInterviews from '#/components/video-interviews'
 import ThumbGallery, { MoodboardGallery, type Group } from '#/components/moodboard-gallery'
@@ -205,13 +206,13 @@ export function Research({ design, elements }: BlockProps) {
       {r?.moodboards?.some((m) => m.image) && <MoodboardGallery items={r.moodboards} layout={r.moodboard_layout} wrap={el('moodboards')} />}
       {p.analysis && <ThumbGallery groups={p.analysis} label="Analysis" wrap={el('analysis')} />}
       {p.related_research?.title && <RelatedResearch r={p.related_research} el={el} />}
-      {p.related_research?.title && p.related_research.spreads?.images.length ? <Gallery key={`${p.slug}-spreads`} images={p.related_research.spreads.images} note={p.related_research.spreads.note} title={p.related_research.spreads.title || 'Research spreads'} fullSize={false} /> : null}
+      {p.related_research?.title && p.related_research.spreads?.images.length ? <SpreadFlipbook key={`${p.slug}-spreads`} pages={p.related_research.spreads.images} note={p.related_research.spreads.note} title={p.related_research.spreads.title || 'Research spreads'} /> : null}
     </Sec>
   )
 }
 
 // Earlier research of Zafran's own, kept visibly apart from the project's main (often team) work:
-// a labelled box with a short summary, its themes and links (9 Dec 22:23); optional research spreads follow it as a slideshow (10 Dec 08:20).
+// a labelled box with a short summary, its themes and links (9 Dec 22:23); optional research spreads follow it in their own small flipbook (10 Dec 08:48).
 function RelatedResearch({ r, el }: { r: NonNullable<Project['related_research']>; el: ElementFn }) {
   const related = r.project ? caseStudies.find((x) => x.slug === r.project) : undefined
   return (

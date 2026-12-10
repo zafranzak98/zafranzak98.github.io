@@ -55,18 +55,26 @@ related_research:
     title: Research spreads
     note: 'Writing, editorial design and layout by me. The collaged press photographs, campaign images and social media screenshots belong to their original owners and are shown for commentary. Some private individuals are blurred.'
     images:
-      - image: /media/projects/fc-yeah/research/spread-32-33-brand-accountability.jpg
-        alt: 'Research spread on brand accountability: a text page beside a collage of brand apologies and controversial products'
+      - image: /media/projects/fc-yeah/research/page-32.jpg
+        alt: 'Page 32, research on brand accountability: a text page'
         caption: 'Brand Accountability: how brands answer for missteps, and what their apologies say about them.'
-      - image: /media/projects/fc-yeah/research/spread-34-35-social-media.jpg
-        alt: 'Research spread on social media and public perception: a collage of headlines and social posts beside a text page'
+      - image: /media/projects/fc-yeah/research/page-33.jpg
+        alt: 'Page 33, research on brand accountability: a collage of brand apologies and controversial products'
+      - image: /media/projects/fc-yeah/research/page-34.jpg
+        alt: 'Page 34, research on social media and public perception: a collage of headlines and social posts, with private users blurred'
         caption: 'Social Media and Public Perception: how a post or a screenshot can turn opinion against a brand within hours.'
-      - image: /media/projects/fc-yeah/research/spread-36-37-digital-activism.jpg
-        alt: 'Research spread on digital activism: a text page beside a collage of campaigns, protests and public statements'
+      - image: /media/projects/fc-yeah/research/page-35.jpg
+        alt: 'Page 35, research on social media and public perception: a text page'
+      - image: /media/projects/fc-yeah/research/page-36.jpg
+        alt: 'Page 36, research on digital activism: a text page'
         caption: 'Digital Activism: how consumers, campaigners and public figures use their platforms to hold brands to account.'
-      - image: /media/projects/fc-yeah/research/spread-38-39-creativity-as-redemption.jpg
-        alt: 'Research spread on creativity as redemption: a collage of runway images and brand announcements beside a text page'
+      - image: /media/projects/fc-yeah/research/page-37.jpg
+        alt: 'Page 37, research on digital activism: a collage of campaigns, protests and public statements'
+      - image: /media/projects/fc-yeah/research/page-38.jpg
+        alt: 'Page 38, research on creativity as redemption: a collage of runway images and brand announcements'
         caption: 'Creativity as Redemption: whether new creative work can help a brand recover its reputation.'
+      - image: /media/projects/fc-yeah/research/page-39.jpg
+        alt: 'Page 39, research on creativity as redemption: a text page'
 key_piece:
   image: /media/projects/fc-yeah/contemporary-practice-book-mock-up.jpg
   alt: 'Book mock-up of my Contemporary Practice publication: the cover, two open spreads and the back cover on a pale pink background'

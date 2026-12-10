@@ -220,12 +220,12 @@ collections:
             widget: object
             required: false
             collapsed: true
-            hint: 'Optional. Spreads from your research, shown one at a time under the box at screen size, with no full-size link. Use the note to say what is your work and what belongs to others.'
+            hint: 'Optional. Pages from your research, shown under the box as a small flipbook of two-page spreads, at screen size with no full-size link. Add pages in order: left page, right page, left page, right page. Put each spread''s caption on its left page. Use the note to say what is your work and what belongs to others.'
             fields:
-              - { name: title, label: Slideshow title, widget: string, required: false }
+              - { name: title, label: Flipbook title, widget: string, required: false }
               - { name: note, label: Note, widget: string, required: false }
               - name: images
-                label: Spreads
+                label: Pages (in order, left then right)
                 widget: list
                 fields:
                   - { name: image, label: Image, widget: image }
