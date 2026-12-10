@@ -44,4 +44,7 @@ skills:
   - Digital Content
   - Brand Collaboration Proposal
 design: about-face
+publication_link:
+  label: Read the full proposal in Publications
+  url: /publications/af-binary-a-collaboration-proposal-with-about-face-beauty/
 ---

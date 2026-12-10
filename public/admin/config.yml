@@ -335,6 +335,14 @@ collections:
           - { name: what_i_did, label: 'What I did', widget: string, required: false, hint: 'Leave empty for "What I did".' }
           - { name: what_team_did, label: 'What the team did', widget: string, required: false, hint: 'Leave empty for "What the team did".' }
           - { name: skills, label: 'Skills shown', widget: string, required: false, hint: 'Leave empty for "Skills shown".' }
+      - name: publication_link
+        label: Link to the publication
+        widget: object
+        required: false
+        hint: 'Shown in Outcomes and opened in the same tab. Only for a project whose own book is in Publications.'
+        fields:
+          - { name: label, label: Link text, widget: string, hint: 'For example "Read the full report in Publications".' }
+          - { name: url, label: Publication address, widget: string, pattern: ['^/publications/[^/]+/$', 'A Publications address, for example /publications/h-m-marketing-report/'] }
       - name: link
         label: External link
         widget: object

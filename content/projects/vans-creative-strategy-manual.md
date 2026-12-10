@@ -96,7 +96,7 @@ skills:
   - Visual Identity
   - Experiential Marketing
   - Campaign Planning
-link:
+publication_link:
   label: Read the full manual in Publications
   url: /publications/creative-strategy-manual-vans-collaboration-proposal/
 ---

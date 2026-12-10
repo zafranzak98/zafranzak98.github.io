@@ -20,4 +20,7 @@ film:
   url: https://www.youtube.com/watch?v=myOnlugSQbc
   thumbnail: /media/projects/ss25-forecast/film-thumbnail.jpg
   caption: Beyond Binary Spring/Summer 2025 Trend Film
+publication_link:
+  label: Read the full report in Publications
+  url: /publications/beyond-binary-s-s25-trend-research/
 ---

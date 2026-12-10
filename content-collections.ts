@@ -120,6 +120,8 @@ const projects = defineCollection({
     outcome_note: z.string().optional(),
     skills: z.array(z.string()).optional(),
     link: z.object({ label: z.string(), url: z.string() }).optional(),
+    // The project's own book in Publications: a page on this site, opened in the same tab, shown in Outcomes.
+    publication_link: z.object({ label: z.string(), url: z.string().regex(/^\/publications\/[^/]+\/$/, 'A Publications address, for example /publications/h-m-marketing-report/') }).optional(),
     // Selected posts from the project's Instagram account, shown as a grid under the work. Each tile
     // links to its post; the username adds a "View the full archive and follow" link.
     instagram: z

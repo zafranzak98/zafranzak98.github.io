@@ -157,7 +157,7 @@ skills:
   - Competitor Analysis
   - Consumer Research
   - Social Media Strategy
-link:
+publication_link:
   label: Read the full report in Publications
   url: /publications/h-m-marketing-report/
 ---

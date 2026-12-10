@@ -103,4 +103,7 @@ skills:
   - Art Direction for Photography
   - Client Communication
 design: evoke
+publication_link:
+  label: Read the full report in Publications
+  url: /publications/evoke-creative-consultancy-report/
 ---

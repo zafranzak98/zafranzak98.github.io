@@ -139,4 +139,7 @@ skills:
   - Social Content Planning
   - Video Editing
 design: cancel-me-not
+publication_link:
+  label: Read the full booklet in Publications
+  url: /publications/cancel-me-not/
 ---

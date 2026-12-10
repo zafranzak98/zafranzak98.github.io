@@ -38,7 +38,7 @@ export function isFilled(p: Project, id: string) {
     case 'overview': return Boolean(p.objective || p.what_i_did || p.what_team_did)
     case 'research': return Boolean(r?.stats?.length || r?.text || r?.extra || r?.moodboard || r?.moodboards?.some((m) => m.image) || hasBoards(p.analysis) || Boolean(p.interviews?.some((i) => i.url)) || Boolean(p.related_research?.title))
     case 'work': return Boolean(p.key_piece || p.supporting?.length || p.supporting_note || p.context || p.film || p.gallery?.some((g) => g.image) || p.gallery_note || hasBoards(p.work_groups))
-    case 'outcomes': return Boolean(p.results?.length || p.outcome_note || p.skills?.length || p.link)
+    case 'outcomes': return Boolean(p.results?.length || p.outcome_note || p.skills?.length || p.link || p.publication_link)
   }
   return false
 }
@@ -377,6 +377,9 @@ export function Outcomes({ design, elements }: BlockProps) {
           <p {...el('skills', { field: 'skills' })}>{p.skills.map((skill, i) => <Fragment key={skill}>{i > 0 && ' / '}<span>{titleCase(skill)}</span></Fragment>)}</p>
         </div>
       ) : null}
+      {/* The project's book in Publications, opened in the same tab (Zafran, 10 Dec 2026). */}
+      {p.publication_link && <PageLink to={p.publication_link.url} className="text-link ext-link">{p.publication_link.label} →</PageLink>}
+      {p.publication_link && p.link && <br />}
       {p.link && <a href={p.link.url} target="_blank" rel="noreferrer" className="text-link ext-link">{p.link.label} ↗</a>}
     </Sec>
   )

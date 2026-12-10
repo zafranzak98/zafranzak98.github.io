@@ -148,4 +148,7 @@ instagram:
       label: 2010s
       title: Obama endorses marriage equality, 2012
       url: https://www.instagram.com/p/CdxFtc9JFyB/
+publication_link:
+  label: Read the full handbook in Publications
+  url: /publications/we-matter-too-the-handbook-of-lgbtq/
 ---
