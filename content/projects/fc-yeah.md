@@ -190,4 +190,7 @@ skills:
   - Event Photography
   - Cross-Team Collaboration
 design: fc-yeah
+publication_link:
+  label: Read the full report in Publications
+  url: /publications/contemporary-practice/
 ---
