@@ -564,7 +564,7 @@ a.contacts-row:hover { background: rgba(0, 0, 0, .04); }
 .calendar-day.weekend { background: rgba(0, 0, 0, .025); }
 .calendar-date { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 4px; border-radius: 12px; font-size: var(--type-m); }
 .calendar-day.outside .calendar-date { color: #68686c; }
-.calendar-day.today .calendar-date { background: #e0352b; color: #fff; font-weight: 600; }
+.calendar-day.today .calendar-date { background: #d92d23; color: #fff; font-weight: 600; }
 @media (max-width: 599px) {
   .photos-app { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
   .photos-side { flex-direction: row; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--win-divider); }

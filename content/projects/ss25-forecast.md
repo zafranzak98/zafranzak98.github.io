@@ -12,7 +12,7 @@ opening_colour: Terracotta
 cover:
   image: /media/projects/ss25-forecast/test-image-cover.webp
   alt: Beyond Binary cover, a figure in a dark coat under a pink and teal halftone filter, with the title in warped letters
-role: Trend researcher
+role: Trend Researcher
 project_type: University project
 when: Jan–Apr 2024
 year: 2024

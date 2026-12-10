@@ -12,7 +12,7 @@ opening_colour: Off-white
 cover:
   image: /media/projects/fc-yeah/logo-mouth.webp
   alt: Strongest campaign image
-role: Image-Making Team member
+role: Image-Making Team Member
 project_type: Team project (member)
 type_detail: Live Collaboration with French Connection UK
 when: Sep–Dec 2024
