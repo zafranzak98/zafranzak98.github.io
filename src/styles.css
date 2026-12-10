@@ -444,10 +444,11 @@ a.band:hover .band-visual { transform: translateY(-0.375rem); }
 .mbg-thumb:hover, .mbg-thumb:focus-visible { border-color: var(--olive); }
 .mbg .cap { margin-top: 0.375rem; text-align: center; }
 /* Evoke (Zafran, 9 Dec 23:10): images at their own shape, no white box behind them; nothing cropped. */
-.case-evoke .mbg-grid { align-items: flex-start; }
-.case-evoke .mbg-thumb { aspect-ratio: auto; padding: 0; border: 0; border-radius: 0.25rem; background: none; overflow: hidden; }
-.case-evoke .mbg-thumb img { height: auto; }
-.case-evoke .mbg-thumb:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+/* AF-Binary's gallery uses the same natural-shape thumbnails, no white boxes (Zafran, 10 Dec). */
+.case-evoke .mbg-grid, .case-about-face .mbg-grid { align-items: flex-start; }
+.case-evoke .mbg-thumb, .case-about-face .mbg-thumb { aspect-ratio: auto; padding: 0; border: 0; border-radius: 0.25rem; background: none; overflow: hidden; }
+.case-evoke .mbg-thumb img, .case-about-face .mbg-thumb img { height: auto; }
+.case-evoke .mbg-thumb:focus-visible, .case-about-face .mbg-thumb:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
 @media (max-width: 599px) {
   .mbg-grid { --mbg-gap: 0.75rem; --mbg-tile: calc((100cqw - var(--mbg-gap)) / 2); }
   .mbg-grid[data-cols="2"] { max-width: none; }

@@ -46,6 +46,31 @@ research:
     - image: /media/projects/ss25-forecast/moodboards/the-future-is-queer.jpg
       alt: "The Future Is Queer moodboard: a hand-drawn arrow reading 'The future is queer', a 'Who are you?' sign and a Gender.exe pop-up, punk hair, heavy blusher, red and blue eyeshadow, and a Pantone palette of Pink Flambé, Paradise Pink, Very Peri and Tawny Orange"
       caption: The Future Is Queer
+  spreads:
+    title: Research & development
+    ratio: 16 / 9
+    note: 'My Fashion Communication 2 research and development: the S/S25 macro trends, the Joyconomy trend, its drivers and moodboard. Quoted articles and collaged images belong to their original owners.'
+    images:
+      - image: /media/projects/ss25-forecast/research-spreads/slide-1-left.jpg
+        alt: 'USP S/S25 macro trends: the Spring/Summer 25 Macro report cover, a Dazed article on the Stanley cup craze and notes on the class workshop'
+        caption: USP S/S25 Macro Trends
+      - image: /media/projects/ss25-forecast/research-spreads/slide-1-right.jpg
+        alt: 'Notes on choosing the Joyconomy macro trend, and a small Joyconomy mood board of Stanley cups'
+      - image: /media/projects/ss25-forecast/research-spreads/slide-2-left.jpg
+        alt: 'What is the Joyconomy?: a hand-drawn mind map, notes and highlighted quotes from Wunderman Thompson research on joy'
+        caption: What Is the Joyconomy? and Possible Trend Drivers
+      - image: /media/projects/ss25-forecast/research-spreads/slide-2-right.jpg
+        alt: 'Possible trend drivers: handwritten notes and an article on live events bouncing back after the pandemic'
+      - image: /media/projects/ss25-forecast/research-spreads/slide-3-left.jpg
+        alt: 'Joyconomy moodboard collage: colourful nails, Mean Girls, psychedelic swirls, bold eyeshadow, festival crowds and a Pantone Green Gecko swatch'
+        caption: Joyconomy Moodboard
+      - image: /media/projects/ss25-forecast/research-spreads/slide-3-right.jpg
+        alt: 'The right half of the Joyconomy moodboard, with a note that it was made from the researched trend drivers'
+      - image: /media/projects/ss25-forecast/research-spreads/slide-4-left.jpg
+        alt: 'Whatevercore: an article on the trend and a photo of Billie Eilish in an oversized outfit, with notes linking it to the Joyconomy'
+        caption: Whatevercore and Psychedelics
+      - image: /media/projects/ss25-forecast/research-spreads/slide-4-right.jpg
+        alt: 'Psychedelics: an expert guide on finding joy, with notes on psychedelics and hypnosis as a trend driver and a colourful psychedelic illustration'
 analysis:
   - title: Research & development
     note: Sketchbook notes and field research, February 2024
