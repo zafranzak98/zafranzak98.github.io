@@ -991,3 +991,29 @@ h3.free-heading { font-size: var(--h3); }
 .sfb-dialog-scroll { overflow: auto; max-height: calc(92vh - 48px); }
 .sfb-dialog-spread { display: flex; width: 1600px; margin: 0 auto; }
 .sfb-dialog-spread img { display: block; width: 800px; height: auto; }
+
+/* Research slideshow (src/components/research-slideshow.tsx): R&D slides as a carousel, each slide whole,
+   no frame and no crease (Beyond Binary, AF-Binary; Zafran 10 Dec 18:08). Every rule is rsl- and touches nothing else. */
+.rsl { margin-top: 22px; }
+.rsl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.rsl-note { margin: 0.5rem 0 0; font-size: var(--t-meta); }
+.rsl-stage { position: relative; margin-top: 0.875rem; touch-action: pan-y; }
+.rsl-viewport { overflow: hidden; border-radius: 6px; }
+.rsl-track { display: flex; transition: transform 450ms cubic-bezier(0.22, 0.61, 0.36, 1); }
+@media (prefers-reduced-motion: reduce) { .rsl-track { transition: none; } }
+.rsl-slide { flex: 0 0 100%; margin: 0; }
+.rsl-link { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.rsl-link:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+.rsl-slide img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+.rsl-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; color: #1d1d1f; background: rgba(255, 255, 255, 0.88); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22); }
+.rsl-arrow-l { left: 10px; }
+.rsl-arrow-r { right: 10px; }
+.rsl-arrow:disabled { opacity: 0; pointer-events: none; }
+.rsl-arrow:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+.rsl-cap { margin-top: 0.5rem; text-align: center; }
+.rsl-tip { margin-top: 0.25rem; text-align: center; }
+@media (max-width: 899px) {
+  .rsl-arrow { width: 2rem; height: 2rem; }
+  .rsl-arrow-l { left: 6px; }
+  .rsl-arrow-r { right: 6px; }
+}

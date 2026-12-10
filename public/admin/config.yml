@@ -195,18 +195,17 @@ collections:
           - { name: moodboard, label: Moodboard, widget: object, required: false, fields: *image }
           - { name: moodboard_layout, label: Moodboards layout, widget: select, required: false, options: [{ label: 'Grid', value: grid }, { label: 'Pairs: Current and Proposed side by side', value: pairs }, { label: 'Row: boards side by side at the same height, each at its own shape', value: row }], default: grid, hint: 'Pairs: list the moodboards in order current, proposed, current, proposed. The gallery then shows two matching groups, Current and Proposed, with each pair in the same position.' }
           - { name: moodboards, label: Moodboards, widget: list, required: false, hint: 'A set of moodboards shown as a compact gallery of equal thumbnails, each board whole (never cropped) and opening enlarged when clicked. Use the caption for its theme, for example Brands.', fields: *image }
-          - name: spreads
-            label: Research spreads
+          - name: slides
+            label: Research slides
             widget: object
             required: false
             collapsed: true
-            hint: 'Optional. Research pages shown at the end of Research & thinking as a small flipbook of two-page spreads. Add pages in order: left page, right page, left page, right page. Put each spread''s caption on its left page.'
+            hint: 'Optional. Research slides (for example an R&D presentation), each shown whole at the end of Research & thinking as a slideshow with left and right arrows. Clicking a slide opens it full size.'
             fields:
-              - { name: title, label: Flipbook title, widget: string, required: false }
+              - { name: title, label: Slideshow title, widget: string, required: false }
               - { name: note, label: Note, widget: string, required: false }
-              - { name: ratio, label: Spread shape, widget: string, required: false, pattern: ['^\d+(\.\d+)?\s*/\s*\d+(\.\d+)?$', 'Width / height, for example 16 / 9'], hint: 'Optional. The shape of one whole spread, width / height, for example 16 / 9 for slides. Leave empty for A4 landscape.' }
               - name: images
-                label: Pages (in order, left then right)
+                label: Slides (in order)
                 widget: list
                 fields:
                   - { name: image, label: Image, widget: image }
