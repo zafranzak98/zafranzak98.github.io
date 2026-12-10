@@ -357,7 +357,9 @@ export function Work({ design, elements }: BlockProps) {
       <WorkContent p={p} el={el} />
       {p.design !== 'bersih' && p.design !== 'cancel-me-not' && tiles?.length ? <ThumbGallery groups={tiles} label="Gallery" wrap={el('work-groups')} /> : null}
       {/* Groups marked slideshow show one image at a time, like the Full gallery (FC Yeah!, Zafran 9 Dec 23:23). */}
-      {p.design !== 'bersih' && p.design !== 'cancel-me-not' && slides?.map((g, k) => <Gallery key={`${p.slug}-slides-${k}`} images={g.images} note={g.note} title={g.title || 'Gallery'} />)}
+      {/* Evoke's slideshow groups use the research slideshow (arrows on the image, swipe, dots), each image whole in a fixed-height stage (Zafran 10 Dec 18:33). */}
+      {p.design === 'evoke' && slides?.map((g, k) => <ResearchSlideshow key={`${p.slug}-slides-${k}`} slides={g.images} note={g.note} title={g.title || 'Gallery'} />)}
+      {p.design !== 'bersih' && p.design !== 'cancel-me-not' && p.design !== 'evoke' && slides?.map((g, k) => <Gallery key={`${p.slug}-slides-${k}`} images={g.images} note={g.note} title={g.title || 'Gallery'} />)}
       <Gallery key={p.slug} images={p.gallery} note={p.gallery_note} />
       {p.instagram && <InstagramArchive {...p.instagram} />}
     </Sec>

@@ -113,6 +113,7 @@ work_groups:
       - image: /media/projects/evoke/branding/tote-bag-sage.jpg
         alt: A canvas tote bag printed with the sage Forage flower and F
   - title: Evoke, our student agency
+    slideshow: true
     note: Our logo, agency poster and template letter. The letter is a mock-up of the first contact email we sent to Forage Vintage.
     images:
       - image: /media/projects/evoke/branding/evoke-logo.png

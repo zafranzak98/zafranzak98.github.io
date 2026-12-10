@@ -1018,6 +1018,21 @@ h3.free-heading { font-size: var(--h3); }
 .rsl-arrow:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
 .rsl-cap { margin-top: 0.5rem; text-align: center; }
 .rsl-tip { margin-top: 0.25rem; text-align: center; }
+/* Evoke slideshow groups (Zafran 10 Dec 18:33): mixed shapes (wide logo, portrait poster and letter) sit whole and
+   centred in one fixed-height stage, so the page never jumps between slides; heading and note centred like the gallery groups. */
+.case-evoke .rsl { max-width: 720px; margin: 2.5rem auto 0; }
+.case-evoke .rsl-head { justify-content: center; }
+.case-evoke .rsl-note { text-align: center; }
+.case-evoke .rsl-head .lab { font-size: var(--type-m, 1.0625rem); font-weight: 600; color: inherit; letter-spacing: normal; text-transform: none; }
+.case-evoke .rsl-viewport { border-radius: 0; }
+/* Side padding keeps the arrows beside the image, never on it; very wide images (the logo) stop at 70% of the stage. */
+.case-evoke .rsl-slide { height: 560px; padding: 0 3.5rem; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+.case-evoke .rsl-link { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; }
+.case-evoke .rsl-slide img { width: auto; max-width: 70%; max-height: 100%; border-radius: 0.25rem; }
+@media (max-width: 599px) {
+  .case-evoke .rsl-slide { height: min(60vh, 440px); padding: 0 2.75rem; }
+  .case-evoke .rsl-slide img { max-width: 100%; }
+}
 @media (max-width: 899px) {
   .rsl-arrow { width: 2rem; height: 2rem; }
   .rsl-arrow-l { left: 6px; }
