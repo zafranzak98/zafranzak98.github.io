@@ -299,7 +299,8 @@ export function PhotosBody() {
           >
             <div className="photos-toolbar">
               <button type="button" className="photos-tool photos-back" autoFocus onClick={() => setOpen(null)}>‹ {title}</button>
-              <span className="photos-title"><b>{photo.title ? plainText(photo.title) : photoWhen(photo) || photoAlbum(photo)}</b><span>{open! + 1} of {shown.length}</span></span>
+              {/* Like the Mac Photos single-photo header (Zafran's reference, 10 Dec 09:23): bold place or title, then date · n of total. */}
+              <span className="photos-title photos-photo-title"><b>{photo.title ? plainText(photo.title) : photoAlbum(photo) || photoWhen(photo)}</b><span>{[photoWhen(photo), `${open! + 1} of ${shown.length}`].filter(Boolean).join('  ·  ')}</span></span>
               {shown.length > 1 && (
                 <span className="photos-tools">
                   <button type="button" className="photos-tool" aria-label="Previous photo" onClick={() => step(-1)}>‹</button>
@@ -309,12 +310,13 @@ export function PhotosBody() {
             </div>
             <figure className="photos-large">
               <img {...imageProps(photo.image, '(max-width: 599px) 100vw, 900px')} alt={photo.alt} decoding="async" />
-              <figcaption>
-                {photo.title && <b><Rich text={photo.title} /></b>}
-                <span>{[photoAlbum(photo), photoWhen(photo)].filter(Boolean).join(' · ')}</span>
-                {photo.credit && <span>{photo.credit}</span>}
-                {project && <PageLink to={project.href} className="info-link">Open the project: {plainText(project.title)}</PageLink>}
-              </figcaption>
+              {((photo.title && photoAlbum(photo)) || photo.credit || project) && (
+                <figcaption>
+                  {photo.title && photoAlbum(photo) && <span>{photoAlbum(photo)}</span>}
+                  {photo.credit && <span>{photo.credit}</span>}
+                  {project && <PageLink to={project.href} className="info-link">Open the project: {plainText(project.title)}</PageLink>}
+                </figcaption>
+              )}
             </figure>
           </div>
         ) : (
