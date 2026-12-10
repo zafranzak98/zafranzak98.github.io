@@ -80,6 +80,6 @@ analysis:
         alt: "Handwritten sketchbook page on Beyond Binary: bold psychedelic colours and patterns, the trend influencing existing subcultures rather than forming a new one, and the example of babygirl men embracing a feminine aesthetic"
         caption: Influence on Existing Subcultures
 publication_link:
-  label: Read the full report in Publications
+  label: Read the full Trend Book in Publications
   url: /publications/beyond-binary-s-s25-trend-research/
 ---
