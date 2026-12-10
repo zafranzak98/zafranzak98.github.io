@@ -157,8 +157,8 @@ export function NotesBody({ start }: { start: NotesTab }) {
 // Photos (Zafran, 6 Dec 17:54; layout 10 Dec 09:00): an archive of visual material from Zafran's work,
 // laid out exactly like the Mac Photos app. A full-height sidebar holds the traffic lights, Library and the
 // albums. The toolbar has the title and date range, zoom − / +, Years · Months · All Photos and Search.
-// Years and Months are cover tiles that lead into the next view; All Photos is a grid of whole photos,
-// each at its own proportions inside a square cell. A photo opens large in the window, never cropped.
+// Years and Months are cover tiles that lead into the next view; All Photos is a grid of equal square
+// tiles (Zafran, 10 Dec 09:13). A photo opens large in the window, never cropped.
 const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const photoAlbum = (p: Photo) => p.album ?? ''
 const photoYear = (p: Photo) => (p.year ? String(p.year).trim() : '')
