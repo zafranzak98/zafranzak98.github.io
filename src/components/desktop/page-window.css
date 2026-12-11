@@ -328,7 +328,7 @@
 .page-window-body .about-portrait > .ph { order: -1; position: relative; width: 96px; aspect-ratio: 1; margin-bottom: 10px; transform: none; border-radius: 50%; overflow: hidden; }
 .page-window-body .about-photo .media { width: 100%; height: 100%; aspect-ratio: 1 !important; object-fit: cover; object-position: 50% 30%; border-radius: 50%; box-shadow: none; }
 .page-window-body .paper-clip { display: none; }
-.page-window-body .about-kicker { position: static; order: 1; font-size: var(--type-s); line-height: 1.35; color: var(--win-text-2); }
+.page-window-body .about-kicker { display: none; } /* repeated the "About me" heading in the window sidebar (Zafran, 11 Dec 2026) */
 .page-window-body .about-title-clip { position: static; order: 0; overflow: visible; }
 .page-window-body .about-title-clip h1 { position: static; margin: 0; font-size: var(--type-xl); line-height: 1.3; font-weight: 700; }
 .page-window-body .about-title-clip h1 br { display: none; }
