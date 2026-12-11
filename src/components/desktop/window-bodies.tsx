@@ -4,6 +4,7 @@ import { PHOTO_ALBUMS, PHOTO_MONTHS, REFERENCE_SECTIONS, desktopSettings, photoP
 import { PageLink } from '#/components/page-link'
 import { Rich, plainText } from '#/components/rich'
 import { about, cvFileName, cvUrl, imageProps, mailto, site } from '#/lib/site'
+import { BinBoard, binBoard } from './bin-board'
 
 // The contents of each kind of window. The frame (title bar, buttons) is in window-frame.tsx.
 
@@ -585,7 +586,13 @@ const splitType = (type: string) => {
   return { section: type.slice(0, i), type: type.slice(i + 2) }
 }
 
+// Staging only (Zafran, 10 Dec 2026): a staging build that has the investigation board shows it in
+// place of the list. Every other build, the live one included, has no board and shows the list.
 export function ReferencesBody() {
+  return binBoard ? <BinBoard board={binBoard} /> : <ReferencesList />
+}
+
+function ReferencesList() {
   const { references } = desktopSettings()
   const [open, setOpen] = useState<number | null>(null) // index in `references`
   const main = useRef<HTMLDivElement>(null)

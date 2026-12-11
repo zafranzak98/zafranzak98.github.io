@@ -9,6 +9,7 @@ import { DesktopIconButton } from './desktop-icon'
 import { Dock } from './dock'
 import { useWindows, type WindowSize } from './use-windows'
 import { WindowFrame } from './window-frame'
+import { binBoard, boardWindowSize } from './bin-board'
 import { CalendarBody } from './calendar'
 import { Stickies, newSticky, type Sticky } from './stickies'
 import { AllProjectsBody, ContactBody, ErrorBody, HelpBody, NotesBody, ProjectBody, PhotosBody, ReferencesBody } from './window-bodies'
@@ -169,7 +170,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
 
   const openWindow = (id: string, variant: Variant, opener?: HTMLElement) => {
     if (opener) openers.current.set(id, opener)
-    const size = id === 'page' ? pageSize(page?.kind) : (id === 'photos' && !settings.photos.length ? { w: 460, h: null } : OWN_SIZE[id] ? fit(OWN_SIZE[id]) : SIZES[variant])
+    const size = id === 'page' ? pageSize(page?.kind) : (id === 'photos' && !settings.photos.length ? { w: 460, h: null } : id === 'bin' && binBoard ? boardWindowSize(binBoard) : OWN_SIZE[id] ? fit(OWN_SIZE[id]) : SIZES[variant])
     open(id, { ...size, centre: id === 'error' })
     pendingFocus.current = id
   }

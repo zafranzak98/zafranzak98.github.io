@@ -25,7 +25,7 @@ export function popplerVersion() {
 }
 
 // Asks an address as an anonymous visitor; true only for a redirect to a Cloudflare Access sign-in.
-async function behindAccess(url) {
+export async function behindAccess(url) {
   try {
     const r = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(20000) })
     const to = r.headers.get('location') ?? ''

@@ -9,7 +9,7 @@
     "dev": "vite dev --port 3000",
     "build": "node scripts/ci-errors.mjs vite build && tsc --noEmit && node scripts/postbuild.mjs",
     "preview": "vite preview",
-    "build:preview": "node scripts/staging-books.mjs && VITE_SITE_MODE=preview node scripts/ci-errors.mjs vite build && tsc --noEmit && VITE_SITE_MODE=preview node scripts/postbuild.mjs"
+    "build:preview": "node scripts/staging-books.mjs && node scripts/staging-board.mjs && VITE_SITE_MODE=preview node scripts/ci-errors.mjs vite build && tsc --noEmit && VITE_SITE_MODE=preview node scripts/postbuild.mjs"
   },
   "dependencies": {
     "@content-collections/core": "^0.15.2",
