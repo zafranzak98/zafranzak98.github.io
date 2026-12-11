@@ -71,8 +71,56 @@ def t_calendar(pg, w, h):
     check(f"{w}: twelve months on is the same month next year", title() == f"{MONTHS[today.month - 1]} {today.year + 1}", title())
     sw = pg.evaluate("Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth")
     check(f"{w}: no sideways scroll with Calendar open", sw <= 1, f"{sw}px")
+    t_calendar_events(pg, c, w, h, today)
     c.locator("button[aria-label^='Close']").first.click(); settle(pg)
     check(f"{w}: Calendar closes", not c.count())
+    # Events stay in page memory while the window is closed (like Stickies).
+    dock(pg, "calendar").click(); settle(pg)
+    check(f"{w}: events are still there after closing and reopening Calendar", win(pg, "calendar").locator("td[aria-current='date'] .calendar-events li").count() == 1)
+    win(pg, "calendar").locator("button[aria-label^='Close']").first.click(); settle(pg)
+
+# Events (Zafran, 11 Dec 2026): an interactive mock-up. Click a day to add, click an event to edit or delete.
+def t_calendar_events(pg, c, w, h, today):
+    c.locator(".calendar-today").click() if not c.locator(".calendar-today").is_disabled() else None; settle(pg, 150)
+    day = c.locator("td[aria-current='date']")
+    day.locator(".calendar-add").click(position={"x": 4, "y": 4}); settle(pg, 200)
+    ed = c.locator(".calendar-editor")
+    if not check(f"{w}: clicking a day opens the New event editor", ed.count() == 1 and "New event" in ed.inner_text()): return
+    check(f"{w}: the editor fits the screen", inside(ed.bounding_box(), w, h), ed.bounding_box())
+    check(f"{w}: the editor has the clicked day's date", ed.locator("input[name='date']").input_value() == today.isoformat())
+    check(f"{w}: the title box has focus", pg.evaluate("document.activeElement?.name") == "title")
+    pg.keyboard.type("Portfolio review")
+    ed.locator("input[name='start']").fill("14:00"); ed.locator("input[name='end']").fill("15:30")
+    ed.locator("select[name='cal']").select_option("shoots")
+    ed.locator(".calendar-save").click(); settle(pg, 200)
+    check(f"{w}: Add closes the editor", ed.count() == 0)
+    ev = day.locator(".calendar-event")
+    check(f"{w}: the event shows on its day", ev.count() == 1 and "Portfolio review" in (ev.first.get_attribute("aria-label") or ""), ev.count())
+    check(f"{w}: the event keeps its times", "14:00 to 15:30" in (ev.first.get_attribute("aria-label") or ""))
+    # Escape closes the editor but not the window.
+    day.locator(".calendar-add").click(position={"x": 4, "y": 4}); settle(pg, 200)
+    check(f"{w}: the editor lists the day's other events", c.locator(".calendar-editor-others .calendar-event").count() == 1)
+    pg.keyboard.press("Escape"); settle(pg, 200)
+    check(f"{w}: Escape closes the editor, not the Calendar", ed.count() == 0 and c.count() == 1)
+    # Edit: on a computer by clicking the event, on a phone from the day's list.
+    if w >= 600: ev.first.click()
+    else: day.locator(".calendar-add").click(position={"x": 4, "y": 4}); settle(pg, 200); c.locator(".calendar-editor-others .calendar-event").first.click()
+    settle(pg, 200)
+    check(f"{w}: an event opens in the Edit event editor", ed.count() == 1 and "Edit event" in ed.inner_text() and ed.locator("input[name='title']").input_value() == "Portfolio review")
+    ed.locator("input[name='title']").fill("Studio shoot"); ed.locator(".calendar-save").click(); settle(pg, 200)
+    check(f"{w}: Save changes the event", "Studio shoot" in (day.locator(".calendar-event").first.get_attribute("aria-label") or ""))
+    # A second event, then delete it.
+    day.locator(".calendar-add").click(position={"x": 4, "y": 4}); settle(pg, 200)
+    ed.locator("input[name='title']").fill("Delete me"); ed.locator("input[type='checkbox']").check()
+    check(f"{w}: All day hides the times", ed.locator("input[name='start']").count() == 0)
+    ed.locator(".calendar-save").click(); settle(pg, 200)
+    check(f"{w}: the day shows two events, all-day first", day.locator(".calendar-event").count() == 2 and "Delete me" in (day.locator(".calendar-event").first.get_attribute("aria-label") or ""))
+    if w >= 600: day.locator(".calendar-event").first.click()
+    else: day.locator(".calendar-add").click(position={"x": 4, "y": 4}); settle(pg, 200); c.locator(".calendar-editor-others .calendar-event").first.click()
+    settle(pg, 200); ed.locator(".calendar-delete").click(); settle(pg, 200)
+    check(f"{w}: Delete removes the event", day.locator(".calendar-event").count() == 1)
+    sw = pg.evaluate("Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth")
+    check(f"{w}: no sideways scroll with events added", sw <= 1, f"{sw}px")
 
 def t_stickies(pg, w, h):
     notes = pg.locator("[data-sticky]")
@@ -204,7 +252,7 @@ def t_dock(pg, w):
     imgs = pg.evaluate("[...document.querySelectorAll('[data-dock] img')].map(i => i.complete && i.naturalWidth > 0)")
     check(f"{w}: every Dock icon loads", imgs and all(imgs), imgs)
 
-# Music (Zafran, 11 Dec 2026): a Music-app style window around Apple's free player, loaded only on request.
+# Music (Zafran, 11 Dec 2026): a Music-app style window around Apple's free player; it loads when the window opens and stays loaded after closing.
 def t_music(pg, w, h):
     if not dock(pg, "music").count():
         check(f"{w}: Music left out of the Dock (no playlist link, production build)", not PLAYLIST); return
@@ -224,36 +272,25 @@ def t_music(pg, w, h):
     check(f"{w}: sidebar shown on computers, hidden on phones", m.locator(".music-side").is_visible() == (w >= 600))
     if not PLAYLIST:
         check(f"{w}: without a link, the window says where to add one", "Desktop and Dock" in m.locator(".music-empty").inner_text()); pg.keyboard.press("Escape"); settle(pg); return
-    check(f"{w}: nothing from Apple loads before Load is pressed", m.locator("iframe").count() == 0 and not apple, apple[:3])
-    if MUSIC.get("cover"):
-        c = m.locator("img.music-cover-image")
-        ok = c.count() == 1 and c.evaluate("i => i.complete && i.naturalWidth > 0 && Math.abs(i.clientWidth - i.clientHeight) <= 1")
-        check(f"{w}: the uploaded playlist cover shows, square and loaded", ok)
-    else:
-        check(f"{w}: without a cover, the stand-in square shows", m.locator("div.music-cover").count() == 1)
-    load = m.get_by_role("button", name="Load Apple Music player")
-    check(f"{w}: Load button is a real button with a clear name", load.count() == 1)
-    b = load.bounding_box(); check(f"{w}: Load button is at least 36 px tall", b and b["height"] >= 36, b)
-    check(f"{w}: subscription note shown before loading", "Apple Music subscribers" in m.locator(".music-note").inner_text())
-    pre = "document.querySelectorAll('link[rel=preconnect][data-music-preconnect]').length"
-    check(f"{w}: no connection to Apple is opened before the pointer reaches Load", pg.evaluate(pre) == 0)
-    load.hover(); settle(pg, 100)
-    check(f"{w}: hovering Load opens one early connection to Apple, without loading the player", pg.evaluate(pre) == 1 and m.locator("iframe").count() == 0)
-    load.click(); settle(pg, 300)
     f = m.locator("iframe")
     src = f.get_attribute("src") or ""
-    check(f"{w}: Apple's player loads after Load", f.count() == 1 and re.match(r"^https://embed\.music\.apple\.com/[a-z]{2}/playlist/[^/]+/pl\.[\w.-]+\?theme=(light|dark)$", src), src)
+    check(f"{w}: Apple's player loads as soon as the window opens (Zafran, 11 Dec 14:54)", f.count() == 1 and re.match(r"^https://embed\.music\.apple\.com/[a-z]{2}/playlist/[^/]+/pl\.[\w.-]+\?theme=(light|dark)$", src), src)
     check(f"{w}: player sends the site's address to Apple (it stays blank without it)", f.get_attribute("referrerpolicy") == "strict-origin-when-cross-origin")
     check(f"{w}: player has a title for screen readers", (f.get_attribute("title") or "").startswith("Apple Music player"))
     check(f"{w}: player may play full songs and open Apple's sign-in", "encrypted-media" in (f.get_attribute("allow") or "") and "allow-popups" in (f.get_attribute("sandbox") or ""))
     check(f"{w}: nothing autoplays (no autoplay in the address)", "autoplay" not in src)
-    check(f"{w}: focus moves to the player's box after Load", m.evaluate("e => document.activeElement === e.querySelector('.music-player')"))
+    check(f"{w}: the note says the player comes from Apple and links its privacy note", "Apple Music subscribers" in m.locator(".music-note").inner_text() and m.locator(".music-note a[href*='apple.com/legal/privacy']").count() == 1)
+    check(f"{w}: focus is in the Music window", m.evaluate("e => e.contains(document.activeElement)"))
     fb = f.bounding_box(); check(f"{w}: player is at least 300 px tall and inside the window", fb and fb["height"] >= 300 and inside(fb, w, h), fb)
     pg.keyboard.press("Escape"); settle(pg)
     check(f"{w}: Music window closes", not win(pg, "music").count() or not win(pg, "music").is_visible())
+    check(f"{w}: closed Music shows no open dot in the Dock", "is-open" not in (dock(pg, "music").get_attribute("class") or ""))
+    pg.evaluate("document.querySelector('[data-window=music] iframe').dataset.mark = 'kept'")
     dock(pg, "music").click(); settle(pg)
-    check(f"{w}: reopening starts unloaded again", win(pg, "music").locator("iframe").count() == 0)
-    win(pg, "music").locator(".light-close").click(); settle(pg)
+    m = win(pg, "music")
+    check(f"{w}: reopening shows the same player, already loaded", m.is_visible() and m.locator("iframe[data-mark=kept]").count() == 1 and len([u for u in apple if 'embed.music.apple.com' in u]) <= 1, apple[:3])
+    check(f"{w}: reopened Music window fits the screen", inside(m.bounding_box(), w, h))
+    m.locator(".light-close").click(); settle(pg)
 
 with sync_playwright() as pw:
     br = pw.chromium.launch()

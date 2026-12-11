@@ -650,15 +650,33 @@ for (const f of walk(join(DIST, 'media')).filter((f) => /-w\d+\.webp$/.test(f)))
   const s = statSync(f).size
   if (s > MB) warnings.push(`${relative(DIST, f)} (a smaller copy for visitors) is ${(s / MB).toFixed(1)} MB. Images over 1 MB slow the site down.`)
 }
-if (siteSize > 500 * MB) warnings.push(`The published website is ${(siteSize / MB).toFixed(0)} MB. GitHub Pages allows up to 1 GB.${siteSize > 800 * MB ? ' URGENT.' : ''}`)
-if (repoSize > 500 * MB) warnings.push(`The repository is ${(repoSize / MB).toFixed(0)} MB. GitHub recommends staying under 1 GB.${repoSize > 800 * MB ? ' URGENT.' : ''}`)
 
 // Original PDFs must never be in the website (supplementary check; see scripts/publications-check.mjs).
 for (const problem of leakCheck(DIST)) errors.push(`Publications safety check: ${problem}`)
 const bookBytes = books.copied.reduce((n, b) => n + b.bytes, 0)
-// Planning ceiling for the whole website: 700 MB, keeping 30% of GitHub's 1 GB in reserve.
-if (siteSize > 950 * MB) errors.push(`The website is ${(siteSize / MB).toFixed(0)} MB, too close to GitHub Pages' 1 GB limit. Nothing is published.`)
-else if (siteSize > 700 * MB) warnings.push(`The website is ${(siteSize / MB).toFixed(0)} MB, above the 700 MB planning limit (GitHub allows 1 GB). Review the publications before adding more.`)
+// Hosting capacity (Zafran, 11 Dec; plan in the tracker, "Staging, access and maintenance" >
+// Hosting capacity). The website and the repository are measured separately against GitHub's 1 GB.
+// Early warning at 600 MB, serious at 750 MB; at 950 MB nothing is published. The warning text
+// names the level, not the exact size, so the "Website warnings" email is sent once per level
+// and not again on every build while the size creeps up.
+const CAPACITY = { early: 600 * MB, serious: 750 * MB, stop: 950 * MB }
+const level = (bytes) => (bytes > CAPACITY.serious ? 'serious' : bytes > CAPACITY.early ? 'early' : '')
+const siteLevel = level(siteSize)
+const repoLevel = level(repoSize)
+if (siteSize > CAPACITY.stop) errors.push(`The website is ${(siteSize / MB).toFixed(0)} MB, too close to GitHub Pages' 1 GB limit. Nothing is published.`)
+else if (siteLevel === 'serious') warnings.push('Hosting capacity, SERIOUS: the published website is over 750 MB of GitHub Pages\' 1 GB. Do not add more publications until images are optimised or the publication pages are moved (tracker: Hosting capacity, steps 2 and 3).')
+else if (siteLevel === 'early') warnings.push('Hosting capacity, early warning: the published website is over 600 MB of GitHub Pages\' 1 GB. Plan image optimisation now (tracker: Hosting capacity, step 2).')
+if (repoLevel === 'serious') warnings.push('Hosting capacity, SERIOUS: the repository is over 750 MB of the 1 GB GitHub recommends. Large source images should be made smaller before more are added (tracker: Hosting capacity).')
+else if (repoLevel === 'early') warnings.push('Hosting capacity, early warning: the repository is over 600 MB of the 1 GB GitHub recommends (tracker: Hosting capacity).')
+// What makes up the website, and roughly what a heavy visitor costs in bandwidth. GitHub does not
+// report Pages bandwidth (soft limit 100 GB a month), so this is the build's own estimate: one
+// visitor reading every publication page at laptop size ("read") once.
+const dirSize = (d) => (existsSync(join(DIST, d)) ? size(join(DIST, d)) : 0)
+const mediaBytes = dirSize('media')
+const scriptBytes = dirSize('assets')
+const readBytes = existsSync(join(DIST, 'books')) ? walk(join(DIST, 'books')).filter((f) => f.endsWith('-read.webp')).reduce((n, f) => n + statSync(f).size, 0) : 0
+const avgBook = books.copied.length ? bookBytes / books.copied.length : 0
+const roomTo = (limit) => (avgBook && siteSize < limit ? Math.floor((limit - siteSize) / avgBook) : 0)
 
 const security = securityCheck()
 if (security.warning) warnings.push(security.warning)
@@ -670,6 +688,8 @@ const report = [
   `Publications: ${books.copied.map((b) => `${b.slug} ${b.pages} pages, ${(b.bytes / MB).toFixed(1)} MB`).join('; ') || 'none'} (${(bookBytes / MB).toFixed(1)} MB)`,
   `Published website: ${(siteSize / MB).toFixed(2)} MB of 1,024 MB (GitHub Pages limit)`,
   `Repository: ${(repoSize / MB).toFixed(2)} MB of 1,024 MB (GitHub recommendation)`,
+  `Hosting capacity: website ${siteLevel || 'fine'}, repository ${repoLevel || 'fine'} (early warning 600 MB, serious 750 MB). Website made of publications ${(bookBytes / MB).toFixed(0)} MB, project images ${(mediaBytes / MB).toFixed(0)} MB, scripts and styles ${(scriptBytes / MB).toFixed(0)} MB, other ${((siteSize - bookBytes - mediaBytes - scriptBytes) / MB).toFixed(0)} MB.${avgBook ? ` Room for about ${roomTo(CAPACITY.early)} more publications of the current average (${(avgBook / MB).toFixed(0)} MB) before 600 MB, ${roomTo(CAPACITY.serious)} before 750 MB.` : ''}`,
+  ...(readBytes ? [`Bandwidth estimate: reading every publication page once on a laptop downloads ${(readBytes / MB).toFixed(0)} MB, so GitHub Pages' 100 GB a month soft limit is about ${Math.floor((100 * 1024 * MB) / readBytes)} such complete read-throughs. Check real monthly traffic in Cloudflare.`] : []),
   security.note,
   `Largest file: ${biggest[0] ? `${biggest[0][0]} (${(biggest[0][1] / MB).toFixed(2)} MB; limit 100 MB)` : 'none'}`,
   ...warnings.map((w) => `WARNING: ${w}`),
