@@ -586,8 +586,8 @@ const splitType = (type: string) => {
   return { section: type.slice(0, i), type: type.slice(i + 2) }
 }
 
-// Staging only (Zafran, 10 Dec 2026): a staging build that has the investigation board shows it in
-// place of the list. Every other build, the live one included, has no board and shows the list.
+// A build that has the investigation board shows it in place of the list (staging from 10 Dec 2026,
+// the live website from 11 Dec 2026, both Zafran's decisions). A build without it shows the list.
 export function ReferencesBody() {
   return binBoard ? <BinBoard board={binBoard} /> : <ReferencesList />
 }

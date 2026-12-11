@@ -335,8 +335,9 @@ if (!PREVIEW) {
 
 // ---- 2a. publications: page images of the books being published (see scripts/publications-check.mjs)
 const books = copyBooks(DIST, publishedBooks(PREVIEW))
-// Staging only: the Bin's investigation board (scripts/staging-board.mjs). Never part of the live build.
-const board = PREVIEW ? copyBoard(DIST) : null
+// The Bin's investigation board, when this build fetched it (scripts/staging-board.mjs).
+const board = copyBoard(DIST)
+if (!PREVIEW && board) writeFileSync(join(DIST, 'version.json'), `${JSON.stringify({ commit: builtFrom, board: `${board.v} (${board.exhibits.length} exhibits)` })}\n`)
 if (PREVIEW) writeFileSync(join(DIST, 'version.json'), `${JSON.stringify({ commit: builtFrom, ...stagingInfo, books: books.copied.map((b) => `${b.slug} (${b.pages} pages)`), board: board ? `${board.v} (${board.exhibits.length} exhibits)` : null })}\n`)
 for (const slug of books.missing) {
   const msg = `Publication "${slug}": its pages have not been made, so it is left out. Run scripts/publications.mjs first (README, "Publications").`

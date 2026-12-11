@@ -113,7 +113,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   const settings = desktopSettings()
   const { windows, focusedId, open, focus, close, minimise, minimiseAll, update } = useWindows()
   const [selected, setSelected] = useState<string | null>(null)
-  const binEmpty = !settings.references.length && !binBoard // the Bin shows its empty icon while it holds nothing: no references and no investigation board (staging)
+  const binEmpty = !settings.references.length && !binBoard // the Bin shows its empty icon while it holds nothing: no references and no investigation board
   const [moved, setMoved] = useState<Record<string, { x: number; y: number }>>({})
   // Stickies: kept in memory only, so a refresh clears them (Zafran, 6 Dec).
   const [notes, setNotes] = useState<Sticky[]>([])
