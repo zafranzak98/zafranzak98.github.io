@@ -16,7 +16,7 @@ export const ICON_FOLDER = 'public/media/desktop/dock'
 // Every file the folder should hold, in Dock order, then the desktop icons.
 export const EXPECTED = [
   'dock-publications.png', 'dock-all-projects.png', 'dock-cv.png', 'dock-error.png', 'dock-notes.png',
-  'dock-calendar.png', 'dock-stickies.png', 'dock-photos.png', 'dock-mail.png', 'dock-bin.png', 'dock-bin-empty.png',
+  'dock-calendar.png', 'dock-stickies.png', 'dock-photos.png', 'dock-music.png', 'dock-mail.png', 'dock-bin.png', 'dock-bin-empty.png',
   'desktop-folder.png', 'desktop-document.png',
 ]
 const ALLOWED_EXTRAS = ['README.md']

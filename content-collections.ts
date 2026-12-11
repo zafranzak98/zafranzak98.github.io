@@ -270,7 +270,9 @@ const PHOTO_ALBUMS = ['INTI Subang', 'Sheffield Hallam University'] as const
 // Bin of References & Ideas (the Bin's window): other people's work Zafran admires (Zafran, 6 Dec 2026). Same list as src/lib/desktop.ts.
 // Each value is "<category>: <type>", so a reference's type always belongs to its category.
 const REFERENCE_TYPES = ['Music: Album artwork', 'Music: Music videos', 'Music: Visual eras', 'Fashion: Campaigns', 'Fashion: Editorials', 'Fashion: Styling', 'Photography: Composition', 'Photography: Lighting', 'Photography: Visual storytelling', 'Design: Typography', 'Design: Layouts', 'Design: Visual identities', 'Culture: Films', 'Culture: Art', 'Culture: Publications', 'Other: Interesting creative ideas', 'Other: Miscellaneous references and inspiration'] as const
-const dockOpens = z.enum(['publications', 'all-projects', 'cv', 'error', 'about', 'calendar', 'stickies', 'photos', 'contact'])
+// An Apple Music playlist link (share link or embed link). Same pattern as src/components/desktop/music.tsx.
+const APPLE_MUSIC_PLAYLIST = /^https:\/\/(embed\.)?music\.apple\.com\/[a-z]{2}\/playlist\/[^/?#]+\/pl\.[A-Za-z0-9.-]+\/?(\?[^#]*)?$/
+const dockOpens = z.enum(['publications', 'all-projects', 'cv', 'error', 'about', 'calendar', 'stickies', 'photos', 'contact', 'music'])
 const dockImage = z.string().refine((v) => v === '' || v.startsWith('/media/'), 'must be an image in /media/').nullable().optional()
 const desktop = defineSingleton({
   name: 'desktop',
@@ -321,6 +323,17 @@ const desktop = defineSingleton({
     // No longer used (the Bin became References, 6 Dec 2026); still accepted so older saves keep building.
     bin_text: z.string().optional(),
     bin_items: z.array(z.string()).optional(),
+    // Music window (Zafran, 11 Dec 2026): Apple's free official playlist player inside a Music-style window.
+    // playlist is the playlist's Apple Music share link; left empty, the Music icon is left out of the live Dock.
+    music: z
+      .object({
+        playlist: z.union([z.literal(''), z.string().regex(APPLE_MUSIC_PLAYLIST, 'must be an Apple Music playlist link, such as https://music.apple.com/gb/playlist/on-repeat/pl.u-...')]).optional(),
+        title: z.string().max(60).optional(),
+        line: z.string().max(120).optional(),
+        artists: z.array(z.string().max(60)).max(12).optional(),
+        theme: z.enum(['light', 'dark']).optional(),
+      })
+      .optional(),
     contact: z
       .object({ descriptor: z.string().max(60).optional(), email_icon: z.string().startsWith('/media/').optional(), instagram_icon: z.string().startsWith('/media/').optional(), linkedin_icon: z.string().startsWith('/media/').optional(), photo: z.string().startsWith('/media/').optional() })
       .optional(),
