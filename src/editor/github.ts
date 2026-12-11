@@ -102,13 +102,6 @@ export async function latestDraft(token: string, slug: string) {
   return { sha: last.sha as string, date: last.commit.author.date as string, message: 'Latest draft' }
 }
 
-// Going back to the standard layout removes the saved file; its history stays in the repository.
-export async function removeLayout(token: string, slug: string, message: string) {
-  const current = await readLayout(token, slug, MAIN)
-  if (!current) return
-  await api(token, `/contents/${layoutPath(slug)}`, { method: 'DELETE', body: JSON.stringify({ message, branch: MAIN, sha: current.sha }) })
-}
-
 // Writes changed words into the project's content file on main, the file the website editor
 // (Sveltia) also edits. Each changed field is compared with what the editor started from: if
 // someone has changed the same words in the website editor since, nothing is written.
@@ -211,21 +204,4 @@ export async function publishTogether(token: string, changes: Change[], message:
   if (res.status === 422 || res.status === 409) throw new Error('The website changed a moment ago. Nothing was saved; publish again.')
   if (!res.ok) throw new Error(`GitHub answered ${res.status}. Nothing was saved.`)
   return made.sha as string
-}
-
-// Writes changed words into the project's content file on main (kept for the word tests).
-export async function writeWords(token: string, slug: string, edits: Edits, startedWith: (field: string) => string) {
-  const path = `content/projects/${slug}.md`
-  const file = await api(token, `/contents/${path}?ref=${MAIN}`)
-  if (!file) throw new Error('The project file was not found.')
-  const updated = withWords(fromBase64(file.content), edits, startedWith)
-  if (updated === null) return false
-  const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}`, {
-    method: 'PUT',
-    headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'X-GitHub-Api-Version': '2022-11-28' },
-    body: JSON.stringify({ message: `Design editor: words for ${slug}`, branch: MAIN, content: toBase64(updated), sha: file.sha }),
-  })
-  if (res.status === 409) throw new Error('The project file changed a moment ago. Nothing was saved; publish again.')
-  if (!res.ok) throw new Error(`GitHub answered ${res.status}. Nothing was saved.`)
-  return true
 }

@@ -249,14 +249,11 @@
 .info-preview { display: flex; flex-direction: column; gap: 10px; padding: 8px 2px 0; }
 .info-preview img { width: 100%; height: auto; border-radius: 4px; }
 .info-empty { padding: 6px 16px; opacity: .6; }
-.window-buttons { display: flex; gap: 8px; padding: 10px 0 0 16px; }
 /* Under a window header the body already has its side padding: the shelf, notes and buttons start at the header's left edge. */
-.info-head ~ :is(.window-buttons, .info-empty) { padding-left: 0; padding-right: 0; }
+.info-head ~ .info-empty { padding-left: 0; padding-right: 0; }
 .btn { padding: 6px 12px; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .25); font: 500 13px/1 var(--ui); }
 .btn-primary { background: var(--select); color: #fff; box-shadow: none; }
 .desktop .btn-primary:hover { color: #fff; background: #2762c8; }
-.window-credit { margin-top: 14px; padding-left: 16px; font-size: 11px; color: #6e6e73; }
-.window-credit a { text-decoration: underline; }
 .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 10px; align-items: start; }
 .photos img { width: 100%; height: auto; border-radius: 4px; }
 .photos figcaption { margin-top: 4px; font-size: 11px; color: #6e6e73; }
@@ -468,7 +465,6 @@ a.contacts-row:hover { background: rgba(0, 0, 0, .04); }
 .window[data-kind='contact']:focus { outline: none; }
 
 /* ---------- Photos: an archive of work, like the Mac Photos app (Zafran, 6 Dec) ---------- */
-.window[data-window='photos'] .window-body { padding: 0; }
 /* Photos: laid out like the Mac Photos app (Zafran's reference, 10 Dec 09:00). A sidebar the full height of
    the window with the traffic lights inside it, a toolbar (title and dates, zoom, Years · Months · All Photos),
    and a grid of equal square tiles. */
@@ -541,9 +537,6 @@ a.contacts-row:hover { background: rgba(0, 0, 0, .04); }
 
 /* ---------- Publications: the books on a shelf ---------- */
 /* Four mock-ups to a row (Zafran, 9 Dec 2026); the mock-up image carries its own paper, shadow and background. */
-.pubs-articles-rows { margin: 0; padding: 10px 16px 4px; list-style: none; border-top: 1px solid rgba(0, 0, 0, .1); }
-.pubs-article-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 4px 0; }
-.info-head ~ .pubs-articles-rows { padding-left: 0; padding-right: 0; }
 
 /* ---------- Calendar: month view, like the Mac Calendar app (Zafran, 6 Dec) ---------- */
 .window[data-window='calendar'] .window-body { display: flex; padding: 0; background: var(--win-field); }

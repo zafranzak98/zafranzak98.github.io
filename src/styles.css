@@ -104,7 +104,6 @@ main a:hover, .site-header a:hover, .menu-panel a:hover { color: var(--terra); }
 .brand img { width: 2.25rem; height: 2.25rem; }
 .brand b { font-size: 1.625rem; line-height: 1; }
 .nav-desktop { display: flex; gap: 2rem; font-size: var(--t-small); }
-.nav-desktop .nav-gap { margin-left: 1.25rem; }
 .nav-desktop a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.3125rem; text-decoration-thickness: 1.5px; }
 .menu-button { display: none; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; color: var(--olive); cursor: pointer; }
 .menu-panel { position: absolute; right: 1.25rem; top: 4rem; min-width: 10.5rem; display: flex; flex-direction: column; gap: 1rem; background: var(--off); padding: 1.125rem; border-radius: 0.5rem; border: 1px solid var(--olive); font-size: var(--t-body); z-index: 20; }
@@ -779,8 +778,6 @@ h3.free-heading { font-size: var(--h3); }
 .pubs-title a { text-decoration: none; }
 .pubs-title a:hover { text-decoration: underline; }
 .pubs-meta { margin: 0.25rem 0 0; font-size: var(--t-meta); color: var(--terra); font-weight: 600; }
-.pubs-desc { margin: 0.625rem 0 0; font-size: var(--t-body); line-height: 1.55; max-width: var(--measure); }
-.pubs-project { margin: 0.625rem 0 0; font-size: var(--t-small); }
 .pubs-articles { margin: 0 var(--m) var(--section); border-top: 1px solid var(--terra); padding-top: 1.25rem; }
 .pubs-articles ul { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
 .pubs-articles .pubs-title { display: block; }
@@ -871,32 +868,6 @@ h3.free-heading { font-size: var(--h3); }
 .pub-empty { color: var(--olive); opacity: 0.8; }
 
 
-/* ---- Contact page: the three names form one block of type. Each is sized (in contact.tsx) to
-   span the block exactly, so the shortest name is the largest. From 1200 px the address sits in a
-   column to the right, on its name's baseline; narrower, it sits under the name. */
-.contact { padding: 3rem var(--m) var(--section); }
-.contact-ways { list-style: none; margin: 0; padding: 0; display: grid; row-gap: min(1.6vw, 2rem); }
-.contact-ways a { display: grid; grid-template-columns: minmax(0, min(62%, (100svh - 9.5rem) * 1.2)) minmax(0, 1fr); column-gap: var(--gut); align-items: baseline; text-decoration: none; }
-.contact-word { display: block; font-size: 12vw; line-height: .74; letter-spacing: -0.02em; white-space: nowrap; }
-.contact-word > span { display: inline-block; margin-left: -0.046em; }
-.contact-detail { justify-self: end; font-size: var(--t-lead); font-weight: 600; white-space: nowrap; }
-.contact-arrow { display: inline-block; margin-left: 0.25em; transition: transform .15s ease-out; }
-.contact-ways a:focus-visible { color: var(--terra); outline-offset: 0.5rem; }
-@media (hover: hover) {
-  .contact-ways a:hover { color: var(--terra); }
-  .contact-ways a:hover .contact-arrow { transform: translate(0.125rem, -0.125rem); }
-}
-@media (prefers-reduced-motion: reduce) { .contact-arrow { transition: none; } }
-@media (max-width: 1199px) {
-  .contact-ways { row-gap: 2.25rem; }
-  .contact-ways a { grid-template-columns: minmax(0, 1fr); row-gap: 0.875rem; }
-  .contact-detail { justify-self: start; }
-}
-@media (max-width: 899px) {
-  .contact { padding: 2.5rem 1.5rem var(--section); }
-  .contact-ways { row-gap: 1.75rem; }
-  .contact-ways a { row-gap: 0.625rem; }
-}
 .gallery-cap { margin-top: 0.5rem; text-align: center; }
 
 /* Film caption, under every project film: what it is and the original link (9 Dec). */

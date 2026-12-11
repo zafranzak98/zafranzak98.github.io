@@ -78,10 +78,10 @@ body.design-editor {
 [class*='_SidebarSection-title'] { background: transparent; font: 600 11px/1.4 var(--ui); color: var(--win-text-2); }
 .el-panel { color: var(--win-text); font: 13px/1.45 var(--ui); }
 .el-name { font: 600 15px/1.3 var(--ui); }
-.el-note, .el-row-head small, .el-more small { color: var(--win-text-2); }
+.el-note, .el-row-head small { color: var(--win-text-2); }
 .el-group { border-top-color: var(--win-divider); }
 .el-group h3 { color: var(--win-text-2); font: 600 11px/1.4 var(--ui); letter-spacing: .02em; text-transform: none; }
-.el-link, .el-undo { color: var(--select); }
+.el-undo { color: var(--select); }
 .el-words, .el-step, .el-segments, .el-focus { border: .5px solid rgba(0, 0, 0, .2); border-radius: 6px; }
 .el-words { color: var(--win-text); }
 .el-step button, .el-step output { color: var(--win-text); }
