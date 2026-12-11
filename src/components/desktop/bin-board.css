@@ -1,0 +1,66 @@
+/* The Bin's investigation board (bin-board.tsx). The board is raw and heavy on purpose: black, paper
+   white and the board's own yellow, with none of the window's soft greys on top of the image. */
+.board-app { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; min-height: 0; background: #161616; }
+
+.board-chips { display: flex; gap: 6px; padding: 7px 10px; overflow-x: auto; white-space: nowrap; background: var(--win-panel); border-bottom: 1px solid var(--win-divider); scrollbar-width: none; }
+.board-chips::-webkit-scrollbar { display: none; }
+.board-chip { flex: none; min-height: 28px; padding: 0 11px; border: 1px solid rgba(0, 0, 0, .22); border-radius: 14px; background: #fff; color: #1d1d1f; font-size: var(--type-s); font-weight: 500; font-variant-numeric: tabular-nums; }
+.board-chip:hover { background: #ededed; }
+.board-chip[aria-pressed='true'] { border-color: #111; background: #111; color: #fff; font-weight: 600; }
+
+.board-stage { position: relative; min-height: 0; overflow: hidden; background: #161616; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.board-stage.dragging { cursor: grabbing; }
+.desktop .board-stage:focus-visible { outline: 3px solid #ffe226; outline-offset: -3px; }
+.board-sheet { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.board-img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; pointer-events: none; -webkit-user-drag: none; }
+.board-dim { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: rgba(8, 8, 8, .68); }
+
+.board-spot { position: absolute; padding: 0; border: 0; border-radius: 0; background: none; touch-action: none; }
+.desktop .board-stage .board-spot { cursor: pointer; }
+.desktop .board-stage.dragging .board-spot { cursor: grabbing; }
+.board-spot::after { content: attr(data-tag); position: absolute; top: 6px; left: 6px; max-width: calc(100% - 12px); padding: 4px 7px; overflow: hidden; background: #111; color: #fff; font: 600 11px/1.2 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: .02em; text-align: left; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; opacity: 0; pointer-events: none; }
+.desktop .board-spot:focus-visible { outline: 3px solid #ffe226; outline-offset: -3px; box-shadow: inset 0 0 0 5px #111; }
+.board-spot:focus-visible::after { opacity: 1; }
+.board-stage .board-spot.on::after { opacity: 0; }
+.board-spot.on { outline: 2px solid #ffe226; outline-offset: -2px; }
+@media (hover: hover) {
+  .board-spot:hover { outline: 2px solid #ffe226; outline-offset: -2px; box-shadow: inset 0 0 0 4px rgba(17, 17, 17, .8); }
+  .board-spot:hover::after { opacity: 1; }
+  .board-stage.dragging .board-spot:hover { outline: 0; box-shadow: none; }
+  .board-stage.dragging .board-spot:hover::after { opacity: 0; }
+}
+
+.board-hint { position: absolute; bottom: 14px; left: 50%; z-index: 2; margin: 0; padding: 7px 13px; transform: translateX(-50%); border-radius: 16px; background: rgba(17, 17, 17, .88); color: #fff; font-size: var(--type-s); white-space: nowrap; pointer-events: none; }
+.board-hint .coarse { display: none; }
+@media (pointer: coarse) {
+  .board-hint .fine { display: none; }
+  .board-hint .coarse { display: inline; }
+}
+
+.board-zoom { position: absolute; right: 12px; bottom: 12px; z-index: 3; display: flex; overflow: hidden; border-radius: 8px; background: rgba(17, 17, 17, .9); color: #fff; font-size: var(--type-m); }
+.board-zoom button { min-width: 38px; height: 34px; padding: 0 11px; border: 0; color: inherit; font-weight: 600; }
+.board-zoom button + button { border-left: 1px solid rgba(255, 255, 255, .22); }
+.board-zoom button:disabled { color: rgba(255, 255, 255, .45); }
+.board-zoom button:hover:not(:disabled) { background: rgba(255, 255, 255, .16); }
+.desktop .board-zoom button:focus-visible, .desktop .board-caption button:focus-visible { outline: 2px solid #ffe226; outline-offset: -3px; }
+
+.board-caption { position: absolute; right: 0; bottom: 0; left: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 18px; box-sizing: border-box; padding: 12px 16px; background: #111; color: #fff; cursor: default; }
+.board-caption-text { min-width: 0; }
+.board-kicker { display: flex; align-items: center; gap: 8px; margin: 0 0 5px; font: 600 11px/1 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: .06em; text-transform: uppercase; }
+.board-kicker b { padding: 3px 6px; background: #ffe226; color: #111; font-weight: 700; }
+.board-caption h3 { margin: 0; overflow: hidden; font-size: 21px; font-weight: 800; line-height: 1.12; letter-spacing: -.015em; text-overflow: ellipsis; white-space: nowrap; }
+.board-by { margin: 4px 0 0; overflow: hidden; color: #d6d6d6; font: 400 12px/1.3 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; text-overflow: ellipsis; white-space: nowrap; }
+.board-caption-nav { flex: none; display: flex; align-items: center; gap: 6px; font-size: var(--type-s); font-variant-numeric: tabular-nums; }
+.board-caption-nav button { min-width: 34px; height: 34px; padding: 0 10px; border: 1px solid rgba(255, 255, 255, .5); color: #fff; font-size: 18px; line-height: 1; }
+.board-caption-nav button:hover { background: rgba(255, 255, 255, .16); }
+.board-caption-nav .board-back { margin-left: 8px; border-color: #fff; background: #fff; color: #111; font-size: var(--type-s); font-weight: 700; }
+.board-caption-nav .board-back:hover { background: #ffe226; }
+
+/* Narrow windows and phones: the label stacks above its buttons, and the hint moves clear of the zoom buttons. */
+/* (the board's own width decides, not the screen's) */
+.board-app.narrow {
+  .board-caption { flex-direction: column; align-items: stretch; justify-content: center; gap: 10px; padding: 12px; }
+  .board-caption h3 { font-size: 19px; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .board-caption-nav .board-back { margin-left: auto; }
+  .board-hint { top: 12px; bottom: auto; }
+}

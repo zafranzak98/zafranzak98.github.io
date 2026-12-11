@@ -7,6 +7,7 @@ import contentCollections from '@content-collections/vite'
 import sharp from 'sharp'
 import { isPhoto } from './src/lib/image-variants.js'
 import { publishedBooks, publishedLayouts, publishedMedia } from './scripts/published-media.mjs'
+import { readBoard } from './scripts/staging-board.mjs'
 
 // Responsive images: the width and height of every published photo, so each image on a page can list the
 // smaller copies the build makes of it (see src/lib/image-variants.js). Only photos the published
@@ -81,7 +82,13 @@ if (stagingBranch && !/^[\w./-]+$/.test(stagingBranch)) throw new Error(`CMS_BRA
 const config = defineConfig({
   // When this copy of the site was built: the editor uses it to tell whether a page it published has
   // reached the website yet.
-  define: { __BUILT_AT__: JSON.stringify(Date.now()), __EDITOR_BRANCH__: JSON.stringify(stagingBranch ?? 'main') },
+  // __BIN_BOARD__: the Bin's investigation board, in a staging (preview) build that fetched it
+  // (scripts/staging-board.mjs). Always null in the live build, which keeps the ordinary Bin.
+  define: {
+    __BUILT_AT__: JSON.stringify(Date.now()),
+    __EDITOR_BRANCH__: JSON.stringify(stagingBranch ?? 'main'),
+    __BIN_BOARD__: JSON.stringify(process.env.VITE_SITE_MODE === 'preview' ? readBoard() : null),
+  },
   resolve: { tsconfigPaths: true },
   plugins: [
     tanstackRouter({ target: 'react', autoCodeSplitting: true }),

@@ -21,6 +21,7 @@ import { historyIsShallow, redirectRegistry } from './redirects.mjs'
 import { mediaIn, publishedBooks, publishedMedia } from './published-media.mjs'
 import { copyBooks, leakCheck, readIndex } from './publications-check.mjs'
 import { securityCheck } from './security-check.mjs'
+import { copyBoard } from './staging-board.mjs'
 
 const PREVIEW = process.env.VITE_SITE_MODE === 'preview'
 const DIST = 'dist'
@@ -334,7 +335,9 @@ if (!PREVIEW) {
 
 // ---- 2a. publications: page images of the books being published (see scripts/publications-check.mjs)
 const books = copyBooks(DIST, publishedBooks(PREVIEW))
-if (PREVIEW) writeFileSync(join(DIST, 'version.json'), `${JSON.stringify({ commit: builtFrom, ...stagingInfo, books: books.copied.map((b) => `${b.slug} (${b.pages} pages)`) })}\n`)
+// Staging only: the Bin's investigation board (scripts/staging-board.mjs). Never part of the live build.
+const board = PREVIEW ? copyBoard(DIST) : null
+if (PREVIEW) writeFileSync(join(DIST, 'version.json'), `${JSON.stringify({ commit: builtFrom, ...stagingInfo, books: books.copied.map((b) => `${b.slug} (${b.pages} pages)`), board: board ? `${board.v} (${board.exhibits.length} exhibits)` : null })}\n`)
 for (const slug of books.missing) {
   const msg = `Publication "${slug}": its pages have not been made, so it is left out. Run scripts/publications.mjs first (README, "Publications").`
   // A Draft with no PDF yet has nothing to make (it only shows in previews): never an error.
