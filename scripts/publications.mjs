@@ -30,6 +30,7 @@ import { promisify } from 'node:util'
 import matter from 'gray-matter'
 import sharp from 'sharp'
 import { fileURLToPath } from 'node:url'
+import { fetchBoard } from './staging-board.mjs'
 
 const run = promisify(execFile)
 const CONTENT = process.env.PUBLICATIONS_CONTENT || 'content/publications'
@@ -406,4 +407,14 @@ export async function main() {
   log(`${Object.keys(index).length} book(s) ready.`)
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main()
+if (import.meta.url === `file://${process.argv[1]}`) {
+  await main()
+  // The Bin's investigation board comes from the same private repository with the same key, so the live
+  // build fetches it here (scripts/staging-board.mjs explains why it is not in this repository). Staging
+  // fetches it in its own step, after its Access check. If it cannot be fetched, the build stops like it
+  // does for a book, and the website stays as it was.
+  if (!process.env.STAGING_URL && (await fetchBoard()) === 'failed') {
+    console.error("::error::Bin board: it could not be fetched from the private repository. Nothing is published, and the website stays as it was. Run the build again later.")
+    process.exitCode = 1
+  }
+}
