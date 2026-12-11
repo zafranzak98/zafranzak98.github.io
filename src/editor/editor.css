@@ -41,7 +41,6 @@ html[data-el-active] [class*='DraggableComponent--isSelected'] [class*='Draggabl
 .el-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1rem; color: var(--olive); font-size: 14px; line-height: 1.45; container-type: inline-size; }
 .el-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
 .el-name { margin: 0; font-size: 17px; font-weight: 700; }
-.el-link { padding: 0; border: 0; background: none; color: var(--terra); font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .el-note { margin: 0; font-size: 13px; color: #5c5a45; }
 .el-group { display: grid; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid var(--lsage); }
 .el-group h3 { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5c5a45; }
@@ -65,7 +64,6 @@ html[data-el-active] [class*='DraggableComponent--isSelected'] [class*='Draggabl
 @container (max-width: 300px) { .el-segments:has(> button:nth-child(4):last-child) { display: grid; grid-template-columns: 1fr 1fr; } }
 .el-segments button:hover { background: var(--off); }
 .el-segments button[aria-pressed='true'] { background: var(--olive); color: var(--off); }
-.el-segments-small button { padding: 0.375rem 0.25rem; font-size: 13px; }
 .el-swatches { display: flex; gap: 0.5rem; }
 .el-swatches button { width: 2rem; height: 2rem; padding: 0; border: 1px solid rgba(72, 69, 39, 0.35); border-radius: 50%; cursor: pointer; }
 .el-swatches button[aria-pressed='true'] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--olive); }
@@ -73,9 +71,7 @@ html[data-el-active] [class*='DraggableComponent--isSelected'] [class*='Draggabl
 .el-focus button { width: 1.75rem; height: 1.75rem; border: 1px solid #d5d9c9; border-radius: 4px; background: var(--off); cursor: pointer; }
 .el-focus button[aria-pressed='true'] { background: var(--terra); border-color: var(--terra); }
 .el-warning { margin: 0; padding: 0.5rem 0.75rem; border-radius: 6px; background: var(--terra); color: var(--off); font-size: 13px; }
-.el-switch { display: flex; gap: 0.5rem; align-items: center; margin: 0; }
 .el-switch input { accent-color: var(--olive); width: 1rem; height: 1rem; }
-.el-live { min-height: 1.2em; margin: 0; font-size: 13px; color: var(--olive); }
 .el-reset { justify-self: start; padding: 0.5rem 0.875rem; border: 1px solid var(--olive); border-radius: 6px; background: #fff; color: var(--olive); font: inherit; font-weight: 600; cursor: pointer; }
 .el-reset:disabled { opacity: 0.45; cursor: default; }
 .el-parts { display: grid; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
@@ -98,7 +94,6 @@ html[data-el-active] [class*='DraggableComponent--isSelected'] [class*='Draggabl
 .el-guides { position: absolute; inset: 0 auto auto 0; z-index: 19; pointer-events: none; }
 .el-guide { position: absolute; border-left: var(--uve-px, 1px) solid var(--terra); border-top: var(--uve-px, 1px) solid var(--terra); }
 .el-switch { display: flex; gap: 0.5rem; align-items: center; margin: 0; }
-.el-live { min-height: 1.2em; margin: 0; font-size: 13px; color: var(--olive); }
 .editor-findings { margin: 0 0 1rem; padding-left: 1.1rem; }
 .editor-findings li { margin-bottom: 0.375rem; }
 
@@ -220,7 +215,7 @@ html[data-preview] [data-puck-component] { cursor: default !important; }
   .editor-status { margin-inline: 0.125rem; }
   .editor-bar-middle { margin: 0; }
   .editor-history { margin-left: auto; gap: 0.25rem; }
-  .editor-long, .editor-history .editor-word { display: none; }
+  .editor-history .editor-word { display: none; }
   .editor-bar button, .editor-bar select { padding: 0 0.625rem; }
   .editor-bar .editor-screens button { padding: 0 0.5rem; }
   .editor-bar .editor-history button, .editor-bar .editor-preview, .editor-bar .editor-more-btn { width: 2.375rem; padding: 0; justify-content: center; }
@@ -307,10 +302,6 @@ html[data-preview] [data-puck-component] { cursor: default !important; }
 .ctx-gap { flex: 1; }
 .ctx-group { display: inline-flex; align-items: center; gap: 0.5rem; }
 .ctx-label { color: #5c5a45; font-size: 13px; }
-.ctx-value { min-width: 2.75rem; font-variant-numeric: tabular-nums; }
-.ctx-where { padding: 0.25rem 0.625rem; border-radius: 999px; background: #f6e9e4; color: var(--terra); font-size: 13px; font-weight: 600; white-space: nowrap; }
-.ctx-where:empty { display: none; }
-.ctx-short { display: none; }
 .ctx-live { color: var(--terra); font-weight: 600; }
 .editor-bar .ctx-btn, .ctx .ctx-btn { display: inline-flex; align-items: center; gap: 0.375rem; height: 2.25rem; padding: 0 0.75rem; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--olive); font: inherit; font-weight: 600; cursor: pointer; transition: background-color 120ms ease, border-color 120ms ease; }
 .editor-bar .ctx-btn:hover:not(:disabled), .ctx .ctx-icon:hover:not(:disabled) { background: #eef0e9; }
@@ -338,7 +329,7 @@ html[data-preview] [data-puck-component] { cursor: default !important; }
 .el-undo .icon { width: 16px; height: 16px; }
 .el-reset { display: inline-flex; align-items: center; gap: 0.375rem; }
 .el-reset .icon { width: 16px; height: 16px; }
-@media (max-width: 1279px) { .editor-bar-ctx { grid-column: 1 / -1; width: auto; margin: 0 -0.75rem -0.5rem; } .ctx { padding: 0.375rem 0.75rem; gap: 0.5rem; } .ctx-label, .ctx-reset-word, .ctx-long { display: none; } .ctx-short { display: inline; } .ctx-name { max-width: 8rem; } .ctx-stepper output { min-width: 3.75rem; } .el-swatches-small { gap: 0.25rem; } .editor-bar .ctx-segment button { width: 2rem; } }
+@media (max-width: 1279px) { .editor-bar-ctx { grid-column: 1 / -1; width: auto; margin: 0 -0.75rem -0.5rem; } .ctx { padding: 0.375rem 0.75rem; gap: 0.5rem; } .ctx-label, .ctx-long { display: none; } .ctx-name { max-width: 8rem; } .ctx-stepper output { min-width: 3.75rem; } .el-swatches-small { gap: 0.25rem; } .editor-bar .ctx-segment button { width: 2rem; } }
 @media (max-width: 639px) {
   .editor-bar-ctx { margin: 0 -0.5rem -0.5rem; }
   .ctx { gap: 0.375rem 0.5rem; padding: 0.375rem 0.5rem; }
@@ -387,12 +378,11 @@ html[data-preview] [data-puck-component] { cursor: default !important; }
 .editor-bar { min-width: 0; max-width: 100vw; box-sizing: border-box; }
 .editor-bar-ctx { min-width: 0; max-width: calc(100% + 2rem); overflow: hidden; }
 /* Keep the selection bar in one row at desktop widths: Hide and Reset are named icons, spacing is tighter. */
-@media (max-width: 1919px) { .ctx { gap: 0.5rem; } .ctx-hide .ctx-reset-word, .ctx-reset .ctx-reset-word, .ctx-more-sel .ctx-reset-word { display: none; } .ctx-stepper output { min-width: 4.5rem; } .ctx-name { max-width: 10rem; } }
+@media (max-width: 1919px) { .ctx { gap: 0.5rem; } .ctx-stepper output { min-width: 4.5rem; } .ctx-name { max-width: 10rem; } }
 @media (max-width: 1599px) { .ctx-label-plain { display: none; } }
 /* On tablets, Box position lives in More settings, and Edit words is a named icon. */
-@media (max-width: 1279px) { .ctx-box, .ctx-edit-word { display: none; } }
+@media (max-width: 1279px) { .ctx-edit-word { display: none; } }
 @media (max-width: 1023px) { .ctx { mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent); } }
-@media (max-width: 1439px) { .ctx-group-hint { display: none; } }
 
 /* Arrange menu for a group: a short list under its button, fixed so the bar does not clip it. */
 .ctx-arrange, .ctx-more-wrap { position: relative; }

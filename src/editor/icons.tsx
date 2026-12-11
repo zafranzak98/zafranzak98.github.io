@@ -28,10 +28,7 @@ export const CopyIcon = () => <Icon><rect x="8" y="8" width="12" height="12" rx=
 export const TrashIcon = () => <Icon><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" /></Icon>
 export const UpIcon = () => <Icon><path d="M12 19V5M5 12l7-7 7 7" /></Icon>
 export const DownIcon = () => <Icon><path d="M12 5v14M19 12l-7 7-7-7" /></Icon>
-export const PlusIcon = () => <Icon><path d="M12 5v14M5 12h14" /></Icon>
 export const LayersIcon = () => <Icon><path d="m12 3 9 5-9 5-9-5Z" /><path d="m3 13 9 5 9-5" /></Icon>
-export const CheckIcon = () => <Icon><path d="m5 12 5 5 9-10" /></Icon>
-export const CloseIcon = () => <Icon><path d="M6 6l12 12M18 6 6 18" /></Icon>
 export const EyeOffIcon = () => <Icon><path d="M3 3l18 18" /><path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6" /><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" /></Icon>
 export const BoxStartIcon = () => <Icon><path d="M4 4v16" /><rect x="7" y="8" width="9" height="8" rx="1.5" /></Icon>
 export const BoxCentreIcon = () => <Icon><path d="M12 4v4M12 16v4" /><rect x="7.5" y="8" width="9" height="8" rx="1.5" /></Icon>
@@ -39,5 +36,4 @@ export const BoxEndIcon = () => <Icon><path d="M20 4v16" /><rect x="8" y="8" wid
 // Two boxes, one dashed: "select more than one".
 export const SelectMoreIcon = () => <Icon><rect x="3" y="3" width="11" height="11" rx="1.5" /><rect x="10" y="10" width="11" height="11" rx="1.5" strokeDasharray="2.5 2.5" /></Icon>
 // A curved arrow: turn (rotate).
-export const ImageIcon = () => <Icon><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="m21 17-5-5-9 8" /></Icon>
 export const RotateIcon = () => <Icon><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></Icon>

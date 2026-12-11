@@ -9,7 +9,7 @@
 
    Sizes follow the WINDOW, not the screen: the body is a size container named "page", spacing uses cqi
    (a share of the window's width) or px, and layout changes use @container queries. !important is used
-   only against inline styles (project colours, the Contact page's fitted type) and the editor's own
+   only against inline styles (project colours) and the editor's own
    !important settings. */
 
 .page-window-body {
@@ -62,9 +62,9 @@
 .page-window-body .on-sage :is(.band-top, .band-line, .band-format, .cs-line, .ph) > span,
 .page-window-body .on-sage .cs-sub { background: none; padding: 0; }
 .page-window-body a, .page-window-body a:hover { color: inherit; }
-.page-window-body :is(p, .pubs-project, .pub-meta, .pub-crumb) a,
+.page-window-body :is(p, .pub-meta, .pub-crumb) a,
 .page-window-body :is(.text-link, .ext-link) { color: var(--win-link); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-.page-window-body :is(p, .pubs-project, .pub-meta, .pub-crumb) a:hover,
+.page-window-body :is(p, .pub-meta, .pub-crumb) a:hover,
 .page-window-body :is(.text-link, .ext-link):hover { color: #1f55b8; }
 .page-window-body :focus-visible { outline: 2px solid var(--select); outline-offset: 2px; border-radius: 4px; }
 .page-window-body .draft-badge { margin-left: 6px; padding: 1px 6px; border-radius: 4px; background: #fff1d6; color: #7a4300; font-size: var(--type-xs); font-weight: 600; line-height: 1.4; vertical-align: 1px; }
@@ -401,7 +401,6 @@
 .page-window-body .pubs-articles { margin-top: 8px; }
 .page-window-body .pubs-articles .lab { margin: 0; font-size: var(--type-s); font-weight: 600; color: var(--win-text-2); }
 .page-window-body .pubs-articles-grid { margin-top: 12px; }
-.page-window-body .pubs-articles-grid li { padding: 0; border: 0; }
 .page-window-body .pubs-cover-article img { display: block; width: 100%; height: auto; box-shadow: 0 1px 3px rgba(48, 46, 24, .3); }
 /* The window bar becomes the top of the sidebar: the lights stay, the title goes, dragging still works there. */
 .window[data-kind='publications'] .window-bar { position: absolute; top: 0; left: 0; z-index: 2; width: 232px; height: 48px; padding-left: 14px; background: none; }
@@ -411,8 +410,6 @@
 .page-window-body .pubs-cover img { border-radius: 0; box-shadow: none; }
 .page-window-body .pubs-title { font-size: var(--type-m); line-height: 1.35; font-weight: 600; color: var(--win-text); }
 .page-window-body .pubs-meta { margin-top: 1px; font-size: var(--type-s); font-weight: 400; color: var(--win-text-2); }
-.page-window-body .pubs-desc { margin-top: 6px; font-size: var(--type-s); line-height: 1.45; }
-.page-window-body .pubs-project { margin-top: 6px; font-size: var(--type-s); color: var(--win-text-2); }
 .page-window-body .pubs-articles { margin-bottom: 28px; padding-top: 16px; border-top: 1px solid var(--win-divider); }
 .page-window-body .pubs-articles ul { gap: 0; margin-top: 6px; }
 .page-window-body .pubs-articles li { padding: 8px 0; border-bottom: 1px solid var(--win-divider); }
@@ -441,24 +438,6 @@
 .page-window-body .pub-text { max-width: var(--pw-text-w); }
 .page-window-body .pub-page { border-top: 1px solid var(--win-divider); }
 .page-window-body .pub-page p { font-size: var(--type-m); }
-
-/* ---------- Contact: the Contacts card ---------- */
-.page-window-body .contact { max-width: 520px; margin: 0 auto; padding: clamp(20px, 5cqi, 48px) var(--pw-pad) 32px; }
-.page-window-body .contact > h1.visually-hidden { position: static; width: auto; height: auto; margin: 0; padding: 18px 12px 0; overflow: visible; clip-path: none; white-space: normal; border-radius: var(--win-radius-s) var(--win-radius-s) 0 0; background: var(--win-panel); font-size: var(--type-xl); line-height: 1.3; font-weight: 700; text-align: center; }
-.page-window-body .contact-ways { display: block; margin: 0; padding: 14px 12px 10px; border-radius: 0 0 var(--win-radius-s) var(--win-radius-s); background: var(--win-panel); }
-.page-window-body .contact-ways::before { content: ''; display: block; margin-bottom: 8px; border-top: 1px solid rgba(0, 0, 0, .12); }
-.page-window-body .contact-ways a { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; row-gap: 2px; align-items: center; padding: 6px 4px; border-radius: var(--win-radius-s); }
-.page-window-body .contact-ways a::before { content: ''; grid-row: 1 / span 2; width: 32px; height: 32px; border-radius: 8px; background: #e6e6e3 no-repeat center / 18px 18px; }
-.page-window-body .contact-ways a[href^='mailto']::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%233a3a3c' stroke-width='1.4'%3E%3Crect x='2' y='4' width='14' height='10' rx='1.5'/%3E%3Cpath d='m2.5 5 6.5 5 6.5-5'/%3E%3C/svg%3E"); }
-.page-window-body .contact-ways a[href*='instagram']::before { background-color: #f8e1e7; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23b8456b' stroke-width='1.4'%3E%3Crect x='2.5' y='2.5' width='13' height='13' rx='3.5'/%3E%3Ccircle cx='9' cy='9' r='3'/%3E%3Ccircle cx='13' cy='5' r='.6' fill='%23b8456b'/%3E%3C/svg%3E"); }
-.page-window-body .contact-ways a[href*='linkedin']::before { background-color: #dfe8f5; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='%232a5ea8'%3E%3Crect x='3' y='7' width='2.4' height='8'/%3E%3Ccircle cx='4.2' cy='4.2' r='1.4'/%3E%3Cpath d='M7.5 7h2.3v1.2c.5-.8 1.4-1.4 2.6-1.4 2 0 2.6 1.3 2.6 3.2V15h-2.4v-4.4c0-1-.3-1.7-1.2-1.7-1 0-1.5.7-1.5 1.8V15H7.5z'/%3E%3C/svg%3E"); }
-.page-window-body .contact-ways a:hover { background: var(--win-hover); color: inherit; }
-.page-window-body .contact-ways a:focus-visible { color: inherit; outline-offset: 0; }
-.page-window-body .contact-word { grid-column: 2; grid-row: 1; font-size: var(--type-m) !important; line-height: 1.3; font-weight: 600; white-space: normal; }
-.page-window-body .contact-word > span { margin-left: 0 !important; display: inline; }
-.page-window-body .contact-detail { grid-column: 2; grid-row: 2; justify-self: start; font-size: var(--type-m); font-weight: 400; white-space: normal; overflow-wrap: anywhere; color: var(--win-text-2); }
-.page-window-body .contact-arrow { margin-left: 6px; color: var(--win-text-2); }
-@media (hover: hover) { .page-window-body .contact-ways a:hover { color: inherit; } }
 
 /* ---------- 404: the Error dialog ---------- */
 .page-window-body .not-found {
@@ -531,7 +510,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .page-window-body :is(.pn-prev, .pn-next, .chev, .cat-index a, .secnav a, .contact-ways a) { transition: background-color .15s; }
+  .page-window-body :is(.pn-prev, .pn-next, .chev, .cat-index a, .secnav a) { transition: background-color .15s; }
 }
 
 /* Shared values for the fixes below. */

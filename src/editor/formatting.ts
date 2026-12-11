@@ -17,7 +17,6 @@ export const formatListeners = new Set<(f: Formats | null) => void>()
 let box: HTMLElement | null = null
 let startAtEnd = false
 
-export const typingBox = () => box
 // Typing that starts from a format button puts the caret at the end instead of selecting the words.
 export const takeStartAtEnd = () => { const at = startAtEnd; startAtEnd = false; return at }
 
