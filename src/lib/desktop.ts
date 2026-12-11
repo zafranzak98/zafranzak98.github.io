@@ -199,6 +199,7 @@ export function desktopSettings() {
     music: {
       playlist: desktop.music?.playlist || '',
       title: desktop.music?.title || 'Music',
+      cover: desktop.music?.cover || '',
       line: desktop.music?.line || '',
       artists: desktop.music?.artists ?? [],
       theme: (desktop.music?.theme ?? 'light') as 'light' | 'dark',

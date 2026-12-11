@@ -10,6 +10,7 @@
 .music-side-item { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 8px; font-size: var(--type-m); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .music-side-item.on { background: rgba(0, 0, 0, .09); font-weight: 600; }
 .music-side-thumb { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 5px; background: linear-gradient(180deg, #fb5c74, #fa233b); color: #fff; }
+.music-side-icon { flex: none; width: 22px; height: 22px; object-fit: contain; }
 .music-side-foot { margin: auto -10px 0; padding: 12px 20px 14px; border-top: 1px solid var(--win-divider); font-size: var(--type-s); }
 .music-side-foot a { color: var(--win-link); text-decoration: none; }
 .music-side-foot a:hover { text-decoration: underline; }
@@ -20,6 +21,8 @@
 .music-content { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; overflow: auto; padding: 16px 20px 16px; }
 .music-intro { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 22px; align-items: start; }
 .music-cover { display: grid; place-items: center; aspect-ratio: 1; border-radius: 8px; color: #fff; background: linear-gradient(160deg, #fb5c74, #fa233b 55%, #c2132b); box-shadow: 0 8px 24px -8px rgba(0, 0, 0, .45); }
+/* An uploaded cover is shown whole in the same square, never stretched. */
+.music-cover-image { display: block; width: 100%; height: auto; object-fit: cover; background: none; }
 .music-intro-text { min-width: 0; }
 .music-intro-title { margin: 4px 0 0; font-size: 24px; font-weight: 700; line-height: 1.15; }
 .music-intro-by { margin: 2px 0 12px; font-size: var(--type-xl); color: var(--win-text-2); }

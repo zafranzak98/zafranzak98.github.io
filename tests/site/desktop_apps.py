@@ -216,10 +216,21 @@ def t_music(pg, w, h):
     check(f"{w}: Music window fits the screen", inside(m.bounding_box(), w, h))
     title = MUSIC.get("title") or "Music"
     check(f"{w}: Music shows the playlist name", m.locator(".music-title").inner_text().strip() == title)
+    if w >= 600:
+        want = next((d.get("icon") for d in SETTINGS.get("dock", []) if d.get("opens") == "music"), "") or ""
+        src = m.locator(".music-side-icon").get_attribute("src") or ""
+        stem = os.path.splitext(os.path.basename(want))[0]
+        check(f"{w}: sidebar shows the Music icon from the Dock, and it loads", stem and stem in src and m.locator(".music-side-icon").evaluate("i => i.complete && i.naturalWidth > 0"), src)
     check(f"{w}: sidebar shown on computers, hidden on phones", m.locator(".music-side").is_visible() == (w >= 600))
     if not PLAYLIST:
         check(f"{w}: without a link, the window says where to add one", "Desktop and Dock" in m.locator(".music-empty").inner_text()); pg.keyboard.press("Escape"); settle(pg); return
     check(f"{w}: nothing from Apple loads before Load is pressed", m.locator("iframe").count() == 0 and not apple, apple[:3])
+    if MUSIC.get("cover"):
+        c = m.locator("img.music-cover-image")
+        ok = c.count() == 1 and c.evaluate("i => i.complete && i.naturalWidth > 0 && Math.abs(i.clientWidth - i.clientHeight) <= 1")
+        check(f"{w}: the uploaded playlist cover shows, square and loaded", ok)
+    else:
+        check(f"{w}: without a cover, the stand-in square shows", m.locator("div.music-cover").count() == 1)
     load = m.get_by_role("button", name="Load Apple Music player")
     check(f"{w}: Load button is a real button with a clear name", load.count() == 1)
     b = load.bounding_box(); check(f"{w}: Load button is at least 36 px tall", b and b["height"] >= 36, b)
