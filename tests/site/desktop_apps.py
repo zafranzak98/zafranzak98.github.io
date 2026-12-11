@@ -243,6 +243,7 @@ def t_music(pg, w, h):
     f = m.locator("iframe")
     src = f.get_attribute("src") or ""
     check(f"{w}: Apple's player loads after Load", f.count() == 1 and re.match(r"^https://embed\.music\.apple\.com/[a-z]{2}/playlist/[^/]+/pl\.[\w.-]+\?theme=(light|dark)$", src), src)
+    check(f"{w}: player sends the site's address to Apple (it stays blank without it)", f.get_attribute("referrerpolicy") == "strict-origin-when-cross-origin")
     check(f"{w}: player has a title for screen readers", (f.get_attribute("title") or "").startswith("Apple Music player"))
     check(f"{w}: player may play full songs and open Apple's sign-in", "encrypted-media" in (f.get_attribute("allow") or "") and "allow-popups" in (f.get_attribute("sandbox") or ""))
     check(f"{w}: nothing autoplays (no autoplay in the address)", "autoplay" not in src)
