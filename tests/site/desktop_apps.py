@@ -71,8 +71,56 @@ def t_calendar(pg, w, h):
     check(f"{w}: twelve months on is the same month next year", title() == f"{MONTHS[today.month - 1]} {today.year + 1}", title())
     sw = pg.evaluate("Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth")
     check(f"{w}: no sideways scroll with Calendar open", sw <= 1, f"{sw}px")
+    t_calendar_events(pg, c, w, h, today)
     c.locator("button[aria-label^='Close']").first.click(); settle(pg)
     check(f"{w}: Calendar closes", not c.count())
+    # Events stay in page memory while the window is closed (like Stickies).
+    dock(pg, "calendar").click(); settle(pg)
+    check(f"{w}: events are still there after closing and reopening Calendar", win(pg, "calendar").locator("td[aria-current='date'] .calendar-events li").count() == 1)
+    win(pg, "calendar").locator("button[aria-label^='Close']").first.click(); settle(pg)
+
+# Events (Zafran, 11 Dec 2026): an interactive mock-up. Click a day to add, click an event to edit or delete.
+def t_calendar_events(pg, c, w, h, today):
+    c.locator(".calendar-today").click() if not c.locator(".calendar-today").is_disabled() else None; settle(pg, 150)
+    day = c.locator("td[aria-current='date']")
+    day.locator(".calendar-add").click(position={"x": 4, "y": 4}); settle(pg, 200)
+    ed = c.locator(".calendar-editor")
+    if not check(f"{w}: clicking a day opens the New event editor", ed.count() == 1 and "New event" in ed.inner_text()): return
+    check(f"{w}: the editor fits the screen", inside(ed.bounding_box(), w, h), ed.bounding_box())
+    check(f"{w}: the editor has the clicked day's date", ed.locator("input[name='date']").input_value() == today.isoformat())
+    check(f"{w}: the title box has focus", pg.evaluate("document.activeElement?.name") == "title")
+    pg.keyboard.type("Portfolio review")
+    ed.locator("input[name='start']").fill("14:00"); ed.locator("input[name='end']").fill("15:30")
+    ed.locator("select[name='cal']").select_option("shoots")
+    ed.locator(".calendar-save").click(); settle(pg, 200)
+    check(f"{w}: Add closes the editor", ed.count() == 0)
+    ev = day.locator(".calendar-event")
+    check(f"{w}: the event shows on its day", ev.count() == 1 and "Portfolio review" in (ev.first.get_attribute("aria-label") or ""), ev.count())
+    check(f"{w}: the event keeps its times", "14:00 to 15:30" in (ev.first.get_attribute("aria-label") or ""))
+    # Escape closes the editor but not the window.
+    day.locator(".calendar-add").click(position={"x": 4, "y": 4}); settle(pg, 200)
+    check(f"{w}: the editor lists the day's other events", c.locator(".calendar-editor-others .calendar-event").count() == 1)
+    pg.keyboard.press("Escape"); settle(pg, 200)
+    check(f"{w}: Escape closes the editor, not the Calendar", ed.count() == 0 and c.count() == 1)
+    # Edit: on a computer by clicking the event, on a phone from the day's list.
+    if w >= 600: ev.first.click()
+    else: day.locator(".calendar-add").click(position={"x": 4, "y": 4}); settle(pg, 200); c.locator(".calendar-editor-others .calendar-event").first.click()
+    settle(pg, 200)
+    check(f"{w}: an event opens in the Edit event editor", ed.count() == 1 and "Edit event" in ed.inner_text() and ed.locator("input[name='title']").input_value() == "Portfolio review")
+    ed.locator("input[name='title']").fill("Studio shoot"); ed.locator(".calendar-save").click(); settle(pg, 200)
+    check(f"{w}: Save changes the event", "Studio shoot" in (day.locator(".calendar-event").first.get_attribute("aria-label") or ""))
+    # A second event, then delete it.
+    day.locator(".calendar-add").click(position={"x": 4, "y": 4}); settle(pg, 200)
+    ed.locator("input[name='title']").fill("Delete me"); ed.locator("input[type='checkbox']").check()
+    check(f"{w}: All day hides the times", ed.locator("input[name='start']").count() == 0)
+    ed.locator(".calendar-save").click(); settle(pg, 200)
+    check(f"{w}: the day shows two events, all-day first", day.locator(".calendar-event").count() == 2 and "Delete me" in (day.locator(".calendar-event").first.get_attribute("aria-label") or ""))
+    if w >= 600: day.locator(".calendar-event").first.click()
+    else: day.locator(".calendar-add").click(position={"x": 4, "y": 4}); settle(pg, 200); c.locator(".calendar-editor-others .calendar-event").first.click()
+    settle(pg, 200); ed.locator(".calendar-delete").click(); settle(pg, 200)
+    check(f"{w}: Delete removes the event", day.locator(".calendar-event").count() == 1)
+    sw = pg.evaluate("Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - innerWidth")
+    check(f"{w}: no sideways scroll with events added", sw <= 1, f"{sw}px")
 
 def t_stickies(pg, w, h):
     notes = pg.locator("[data-sticky]")
