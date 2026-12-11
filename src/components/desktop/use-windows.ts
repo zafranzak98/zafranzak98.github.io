@@ -13,6 +13,7 @@ export type WindowState = {
   z: number
   minimised: boolean
   zoomed: boolean
+  parked?: boolean // closed, but kept in the page, hidden (only Music, so its player stays loaded)
 }
 
 export type WindowSize = { w: number; h: number | null; centre?: boolean; at?: { x: number; y: number } }
@@ -36,7 +37,7 @@ export function useWindows() {
     setWindows((list) => {
       const z = ++topZ.current
       const existing = list.find((w) => w.id === id)
-      if (existing) return list.map((w) => (w.id === id ? { ...w, z, minimised: false } : w))
+      if (existing) return list.map((w) => (w.id === id ? { ...w, z, minimised: false, parked: false } : w))
       // New windows open in staggered positions, so a second one never hides the first exactly.
       const vw = window.innerWidth
       const vh = window.innerHeight
@@ -78,6 +79,12 @@ export function useWindows() {
     setWindows((list) => list.map((w) => (w.id === id ? { ...w, minimised: true } : w)))
   }, [])
 
+  // Close a window but keep it in the page, hidden: it reopens where it was, with its content as it was.
+  const park = useCallback((id: string) => {
+    setFocusedId((f) => (f === id ? nextFocus(current.current, id) : f))
+    setWindows((list) => list.map((w) => (w.id === id ? { ...w, minimised: true, parked: true, zoomed: false } : w)))
+  }, [])
+
   // View > Show desktop: every window to the Dock at once, and no window keeps the focus.
   const minimiseAll = useCallback(() => {
     setFocusedId(null)
@@ -88,5 +95,5 @@ export function useWindows() {
     setWindows((list) => list.map((w) => (w.id === id ? { ...w, ...change } : w)))
   }, [])
 
-  return { windows, focusedId, open, focus, close, minimise, minimiseAll, update }
+  return { windows, focusedId, open, focus, close, park, minimise, minimiseAll, update }
 }

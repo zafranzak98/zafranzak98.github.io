@@ -113,7 +113,9 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   const [icons] = useState(desktopIcons)
   const [dock] = useState(dockItems)
   const settings = desktopSettings()
-  const { windows, focusedId, open, focus, close, minimise, minimiseAll, update } = useWindows()
+  const { windows: all, focusedId, open, focus, close, park, minimise, minimiseAll, update } = useWindows()
+  // Open windows; a parked one (Music after it is closed) is out of sight and out of every menu.
+  const windows = all.filter((w) => !w.parked)
   const [selected, setSelected] = useState<string | null>(null)
   const binEmpty = !settings.references.length && !binBoard // the Bin shows its empty icon while it holds nothing: no references and no investigation board
   const [moved, setMoved] = useState<Record<string, { x: number; y: number }>>({})
@@ -178,7 +180,9 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   }
   const closeWindow = (id: string) => {
     if (id === 'page') return leavePage() // the window closes when the address leaves the page (below)
-    close(id)
+    // Music is parked, not closed, so Apple's player stays loaded for the next opening (Zafran, 11 Dec).
+    if (id === 'music') park(id)
+    else close(id)
     pendingFocus.current = openers.current.get(id) ?? id // no opener: the next window takes focus
     openers.current.delete(id)
   }
@@ -429,7 +433,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
       </div>
 
       <div className="desktop-windows">
-        {windows.map((state) => {
+        {all.map((state) => {
           const content = windowContent(state.id)
           if (!content) return null
           return (

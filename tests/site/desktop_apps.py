@@ -252,7 +252,7 @@ def t_dock(pg, w):
     imgs = pg.evaluate("[...document.querySelectorAll('[data-dock] img')].map(i => i.complete && i.naturalWidth > 0)")
     check(f"{w}: every Dock icon loads", imgs and all(imgs), imgs)
 
-# Music (Zafran, 11 Dec 2026): a Music-app style window around Apple's free player, loaded only on request.
+# Music (Zafran, 11 Dec 2026): a Music-app style window around Apple's free player; it loads when the window opens and stays loaded after closing.
 def t_music(pg, w, h):
     if not dock(pg, "music").count():
         check(f"{w}: Music left out of the Dock (no playlist link, production build)", not PLAYLIST); return
@@ -272,36 +272,25 @@ def t_music(pg, w, h):
     check(f"{w}: sidebar shown on computers, hidden on phones", m.locator(".music-side").is_visible() == (w >= 600))
     if not PLAYLIST:
         check(f"{w}: without a link, the window says where to add one", "Desktop and Dock" in m.locator(".music-empty").inner_text()); pg.keyboard.press("Escape"); settle(pg); return
-    check(f"{w}: nothing from Apple loads before Load is pressed", m.locator("iframe").count() == 0 and not apple, apple[:3])
-    if MUSIC.get("cover"):
-        c = m.locator("img.music-cover-image")
-        ok = c.count() == 1 and c.evaluate("i => i.complete && i.naturalWidth > 0 && Math.abs(i.clientWidth - i.clientHeight) <= 1")
-        check(f"{w}: the uploaded playlist cover shows, square and loaded", ok)
-    else:
-        check(f"{w}: without a cover, the stand-in square shows", m.locator("div.music-cover").count() == 1)
-    load = m.get_by_role("button", name="Load Apple Music player")
-    check(f"{w}: Load button is a real button with a clear name", load.count() == 1)
-    b = load.bounding_box(); check(f"{w}: Load button is at least 36 px tall", b and b["height"] >= 36, b)
-    check(f"{w}: subscription note shown before loading", "Apple Music subscribers" in m.locator(".music-note").inner_text())
-    pre = "document.querySelectorAll('link[rel=preconnect][data-music-preconnect]').length"
-    check(f"{w}: no connection to Apple is opened before the pointer reaches Load", pg.evaluate(pre) == 0)
-    load.hover(); settle(pg, 100)
-    check(f"{w}: hovering Load opens one early connection to Apple, without loading the player", pg.evaluate(pre) == 1 and m.locator("iframe").count() == 0)
-    load.click(); settle(pg, 300)
     f = m.locator("iframe")
     src = f.get_attribute("src") or ""
-    check(f"{w}: Apple's player loads after Load", f.count() == 1 and re.match(r"^https://embed\.music\.apple\.com/[a-z]{2}/playlist/[^/]+/pl\.[\w.-]+\?theme=(light|dark)$", src), src)
+    check(f"{w}: Apple's player loads as soon as the window opens (Zafran, 11 Dec 14:54)", f.count() == 1 and re.match(r"^https://embed\.music\.apple\.com/[a-z]{2}/playlist/[^/]+/pl\.[\w.-]+\?theme=(light|dark)$", src), src)
     check(f"{w}: player sends the site's address to Apple (it stays blank without it)", f.get_attribute("referrerpolicy") == "strict-origin-when-cross-origin")
     check(f"{w}: player has a title for screen readers", (f.get_attribute("title") or "").startswith("Apple Music player"))
     check(f"{w}: player may play full songs and open Apple's sign-in", "encrypted-media" in (f.get_attribute("allow") or "") and "allow-popups" in (f.get_attribute("sandbox") or ""))
     check(f"{w}: nothing autoplays (no autoplay in the address)", "autoplay" not in src)
-    check(f"{w}: focus moves to the player's box after Load", m.evaluate("e => document.activeElement === e.querySelector('.music-player')"))
+    check(f"{w}: the note says the player comes from Apple and links its privacy note", "Apple Music subscribers" in m.locator(".music-note").inner_text() and m.locator(".music-note a[href*='apple.com/legal/privacy']").count() == 1)
+    check(f"{w}: focus is in the Music window", m.evaluate("e => e.contains(document.activeElement)"))
     fb = f.bounding_box(); check(f"{w}: player is at least 300 px tall and inside the window", fb and fb["height"] >= 300 and inside(fb, w, h), fb)
     pg.keyboard.press("Escape"); settle(pg)
     check(f"{w}: Music window closes", not win(pg, "music").count() or not win(pg, "music").is_visible())
+    check(f"{w}: closed Music shows no open dot in the Dock", "is-open" not in (dock(pg, "music").get_attribute("class") or ""))
+    pg.evaluate("document.querySelector('[data-window=music] iframe').dataset.mark = 'kept'")
     dock(pg, "music").click(); settle(pg)
-    check(f"{w}: reopening starts unloaded again", win(pg, "music").locator("iframe").count() == 0)
-    win(pg, "music").locator(".light-close").click(); settle(pg)
+    m = win(pg, "music")
+    check(f"{w}: reopening shows the same player, already loaded", m.is_visible() and m.locator("iframe[data-mark=kept]").count() == 1 and len([u for u in apple if 'embed.music.apple.com' in u]) <= 1, apple[:3])
+    check(f"{w}: reopened Music window fits the screen", inside(m.bounding_box(), w, h))
+    m.locator(".light-close").click(); settle(pg)
 
 with sync_playwright() as pw:
     br = pw.chromium.launch()
