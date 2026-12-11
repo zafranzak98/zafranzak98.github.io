@@ -216,6 +216,11 @@ def t_music(pg, w, h):
     check(f"{w}: Music window fits the screen", inside(m.bounding_box(), w, h))
     title = MUSIC.get("title") or "Music"
     check(f"{w}: Music shows the playlist name", m.locator(".music-title").inner_text().strip() == title)
+    if w >= 600:
+        want = next((d.get("icon") for d in SETTINGS.get("dock", []) if d.get("opens") == "music"), "") or ""
+        src = m.locator(".music-side-icon").get_attribute("src") or ""
+        stem = os.path.splitext(os.path.basename(want))[0]
+        check(f"{w}: sidebar shows the Music icon from the Dock, and it loads", stem and stem in src and m.locator(".music-side-icon").evaluate("i => i.complete && i.naturalWidth > 0"), src)
     check(f"{w}: sidebar shown on computers, hidden on phones", m.locator(".music-side").is_visible() == (w >= 600))
     if not PLAYLIST:
         check(f"{w}: without a link, the window says where to add one", "Desktop and Dock" in m.locator(".music-empty").inner_text()); pg.keyboard.press("Escape"); settle(pg); return

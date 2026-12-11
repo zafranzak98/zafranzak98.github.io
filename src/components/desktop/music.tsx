@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { desktopSettings } from '#/lib/desktop'
-import { site } from '#/lib/site'
+import { imageProps, site } from '#/lib/site'
 import './music.css'
 
 // Music window (Zafran, 11 Dec 2026): laid out like the Mac Music app, at no cost. The window, sidebar and
@@ -37,7 +37,8 @@ function NoteGlyph({ size = 18 }: { size?: number }) {
   )
 }
 
-export function MusicBody() {
+// icon: the Music icon from the Dock (the one set in the editor), shown small beside the playlist in the sidebar.
+export function MusicBody({ icon }: { icon?: string }) {
   const { music } = desktopSettings()
   const [loaded, setLoaded] = useState(false)
   // After Load, the button is gone: focus moves to the player's box (in this page, so Escape still closes the
@@ -53,7 +54,7 @@ export function MusicBody() {
       <aside className="music-side">
         <p className="music-side-heading" id="music-playlists">Playlists</p>
         <ul aria-labelledby="music-playlists">
-          <li><span className="music-side-item on" aria-current="true"><span className="music-side-thumb" aria-hidden="true"><NoteGlyph size={12} /></span>{music.title}</span></li>
+          <li><span className="music-side-item on" aria-current="true">{icon ? <img className="music-side-icon" {...imageProps(icon, '44px')} alt="" width="22" height="22" /> : <span className="music-side-thumb" aria-hidden="true"><NoteGlyph size={12} /></span>}{music.title}</span></li>
         </ul>
         {open && (
           <p className="music-side-foot">

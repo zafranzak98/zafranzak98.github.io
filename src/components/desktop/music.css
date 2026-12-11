@@ -10,6 +10,7 @@
 .music-side-item { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 8px; font-size: var(--type-m); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .music-side-item.on { background: rgba(0, 0, 0, .09); font-weight: 600; }
 .music-side-thumb { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 5px; background: linear-gradient(180deg, #fb5c74, #fa233b); color: #fff; }
+.music-side-icon { flex: none; width: 22px; height: 22px; object-fit: contain; }
 .music-side-foot { margin: auto -10px 0; padding: 12px 20px 14px; border-top: 1px solid var(--win-divider); font-size: var(--type-s); }
 .music-side-foot a { color: var(--win-link); text-decoration: none; }
 .music-side-foot a:hover { text-decoration: underline; }

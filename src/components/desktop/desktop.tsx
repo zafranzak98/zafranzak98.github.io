@@ -315,7 +315,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
       case 'calendar':
         return { title: 'Calendar', variant: 'info', body: <CalendarBody /> }
       case 'music':
-        return { title: 'Music', variant: 'info', body: <MusicBody /> }
+        return { title: 'Music', variant: 'info', body: <MusicBody icon={dockIcon('music')} /> }
       case 'contact':
         return { title: 'Contacts', variant: 'info', body: <ContactBody /> }
       case 'all-projects':
