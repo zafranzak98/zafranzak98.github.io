@@ -78,7 +78,13 @@ export function checkPage(doc: Document, screen: string, nameOf: (key: string) =
     const add = (kind: string, text: string) => out.push({ ...at, kind, text })
     if (r.left < -1 || r.right > width + 1) add('off-screen', `${name} runs off the edge of the screen.`)
     // Sticking out of its own section, or cut off by a part of the page that hides what overflows it.
-    if (block && beyond(r, block.getBoundingClientRect())) add('outside', `${name} sticks out of its section.`)
+    if (block) {
+      // In the desktop window a section's lines may use the window's full width, so only its top and bottom bound them there.
+      const b = block.getBoundingClientRect()
+      const win = el.closest('.page-window-body')?.getBoundingClientRect()
+      const box = win ? new DOMRect(win.left, b.top, win.width, b.height) : b
+      if (beyond(r, box)) add('outside', `${name} sticks out of its section.`)
+    }
     for (let n = el.parentElement; n && n !== block?.parentElement; n = n.parentElement) {
       const o = view.getComputedStyle(n)
       if (/hidden|clip/.test(o.overflowX + o.overflowY) && beyond(r, n.getBoundingClientRect())) { add('clipped', `${name} is partly hidden: part of it is cut off.`); break }

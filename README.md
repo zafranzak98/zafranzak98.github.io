@@ -85,9 +85,55 @@ The typeface is Instrument Sans, bundled with the site rather than loaded from G
 The homepage clock can show the current weather after the time, for example "It is now 22:54:40 [icon] 7°C in Harrogate."
 
 - **What it does.** After the page has loaded, the visitor's browser asks [Open-Meteo](https://open-meteo.com/) (free, no account or key) for the temperature and conditions at the clock's city. The reading is kept in that browser for 15 minutes and refreshed every 15 minutes, only while the tab is visible. An observation older than 45 minutes is never shown. Screen readers hear the conditions in words, for example "partly cloudy, 7 degrees Celsius". Open-Meteo's data is shared under CC BY 4.0, so the footer says "Weather data by Open-Meteo.com" whenever the weather is switched on.
-- **Files.** `src/components/weather.tsx` (fetching, saving, icons and the weather codes), the clock in `src/routes/index.tsx`, the credit in `src/components/footer.tsx`, styles beside the clock's in `src/styles.css`, and the settings `clock: weather, latitude, longitude` in `content/site.yml`. The build checks that the coordinates are real (`scripts/postbuild.mjs`). Tests: `tests/site/weather.py`.
+- **Files.** `src/components/weather.tsx` (fetching, saving, icons and the weather codes), the clock in `src/routes/index.tsx`, the credit in `src/components/footer.tsx`, styles beside the clock's in `src/styles.css`, and the settings `clock: weather, latitude, longitude` in `content/site.yml`. The build checks that the coordinates are real (`scripts/postbuild.mjs`). Tests: `tests/site/retired/weather.py` (old homepage; retired with the desktop redesign).
 - **How it fails.** If Open-Meteo is down, slow (over 8 seconds) or sends something unexpected, the weather is simply left out and the clock carries on; the browser tries again 5 minutes later. You would notice only that the icon and temperature are missing; the rest of the page looks exactly as it does with the weather switched off.
 - **Turning it off or moving it.** In `/admin`, Site settings, Homepage clock: switch off "Show the weather". When you change the clock's city, change its latitude and longitude too, so the weather follows it.
+
+## Publications
+
+Books are read on the website as flipbooks at `/publications/`. Visitors see page images only: there is no download, and the original print-ready PDFs never leave a private repository.
+
+**Where things are**
+- Originals: private repository `zafranzak98/portfolio-publications`, either its `pdfs/` folder (uploaded with **Publication PDFs** in the website editor, up to 30 MB each) or its release **Publications** (tag `publications`, up to 2 GB each). A PDF in `pdfs/` wins over a release file with the same name.
+- Titles, descriptions, order, related project, cover page, image descriptions and text corrections: website editor, **Publications**.
+- Processing: `scripts/publications.mjs` (makes four sizes of every page: 240, 1,000, 1,600 and 2,400 px, WebP quality 75, and reads each page's text). PDFs exported as spreads are split into single pages automatically; the editor's "PDF layout" setting overrides this.
+- Website: `src/routes/publications/`, `src/components/flipbook.tsx`, `src/components/flipbook-zoom.tsx`, `src/lib/publications.ts`; checks in `scripts/publications-check.mjs` and `scripts/postbuild.mjs`.
+- Build: the deploy workflow installs Poppler, restores page images from earlier builds, runs the processing with the read-only key (secret `PUBLICATIONS_TOKEN`), and caches the finished page images only.
+
+**Adding or replacing a book**
+1. In the website editor (/admin), press **Publication PDFs** in the top bar (a new tab, /admin/books/). Create an entry, name the book, and upload the PDF (up to 30 MB; it stays private). To replace a book, upload the new PDF with the same file name. Press **Save**.
+   - First time only: the editor's sign-in app (the GitHub App **Zafran Website Editor**) must be installed on the private repository, or the uploader says you don't have access to `portfolio-publications`. Open https://github.com/settings/installations, the app, **Configure**, **Repository access**, add `portfolio-publications`, **Save**. Not listed there: https://github.com/settings/apps, the app, **Install App**, and add it the same way. Then sign out of the uploader and back in.
+   - Over 30 MB (the editor saves through GitHub's API, which refuses requests over 45 MB, and the file grows by a third on the way; the error reads "The request payload cannot be larger than 45MB"): see **A PDF over 30 MB** below.
+2. In the website editor, open (or create) the publication, check **PDF file name** matches the uploaded file's name exactly, and press **Save**. The new pages appear about five minutes later.
+
+**A PDF over 30 MB**
+
+Use **Upload a large PDF (over 30 MB)**, in the website editor's top bar and in Publication PDFs (/admin/upload/). Choose the publication and the PDF (up to 1 GB). The page cuts it into 25 MB parts, saves them privately in `portfolio-publications`, waits while GitHub joins them back together and checks the file is identical, then fills in the publication's **PDF file name** for you. Keep the tab open until it says it is done. If it stops, press **Try again**: nothing is uploaded twice. `src/admin/upload.js` explains how it works.
+- It relies on the workflow `.github/workflows/rejoin-upload.yml` ("Rejoin uploaded PDF") in the private repository, which is separate from this website's deploy workflow. First used on 7 Dec 2026 (the Vans manual, 40 MB).
+
+If the uploader reports a problem, use **Large PDFs on GitHub (backup)**, the private repository's release:
+1. Open https://github.com/zafranzak98/portfolio-publications/releases/edit/publications (sign in to GitHub if asked).
+2. Before uploading, give the file a simple name with no spaces, for example `fc-yeah.pdf`.
+3. Drag the PDF into the box that says "Attach binaries by dropping them here". Wait until the progress bar finishes. A 200 MB file can take a few minutes.
+4. Press **Update release**.
+5. In the website editor (/admin), open **Publications**, then the book. In **PDF file name**, type the same name exactly, including `.pdf`, and press **Save**.
+6. About ten minutes later, open the book on the website. The pages appear once the build has finished.
+
+To replace a book this way, upload the new version under a new name (for example `fc-yeah-v2.pdf`), change **PDF file name** to match and check the pages, then delete the old file from the release with the bin icon beside it. GitHub keeps no copy of a deleted file, so keep your own copy of every original.
+
+If the page in step 1 shows 404, the release does not exist yet: open https://github.com/zafranzak98/portfolio-publications/releases/new, under **Choose a tag** type `publications` and pick "Create new tag", set the title to Publications, leave "Set as a pre-release" unticked, press **Publish release**, and start again from step 1.
+
+**Removing a book**: delete it in the website editor. It leaves the website at the next build. Its original stays in the private repository until you delete it in **Publication PDFs** (or the release).
+
+**How it fails, and how you would notice**: a damaged, password-protected or missing PDF, a wrong file name, or an expired key stops the build before anything is published, so the website stays exactly as it was. GitHub emails you that the build failed; the message at the top of the failed run says which book and why, in plain words.
+
+**The key (renew once a year)**: a fine-grained personal access token limited to `portfolio-publications`, permission Contents read-only. GitHub emails before it expires. To renew or revoke: GitHub, Settings, Developer settings, Personal access tokens, Fine-grained tokens; revoke the old one, generate a new one with the same settings, then paste it into this repository's Settings, Secrets and variables, Actions, `PUBLICATIONS_TOKEN`.
+
+**Size**: the website must stay under 700 MB (the build warns above it and stops at 950 MB; GitHub's limit is 1 GB). A page uses about 1.3 MB across its four sizes.
+
+**Safety checks**: the build stops if any PDF other than the CV in `/files/` appears in the website, if any file starts like a PDF, or if any file is identical to an original. Tests: `python3 tests/site/publications.py` (processing, failures, GitHub key handling, safety checks, builds) and `python3 tests/site/flipbook.py` (the flipbook in Chromium).
+
+**Working on a computer**: `PUBLICATIONS_LOCAL=/folder/with/the/pdfs node scripts/publications.mjs`, then `bun run build:preview`. Without it, books are left out of local builds with a warning.
 
 ## Working on it
 

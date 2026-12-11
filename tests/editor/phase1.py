@@ -16,16 +16,20 @@ with sync_playwright() as p:
         pg.goto(BASE+"?project=about-face-beauty",wait_until="networkidle"); pg.evaluate("localStorage.clear()"); pg.reload(wait_until="networkidle"); pg.wait_for_timeout(2500)
         f=frame(pg)
         im=f.locator("[data-el='image']").first; im.scroll_into_view_if_needed(); pg.wait_for_timeout(300)
-        before=im.bounding_box(); text_before=f.locator(".cs-open-text").first.bounding_box()
+        # The cover's picture: in a stacked window head it grows inside its full-width field.
+        pic=im.locator("img, picture, .media").first
+        before=im.bounding_box(); shown_before=pic.bounding_box(); text_before=f.locator(".cs-open-text").first.bounding_box()
         pg.mouse.click(before["x"]+before["width"]/2, before["y"]+before["height"]/2); pg.wait_for_timeout(600)
         pg.locator(".ctx button",has_text="Large").first.click(); pg.wait_for_timeout(900)
-        after=f.locator("[data-el='image']").first.bounding_box(); text_after=f.locator(".cs-open-text").first.bounding_box()
+        after=f.locator("[data-el='image']").first.bounding_box(); shown_after=pic.bounding_box(); text_after=f.locator(".cs-open-text").first.bounding_box()
         key={"Desktop":"desktop","Tablet":"tablet","Phone":"phone"}[screen]
         c=cover(pg)
-        check(f"{screen}: Large cover is bigger and keeps its shape", after["width"]>before["width"]+5 and abs(after["height"]/after["width"]-before["height"]/before["width"])<0.03, f"{before['width']:.0f}->{after['width']:.0f}")
+        check(f"{screen}: Large cover is bigger and keeps its shape", shown_after["width"]>shown_before["width"]+5 and abs(shown_after["height"]/shown_after["width"]-shown_before["height"]/shown_before["width"])<0.03, f"{shown_before['width']:.0f}->{shown_after['width']:.0f}")
         check(f"{screen}: saved for {screen} only", c.get(key,{}).get("cover")=="large" and all(k==key for k in c), json.dumps(c))
         if screen!="Phone":
-            check(f"{screen}: text beside it makes room (no overlap)", text_after["x"]+text_after["width"]<=after["x"]+2, f"text right {text_after['x']+text_after['width']:.0f}, cover left {after['x']:.0f}")
+            # The cover may sit at either side (the site's page: right; the desktop's window: left).
+            apart=text_after["x"]+text_after["width"]<=after["x"]+2 or after["x"]+after["width"]<=text_after["x"]+2
+            check(f"{screen}: text beside it makes room (no overlap)", apart, f"text {text_after['x']:.0f}-{text_after['x']+text_after['width']:.0f}, cover {after['x']:.0f}-{after['x']+after['width']:.0f}")
         doc_w=pg.evaluate("document.documentElement.scrollWidth<=innerWidth"); check(f"{screen}: nothing runs off the editor", doc_w)
         pg.close()
     # drag handle steps (desktop)
@@ -33,7 +37,8 @@ with sync_playwright() as p:
     f=frame(pg); im=f.locator("[data-el='image']").first; bb=im.bounding_box(); pg.mouse.click(bb["x"]+bb["width"]/2,bb["y"]+bb["height"]/2); pg.wait_for_timeout(600)
     h=f.locator(".el-frame .el-handle").bounding_box(); x,y=h["x"]+h["width"]/2,h["y"]+h["height"]/2
     pg.mouse.move(x,y); pg.mouse.down()
-    for i in range(1,21): pg.mouse.move(x-160*i/20,y); pg.wait_for_timeout(20)
+    out = -1 if x < bb["x"]+bb["width"]/2 else 1  # the handle is on the side the cover grows towards
+    for i in range(1,21): pg.mouse.move(x+out*160*i/20,y); pg.wait_for_timeout(20)
     pg.mouse.up(); pg.wait_for_timeout(800)
     check("Dragging the cover's handle moves through the sizes", cover(pg).get("desktop",{}).get("cover") in ("large","xl"), json.dumps(cover(pg)))
     pg.keyboard.press("ControlOrMeta+z"); pg.wait_for_timeout(600)

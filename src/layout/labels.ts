@@ -5,7 +5,7 @@ import type { Project } from '#/lib/site'
 export const LABELS = {
   overview: 'Overview',
   research: 'Research & thinking',
-  work: 'The work',
+  work: 'The Work',
   outcomes: 'Outcomes',
   role: 'My role',
   type: 'Type',

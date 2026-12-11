@@ -19,11 +19,11 @@ const KINDS: Record<string, Kind> = {
   CategoryNav: { name: 'Category links', hint: 'The list of categories at the top' },
   Opening: { name: 'Opening', hint: 'Title, introduction and cover' },
   Facts: { name: 'Facts', hint: 'Role, type, dates, deliverables, tools' },
-  SectionNav: { name: 'Section links', hint: 'Jumps to Overview, Research, The work, Outcomes' },
+  SectionNav: { name: 'Section links', hint: 'Jumps to Overview, Research, The Work, Outcomes' },
   Gap: { name: 'Space before sections', hint: 'The gap above Overview' },
   Overview: { name: 'Overview', hint: 'What the project was' },
   Research: { name: 'Research & thinking', hint: 'How the idea developed' },
-  Work: { name: 'The work', hint: 'The main images of the project' },
+  Work: { name: 'The Work', hint: 'The main images of the project' },
   Outcomes: { name: 'Outcomes', hint: 'Results and what was learned' },
   AlsoIn: { name: 'Also in this category', hint: 'Links to related projects' },
   PrevNext: { name: 'Previous and next', hint: 'Links to the neighbouring projects' },
@@ -44,8 +44,8 @@ const KINDS: Record<string, Kind> = {
   AboutExperience: { name: 'Experience', hint: 'Your roles' },
   ListingHead: { name: 'Title and categories', hint: 'The page title, introduction and category links' },
   ListingBands: { name: 'Project list', hint: 'Every project in this list' },
-  Header: { name: 'Header', hint: 'Name and menu, on every page' },
-  Footer: { name: 'Footer', hint: 'Contact and page links, on every page' },
+  Header: { name: 'Header', hint: 'Name and menu. Not shown on the redesigned site' },
+  Footer: { name: 'Footer', hint: 'Contact and page links. Not shown on the redesigned site' },
 }
 // The kind's short name, used wherever a section is named (the contextual bar, Undo, this panel).
 export const kindName = (type: string) => KINDS[type]?.name ?? (type === 'Cell' ? 'Column' : type)

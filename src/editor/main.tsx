@@ -4,11 +4,15 @@ import { Puck, createUsePuck, fieldsPlugin, type Data } from '@puckeditor/core'
 import '@puckeditor/core/no-external.css'
 import '@fontsource-variable/instrument-sans/wdth.css'
 import '../styles.css'
+import '../components/desktop/desktop.css'
+import '../components/desktop/page-window.css'
 import './editor.css'
+import './editor-desktop.css'
 import { caseStudies, type Project } from '#/lib/site'
 import { savedLayoutFor, standardCaseLayout } from '#/layout/render'
 import { fileTarget, savedPage } from '#/lib/page-layouts'
 import { followUpdate, type Update } from './deploy'
+import { WHO } from '../admin/publish-core.js'
 import { editorConfig, layoutWarnings } from './config'
 import * as github from './github'
 import { SHARED_KEY, currentAccount, forgetOwn, keepOwn, keepRefused, refusedToken, sharedToken, signOutHere, type Account } from './signin'
@@ -514,7 +518,7 @@ function Actions() {
     failed: 'Not saved: see the message',
     busy: `${busy}…`,
     // While the editor follows the website update after publishing, the status says where it is.
-    saved: update && saved?.json === followed.current && update.state !== 'live' && update.state !== 'unknown' ? { waiting: 'Saved, updating site…', updating: 'Saved, updating site…', slow: 'Saved, update is slow…', failed: 'Saved, site not updated' }[update.state] : saved?.text ?? '',
+    saved: update && saved?.json === followed.current && update.state !== 'live' && update.state !== 'unknown' ? { waiting: 'Saved, updating site…', updating: 'Saved, updating site…', superseded: 'Saved, in a newer update…', slow: 'Saved, update is slow…', failed: 'Saved, site not updated' }[update.state] : saved?.text ?? '',
     unsaved: online ? 'Not saved yet' : 'Offline: kept in this browser',
     unkept: 'Not saved, and not kept here',
     clean: unpublished ? 'Draft saved, not published' : 'Same as the website',
@@ -636,7 +640,7 @@ function Actions() {
       if (merged.length) return `Published in this demo only (simulated). Someone else’s change to ${merged.map((f) => `“${fieldName(f)}”`).join(', ')} did not touch your words, so both are kept. In the real editor this saves the page and your website updates in about a minute.`
       if (page?.shared) {
         publishShared(page.shared, ((data.root.props as { edits?: Edits } | undefined)?.edits) ?? {})
-        return `Published in this demo only (simulated). The ${page.shared} now shows your change on every page of this demo: open any page in the list to see it. In the real editor this saves one shared file and your website updates in about a minute.`
+        return `Published in this demo only (simulated). The ${page.shared} is saved with your change. The redesigned site does not show it, so visitors will not see the change. In the real editor this saves one shared file.`
       }
       return 'Published in this demo only (simulated). In the real editor this saves the page and your website updates in about a minute, after the usual checks.'
     }
@@ -682,17 +686,22 @@ function Actions() {
     setSaved({ json, text: `Saved ${time()}` })
     stopFollowing.current = followUpdate(commit, (u) => {
       setUpdate(u)
+      // The same words and states as the website editor's publish status (src/admin/publish-core.js).
+      const site = github.STAGING ? 'staging' : 'your website'
       if (u.state === 'live') {
-        setSaved({ json, text: `Live ${time()}` })
-        setNotice(`Live on your website now. Saving took ${savedIn} seconds; the website update took ${u.seconds} seconds.`)
+        setSaved({ json, text: github.STAGING ? `Published on staging ${time()}` : `Live ${time()}` })
+        setNotice(`${github.STAGING ? 'Published on staging now (the live website is unchanged until launch)' : 'Live on your website now'}. Saving took ${savedIn} seconds; the website update took ${u.seconds} seconds.`)
+      } else if (u.state === 'superseded') {
+        setNotice(`Saved. A newer save (from this or another editor) started its own update of ${site}, which includes this change. This message changes when it is live.`)
       } else if (u.state === 'failed') {
-        setNotice('Saved to GitHub, but the website update failed, so your website still shows the previous version. GitHub sends the usual email with the reason, and the change goes live with the next successful update.')
+        const r = u.reason
+        setNotice(`Saved to GitHub, but the update of ${site} failed, so it still shows the previous version. ${r.what} ${WHO[r.who]}: ${r.todo}${r.lines.length ? ` What the build said: ${r.lines.join(' / ')}` : ''}`)
       } else if (u.state === 'slow') {
-        setNotice('The website update is taking longer than usual. Your change is saved on GitHub and appears on your website when the update finishes.')
+        setNotice(`The update of ${site} is taking longer than usual. Your change is saved on GitHub and appears there when the update finishes.`)
       } else if (u.state === 'unknown') {
-        setNotice('The website update could not be confirmed after ten minutes. Your change is saved on GitHub; check your website in a few minutes.')
+        setNotice(`The update of ${site} could not be confirmed in time. Your change is saved on GitHub; the website editor's publishing status shows the result.`)
       }
-    })
+    }, github.STAGING)
     return `Saved to GitHub in ${savedIn} seconds. Your website is updating now, which usually takes about a minute; this message changes when it is live. You can keep working.`
   })
 
@@ -746,9 +755,13 @@ function Actions() {
         {DEMO && <span className="editor-chip" title="This is the demo: Save draft and Publish are simulated here and stay in this browser. In the editor on your website they save and publish for real.">Demo<span className="editor-chip-more"> · saving simulated</span></span>}
         <label className="editor-field"><span className="sr-only">Page</span>
           <select className="editor-project" value={page ? `page:${page.key}` : `case:${p.slug}`} onChange={(e) => { const v = e.target.value; location.search = v.startsWith('case:') ? `?project=${v.slice(5)}` : `?page=${v.slice(5)}` }}>
-            {(['Pages', 'Categories'] as const).map((g) => <optgroup key={g} label={g}>{PAGES.filter((x) => x.group === g).map((x) => <option key={x.key} value={`page:${x.key}`}>{x.label}</option>)}</optgroup>)}
+            {/* The homepage is the desktop now (src/components/desktop), so its old layout is not offered here; it still opens
+                from a direct address, so saved layouts and settings are kept. */}
+            {page?.key === 'home' && <option value="page:home">Homepage (not shown on the redesigned site)</option>}
+            {(['Pages', 'Categories'] as const).map((g) => <optgroup key={g} label={g}>{PAGES.filter((x) => x.group === g && x.key !== 'home').map((x) => <option key={x.key} value={`page:${x.key}`}>{x.label}</option>)}</optgroup>)}
             <optgroup label="Case studies">{caseStudies.map((x) => <option key={x.slug} value={`case:${x.slug}`}>{x.title}</option>)}</optgroup>
-            <optgroup label="Shared on every page">{PAGES.filter((x) => x.group === 'Shared').map((x) => <option key={x.key} value={`page:${x.key}`}>{x.label}</option>)}</optgroup>
+            {/* The redesigned site opens pages in desktop windows without the old header and footer; they are kept so saved words are not lost (Claude Chat, 6 Dec 20:50). */}
+            <optgroup label="Not shown on the redesigned site">{PAGES.filter((x) => x.group === 'Shared').map((x) => <option key={x.key} value={`page:${x.key}`}>{x.label} (not shown on the redesigned site)</option>)}</optgroup>
           </select>
         </label>
         <div className="editor-history">
@@ -814,7 +827,7 @@ function Actions() {
       {panel === 'publish' && (
         <Panel title="Publish this page?" onClose={() => setPanel('')}>
           {DEMO && <p className="editor-sim-note"><b>Simulated.</b> In this demo, publishing stays in this browser. Nothing is sent to GitHub, /admin or either website.</p>}
-          {page?.shared && <div className="editor-impact" role="note"><p><b>This changes every page.</b> The {page.shared} is shared: Homepage, About, Projects, every category and every case study show it.</p></div>}
+          {page?.shared && <div className="editor-impact" role="note"><p><b>Not shown on the redesigned site.</b> The {page.shared} belonged to the old layout. Pages now open in desktop windows without it, so changes here are saved but visitors do not see them.</p></div>}
           <p>{DEMO ? <>In the real editor, your website would show this layout for {page?.label ?? p.title} in about a minute, after the usual checks.</> : <>Your website will show this layout for {page?.label ?? p.title} in about a minute, after the usual checks.</>} The current version stays in Versions, so you can bring it back at any time.</p>
           {renames.length > 0 && (
             <div className="editor-impact" role="note">

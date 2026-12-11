@@ -8,7 +8,7 @@ import { Rich } from '#/components/rich'
 import { Weather, useWeather } from '#/components/weather'
 import { frameFor } from '#/lib/cover-image.js'
 import { aboutWords, categoryWords, homeWords, projectsWords, usePageWords, type ListingWords } from '#/lib/page-words'
-import { croppedSizes, cvUrl, imageProps, photoSize, projects, projectsIn, site, yearOf } from '#/lib/site'
+import { croppedSizes, cvUrl, homepageProjects, imageProps, photoSize, projects, projectsIn, site, yearOf } from '#/lib/site'
 import { designProps, type Design } from './design'
 import { Editing, lookOnly, useElement, type Elements } from './elements'
 
@@ -17,7 +17,7 @@ import { Editing, lookOnly, useElement, type Elements } from './elements'
 // real page. Each one renders exactly the markup the page always had.
 
 type BlockProps = { design?: Design; elements?: Elements }
-const featured = projects.filter((p) => p.featured && p.page_type === 'Full case study')
+const featured = homepageProjects.filter((p) => p.featured && p.page_type === 'Full case study')
 
 // ---- Homepage
 
@@ -247,8 +247,7 @@ export function AboutSkills({ design, elements }: BlockProps) {
   return (
     <Section n="02" title={w.labels.skills} design={design} heading={el('skills-heading', { field: 'labels:skills' })}>
       {w.skills.map((s, i) => (
-        <div key={i} className="ix-row">
-          <span className="lab">{String(i + 1).padStart(2, '0')}</span>
+        <div key={i} className="ix-row ix-row-plain">
           <b {...el(`skill-${i}`, { className: 'c ix-row-title', field: `skills:${i}:title` })}>{s.title}</b>
           <span {...el(`skill-note-${i}`, { className: 'ix-row-note', field: `skills:${i}:text`, rich: true })}><Rich text={s.text} /></span>
         </div>

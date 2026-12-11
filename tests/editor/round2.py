@@ -84,7 +84,10 @@ with sync_playwright() as p:
     click(pg, f, ".cs-open-visual")
     inp = pg.locator(angle_field); inp.click(); inp.fill("25"); inp.press("Enter"); pg.wait_for_timeout(2600)
     label, items = notes(pg); close_notes(pg)
-    check("Phone: a steep angle that is cut off is reported", any("Opening image" in i and ("cut off" in i or "edge of the screen" in i or "sticks out" in i) for i in items), " | ".join(items)[:200])
+    # In the window the phone cover is drawn narrow and centred, so even 25° stays on screen: it is reported only if it really is cut off.
+    fits = f.evaluate("(() => { const r = document.querySelector('.cs-open-visual > .tilt').getBoundingClientRect(), w = document.querySelector('.page-window-body').getBoundingClientRect(); return r.left >= w.left && r.right <= Math.min(w.right, innerWidth) })()")
+    cut = any("Opening image" in i and ("cut off" in i or "edge of the screen" in i or "sticks out" in i) for i in items)
+    check("Phone: a steep angle is reported only when it is cut off", cut != fits, f"fits={fits} | " + " | ".join(items)[:200])
     pg.close()
 
     # 2. Suggestions: small nudges say nothing; near misses, long moves and odd spacing are suggested.
@@ -101,13 +104,14 @@ with sync_playwright() as p:
     check("A small nudge of an image says nothing", pg.locator(chip).count() == 0)
     pg.close()
     pg, f, errs = open_editor(br, "about-face-beauty", 1440, 900); errors += errs
-    click(pg, f, "[data-el='line']"); frame_click(pg, f); keys(pg, "Shift+ArrowDown", 3); pg.wait_for_timeout(2200)
+    # The Overview's last line: in the window, the opening's header lines sit 2px apart, too few spacings to judge.
+    click(pg, f, "[data-el='did']"); frame_click(pg, f); keys(pg, "Shift+ArrowDown", 2); pg.wait_for_timeout(2200)
     label, items = notes(pg)
-    check("Moving text 54px down suggests matching the section's spacing", "space above" in " ".join(items) and "Match the spacing" in " ".join(items), " | ".join(items))
-    pg.locator(".editor-notes-list button", has_text="This is intended").first.click(); pg.wait_for_timeout(600)
+    check("Moving text 36px down suggests matching the section's spacing", "space above" in " ".join(items) and "Match the spacing" in " ".join(items), " | ".join(items))
+    pg.locator(".editor-notes-list li", has_text="space above").locator("button", has_text="This is intended").first.click(); pg.wait_for_timeout(600)
     check("This is intended quiets it, for this part and size", pg.locator(chip).count() == 0 or "suggestion" not in pg.locator(chip).inner_text())
     ids = [i["id"] for i in (saved(pg, "about-face-beauty").get("root", {}).get("props", {}).get("intended") or [])]
-    check("The choice is saved with the page, named by part, size and kind", ids == ["Opening-standard|line|desktop|spacing"] or (len(ids) == 1 and ids[0].endswith("|line|desktop|spacing")), str(ids))
+    check("The choice is saved with the page, named by part, size and kind", len(ids) == 1 and ids[0].endswith("|did|desktop|spacing"), str(ids))
     pg.close()
     pg, f, errs = open_editor(br, "about-face-beauty", 1440, 900); errors += errs
     click(pg, f, "[data-el='line']"); frame_click(pg, f); keys(pg, "Shift+ArrowRight", 20); pg.wait_for_timeout(2200)
@@ -120,7 +124,7 @@ with sync_playwright() as p:
 
     # 3. "Also here": choose a part behind another.
     pg, f, errs = open_editor(br, "about-face-beauty", 1440, 900); errors += errs
-    click(pg, f, "[data-el='line']"); frame_click(pg, f); keys(pg, "Shift+ArrowRight", 40); pg.keyboard.press("Escape"); pg.wait_for_timeout(300)
+    click(pg, f, "[data-el='line']"); frame_click(pg, f); keys(pg, "Shift+ArrowLeft", 6); pg.keyboard.press("Escape"); pg.wait_for_timeout(300)  # the window puts the cover on the left
     line = f.locator("[data-el='line']").bounding_box(); img = f.locator("[data-el='image']").bounding_box()
     pg.mouse.click(max(line["x"], img["x"]) + 20, max(line["y"], img["y"]) + 10); pg.wait_for_timeout(500)
     check("Clicking where parts overlap offers the others", pg.locator(".ctx-also").count() == 1 and "Also here (1)" in pg.locator(".ctx-also").inner_text())

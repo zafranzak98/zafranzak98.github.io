@@ -23,7 +23,8 @@ with sync_playwright() as p:
     start = (tilt(f), look(f, ".cs-open-visual", "maxWidth"), look(f, ".cs-open-visual", "left"))
     turn(pg, f, 5)
     h = f.locator(".el-frame .el-handle").bounding_box()
-    pg.mouse.move(h["x"] + h["width"] / 2, h["y"] + h["height"] / 2); pg.mouse.down(); pg.mouse.move(h["x"] - 90, h["y"] + 10, steps=8); pg.mouse.up(); pg.wait_for_timeout(500)
+    fb = f.locator(".el-frame").bounding_box(); out = -1 if h["x"] < fb["x"] + fb["width"] / 2 else 1  # drag away from the cover: in the window it grows to the right
+    pg.mouse.move(h["x"] + h["width"] / 2, h["y"] + h["height"] / 2); pg.mouse.down(); pg.mouse.move(h["x"] + out * 90, h["y"] + 10, steps=8); pg.mouse.up(); pg.wait_for_timeout(500)
     frame_click(pg, f); keys(pg, "ArrowLeft", 4); pg.wait_for_timeout(500)
     o = own(pg, "about-face-beauty", "image", "desktop")
     check("Turn, resize and move all apply to the cover", o.get("rotate") and o.get("cover") in ("large", "xl") and o.get("x"), str(o))
@@ -80,13 +81,14 @@ with sync_playwright() as p:
     pg.close()
 
     # 5. A suggestion shows what it measures against before it is applied.
-    for name, key, n, kinds in (("edge", "ArrowRight", 2, ["el-preview-ghost", "el-preview-line"]), ("spacing", "Shift+ArrowDown", 3, ["el-preview-ghost", "el-preview-gap"])):
+    # Spacing uses the Overview's last line: in the window the opening's header lines sit 2px apart, too few spacings to judge.
+    for name, part, key, n, says, ref, kinds in (("edge", "line", "ArrowRight", 2, "off the", " of Category and year line", ["el-preview-ghost", "el-preview-line"]), ("spacing", "did", "Shift+ArrowDown", 2, "space above", ', below "What I did" label', ["el-preview-ghost", "el-preview-gap"])):
         pg, f, errs = open_editor(br, "about-face-beauty", 1440, 900); errors += errs
-        click(pg, f, "[data-el='line']"); frame_click(pg, f); keys(pg, key, n); pg.wait_for_timeout(2200)
+        click(pg, f, f"[data-el='{part}']"); frame_click(pg, f); keys(pg, key, n); pg.wait_for_timeout(2200)
         pg.keyboard.press("Escape"); pg.wait_for_timeout(200); pg.locator(chip).click(); pg.wait_for_timeout(300)
-        li = pg.locator(".editor-notes-list li").first
+        li = pg.locator(".editor-notes-list li", has_text=says).first
         text = li.inner_text()
-        check(f"The {name} suggestion names the part it is measured against", (" of Category and year line" in text) if name == "edge" else (", below Title" in text), text.split(chr(10))[0])
+        check(f"The {name} suggestion names the part it is measured against", ref in text, text.split(chr(10))[0])
         li.hover(); pg.wait_for_timeout(500)
         parts = f.evaluate("[...document.querySelectorAll('.el-preview > div')].map(d => d.className)")
         check(f"Pointing at it shows the target and the {name} reference on the page", parts == kinds, str(parts))

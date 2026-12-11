@@ -1,0 +1,612 @@
+/* The page window's content (About, Projects, case studies, Publications, Contact, 404), in the same
+   visual language as the desktop's other windows: their font (--ui), their one type scale (--type-*),
+   surfaces, greys, dividers and radii (the --win-* tokens in desktop.css). Each page follows a window
+   that already exists: Projects the Bin and All projects Finder views, About the Notes window, Contact
+   the Contacts window, a case study an enlarged "Information about" window, the 404 the Error dialog.
+
+   Every rule is scoped to .page-window-body. The design editor (/admin/design/) draws the same blocks
+   inside the same window (editor/shared.tsx), so it shows pages as visitors see them.
+
+   Sizes follow the WINDOW, not the screen: the body is a size container named "page", spacing uses cqi
+   (a share of the window's width) or px, and layout changes use @container queries. !important is used
+   only against inline styles (project colours, the Contact page's fitted type) and the editor's own
+   !important settings. */
+
+.page-window-body {
+  container: page / inline-size;
+  --pw-pad: clamp(16px, 4cqi, 40px);
+  --pw-text-w: 720px;
+  --pw-wide-w: 980px;
+  /* The site's own tokens, re-set for the window, so anything still using them (blocks of your own,
+     highlights, the editor's size settings) follows the desktop's scale. */
+  --m: var(--pw-pad);
+  --gut: 12px;
+  --optical: 0;
+  --d1: var(--type-xl);
+  --d2: var(--type-xl);
+  --h2: var(--type-l);
+  --h3: var(--type-m);
+  --t-meta: var(--type-s);
+  --t-small: var(--type-m);
+  --t-body: var(--type-m);
+  --t-lead: var(--type-l);
+  --t-statement: var(--type-l);
+  --w-body: 400;
+  --measure: var(--pw-text-w);
+  --section: 32px;
+  background: rgb(240, 240, 242); /* the window grey, solid, so the case study head's colour layer matches it */
+  color: var(--win-text);
+  font-family: var(--ui);
+  font-size: var(--type-m);
+  font-weight: 400;
+  line-height: 1.5;
+  font-stretch: 100%;
+}
+/* Text given a size in the design editor keeps all nine steps of its scale apart in the window, so
+   every "Larger text" step shows and a saved size stays distinct. Untouched text is unchanged. */
+.page-window-body :is(.el-size-d, .el-size-t, .el-size-p) {
+  --t-meta: 11px; --t-small: 12px; --t-body: 13px; --t-lead: 15px; --t-statement: 17px;
+  --h3: 19px; --h2: 22px; --d2: 26px; --d1: 30px;
+}
+.window.window-page { background: var(--win-bg); }
+/* One font and one scale for everything in the window. */
+.page-window-body :is(h1, h2, h3, p, b, strong, span, a, li, figcaption, button, sup) { font-family: var(--ui); font-stretch: 100%; letter-spacing: 0; text-transform: none; }
+
+/* ---------- shared parts ---------- */
+.page-window-body .c { font-weight: 700; font-stretch: 100%; text-transform: none; letter-spacing: 0; }
+.page-window-body .cat-index wbr { display: none; }
+.page-window-body :is(p, figcaption, .fact-val, .edu-val, .ix-row-note, .about-languages, .about-caption, .work-meta) { font-weight: 400; }
+.page-window-body .lab { display: block; font-size: var(--type-s); line-height: 1.35; font-weight: 600; color: var(--win-text-2); }
+.page-window-body .terra { color: inherit; }
+.page-window-body .hl { background: rgba(47, 111, 222, .12); color: inherit; font-weight: 600; padding: 0 .12em; border-radius: 3px; }
+.page-window-body .on-sage :is(.band-top, .band-line, .band-format, .cs-line, .ph) > span,
+.page-window-body .on-sage .cs-sub { background: none; padding: 0; }
+.page-window-body a, .page-window-body a:hover { color: inherit; }
+.page-window-body :is(p, .pubs-project, .pub-meta, .pub-crumb) a,
+.page-window-body :is(.text-link, .ext-link) { color: var(--win-link); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.page-window-body :is(p, .pubs-project, .pub-meta, .pub-crumb) a:hover,
+.page-window-body :is(.text-link, .ext-link):hover { color: #1f55b8; }
+.page-window-body :focus-visible { outline: 2px solid var(--select); outline-offset: 2px; border-radius: 4px; }
+.page-window-body .draft-badge { margin-left: 6px; padding: 1px 6px; border-radius: 4px; background: #fff1d6; color: #7a4300; font-size: var(--type-xs); font-weight: 600; line-height: 1.4; vertical-align: 1px; }
+.page-window-body .tilt { transform: none; }
+.page-window-body .media { border-radius: 4px; }
+.page-window-body .ph { align-items: center; justify-content: center; padding: 8px; border: 0; border-radius: 4px; background: var(--win-field); box-shadow: var(--win-inset); color: var(--win-text-2); font-size: var(--type-s); text-align: center; }
+.page-window-body .cap { margin: 6px 0 0; font-size: var(--type-s); line-height: 1.4; color: var(--win-text-2); }
+.page-window-body .body-text { margin: 10px 0 0; max-width: none; font-size: var(--type-m); line-height: 1.55; }
+.page-window-body .lead { margin: 0; max-width: none; font-size: var(--type-l); line-height: 1.5; font-weight: 400; }
+.page-window-body .free-heading, .page-window-body h3.free-heading { font-size: var(--type-l); line-height: 1.3; font-weight: 600; }
+.page-window-body .free-statement { font-size: var(--type-l); line-height: 1.5; }
+/* A white field with the hairline edge of the Information window's summary. */
+.page-window-body :is(.facts, .figures > div, .gallery-frame, .skills p span, .pn-prev, .pn-next, .chev, .fb-btn, .fb-text-btn) { background: var(--win-field); box-shadow: var(--win-inset); }
+
+/* The toolbar's segmented control: the case study's category bar and section bar. */
+.page-window-body :is(.cs-index .cat-index, .secnav) {
+  display: flex; flex-wrap: nowrap; align-items: center; gap: 2px;
+  width: fit-content; max-width: 100%; margin: 0 auto; padding: 2px;
+  overflow-x: auto; scrollbar-width: none;
+  border: 0; border-radius: 7px; background: rgba(0, 0, 0, .07);
+  font-size: var(--type-s); font-weight: 500; line-height: 1; white-space: nowrap; color: var(--win-text);
+}
+.page-window-body :is(.cs-index .cat-index, .secnav) a { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: 5px; color: var(--win-text); white-space: nowrap; }
+.page-window-body :is(.cs-index .cat-index, .secnav) a:hover { background: var(--win-hover); }
+.page-window-body :is(.cs-index .cat-index a[aria-current='page'], .secnav a.on) { background: var(--win-field); font-weight: 600; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .12), 0 1px 2px rgba(0, 0, 0, .12); }
+.page-window-body :is(.cs-index .cat-index, .secnav) .cat-index-sep { display: none; }
+.page-window-body .cs-index .cat-n { margin-left: 5px; font-size: var(--type-xs); font-weight: 400; line-height: 1; vertical-align: 0; color: var(--win-text-2); }
+
+/* ---------- case study: an enlarged "Information about" window ---------- */
+.page-window-body .case { padding-bottom: 4px; }
+.page-window-body .case > * { margin-left: max(var(--pw-pad), (100% - var(--pw-text-w)) / 2); margin-right: max(var(--pw-pad), (100% - var(--pw-text-w)) / 2); }
+.page-window-body .case > .cs-index { margin: 0; padding: 6px var(--pw-pad) 8px; border-bottom: 1px solid var(--win-divider); }
+
+/* The head: the cover as the thumbnail, the bold name and a meta line, then the summary in a white field.
+   Every cover sits on the same neutral field (a project's colour tint looked muddy behind olive artwork). */
+.page-window-body .cs-open {
+  margin-top: 0; margin-bottom: 0; padding: clamp(16px, 3cqi, 28px) 0 16px; border-bottom: 1px solid var(--win-divider);
+  background-image: linear-gradient(rgb(240, 240, 242), rgb(240, 240, 242)) !important; color: var(--win-text) !important;
+}
+.page-window-body .cs-open-grid { background-image: linear-gradient(rgb(240, 240, 242), rgb(240, 240, 242)); display: grid; grid-template-columns: var(--pw-cover, 200px) minmax(0, 1fr); column-gap: clamp(16px, 3cqi, 24px); align-items: center; background-color: inherit; }
+.page-window-body .case-evoke .cs-open-grid { --pw-cover-std: 280px; }
+/* A cover size chosen in the design editor, per screen, at the same breakpoints as the site's own
+   size settings (computer from 1280px, tablet 900 to 1279px, phone below 900px). */
+.page-window-body .cs-open-grid { --pw-cover: var(--pw-cover-std, 200px); }
+.page-window-body .cs-open-grid:has(> .el-cover-d-small) { --pw-cover: 160px; }
+.page-window-body .cs-open-grid:has(> .el-cover-d-standard) { --pw-cover: var(--pw-cover-std, 200px); }
+.page-window-body .cs-open-grid:has(> .el-cover-d-large) { --pw-cover: 240px; }
+.page-window-body .cs-open-grid:has(> .el-cover-d-xl) { --pw-cover: 280px; }
+@media (max-width: 1279px) {
+  .page-window-body .cs-open-grid:has(> .el-cover-t-small) { --pw-cover: 160px; }
+  .page-window-body .cs-open-grid:has(> .el-cover-t-standard) { --pw-cover: var(--pw-cover-std, 200px); }
+  .page-window-body .cs-open-grid:has(> .el-cover-t-large) { --pw-cover: 240px; }
+  .page-window-body .cs-open-grid:has(> .el-cover-t-xl) { --pw-cover: 280px; }
+}
+@media (max-width: 899px) {
+  .page-window-body .cs-open-grid:has(> .el-cover-p-small) { --pw-cover: 160px; }
+  .page-window-body .cs-open-grid:has(> .el-cover-p-standard) { --pw-cover: var(--pw-cover-std, 200px); }
+  .page-window-body .cs-open-grid:has(> .el-cover-p-large) { --pw-cover: 240px; }
+  .page-window-body .cs-open-grid:has(> .el-cover-p-xl) { --pw-cover: 280px; }
+}
+.page-window-body .cs-open-grid > .cs-open-text { grid-column: 2; grid-row: 1; }
+.page-window-body .cs-open-grid > .cs-open-visual {
+  grid-column: 1 !important; grid-row: 1; justify-self: stretch; width: 100%; max-width: none !important;
+  display: grid; place-items: center; padding: clamp(12px, 2cqi, 18px);
+  border-radius: var(--win-radius-s); background-color: inherit; box-shadow: var(--win-inset);
+  background: var(--pw-cover-field) !important; /* one neutral field for every cover: no project tint */
+}
+.page-window-body .cs-open-visual .media { box-shadow: 0 1px 3px rgba(48, 46, 24, .35); }
+.page-window-body .cs-open-visual .pair { gap: 8px; }
+.page-window-body .cs-sub { display: block; font-size: var(--type-s); line-height: 1.35; font-weight: 400; color: var(--win-text-2) !important; }
+.page-window-body .cs-title { margin: 2px 0 10px; font-size: var(--type-xl); line-height: 1.3; font-weight: 700; overflow-wrap: break-word; }
+.page-window-body .cs-line { margin: 0; max-width: none; padding: 8px 10px; border-radius: 4px; background: var(--win-field); box-shadow: var(--win-inset); font-size: var(--type-m); line-height: 1.5; color: #55555a; }
+
+/* The facts: Information rows, a bold name and its value. */
+.page-window-body .facts { display: block; margin-top: 16px; margin-bottom: 0; padding: 2px 12px; border: 0; border-radius: 4px; }
+.page-window-body .facts > div:first-child, .page-window-body .facts-rest > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; padding: 6px 0; }
+.page-window-body .facts-rest { display: block; }
+.page-window-body .facts-rest > div { border-top: 1px solid var(--win-divider); }
+.page-window-body .facts .lab { font-size: var(--type-m); font-weight: 600; color: var(--win-text); white-space: nowrap; }
+.page-window-body .fact-val { display: block; margin: 0; font-size: var(--type-m); line-height: 1.45; color: var(--win-text); }
+
+/* The section bar floats at the top while reading. */
+.page-window-body .case .secnav {
+  position: sticky; top: 8px; z-index: 10; margin-top: 18px; margin-left: auto; margin-right: auto; max-width: calc(100% - 2 * var(--pw-pad));
+  background: #e8e8ec;
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .1), 0 6px 16px -8px rgba(0, 0, 0, .3);
+}
+.page-window-body .cs-gap { height: 6px; }
+
+/* The numbered sections. */
+.page-window-body .cs-sec { display: block; margin-top: 0; margin-bottom: 0; padding: 22px 0 22px; border-top: 1px solid var(--win-divider); scroll-margin-top: 48px; }
+.page-window-body .cs-sec-first { border-top: 0; padding-top: 12px; }
+.page-window-body .cs-label { display: flex; align-items: baseline; gap: 8px; margin: 0 0 10px; }
+.page-window-body .cs-label .lab { font-weight: 500; font-variant-numeric: tabular-nums; }
+.page-window-body .cs-label h2 { margin: 0; font-size: var(--type-l); line-height: 1.3; font-weight: 700; text-box: normal; }
+.page-window-body :is(.cs-body, .ix-body) { padding-top: 0; }
+.page-window-body :is(.cs-body, .ix-body) > :first-child, .page-window-body .figures:first-child > div > * { text-box: normal; }
+/* The Work section's pictures may run wider than the text, up to the window. */
+.page-window-body .case > :is(.cs-sec-wide, .free-image) { margin-left: max(var(--pw-pad), (100% - var(--pw-wide-w)) / 2); margin-right: max(var(--pw-pad), (100% - var(--pw-wide-w)) / 2); }
+.page-window-body .cs-sec-wide .cs-body { padding-top: 0; }
+.page-window-body .cs-sec-wide .cs-label { max-width: var(--pw-text-w); margin-left: auto; margin-right: auto; }
+
+.page-window-body .did { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 24px; margin-top: 16px; max-width: none; }
+.page-window-body .did-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.page-window-body .did-two > div + div { margin: 0; padding: 0 0 0 24px; border: 0; border-left: 1px solid var(--win-divider); }
+.page-window-body .did p { margin: 4px 0 0; font-size: var(--type-m); line-height: 1.55; }
+
+/* Figures and results: white fields with the number in the title size. */
+.page-window-body .figures { display: grid; grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 0 0 14px; }
+.page-window-body .figures > div { padding: 10px 12px; border-radius: var(--win-radius-s); }
+.page-window-body .figures b { display: block; margin: 0; font-size: var(--type-xl); line-height: 1.3; font-weight: 700; white-space: normal; overflow-wrap: anywhere; color: var(--win-text); font-variant-numeric: tabular-nums; }
+.page-window-body .figures span { display: block; margin-top: 2px; font-size: var(--type-s); line-height: 1.4; font-weight: 400; color: var(--win-text-2); }
+.page-window-body .figures-big, .page-window-body .lab + .figures-big { margin: 8px 0 4px; }
+.page-window-body .figures-big b { font-size: var(--type-xl); }
+
+.page-window-body .mood { margin-top: 16px; }
+.page-window-body .moods { margin-top: 16px; }
+.page-window-body .mbg-thumb { border: 0; border-radius: var(--win-radius-s); background: var(--win-field); box-shadow: var(--win-inset); }
+.page-window-body .mbg-thumb:hover, .page-window-body .mbg-thumb:focus-visible { outline: 2px solid var(--win-text-2); outline-offset: -2px; }
+.page-window-body .mbg-head { font-size: var(--type-m); }
+/* Galleries keep the text column's width in every section, so thumbnails are one size on every page. */
+.page-window-body .cs-sec-wide .mbg { max-width: var(--pw-text-w); margin-left: auto; margin-right: auto; }
+.page-window-body .mbg { margin-top: 16px; }
+.page-window-body .work-key { margin: 0 0 12px; }
+.page-window-body .work-key + .work-grid { margin-top: 0; }
+.page-window-body .work-grid { gap: 10px; }
+.page-window-body .work-grid.cols-1 { max-width: 340px; }
+.page-window-body .work-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.page-window-body .work-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.page-window-body .work-grid-framed .media { outline: 0; box-shadow: var(--win-inset); }
+.page-window-body .work-context { grid-template-columns: 1fr 2fr; gap: 12px; margin-top: 12px; }
+.page-window-body .work-context p { font-size: var(--type-m); }
+
+.page-window-body .film { margin: 16px 0 0; overflow: hidden; border-radius: var(--win-radius-s); background: #1d1d1f; }
+.page-window-body .play { width: 56px; height: 56px; background: rgba(255, 255, 255, .92); color: #1d1d1f; }
+.page-window-body .film-start:hover .play { background: #fff; }
+.page-window-body :is(.iv-thumb, .iv-frame) { background: #1d1d1f; }
+.page-window-body .iv-thumb:hover .iv-play, .page-window-body .iv-thumb:focus-visible .iv-play { background: #fff; }
+.page-window-body :is(.film-ph-label, .film-note) { font-size: var(--type-s); color: rgba(255, 255, 255, .88); }
+
+/* The gallery: one picture at a time in a white field, with small push buttons. */
+.page-window-body .gallery { margin-top: 22px; padding-top: 0; border-top: 0; }
+.page-window-body .ig-archive { margin-top: 22px; padding-top: 0; border-top: 0; }
+.page-window-body .ig-tile { border-radius: var(--win-radius-s); overflow: hidden; box-shadow: var(--win-inset); }
+.page-window-body .ig-label { font-size: var(--type-s); color: var(--win-text-2); }
+.page-window-body .ig-title { font-size: var(--type-s); color: var(--win-text); }
+.page-window-body .gallery-arrows { gap: 6px; }
+.page-window-body .chev { width: 28px; height: 24px; border: 0; border-radius: 6px; color: var(--win-text); cursor: pointer; }
+.page-window-body .chev svg { width: 14px; height: 14px; }
+.page-window-body .chev:hover:not(:disabled) { background: #f2f2f4; }
+.page-window-body .chev:disabled { color: rgba(0, 0, 0, .3); }
+.page-window-body .gallery-note { font-size: var(--type-s); color: var(--win-text-2); }
+.page-window-body .gallery-frame { height: min(62vh, 58cqi); min-height: 200px; max-height: none; margin-top: 8px; padding: clamp(8px, 2cqi, 16px); border-radius: var(--win-radius-s); }
+.page-window-body .gallery-frame img { border-radius: 4px; }
+.page-window-body .dot::before { width: 7px; height: 7px; border: 0; background: rgba(0, 0, 0, .2); }
+.page-window-body .dot-on::before { background: var(--win-text); transform: none; }
+
+.page-window-body .outcome-note { margin-top: 12px; }
+.page-window-body .skills { margin-top: 18px; }
+/* Skills as tags. The slashes between them are only separators. */
+.page-window-body .skills p { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; max-width: none; font-size: 0; line-height: 0; }
+.page-window-body .skills p span { padding: 3px 9px; border-radius: 6px; font-size: var(--type-s); line-height: 1.4; color: var(--win-text); }
+.page-window-body .ext-link { margin-top: 16px; font-size: var(--type-m); }
+
+.page-window-body .also { display: block; margin-top: 0; padding: 16px 0 4px; border-top: 1px solid var(--win-divider); }
+.page-window-body .also ul { margin-top: 4px; font-size: var(--type-m); line-height: 1.5; }
+.page-window-body .also li a { display: inline-block; padding: 2px 0; color: var(--win-link); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Previous and next as push buttons, with All projects between. */
+.page-window-body .pn { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; margin-top: 16px; margin-bottom: 24px; padding: 16px 0 0; border-top: 1px solid var(--win-divider); }
+.page-window-body :is(.pn-prev, .pn-next) { display: block; padding: 8px 12px; border-radius: var(--win-radius-s); text-align: left; }
+.page-window-body .pn-next { grid-column: 3; text-align: right; justify-self: stretch; }
+.page-window-body .pn b { display: block; margin-top: 1px; font-size: var(--type-m); line-height: 1.35; font-weight: 600; }
+.page-window-body :is(.pn-prev, .pn-next):hover { background: #f2f2f4; }
+.page-window-body :is(.pn-prev, .pn-next):hover b { color: inherit; }
+.page-window-body .pn-all { display: inline-block; margin: 0; padding: 4px; font-size: var(--type-m); grid-column: 2; grid-row: 1; }
+
+/* ---------- Projects and category pages: the Finder view (sidebar and icons) ---------- */
+.page-window-body[data-page='projects'] .listing {
+  --pw-side: 232px; /* wide enough for the longest category name, Brand Communications, on one line */
+  display: grid; grid-template-columns: var(--pw-side) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; align-content: start;
+  min-height: 100%;
+  background: linear-gradient(to right, transparent calc(var(--pw-side) - 1px), var(--win-divider) calc(var(--pw-side) - 1px), var(--win-divider) var(--pw-side), var(--win-field) var(--pw-side));
+}
+.page-window-body[data-page='projects'] .listing-head { display: contents; padding: 0; }
+.page-window-body[data-page='projects'] .listing > *,
+.page-window-body[data-page='projects'] .listing-head > * { grid-column: 2; margin-left: var(--pw-pad); margin-right: var(--pw-pad); }
+.page-window-body[data-page='projects'] .listing-head > .cat-count { grid-row: 1; }
+.page-window-body[data-page='projects'] .listing-head > .listing-title { grid-row: 2; }
+.page-window-body[data-page='projects'] .listing-head > .listing-intro { grid-row: 3; }
+.page-window-body[data-page='projects'] .listing > .bands { grid-row: 4; }
+.page-window-body[data-page='projects'] .listing-head > .cat-index { grid-column: 1; grid-row: 1 / span 4; margin: 0; }
+.page-window-body .cat-count { margin-top: 20px; }
+.page-window-body .listing-title { margin: 20px 0 0; padding-top: 0; font-size: var(--type-xl); line-height: 1.3; font-weight: 700; }
+.page-window-body .cat-count + .listing-title { margin-top: 2px; }
+.page-window-body .listing-intro { margin: 4px 0 0; max-width: 600px; font-size: var(--type-m); line-height: 1.5; color: var(--win-text-2); }
+
+/* The categories as the sidebar, as in the Notes window. */
+.page-window-body[data-page='projects'] .cat-index {
+  position: sticky; top: 0; align-self: start;
+  display: flex; flex-direction: column; gap: 0; padding: 6px 0;
+  font-size: var(--type-m); font-weight: 400; line-height: 1.3; color: var(--win-text);
+}
+.page-window-body[data-page='projects'] .cat-index::before { content: 'Categories'; display: block; padding: 8px 10px 4px; font-size: var(--type-xs); font-weight: 600; color: var(--win-text-2); }
+.page-window-body[data-page='projects'] .cat-index-sep { display: none; }
+.page-window-body[data-page='projects'] .cat-index a { display: flex; align-items: center; gap: 6px; min-height: 28px; padding: 6px 10px; color: var(--win-text); white-space: nowrap; }
+.page-window-body[data-page='projects'] .cat-index a::before {
+  content: ''; flex: none; width: 16px; height: 13px;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 13'%3E%3Cpath d='M1.5 1.2h4.3l1.4 1.5h7.3v8.8H1.5z' fill='none' stroke='%232f6fde' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M1.5 4.3h13.5' stroke='%232f6fde' stroke-width='1.1'/%3E%3C/svg%3E");
+}
+.page-window-body[data-page='projects'] .cat-index a:hover { background: var(--win-hover); }
+.page-window-body[data-page='projects'] .cat-index a[aria-current='page'] { background: var(--win-on); font-weight: 600; }
+.page-window-body[data-page='projects'] .cat-n { margin-left: auto; padding-left: 8px; font-size: var(--type-s); font-weight: 400; line-height: 1; vertical-align: 0; color: var(--win-text-2); }
+
+/* The projects as icons with their names, as in the Bin: thumbnail, name, then the details. */
+.page-window-body .bands { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 22px 12px; align-content: start; margin-top: 16px; margin-bottom: 28px; }
+.page-window-body .band {
+  position: relative; display: flex; flex-direction: column; align-items: center; min-height: 0; overflow: visible;
+  padding: 4px 0; border: 0; border-radius: var(--win-radius-s); text-align: center; /* no side padding: the covers line up with the heading above */
+  background-image: linear-gradient(#fff, #fff) !important; color: var(--win-text) !important;
+}
+.page-window-body .band-visual {
+  order: -1; position: relative; top: auto; right: auto; width: 100%; margin: 0 0 6px; z-index: auto;
+  display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; min-height: 0; overflow: hidden; padding: 14px;
+  border-radius: var(--win-radius-s); background-color: inherit; box-shadow: var(--win-inset);
+  background: var(--pw-cover-field) !important; /* one neutral field for every cover: no project tint */
+}
+.page-window-body .band-evoke .band-visual { width: 100%; }
+.page-window-body .band-visual > * { height: 100%; max-width: 100%; display: flex; align-items: center; justify-content: center; }
+.page-window-body .band-visual .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+.page-window-body .band-visual .pair > * { height: 100%; display: flex; align-items: center; justify-content: center; }
+.page-window-body .band-visual :is(.media, .ph) { width: auto; height: auto; max-width: 100%; max-height: 100%; border-radius: 2px; box-shadow: 0 1px 3px rgba(48, 46, 24, .35); }
+.page-window-body .band-visual .ph { box-shadow: var(--win-inset); width: 70%; }
+.page-window-body .band-title { order: 0; display: inline-block; max-width: 100%; margin: 0; padding: 1px 5px; border-radius: 4px; font-size: var(--type-m); line-height: 1.3; font-weight: 600; }
+.page-window-body .band-top { order: 1; display: block; margin-top: 2px; font-size: var(--type-s); line-height: 1.4; color: var(--win-text-2); }
+.page-window-body .band-top > span { display: block; }
+.page-window-body .band-top b { font-weight: 400; }
+.page-window-body .band-arrow { display: none; }
+.page-window-body .band-line { order: 2; max-width: none; margin: 4px 0 0; font-size: var(--type-s); line-height: 1.4; }
+.page-window-body .band-format { order: 3; max-width: none; margin: 2px 0 0; font-size: var(--type-xs); line-height: 1.4; color: var(--win-text-2); }
+/* Pointing at or choosing an icon marks it as the desktop marks a chosen icon. */
+.page-window-body a.band:hover .band-visual { transform: none; outline: 1px solid rgba(0, 0, 0, .12); }
+.page-window-body a.band:is(:hover, :focus-visible) .band-title { background: var(--select); color: #fff; }
+.page-window-body a.band:focus-visible { outline-offset: 2px; border-radius: var(--win-radius-s); }
+
+/* ---------- About: the Notes window (who in the sidebar, the note on a white page) ---------- */
+.page-window-body .about {
+  --pw-side: 220px;
+  display: grid; grid-template-columns: var(--pw-side) minmax(0, 1fr); grid-auto-rows: min-content; align-content: start; min-height: 100%;
+  background: linear-gradient(to right, var(--win-side) calc(var(--pw-side) - 1px), var(--win-divider) calc(var(--pw-side) - 1px), var(--win-divider) var(--pw-side), var(--win-field) var(--pw-side));
+}
+.page-window-body .about > * { grid-column: 2; margin-left: max(var(--pw-pad), (100% - 680px) / 2); margin-right: max(var(--pw-pad), (100% - 680px) / 2); }
+.page-window-body .about > :is(.about-hero, .about-caption) { grid-column: 1; margin: 0; }
+.page-window-body .about-hero {
+  position: sticky; top: 0; grid-row: 1 / span 12; align-self: start;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  height: auto; padding: 24px 14px; background: none; color: var(--win-text); text-align: center;
+}
+.page-window-body .about-portrait { display: contents; }
+.page-window-body .about-photo,
+.page-window-body .about-portrait > .ph { order: -1; position: relative; width: 96px; aspect-ratio: 1; margin-bottom: 10px; transform: none; border-radius: 50%; overflow: hidden; }
+.page-window-body .about-photo .media { width: 100%; height: 100%; aspect-ratio: 1 !important; object-fit: cover; object-position: 50% 30%; border-radius: 50%; box-shadow: none; }
+.page-window-body .paper-clip { display: none; }
+.page-window-body .about-kicker { position: static; order: 1; font-size: var(--type-s); line-height: 1.35; color: var(--win-text-2); }
+.page-window-body .about-title-clip { position: static; order: 0; overflow: visible; }
+.page-window-body .about-title-clip h1 { position: static; margin: 0; font-size: var(--type-xl); line-height: 1.3; font-weight: 700; }
+.page-window-body .about-title-clip h1 br { display: none; }
+.page-window-body .about-portrait figcaption { order: 2; display: flex; flex-direction: column; align-items: center; margin: 8px 0 0; font-size: var(--type-s); line-height: 1.4; white-space: normal; color: var(--win-text-2); }
+.page-window-body .about-portrait figcaption b { font-size: var(--type-m); font-weight: 600; color: var(--win-text); }
+.page-window-body .about-caption { flex-direction: column; align-items: center; gap: 0; padding: 0 var(--pw-pad) 16px; background: var(--win-side); border-bottom: 1px solid var(--win-divider); font-size: var(--type-s); line-height: 1.4; text-align: center; color: var(--win-text-2); }
+@media (max-width: 899px) { .page-window-body .about-caption.m-only { display: flex; } }
+.page-window-body .about-caption b { font-size: var(--type-m); font-weight: 600; color: var(--win-text); }
+
+.page-window-body .ix-sec { display: block; padding: 20px 0; border-top: 0; border-bottom: 1px solid var(--win-divider); }
+.page-window-body .about > .ix-sec:last-child { border-bottom: 0; margin-bottom: 16px; }
+.page-window-body .ix-label { display: flex; align-items: baseline; gap: 8px; margin: 0 0 10px; }
+.page-window-body .ix-label .lab { font-weight: 500; font-variant-numeric: tabular-nums; } /* 01 to 04 all the same width, so every section title starts at the same x */
+.page-window-body .ix-label h2 { margin: 0; font-size: var(--type-l); line-height: 1.3; font-weight: 700; text-box: normal; }
+.page-window-body .ix-body-intro { display: block; }
+.page-window-body .about-statement { margin: 0; font-size: var(--type-l); line-height: 1.5; font-weight: 400; }
+.page-window-body .about-more { margin: 10px 0 0; max-width: none; font-size: var(--type-m); line-height: 1.55; }
+.page-window-body .about-languages { margin-top: 12px; font-size: var(--type-m); line-height: 1.5; }
+.page-window-body .about-languages b { font-weight: 600; }
+/* Rows: a key on the left, title and note on the right, as the Information window's rows. */
+.page-window-body :is(.ix-row, .edu-row) {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 12px; align-items: baseline;
+  padding: 8px 0; border-bottom: 1px solid var(--win-divider); font-size: var(--type-m); line-height: 1.45;
+}
+.page-window-body :is(.ix-row, .edu-row) > * { text-box: normal; }
+.page-window-body :is(.ix-row, .edu-row):first-child { padding-top: 0; }
+.page-window-body .ix-row:last-child, .page-window-body .edu:last-child .edu-last { border-bottom: 0; padding-bottom: 0; }
+.page-window-body .ix-row > .lab { grid-column: 1; grid-row: 1 / span 2; font-size: var(--type-s); font-weight: 400; font-variant-numeric: tabular-nums; }
+.page-window-body .ix-row-title { grid-column: 2; display: block; margin: 0; font-size: var(--type-m); line-height: 1.4; font-weight: 600; }
+.page-window-body .ix-row-note { grid-column: 2; display: block; margin: 2px 0 0; font-size: var(--type-m); line-height: 1.5; color: var(--win-text-2); }
+/* Skills rows have no number: title, note and divider start at the section heading's left edge. */
+.page-window-body .ix-row-plain { grid-template-columns: minmax(0, 1fr); }
+.page-window-body .ix-row-plain > :is(.ix-row-title, .ix-row-note) { grid-column: 1; }
+.page-window-body .ix-row-note b { font-weight: 600; color: var(--win-text); }
+.page-window-body .edu-key { grid-column: 1; font-size: var(--type-s); color: var(--win-text-2); }
+.page-window-body .edu-val { grid-column: 2; }
+.page-window-body .edu-note { grid-column: 2; margin: 4px 0 0; font-size: var(--type-m); line-height: 1.5; color: var(--win-text-2); }
+.page-window-body .edu + .edu { margin-top: 14px; }
+
+/* ---------- Publications: Apple Books-style window (Zafran, 9 Dec 2026) ----------
+   A sidebar the full height of the window, the traffic lights inside it (the window bar shrinks to the
+   sidebar's top), and the covers straight on the white page, four to a row. */
+.page-window-body .pub { margin-left: max(var(--pw-pad), (100% - var(--pw-wide-w)) / 2); margin-right: max(var(--pw-pad), (100% - var(--pw-wide-w)) / 2); }
+.page-window-body[data-page='publications'] { padding: 0; }
+.page-window-body[data-page='publications'] .listing { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100%; }
+.pubs-side { display: flex; flex-direction: column; padding: 52px 10px 12px; background: #f3f3f1; border-right: 1px solid var(--win-divider); font-family: var(--ui); color: var(--win-text); }
+.pubs-side ul { margin: 0; padding: 0; list-style: none; }
+.pubs-side-heading { margin: 14px 10px 4px; font-size: var(--type-s); font-weight: 700; }
+.pubs-side-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 10px; border-radius: 8px; font: inherit; font-size: var(--type-m); text-align: left; color: inherit; white-space: nowrap; }
+.pubs-side-item svg { flex: none; color: #6e6e73; }
+.pubs-side-item:hover { background: var(--win-hover); }
+.pubs-side-item.on { background: #2b2b2e; color: #fff; font-weight: 600; }
+.pubs-side-item.on svg { color: #fff; }
+.pubs-side-count { margin-left: auto; font-size: var(--type-xs); color: var(--win-text-2); }
+.pubs-side-item.on .pubs-side-count { color: rgba(255, 255, 255, .75); }
+.pubs-search { display: block; margin: 4px 0 2px; }
+.pubs-search[hidden] { display: none; }
+.pubs-search input { width: 100%; padding: 5px 10px; border: 0; border-radius: 8px; background: #fff; box-shadow: var(--win-inset); font: inherit; font-size: var(--type-m); color: var(--win-text); }
+.pubs-side-me { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; font-size: var(--type-m); font-weight: 600; color: inherit; text-decoration: none; }
+.pubs-side-me:hover { background: var(--win-hover); }
+.pubs-side-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; background: #dfe3ea; }
+.pubs-main { min-width: 0; padding: 0 28px 28px; background: #fff; }
+.pubs-main .listing-head { padding: 0; }
+.page-window-body h1.pubs-heading { margin: 44px 0 0; font-family: 'New York', Georgia, 'Times New Roman', 'Liberation Serif', serif; font-size: 34px; line-height: 1.15; letter-spacing: -0.01em; font-weight: 700; color: var(--win-text); }
+.pubs-main .listing-intro { margin-top: 8px; }
+.pubs-empty { margin: 24px 0; font-size: var(--type-m); color: var(--win-text-2); }
+.page-window-body .pubs-books { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; margin: 22px 0 28px; padding: 0; }
+.page-window-body[data-page='publications'] .listing > * { margin-left: 0; margin-right: 0; }
+.page-window-body .pubs-main .pubs-articles { margin: 8px 0 28px; }
+.page-window-body .pubs-articles { margin-top: 8px; }
+.page-window-body .pubs-articles .lab { margin: 0; font-size: var(--type-s); font-weight: 600; color: var(--win-text-2); }
+.page-window-body .pubs-articles-grid { margin-top: 12px; }
+.page-window-body .pubs-articles-grid li { padding: 0; border: 0; }
+.page-window-body .pubs-cover-article img { display: block; width: 100%; height: auto; box-shadow: 0 1px 3px rgba(48, 46, 24, .3); }
+/* The window bar becomes the top of the sidebar: the lights stay, the title goes, dragging still works there. */
+.window[data-kind='publications'] .window-bar { position: absolute; top: 0; left: 0; z-index: 2; width: 232px; height: 48px; padding-left: 14px; background: none; }
+.window[data-kind='publications'] .window-title { display: none; }
+.page-window-body .pubs-book { gap: 8px; }
+.page-window-body .pubs-cover { display: block; background: none; }
+.page-window-body .pubs-cover img { border-radius: 0; box-shadow: none; }
+.page-window-body .pubs-title { font-size: var(--type-m); line-height: 1.35; font-weight: 600; color: var(--win-text); }
+.page-window-body .pubs-meta { margin-top: 1px; font-size: var(--type-s); font-weight: 400; color: var(--win-text-2); }
+.page-window-body .pubs-desc { margin-top: 6px; font-size: var(--type-s); line-height: 1.45; }
+.page-window-body .pubs-project { margin-top: 6px; font-size: var(--type-s); color: var(--win-text-2); }
+.page-window-body .pubs-articles { margin-bottom: 28px; padding-top: 16px; border-top: 1px solid var(--win-divider); }
+.page-window-body .pubs-articles ul { gap: 0; margin-top: 6px; }
+.page-window-body .pubs-articles li { padding: 8px 0; border-bottom: 1px solid var(--win-divider); }
+.page-window-body .pubs-articles-grid li { padding: 0; border: 0; }
+
+/* One book (the flipbook) and Read as text. */
+.page-window-body .pub { padding: 20px 0 28px; }
+.page-window-body .pub-head, .page-window-body .pub:not(.pub-textpage) .pub-head { display: block; max-width: var(--pw-text-w); }
+.page-window-body .pub-crumb { margin: 0 0 6px; font-size: var(--type-m); }
+.page-window-body .pub-crumb a::before { content: '‹ '; }
+.page-window-body .pub-title { font-size: var(--type-xl); line-height: 1.3; font-weight: 700; }
+.page-window-body .pub-meta { margin-top: 2px; font-size: var(--type-s); font-weight: 400; color: var(--win-text-2); }
+.page-window-body .pub-desc { margin-top: 8px; font-size: var(--type-m); line-height: 1.55; }
+.page-window-body .pub-alt { margin-top: 8px; font-size: var(--type-s); color: var(--win-text-2); }
+.page-window-body .pub-alt span { display: block; color: var(--win-text-2); }
+.page-window-body .fb { margin-top: 16px; padding: clamp(10px, 3cqi, 24px) clamp(8px, 2cqi, 16px) 0; border-radius: var(--win-radius-s); background: var(--win-field); box-shadow: var(--win-inset); }
+.page-window-body .fb-controls { margin-top: 10px; padding: 8px 0 10px; background: var(--win-field); }
+.page-window-body :is(.fb-btn, .fb-text-btn) { border: 0; color: var(--win-text); }
+.page-window-body .fb-btn { width: 32px; height: 28px; border-radius: 6px; }
+.page-window-body .fb-text-btn { min-height: 28px; padding: 0 12px; border-radius: 6px; font-size: var(--type-m); font-weight: 500; }
+.page-window-body :is(.fb-btn:hover:not(:disabled), .fb-text-btn:hover, .fb-text-btn[aria-expanded='true']) { background: #ececef; color: var(--win-text); }
+.page-window-body .fb-count { font-size: var(--type-m); font-weight: 500; }
+.page-window-body .fb-thumbs { margin-top: 6px; padding: 14px 0 16px; border-top: 1px solid var(--win-divider); }
+.page-window-body .fb-thumbs button { font-size: var(--type-s); color: var(--win-text-2); border-radius: 4px; }
+.page-window-body .fb-thumbs button[aria-current] { border-color: var(--select); font-weight: 600; color: var(--win-text); }
+.page-window-body .pub-text { max-width: var(--pw-text-w); }
+.page-window-body .pub-page { border-top: 1px solid var(--win-divider); }
+.page-window-body .pub-page p { font-size: var(--type-m); }
+
+/* ---------- Contact: the Contacts card ---------- */
+.page-window-body .contact { max-width: 520px; margin: 0 auto; padding: clamp(20px, 5cqi, 48px) var(--pw-pad) 32px; }
+.page-window-body .contact > h1.visually-hidden { position: static; width: auto; height: auto; margin: 0; padding: 18px 12px 0; overflow: visible; clip-path: none; white-space: normal; border-radius: var(--win-radius-s) var(--win-radius-s) 0 0; background: var(--win-panel); font-size: var(--type-xl); line-height: 1.3; font-weight: 700; text-align: center; }
+.page-window-body .contact-ways { display: block; margin: 0; padding: 14px 12px 10px; border-radius: 0 0 var(--win-radius-s) var(--win-radius-s); background: var(--win-panel); }
+.page-window-body .contact-ways::before { content: ''; display: block; margin-bottom: 8px; border-top: 1px solid rgba(0, 0, 0, .12); }
+.page-window-body .contact-ways a { display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 12px; row-gap: 2px; align-items: center; padding: 6px 4px; border-radius: var(--win-radius-s); }
+.page-window-body .contact-ways a::before { content: ''; grid-row: 1 / span 2; width: 32px; height: 32px; border-radius: 8px; background: #e6e6e3 no-repeat center / 18px 18px; }
+.page-window-body .contact-ways a[href^='mailto']::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%233a3a3c' stroke-width='1.4'%3E%3Crect x='2' y='4' width='14' height='10' rx='1.5'/%3E%3Cpath d='m2.5 5 6.5 5 6.5-5'/%3E%3C/svg%3E"); }
+.page-window-body .contact-ways a[href*='instagram']::before { background-color: #f8e1e7; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23b8456b' stroke-width='1.4'%3E%3Crect x='2.5' y='2.5' width='13' height='13' rx='3.5'/%3E%3Ccircle cx='9' cy='9' r='3'/%3E%3Ccircle cx='13' cy='5' r='.6' fill='%23b8456b'/%3E%3C/svg%3E"); }
+.page-window-body .contact-ways a[href*='linkedin']::before { background-color: #dfe8f5; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='%232a5ea8'%3E%3Crect x='3' y='7' width='2.4' height='8'/%3E%3Ccircle cx='4.2' cy='4.2' r='1.4'/%3E%3Cpath d='M7.5 7h2.3v1.2c.5-.8 1.4-1.4 2.6-1.4 2 0 2.6 1.3 2.6 3.2V15h-2.4v-4.4c0-1-.3-1.7-1.2-1.7-1 0-1.5.7-1.5 1.8V15H7.5z'/%3E%3C/svg%3E"); }
+.page-window-body .contact-ways a:hover { background: var(--win-hover); color: inherit; }
+.page-window-body .contact-ways a:focus-visible { color: inherit; outline-offset: 0; }
+.page-window-body .contact-word { grid-column: 2; grid-row: 1; font-size: var(--type-m) !important; line-height: 1.3; font-weight: 600; white-space: normal; }
+.page-window-body .contact-word > span { margin-left: 0 !important; display: inline; }
+.page-window-body .contact-detail { grid-column: 2; grid-row: 2; justify-self: start; font-size: var(--type-m); font-weight: 400; white-space: normal; overflow-wrap: anywhere; color: var(--win-text-2); }
+.page-window-body .contact-arrow { margin-left: 6px; color: var(--win-text-2); }
+@media (hover: hover) { .page-window-body .contact-ways a:hover { color: inherit; } }
+
+/* ---------- 404: the Error dialog ---------- */
+.page-window-body .not-found {
+  display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 14px; align-content: start;
+  width: min(400px, 100% - 2 * var(--pw-pad)); margin: clamp(28px, 10cqi, 96px) auto 32px; padding: 16px 16px 14px;
+  border-radius: var(--win-radius); background: var(--win-panel);
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .28), 1px 2px 3px rgba(0, 0, 0, .12), 0 18px 40px -16px rgba(0, 0, 0, .3);
+}
+.page-window-body .not-found::before {
+  content: ''; grid-row: 1 / span 3; width: 52px; height: 48px;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 52'%3E%3Cpath d='M28 3 54 49H2z' fill='%23ffcc00' stroke='%23e0a800' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M28 18v15' stroke='%231d1d1f' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='28' cy='41' r='2.8' fill='%231d1d1f'/%3E%3C/svg%3E");
+}
+.page-window-body .not-found > * { grid-column: 2; }
+.page-window-body .not-found h1 { margin: 0; font-size: var(--type-m); line-height: 1.35; font-weight: 700; }
+.page-window-body .not-found p { margin: 0 0 8px; max-width: none; font-size: var(--type-m); line-height: 1.45; }
+.page-window-body .not-found .text-link { justify-self: end; padding: 6px 12px; border-radius: 6px; background: var(--select); color: #fff; font-size: var(--type-m); font-weight: 500; text-decoration: none; }
+.page-window-body .not-found .text-link:hover { background: #2762c8; color: #fff; }
+
+/* About keeps its sidebar while the window is 720 px or wider, whatever the screen: the name and place
+   stay in the sidebar card (the screen-size .d-only / .m-only switch would move them out of it on a
+   tablet and leave the sidebar in bands with a gap above the text). */
+@container page (width >= 720px) {
+  .page-window-body .about-portrait figcaption.d-only { display: flex !important; }
+  .page-window-body .about > .about-caption.m-only { display: none; }
+}
+
+/* ---------- narrower windows (and phones, where the window is the whole screen) ---------- */
+@container page (width < 720px) {
+  .page-window-body[data-page='projects'] .listing { display: block; background: var(--win-field); }
+  .page-window-body[data-page='projects'] .listing-head > * { margin-left: var(--pw-pad); margin-right: var(--pw-pad); }
+  /* The sidebar becomes a strip of categories that scrolls sideways, as the Notes tabs do on a phone. */
+  .page-window-body[data-page='projects'] .cat-index {
+    position: static; flex-direction: row; gap: 0; margin: 12px 0 0; padding: 0 calc(var(--pw-pad) - 10px);
+    overflow-x: auto; scrollbar-width: none; background: var(--win-side); border-top: 1px solid var(--win-divider); border-bottom: 1px solid var(--win-divider);
+  }
+  .page-window-body[data-page='projects'] .listing-head > .cat-index { margin: 12px 0 0; }
+  .page-window-body[data-page='projects'] .cat-index::before { display: none; }
+  .page-window-body[data-page='projects'] .cat-index a { flex: none; padding: 9px 10px; white-space: nowrap; }
+  .page-window-body[data-page='projects'] .cat-index a::before { display: none; }
+  .page-window-body[data-page='projects'] .cat-n { padding-left: 6px; }
+  .page-window-body .about { display: block; background: var(--win-field); }
+  .page-window-body .about > * { margin-left: var(--pw-pad); margin-right: var(--pw-pad); }
+  .page-window-body .about > .about-hero { position: static; margin: 0; padding: 20px var(--pw-pad) 16px; background: var(--win-side); border-bottom: 1px solid var(--win-divider); }
+  .page-window-body .about > .about-hero:has(+ .about-caption.m-only) { padding-bottom: 6px; border-bottom: 0; }
+  .page-window-body .about > .about-caption { margin: 0; }
+}
+@container page (width < 560px) {
+  .page-window-body .cs-open-grid { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+  .page-window-body .cs-open-grid > .cs-open-visual { grid-column: 1 !important; grid-row: 1; }
+  .page-window-body .cs-open-grid > .cs-open-text { grid-column: 1; grid-row: 2; }
+  /* Stacked, the cover keeps its size choice inside the full-width field (168px at Standard). */
+  .page-window-body .cs-open-visual > * { width: min(100%, calc(var(--pw-cover) * .84)); }
+  .page-window-body .case-evoke .cs-open-grid:not(:has(> [class*='el-cover-'])) .cs-open-visual > * { width: 100%; }
+  .page-window-body .facts > div:first-child, .page-window-body .facts-rest > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .page-window-body .did-two { grid-template-columns: minmax(0, 1fr); }
+  .page-window-body .did-two > div + div { padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--win-divider); }
+  .page-window-body .work-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-window-body .work-grid.cols-1 { max-width: none; }
+  .page-window-body .work-context { grid-template-columns: minmax(0, 1fr); }
+  .page-window-body .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-window-body .pn { grid-template-columns: minmax(0, 1fr); }
+  .page-window-body :is(.pn-prev, .pn-next) { grid-column: 1; text-align: left; }
+  .page-window-body .pn-all { grid-column: 1; grid-row: auto; justify-self: center; }
+  .page-window-body .bands { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 18px 8px; }
+  .page-window-body .band-visual { padding: 10px; }
+  .page-window-body :is(.ix-row, .edu-row) { grid-template-columns: minmax(0, 1fr); }
+  .page-window-body :is(.ix-row > .lab, .edu-key) { grid-row: auto; }
+  .page-window-body :is(.ix-row-title, .ix-row-note, .edu-val, .edu-note) { grid-column: 1; }
+  .page-window-body .pubs-books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; padding: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-window-body :is(.pn-prev, .pn-next, .chev, .cat-index a, .secnav a, .contact-ways a) { transition: background-color .15s; }
+}
+
+/* Shared values for the fixes below. */
+.page-window-body { --pw-cover-field: #e9e9eb; }
+
+/* Long reading: case studies and About use a larger body size than the windows' 13px base, so running
+   text is comfortable to read; labels, captions and meta stay on the small sizes of the scale. */
+.page-window-body:is([data-page='project'], [data-page='about']) :is(.body-text, .cs-sec p, .cs-sec li, .about p) {
+  font-size: var(--type-l); line-height: 1.6;
+}
+
+/* Contact: the approved Contacts card (src/components/desktop/window-bodies.tsx ContactBody), the same as the
+   Contacts window, with its profile, tagline and three rows; the window is as tall as the card. */
+.page-window-body[data-page='contact'] { padding: 0; background: none; }
+.page-window-body[data-page='contact'] .contacts { margin-top: 0; }
+
+/* The section tabs stay at the top while scrolling on a full-width strip of the window grey, so the
+   text scrolling underneath never shows around them. */
+.page-window-body .case .secnav { top: 0; padding: 6px 0; box-shadow: 0 0 0 100vmax rgb(240, 240, 242); clip-path: inset(0 -100vmax); }
+/* The Contacts card keeps the Contacts window's own line height and its capitalised sidebar heading. */
+.page-window-body[data-page='contact'] { line-height: 1.35; }
+.page-window-body[data-page='contact'] .contacts-heading { text-transform: uppercase; letter-spacing: .04em; }
+
+/* A category strip that scrolls sideways fades at its right edge, so it is clear more names follow. */
+.page-window-body .cat-index[data-scrolls]:not([data-end]) { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+
+/* Narrow windows (phones): the project cards switch from Finder's icon view to its list view, one project
+   per row with the cover beside the words, so nothing is squeezed into two narrow columns. */
+@container page (width < 480px) {
+  .page-window-body .bands { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .page-window-body .band { display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 12px; align-items: start; align-content: start; padding: 12px 0; text-align: left; border-bottom: 1px solid var(--win-divider); border-radius: 0; }
+  .page-window-body .band > * { grid-column: 2; }
+  .page-window-body .band-visual { grid-column: 1; grid-row: 1 / span 5; margin: 0; aspect-ratio: 1; padding: 6px; }
+  .page-window-body .band-title { justify-self: start; padding-inline: 0; }
+  .page-window-body a.band:is(:hover, :focus-visible) .band-title { padding-inline: 5px; margin-left: -5px; }
+}
+
+@media (max-width: 599px) {
+  .page-window-body[data-page='publications'] .listing { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .window[data-kind='publications'] .window-bar { position: static; width: auto; height: 44px; padding-left: 10px; }
+  .window[data-kind='publications'] .window-title { display: block; }
+  .pubs-side { padding: 12px 14px 14px; border-right: 0; border-bottom: 1px solid var(--win-divider); }
+  .pubs-side-heading, .pubs-side ul.pubs-side-top, .pubs-side-me { display: none; }
+  .pubs-side ul { display: flex; flex-wrap: wrap; gap: 10px 8px; margin: 0 0 12px; }
+  .pubs-side ul:last-of-type { margin-bottom: 2px; }
+  .pubs-search { display: block !important; margin: 0 0 12px; }
+  .pubs-side-item { width: auto; padding: 6px 12px; border-radius: 999px; background: rgba(0, 0, 0, .06); font-size: var(--type-s); line-height: 1.2; }
+  .pubs-side-item svg { display: none; }
+  .pubs-side-count { margin-left: 6px; }
+  .pubs-main { padding: 0 16px 20px; }
+  .page-window-body h1.pubs-heading { margin-top: 18px; font-size: 26px; }
+  .page-window-body .pubs-books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
+}
+
+/* FC Yeah! only (Zafran, 9 Dec 22:53 and 23:05): thumbnail tiles take each photo's own shape at a
+   shared row height and the gallery viewer has no panel, so portrait photos get no white side bars.
+   Nothing is cropped. Every other project keeps its framed tiles. */
+.case-fc-yeah .mbg-grid li { flex: 0 0 auto; max-width: var(--mbg-tile); }
+.case-fc-yeah .mbg-thumb { display: flex; align-items: center; justify-content: center; width: auto; height: calc(var(--mbg-tile) * 2 / 3); aspect-ratio: auto; padding: 0; border: 0; background: none; box-shadow: none; }
+.case-fc-yeah .mbg-thumb img { width: auto; height: auto; max-width: var(--mbg-tile); max-height: 100%; border-radius: var(--win-radius-s, 6px); box-shadow: var(--win-inset, none); }
+.case-fc-yeah .mbg-thumb:hover, .case-fc-yeah .mbg-thumb:focus-visible { outline: 0; }
+.case-fc-yeah .mbg-thumb:hover img, .case-fc-yeah .mbg-thumb:focus-visible img { outline: 2px solid var(--win-text-2, var(--olive)); outline-offset: -2px; }
+.page-window-body .case-fc-yeah .gallery-frame, .case-fc-yeah .gallery-frame { background: none; box-shadow: none; padding: 0; }
+
+/* Visual presentation changes approved by Zafran (9 Dec 23:43). Every image stays whole; nothing is cropped. */
+/* FC Yeah!: the single behind-the-scenes photo shown larger, at its own shape. */
+.case-fc-yeah .mbg-row[data-n='1'] li { flex: 0 1 400px; }
+.case-fc-yeah .mbg-row .mbg-thumb { display: block; width: 100%; height: auto; }
+.case-fc-yeah .mbg-row .mbg-thumb img { width: 100%; max-width: none; max-height: none; }
+/* BERSIH: the square posters in square tiles, so they are no longer shrunk inside 3:2 frames. */
+.case-bersih .mbg-thumb { aspect-ratio: 1 / 1; }
+@container page (width < 560px) {
+  /* Carousels on phones: a taller frame, so portrait photos are no longer capped at about 215px. */
+  .page-window-body .gallery-frame { height: min(70vh, 125cqi); }
+  /* BERSIH FAQ: every page is the same A4 shape, so it fills the width at its own height. */
+  .page-window-body .case-bersih .gallery-frame { height: auto; }
+  .page-window-body .case-bersih .gallery-frame img { width: 100%; height: auto; max-height: none; }
+}

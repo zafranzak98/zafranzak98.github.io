@@ -1,0 +1,63 @@
+# Publication PDF uploader (Sveltia CMS) at /admin/books/, opened from "Publication PDFs" in the
+# website editor's top bar. It saves to the PRIVATE repository zafranzak98/portfolio-publications,
+# so the original PDFs are never part of the public website or its repository. The build reads
+# them from pdfs/ with the read-only PUBLICATIONS_TOKEN and publishes page images only
+# (scripts/publications.mjs). Sign-in is the same as /admin; its GitHub App, "Zafran Website Editor", must be installed on
+# portfolio-publications, or the uploader says "You don't have access": github.com/settings/installations
+# → the app → Configure → Repository access (or github.com/settings/apps → the app → Install App).
+
+backend:
+  name: github
+  repo: zafranzak98/portfolio-publications
+  branch: main
+  base_url: https://sveltia-cms-auth.zafranzak98.workers.dev
+  auth_methods: [oauth]
+  commit_messages:
+    create: 'PDF uploader: add "{{slug}}"'
+    update: 'PDF uploader: update "{{slug}}"'
+    delete: 'PDF uploader: delete "{{slug}}"'
+    uploadMedia: 'PDF uploader: upload "{{path}}"'
+    deleteMedia: 'PDF uploader: delete "{{path}}"'
+
+app_title: Publication PDFs · Zafran Zakaria
+logo:
+  src: /apple-touch-icon.png
+
+# The PDFs themselves, up to 30 MB: the editor saves through GitHub's API, which refuses requests over
+# 45 MB, and a file grows by a third on the way. Larger PDFs go in the release "Publications" (see README).
+media_folder: pdfs
+public_folder: ''
+media_libraries:
+  default:
+    config:
+      max_file_size: 31457280
+      # "Cancel Me Not.pdf" is saved as cancel-me-not.pdf: the name to type in the Publication.
+      slugify_filename: true
+
+collections:
+  - name: pdfs
+    label: Publication PDFs
+    label_singular: Publication PDF
+    description: >-
+      PDFs up to 30 MB can be saved here, and they stay private. For a larger file, click "Upload a
+      large PDF (over 30 MB)": it uploads the file privately and fills in the publication's PDF file
+      name for you. If that page reports a problem, "Large PDFs on GitHub (backup)" opens the private
+      release: drag the file in, press "Update release", then type its exact file name in the
+      publication's "PDF file name" field in the website editor, and Save.
+    folder: uploads
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: '{{title}}'
+    identifier_field: title
+    summary: '{{title}} · {{pdf}}'
+    fields:
+      - { name: title, label: Book, widget: string, maxlength: 80, hint: 'The book this PDF is for, to find it again here.' }
+      - name: pdf
+        label: PDF
+        widget: file
+        accept: application/pdf
+        media_folder: /pdfs
+        public_folder: ''
+        hint: 'Up to 30 MB (GitHub refuses larger saves from the editor). Its file name (after uploading) is what goes in "PDF file name" in the Publication.'

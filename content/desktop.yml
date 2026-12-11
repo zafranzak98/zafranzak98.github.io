@@ -1,0 +1,117 @@
+dock:
+  - key: publications
+    opens: publications
+    group: 1
+    label: Publications
+    icon: /media/desktop/dock/livres.webp
+  - key: all-projects
+    opens: all-projects
+    group: 1
+    label: All projects
+    icon: /media/desktop/dock/launchpad.webp
+  - key: cv
+    opens: cv
+    group: 1
+    label: CV
+    icon: /media/desktop/dock/textedit.webp
+  - key: error
+    opens: error
+    group: 1
+    label: Error
+    icon: /media/desktop/dock/alertcautionbadgeicon.webp
+  - key: notes
+    opens: about
+    group: 2
+    label: Notes
+    icon: /media/desktop/dock/notes.webp
+  - key: calendar
+    opens: calendar
+    group: 2
+    label: Calendar
+    icon: /media/desktop/dock/calendrier.webp
+  - key: stickies
+    opens: stickies
+    group: 2
+    label: Stickies
+    icon: /media/desktop/dock/aide-m-moire.webp
+  - key: photos
+    opens: photos
+    group: 2
+    label: Photos
+    icon: /media/desktop/dock/photos.webp
+  - key: mail
+    opens: contact
+    group: 3
+    label: Contact
+    icon: /media/desktop/dock/contacts.webp
+bin:
+  label: Bin
+  icon_full: /media/desktop/dock/s-trashfull-2x.webp
+  icon_empty: /media/desktop/dock/s-trashempty-2x.webp
+publications_icon: /media/desktop/dock/livres.webp
+photos_icon: /media/desktop/dock/photos.webp
+document_icon: /media/desktop/dock/desktop-document.png
+wallpaper:
+  desktop: /media/desktop/wallpaper-desktop.webp
+  phone: /media/desktop/wallpaper-phone.webp
+  alt: Zafran sitting on a hill above Sheffield, looking out over the city
+photos:
+  - image: /media/desktop/photos/2022-01.jpg
+    album: INTI Subang
+    year: '2022'
+    month: June
+    alt: 'Notes on an iPad and in a notebook at a studio desk'
+  - image: /media/desktop/photos/2022-02.jpg
+    album: INTI Subang
+    year: '2022'
+    month: June
+    alt: 'A Prada window display model in a glass case at the INTI ICAD campus'
+  - image: /media/desktop/photos/2022-03.jpg
+    album: INTI Subang
+    year: '2022'
+    month: June
+    alt: 'A selfie in a black face mask in the studio, with a classmate smiling in the background'
+  - image: /media/desktop/photos/2022-04.jpg
+    album: INTI Subang
+    year: '2022'
+    month: July
+    project: we-matter-too-the-handbook-of-lgbtq
+    alt: 'A hand holding a printed copy of We Matter Too: The Handbook of LGBTQIA+, Issue 1'
+  - image: /media/desktop/photos/2022-05.jpg
+    album: INTI Subang
+    year: '2022'
+    month: July
+    alt: 'Eight classmates dressed in black, standing together in the INTI ICAD foyer'
+  - image: /media/desktop/photos/2022-06.jpg
+    album: INTI Subang
+    year: '2022'
+    project: we-matter-too-the-handbook-of-lgbtq
+    alt: 'Standing behind the We Matter Too stand, with a rainbow flag, zines and postcards on the table'
+  - image: /media/desktop/photos/2022-07.jpg
+    album: INTI Subang
+    year: '2022'
+    alt: 'Wearing a patchwork tote bag made from denim, red fabric and tartan'
+  - image: /media/desktop/photos/2022-08.jpg
+    album: INTI Subang
+    year: '2022'
+    alt: 'Classmates in the studio holding up the patchwork denim tote bag'
+interests:
+  - 'New music: Halsey, Hozier, NIKI, FKA twigs'
+  - Festivals
+  - Cinema and exhibitions
+  - Architecture and interiors
+  - Beauty brands, creators and publications
+  - Independent fashion brands, such as Lucy & Yak
+  - Politics and pop culture
+  - Gaming
+  - The gym
+error:
+  title: Studio Error
+  text: '"final-FINAL-v7.indd" could not be found. It was renamed "final-FINAL-v8.indd" at 2 a.m.'
+  button: Make a coffee and try again
+contact:
+  email_icon: /media/desktop/contacts/mail.webp
+  instagram_icon: /media/desktop/contacts/modern-new-instagram-gradient-icon-vector.webp
+  linkedin_icon: /media/desktop/contacts/li-in-bug-square.webp
+  photo: /media/desktop/contacts/memoji.webp
+  descriptor: Marketing · Creative · Communications

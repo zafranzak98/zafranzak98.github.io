@@ -24,7 +24,7 @@ export const categoryWords = (slug: string) => {
 }
 export type ListingWords = { slug?: string; title: string; intro: string; count?: number; labels?: { category: string } }
 
-export const headerWords = () => withOwnWords('header', { name: site.name, nav: { about: 'About', projects: 'Projects', cv: 'CV', email: 'Email', instagram: 'Instagram', linkedin: 'LinkedIn', menu_cv: 'Download CV' } })
+export const headerWords = () => withOwnWords('header', { name: site.name, nav: { about: 'About', projects: 'Projects', publications: 'Publications', cv: 'CV', contact: 'Contact', menu_cv: 'Download CV' } })
 export type HeaderWords = ReturnType<typeof headerWords>
 export const footerWords = () => withOwnWords('footer', { kicker: 'Contact', title: "Let's talk", email: site.email, top: 'Back to top ↑', pages: { home: 'Home', about: 'About', projects: 'Projects' }, social: { instagram: 'Instagram ↗', linkedin: 'LinkedIn ↗' }, credit: 'Zafran Zakaria. All rights reserved.' })
 export type FooterWords = ReturnType<typeof footerWords>

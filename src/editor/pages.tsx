@@ -51,7 +51,7 @@ export function standardLayout(page: PageDef): Data {
 function SharedNote({ part }: { part: 'header' | 'footer' }) {
   return (
     <div className="shared-note" role="note">
-      <b>Shared {part}.</b> One copy, shown on every page: Homepage, About, Projects, every category and every case study. A change here reaches all of them when published.
+      <b>Not shown on the redesigned site.</b> The shared {part} belonged to the old layout. Pages now open in desktop windows without it, so its words are kept and saved but visitors do not see them.
     </div>
   )
 }
@@ -95,6 +95,14 @@ export function pageConfig(page: PageDef): Config {
 
 // The real page in the canvas: the shared header and footer as published, and this page's
 // sections showing your unpublished words.
+// Which page window a page opens in on the redesigned site (see SharedAround); none for the Homepage
+// (the desktop itself), Header and Footer.
+function windowOf(page: PageDef) {
+  if (page.key === 'about') return { kind: 'about' as const, title: 'About' }
+  if (page.key === 'projects' || page.key.startsWith('category:')) return { kind: 'projects' as const, title: page.label === 'Projects (all)' ? 'Projects' : page.label }
+  return undefined
+}
+
 function PageEditorFrame({ page, edits, children }: { page: PageDef; edits: Edits; children: ReactNode }) {
   usePuck((s) => s.appState.data.content)
   const anchor = useCanvasEditing(page.words as never, edits)
@@ -105,7 +113,7 @@ function PageEditorFrame({ page, edits, children }: { page: PageDef; edits: Edit
       <CategoryNames.Provider value={renamed}>
         <span ref={anchor} hidden />
         <PageWords.Provider value={words}>
-          <SharedAround header={page.shared === 'header' ? (words as never) : undefined} footer={page.shared === 'footer' ? (words as never) : undefined} editing={page.shared}>
+          <SharedAround header={page.shared === 'header' ? (words as never) : undefined} footer={page.shared === 'footer' ? (words as never) : undefined} editing={page.shared} window={windowOf(page)}>
             {page.frame(children)}
           </SharedAround>
         </PageWords.Provider>

@@ -14,7 +14,9 @@ function Chevron({ dir, enabled, onClick }: { dir: 'l' | 'r'; enabled: boolean; 
 }
 
 // The full gallery, based on Liana's original image carousel: arrows, one image at a time, dots.
-export default function Gallery({ images = [], note }: { images?: Img[]; note?: string }) {
+// `title` names a gallery other than the Full gallery (for example a slideshow group in The Work).
+// `fullSize={false}` hides the "Open full size" link (research spreads with third-party images, Zafran 10 Dec).
+export default function Gallery({ images = [], note, title = 'Full gallery', fullSize = true }: { images?: Img[]; note?: string; title?: string; fullSize?: boolean }) {
   const [i, setI] = useState(0)
   const shown = images.filter((g) => g.image)
   if (!shown.length && !note) return null
@@ -23,7 +25,7 @@ export default function Gallery({ images = [], note }: { images?: Img[]; note?: 
   return (
     <div className="gallery">
       <div className="gallery-head">
-        <span className="lab">Full gallery{n ? ` · ${n} images` : note ? ` · ${note}` : ''}</span>
+        <span className="lab">{title}{n ? ` · ${n} images` : note ? ` · ${note}` : ''}</span>
         {n > 1 && (
           <div className="gallery-arrows">
             <Chevron dir="l" enabled={i > 0} onClick={() => setI(i - 1)} />
@@ -38,10 +40,12 @@ export default function Gallery({ images = [], note }: { images?: Img[]; note?: 
             {/* Never wider than the photo itself, as before responsive images: a small photo is not enlarged. */}
             <img {...imageProps(cur.image, '(max-width: 899px) 100vw, 90vw')} alt={cur.alt ?? ''} style={photoSize(cur.image) && { maxWidth: `min(100%, ${photoSize(cur.image)!.width}px)` }} />
           </div>
+          {cur.caption && <p className="cap gallery-cap"><Rich text={cur.caption} /></p>}
+          {fullSize && <p className="cap gallery-cap"><a href={cur.image} target="_blank" rel="noreferrer" className="text-link">Open full size (new tab)</a></p>}
           {n > 1 && (
             <div className="dots" role="group" aria-label="Choose an image">
               {shown.map((_, k) => (
-                <button key={k} type="button" aria-label={`Show image ${k + 1}`} aria-current={k === i} className={k === i ? 'dot dot-on' : 'dot'} onClick={() => setI(k)} />
+                <button key={k} type="button" aria-label={`Show image ${k + 1}${shown[k].caption ? `: ${shown[k].caption}` : ''}`} aria-current={k === i} className={k === i ? 'dot dot-on' : 'dot'} onClick={() => setI(k)} />
               ))}
             </div>
           )}

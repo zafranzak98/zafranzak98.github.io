@@ -12,9 +12,10 @@ type Extra = {
   onFocus?: FocusEventHandler<HTMLAnchorElement>
   onBlur?: FocusEventHandler<HTMLAnchorElement>
   'aria-label'?: string
+  replace?: boolean // replace the current history entry instead of adding one
 }
-export function PageLink({ to, children, className, current, exact, ...extra }: { to: string; children: ReactNode; className?: string; current?: boolean; exact?: boolean } & Extra) {
+export function PageLink({ to, children, className, current, exact, replace, ...extra }: { to: string; children: ReactNode; className?: string; current?: boolean; exact?: boolean } & Extra) {
   const router = useRouter({ warn: false })
   if (!router) return <a href={to} className={className} aria-current={current ? 'page' : undefined} {...extra}>{children}</a>
-  return <Link to={to as never} className={className} activeOptions={exact ? { exact: true } : undefined} {...extra}>{children}</Link>
+  return <Link to={to as never} replace={replace} className={className} activeOptions={exact ? { exact: true } : undefined} {...extra}>{children}</Link>
 }

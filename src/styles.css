@@ -426,9 +426,65 @@ a.band:hover .band-visual { transform: translateY(-0.375rem); }
   .figures-big { grid-auto-flow: row; gap: 1.25rem; }
 }
 .mood { margin-top: 1.75rem; }
+.moods { margin-top: 1.75rem; }
+.mbg-label { display: block; text-align: center; }
+/* Moodboard gallery: equal 3:2 tiles, each board whole inside its tile (never cropped), opening in a viewer. */
+.mbg-group + .mbg-group { margin-top: 1.5rem; }
+.mbg-head { display: block; margin: 1rem 0 0; font-size: 1.0625rem; font-weight: 600; text-align: center; }
+.mbg-note { margin: 0.25rem 0 0; text-align: center; }
+.mbg { container-type: inline-size; margin-top: 1.75rem; }
+.cs-sec-wide .mbg { max-width: calc(9 * var(--col) + 8 * var(--gut)); margin-left: auto; margin-right: auto; } /* the text column's width */
+.mbg-grid { list-style: none; margin: 0.5rem auto 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--mbg-gap); --mbg-gap: 1rem; --mbg-tile: calc((100cqw - 2 * var(--mbg-gap)) / 3); }
+.mbg-grid li { min-width: 0; flex: 0 0 var(--mbg-tile); }
+/* Tiles keep one size; a group of 1, 2 or 4 takes one or two columns, centred, so no tile stands alone. */
+.mbg-grid[data-cols="1"] { max-width: var(--mbg-tile); }
+.mbg-grid[data-cols="2"] { max-width: calc(2 * var(--mbg-tile) + var(--mbg-gap)); }
+.mbg-thumb { display: block; width: 100%; aspect-ratio: 3 / 2; margin: 0; padding: 0.25rem; border: 1px solid var(--sage); border-radius: 0.375rem; background: #fff; cursor: zoom-in; }
+.mbg-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.mbg-thumb:hover, .mbg-thumb:focus-visible { border-color: var(--olive); }
+.mbg .cap { margin-top: 0.375rem; text-align: center; }
+/* Evoke (Zafran, 9 Dec 23:10): images at their own shape, no white box behind them; nothing cropped. */
+/* AF-Binary's gallery uses the same natural-shape thumbnails, no white boxes (Zafran, 10 Dec). */
+.case-evoke .mbg-grid, .case-about-face .mbg-grid { align-items: flex-start; }
+.case-evoke .mbg-thumb, .case-about-face .mbg-thumb { aspect-ratio: auto; padding: 0; border: 0; border-radius: 0.25rem; background: none; overflow: hidden; }
+.case-evoke .mbg-thumb img, .case-about-face .mbg-thumb img { height: auto; }
+.case-evoke .mbg-thumb:focus-visible, .case-about-face .mbg-thumb:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+@media (max-width: 599px) {
+  .mbg-grid { --mbg-gap: 0.75rem; --mbg-tile: calc((100cqw - var(--mbg-gap)) / 2); }
+  .mbg-grid[data-cols="2"] { max-width: none; }
+}
+/* A group laid out in rows: each image whole at its own shape, the images in a row at one height. */
+.mbg-row { list-style: none; margin: 0.5rem 0 0; padding: 0; display: flex; justify-content: center; gap: var(--mbg-gap); --mbg-gap: 1rem; }
+.mbg-row + .mbg-row { margin-top: var(--mbg-gap); }
+.mbg-row li { min-width: 0; flex: 1 1 0; }
+.mbg-row[data-n="1"] li { max-width: 100%; }
+.mbg-thumb.mbg-whole { aspect-ratio: auto; height: auto; }
+.mbg-thumb.mbg-whole img { height: auto; }
+@media (max-width: 599px) {
+  .mbg-row { --mbg-gap: 0.75rem; flex-wrap: wrap; }
+  .mbg-row li { flex: 0 0 calc((100% - var(--mbg-gap)) / 2) !important; }
+  .mbg-row[data-n="1"] li, .mbg-row[data-n="2"] li { flex-basis: 100% !important; }
+}
+/* Evoke Test shoot (Zafran, 10 Dec): rows keep one shared height on phones too, so the mixed
+   portrait and landscape photos never stack at different sizes. */
+@media (max-width: 599px) {
+  .case-evoke #work .mbg-row { flex-wrap: nowrap; --mbg-gap: 0.5rem; }
+  .case-evoke #work .mbg-row li { flex: var(--grow, 1) 1 0 !important; }
+}
+/* The viewer: one board at a time, fitted to the screen. */
+.mbv { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--off); color: var(--olive); display: flex; flex-direction: column; }
+.mbv:not([open]) { display: none; }
+.mbv::backdrop { background: rgba(72, 69, 39, 0.6); }
+.mbv-bar { display: flex; align-items: center; gap: 1rem; padding: 0.625rem var(--m); border-bottom: 1px solid var(--sage); flex-wrap: wrap; }
+.mbv-title { font-size: var(--t-small); font-weight: 600; margin-right: auto; }
+.mbv-of { font-weight: 400; margin-left: 0.5rem; font-variant-numeric: tabular-nums; }
+.mbv-group { display: inline-flex; align-items: center; gap: 0.5rem; }
+.mbv-view { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 1rem var(--m); }
+.mbv-view img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 1px 4px rgba(72, 69, 39, 0.28); }
+.mbv-foot { margin: 0; padding: 0.5rem var(--m) 0.75rem; text-align: center; }
 .work-key { margin: 0 0 1.75rem; }
 .work-grid { display: grid; gap: 1rem; }
-.work-grid.cols-1 { grid-template-columns: minmax(0, 1fr); max-width: 33%; }
+.work-grid.cols-1 { grid-template-columns: minmax(0, 1fr); max-width: 33%; margin-inline: auto; }
 .work-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .work-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 /* Evoke's photography sits in a thin olive frame, as on its approved board. */
@@ -445,6 +501,17 @@ a.band:hover .band-visual { transform: translateY(-0.375rem); }
 .film-start:hover .play { background: var(--lsage); }
 .film-note { position: absolute; left: 1rem; right: 1rem; top: 0.75rem; font-size: var(--t-meta); color: var(--lsage); }
 .gallery { margin-top: 3rem; border-top: 1px solid var(--terra); padding-top: 1rem; }
+.ig-archive { margin-top: 3rem; border-top: 1px solid var(--terra); padding-top: 1rem; }
+.ig-intro { margin: 0.5rem 0 1rem; max-width: 60ch; }
+.ig-grid { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.ig-grid a { display: block; color: inherit; text-decoration: none; }
+.ig-tile { display: block; background: #f2f0ec; }
+.ig-tile .media { width: 100%; object-fit: contain; display: block; }
+.ig-label { display: block; margin-top: 0.375rem; font-size: 0.8125rem; }
+.ig-title { display: block; margin-top: 0.125rem; font-size: 0.875rem; line-height: 1.35; }
+.ig-grid a:hover .ig-title, .ig-grid a:focus-visible .ig-title,
+.ig-grid a:hover .ig-label, .ig-grid a:focus-visible .ig-label { text-decoration: underline; }
+@media (max-width: 899px) { .ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; } }
 .gallery-head { display: flex; justify-content: space-between; align-items: center; }
 .gallery-arrows { display: flex; gap: 0.75rem; }
 .gallery-note { margin: 0.5rem 0 0; font-size: var(--t-meta); }
@@ -700,3 +767,274 @@ h3.free-heading { font-size: var(--h3); }
 [class*='el-span-'] { max-width: var(--el-cap, none) !important; }
 .el-shape-d .media, .el-shape-d .ph { aspect-ratio: var(--el-shape-d) !important; height: auto; }
 .el-fit-d .media { object-fit: var(--el-fit-d) !important; }
+
+/* ---- Publications (approved 25 Nov 2026): the list, the flipbook and Read as text */
+/* Four mock-ups to a row at every width (Zafran, 9 Dec 2026). */
+.pubs-books { list-style: none; margin: 3rem var(--m) var(--section); padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem var(--gut, 2rem); }
+.pubs-book { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+.pubs-cover { display: block; background: #f2eded; }
+.pubs-cover img { display: block; width: 100%; height: auto; }
+@media (max-width: 599px) { .pubs-books { gap: 1.5rem 0.75rem; } .pubs-title { font-size: var(--t-small); } }
+.pubs-title { margin: 0; font-size: var(--t-lead); line-height: 1.3; font-weight: 600; }
+.pubs-title a { text-decoration: none; }
+.pubs-title a:hover { text-decoration: underline; }
+.pubs-meta { margin: 0.25rem 0 0; font-size: var(--t-meta); color: var(--terra); font-weight: 600; }
+.pubs-desc { margin: 0.625rem 0 0; font-size: var(--t-body); line-height: 1.55; max-width: var(--measure); }
+.pubs-project { margin: 0.625rem 0 0; font-size: var(--t-small); }
+.pubs-articles { margin: 0 var(--m) var(--section); border-top: 1px solid var(--terra); padding-top: 1.25rem; }
+.pubs-articles ul { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
+.pubs-articles .pubs-title { display: block; }
+.pubs-article { display: inline-block; margin-top: 0.5rem; }
+
+.pub { padding: 3.5rem var(--m) var(--section); }
+.pub-head { max-width: var(--measure); }
+@media (min-width: 900px) {
+  .pub:not(.pub-textpage) .pub-head { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3rem; align-items: end; }
+  .pub:not(.pub-textpage) .pub-head > :not(.pub-desc, .pub-alt) { grid-column: 1; }
+  .pub:not(.pub-textpage) .pub-head > .pub-desc, .pub:not(.pub-textpage) .pub-head > .pub-alt { grid-column: 2; max-width: var(--measure); }
+  .pub:not(.pub-textpage) .pub-head > .pub-desc { grid-row: 2 / span 2; align-self: start; margin-top: 0; }
+  .pub:not(.pub-textpage) .pub-head > .pub-alt { grid-row: 4; }
+}
+.pub-crumb { margin: 0 0 1rem; font-size: var(--t-small); font-weight: 600; }
+.pub-title { margin: 0; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 0.9; letter-spacing: -0.015em; }
+.pub-meta { margin: 0.875rem 0 0; font-size: var(--t-small); font-weight: 600; color: var(--terra); }
+.pub-meta a { color: inherit; }
+.pub-desc { margin: 0.875rem 0 0; font-size: var(--t-body); line-height: 1.6; }
+.pub-alt { margin: 1rem 0 0; font-size: var(--t-small); line-height: 1.5; }
+.pub-alt span { display: block; color: var(--olive); }
+
+/* The flipbook. Pages sit on the page colour with a soft shadow; a spread has a faint fold. */
+.fb { margin-top: 2rem; }
+.fb-stage { position: relative; display: flex; align-items: center; justify-content: center; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.fb-spread { position: relative; display: flex; justify-content: center; perspective: 6000px; }
+.fb-page { display: block; padding: 0; border: 0; background: #fff; cursor: zoom-in; box-shadow: 0 1px 4px rgba(72, 69, 39, 0.28); }
+.fb-page img, .fb-face img { display: block; width: 100%; height: 100%; background: var(--lsage); }
+.fb-left { position: relative; }
+.fb-left::after, .fb-right::after { content: ''; position: absolute; top: 0; bottom: 0; width: 6%; pointer-events: none; }
+.fb-left::after { right: 0; background: linear-gradient(to left, rgba(0, 0, 0, 0.12), transparent); }
+.fb-right { position: relative; }
+.fb-right::after { left: 0; background: linear-gradient(to right, rgba(0, 0, 0, 0.12), transparent); }
+.fb-leaf { position: absolute; top: 0; transform-style: preserve-3d; animation-timing-function: cubic-bezier(0.45, 0.05, 0.25, 1); animation-fill-mode: forwards; z-index: 2; }
+.fb-leaf-fwd { left: 50%; transform-origin: left center; animation-name: fb-turn-fwd; }
+.fb-leaf-back { right: 50%; transform-origin: right center; animation-name: fb-turn-back; }
+.fb-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 1px 6px rgba(72, 69, 39, 0.3); background: #fff; }
+.fb-backface { transform: rotateY(180deg); }
+@keyframes fb-turn-fwd { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
+@keyframes fb-turn-back { from { transform: rotateY(0); } to { transform: rotateY(180deg); } }
+.fb-fade { animation: fb-fade 300ms ease-out; }
+.fb-slide.fb-fwd { animation: fb-slide-fwd 300ms ease-out; }
+.fb-slide.fb-back { animation: fb-slide-back 300ms ease-out; }
+@keyframes fb-fade { from { opacity: 0; } }
+@keyframes fb-slide-fwd { from { opacity: 0; transform: translateX(12%); } }
+@keyframes fb-slide-back { from { opacity: 0; transform: translateX(-12%); } }
+@media (prefers-reduced-motion: reduce) { .fb-leaf, .fb-enter { animation: none !important; } }
+
+.fb-controls { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-top: 0.75rem; padding: 0.625rem 0; background: var(--off); flex-wrap: wrap; }
+.fb-btn { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--olive); border-radius: 50%; background: var(--off); color: var(--olive); cursor: pointer; }
+.fb-btn:hover:not(:disabled) { background: var(--olive); color: var(--off); }
+.fb-btn:disabled { opacity: 0.35; cursor: default; }
+.fb-count { min-width: 6.5rem; text-align: center; font-size: var(--t-small); font-weight: 600; font-variant-numeric: tabular-nums; }
+.fb-of { font-weight: 400; }
+.fb-tools { display: inline-flex; gap: 0.5rem; margin-left: 1rem; }
+.fb-text-btn { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--olive); border-radius: 1.375rem; background: var(--off); color: var(--olive); font: inherit; font-size: var(--t-small); font-weight: 600; cursor: pointer; }
+.fb-text-btn:hover, .fb-text-btn[aria-expanded='true'] { background: var(--olive); color: var(--off); }
+.fb-thumbs { list-style: none; margin: 1.5rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid var(--sage); display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); gap: 1rem 0.75rem; }
+.fb-thumbs button { display: flex; flex-direction: column; align-items: center; gap: 0.375rem; width: 100%; padding: 0.25rem; border: 2px solid transparent; background: none; color: var(--olive); font: inherit; font-size: var(--t-meta); cursor: pointer; }
+.fb-thumbs img { display: block; width: 100%; height: auto; box-shadow: 0 1px 3px rgba(72, 69, 39, 0.25); background: var(--lsage); }
+.fb-thumbs button[aria-current] { border-color: var(--terra); font-weight: 700; }
+@media (max-width: 899px) {
+  .fb { margin-top: 1.5rem; }
+  .fb-tools { margin-left: 0; width: 100%; justify-content: center; }
+  .pub { padding-top: 2.5rem; }
+}
+
+/* Zoom: a full-screen dialog. */
+.fbz { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--off); color: var(--olive); display: flex; flex-direction: column; }
+.fbz:not([open]) { display: none; }
+.fbz::backdrop { background: rgba(72, 69, 39, 0.6); }
+.fbz-bar { display: flex; align-items: center; gap: 1rem; padding: 0.625rem var(--m); border-bottom: 1px solid var(--sage); flex-wrap: wrap; }
+.fbz-title { font-size: var(--t-small); font-weight: 600; margin-right: auto; }
+.fbz-group { display: inline-flex; align-items: center; gap: 0.5rem; }
+.fbz-level { min-width: 3.5rem; text-align: center; font-size: var(--t-small); font-variant-numeric: tabular-nums; }
+.fbz-view { flex: 1; overflow: auto; display: grid; place-items: center; touch-action: pan-x pan-y; cursor: default; }
+.fbz-zoomed { place-items: start; cursor: grab; }
+.fbz-zoomed:active { cursor: grabbing; }
+.fbz-view img { display: block; max-width: none; background-size: 100% 100%; box-shadow: 0 1px 4px rgba(72, 69, 39, 0.28); user-select: none; -webkit-user-select: none; }
+.fbz-zoomed img { margin: auto; }
+
+/* Read as text */
+.pub-textpage .pub-head { margin-bottom: 2.5rem; }
+.pub-text { max-width: var(--measure); }
+.pub-page { border-top: 1px solid var(--sage); padding: 1.25rem 0 1.5rem; }
+.pub-page p { margin: 0.625rem 0 0; font-size: var(--t-body); line-height: 1.6; }
+.pub-image { font-style: italic; }
+.pub-empty { color: var(--olive); opacity: 0.8; }
+
+
+/* ---- Contact page: the three names form one block of type. Each is sized (in contact.tsx) to
+   span the block exactly, so the shortest name is the largest. From 1200 px the address sits in a
+   column to the right, on its name's baseline; narrower, it sits under the name. */
+.contact { padding: 3rem var(--m) var(--section); }
+.contact-ways { list-style: none; margin: 0; padding: 0; display: grid; row-gap: min(1.6vw, 2rem); }
+.contact-ways a { display: grid; grid-template-columns: minmax(0, min(62%, (100svh - 9.5rem) * 1.2)) minmax(0, 1fr); column-gap: var(--gut); align-items: baseline; text-decoration: none; }
+.contact-word { display: block; font-size: 12vw; line-height: .74; letter-spacing: -0.02em; white-space: nowrap; }
+.contact-word > span { display: inline-block; margin-left: -0.046em; }
+.contact-detail { justify-self: end; font-size: var(--t-lead); font-weight: 600; white-space: nowrap; }
+.contact-arrow { display: inline-block; margin-left: 0.25em; transition: transform .15s ease-out; }
+.contact-ways a:focus-visible { color: var(--terra); outline-offset: 0.5rem; }
+@media (hover: hover) {
+  .contact-ways a:hover { color: var(--terra); }
+  .contact-ways a:hover .contact-arrow { transform: translate(0.125rem, -0.125rem); }
+}
+@media (prefers-reduced-motion: reduce) { .contact-arrow { transition: none; } }
+@media (max-width: 1199px) {
+  .contact-ways { row-gap: 2.25rem; }
+  .contact-ways a { grid-template-columns: minmax(0, 1fr); row-gap: 0.875rem; }
+  .contact-detail { justify-self: start; }
+}
+@media (max-width: 899px) {
+  .contact { padding: 2.5rem 1.5rem var(--section); }
+  .contact-ways { row-gap: 1.75rem; }
+  .contact-ways a { row-gap: 0.625rem; }
+}
+.gallery-cap { margin-top: 0.5rem; text-align: center; }
+
+/* Film caption, under every project film: what it is and the original link (9 Dec). */
+.film-cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; justify-content: center; text-align: center; }
+.film-cap-title { font-weight: 600; }
+.film-cap a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Expert interviews: compact cards in Research & thinking, never full players (Zafran, 9 Dec 21:55). */
+.iv { margin: 20px 0 8px; }
+.iv-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 10px; }
+.iv-h { margin: 0; font-size: var(--t-body); font-weight: 700; }
+.iv-count { font-size: var(--t-meta); color: var(--win-text-2, var(--olive)); }
+.rr { margin-top: 2.25rem; max-width: 52.5rem; background: var(--win-field, #fff); box-shadow: var(--win-inset, none); border-radius: var(--win-radius-s, 8px); border-left: 4px solid var(--olive); padding: 18px 22px; }
+.rr-tag { display: inline-block; font-size: var(--t-meta); font-weight: 600; color: var(--win-text-2, var(--olive)); text-transform: uppercase; letter-spacing: 0.06em; }
+.rr-title { margin: 4px 0 0; font-size: var(--t-lead); line-height: 1.3; font-weight: 700; }
+.rr-text { margin: 0.5rem 0 0; max-width: var(--measure); font-size: var(--t-body); line-height: 1.6; }
+.rr-themes { list-style: none; margin: 0.75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.rr-themes li { border: 1px solid var(--olive); border-radius: 999px; padding: 1px 10px; font-size: var(--t-small); }
+.rr-links { margin: 0.875rem 0 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+@media (max-width: 899px) { .rr { padding: 14px 16px; } }
+.iv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.iv-card { background: var(--win-field, #fff); box-shadow: var(--win-inset, none); border-radius: var(--win-radius-s, 8px); padding: 14px; }
+.iv-main { display: grid; grid-template-columns: 216px minmax(0, 1fr); column-gap: 16px; align-items: center; }
+.iv-text { grid-area: text; }
+.iv-thumb { position: relative; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; padding: 0; overflow: hidden; background: var(--olive); color: var(--olive); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.iv-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.iv-play { position: relative; width: 44px; height: 44px; border-radius: 50%; background: var(--off); display: flex; align-items: center; justify-content: center; }
+.iv-thumb:hover .iv-play, .iv-thumb:focus-visible .iv-play { background: var(--lsage); }
+.iv-dur { position: absolute; right: 6px; bottom: 6px; padding: 1px 6px; border-radius: 4px; background: rgba(0, 0, 0, 0.72); color: #fff; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.iv-kicker { display: block; font-size: var(--t-meta); color: var(--win-text-2, var(--olive)); }
+.iv-name { margin: 0; font-size: var(--t-lead); line-height: 1.3; font-weight: 700; }
+.iv-role { grid-area: role; margin: 2px 0 0; font-size: var(--t-meta); color: var(--win-text-2, var(--olive)); }
+.iv-points { grid-area: points; align-self: start; margin: 8px 0 0; padding-left: 18px; list-style: disc; font-size: var(--t-small); line-height: 1.5; }
+.iv-points li { display: list-item; }
+.iv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--win-divider, var(--lsage)); }
+.iv-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 12px; border: 1px solid var(--win-divider, var(--sage)); border-radius: 6px; background: transparent; color: inherit; font: inherit; font-size: var(--t-meta); cursor: pointer; }
+.iv-btn:hover { background: rgba(0, 0, 0, 0.05); }
+.iv-yt { margin-left: auto; font-size: var(--t-meta); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.iv-moments { list-style: none; margin: 8px 0 0; padding: 0; }
+.iv-moments li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; padding: 6px 0; font-size: var(--t-small); border-bottom: 1px solid var(--win-divider, var(--lsage)); }
+.iv-moments li:last-child { border-bottom: 0; }
+.iv-moments a { font-variant-numeric: tabular-nums; }
+.iv-dialog { width: min(960px, 94vw); max-width: none; margin: auto; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--win-field, #fff); color: inherit; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35); }
+.iv-dialog::backdrop { background: rgba(20, 20, 22, 0.55); }
+.iv-dialog-bar { display: flex; align-items: center; gap: 12px; padding: 8px 12px; }
+.iv-dialog-title { font-size: var(--t-small); font-weight: 600; margin-right: auto; }
+.iv-frame { aspect-ratio: 16 / 9; background: var(--olive); }
+.iv-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.iv-dialog-note { margin: 0; padding: 8px 12px; font-size: var(--t-meta); color: var(--win-text-2, var(--olive)); }
+@container page (max-width: 560px) {
+  .iv-main { grid-template-columns: 120px minmax(0, 1fr); grid-template-areas: 'thumb text' 'role role' 'points points'; column-gap: 12px; }
+  .iv-body { display: contents; }
+  .iv-thumb { grid-area: thumb; }
+  .iv-text { align-self: center; }
+  .iv-role { margin-top: 10px; }
+  .iv-points { margin-top: 10px; }
+  .iv-play { width: 30px; height: 30px; }
+  .iv-play svg { width: 13px; height: 13px; }
+  .iv-btn { min-height: 44px; }
+}
+@media (max-width: 560px) {
+  .iv-main { grid-template-columns: 120px minmax(0, 1fr); grid-template-areas: 'thumb text' 'role role' 'points points'; column-gap: 12px; }
+  .iv-body { display: contents; }
+  .iv-thumb { grid-area: thumb; }
+  .iv-text { align-self: center; }
+  .iv-btn { min-height: 44px; }
+  .iv-dialog { width: 100vw; max-height: 100dvh; border-radius: 0; }
+}
+
+/* A film's thumbnail (its YouTube still, saved with the site) sits under the play button (Zafran, 9 Dec 22:35). */
+.film-thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film-start.has-thumb .play { position: relative; }
+.film-start.has-thumb .film-ph-label { display: none; }
+.film-start.has-thumb .film-note { right: auto; max-width: calc(100% - 2rem); padding: 4px 8px; border-radius: 4px; background: rgba(0, 0, 0, 0.62); color: #fff; }
+
+/* Research spreads flipbook (src/components/spread-flipbook.tsx), FC Yeah! 10 Dec. Separate from the
+   Publications flipbook: every rule here is prefixed sfb- and touches nothing else. Spreads stay whole. */
+.sfb-stage { margin-top: 1rem; perspective: 2400px; touch-action: pan-y; }
+.sfb-spread { position: relative; display: grid; grid-template-columns: 1fr 1fr; aspect-ratio: 1600 / 1131; }
+.sfb-img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; user-select: none; -webkit-user-select: none; }
+.sfb-spread > .sfb-l { grid-column: 1; grid-row: 1; }
+.sfb-spread > .sfb-r { grid-column: 2; grid-row: 1; }
+.sfb-leaf { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 1; transform-style: preserve-3d; animation-timing-function: ease-in-out; animation-fill-mode: forwards; }
+.sfb-leaf-fwd { left: 50%; transform-origin: left center; animation-name: sfb-fwd; }
+.sfb-leaf-back { left: 0; transform-origin: right center; animation-name: sfb-back; }
+@keyframes sfb-fwd { from { transform: rotateY(0deg); } to { transform: rotateY(-180deg); } }
+@keyframes sfb-back { from { transform: rotateY(0deg); } to { transform: rotateY(180deg); } }
+.sfb-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.sfb-back { transform: rotateY(180deg); }
+.sfb-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; }
+.sfb-zoom { background: none; border: 0; padding: 0; font: inherit; font-size: var(--t-meta); cursor: pointer; }
+.sfb-tip { display: none; margin-top: 0.25rem; }
+@media (max-width: 899px) { .sfb-tip { display: block; } }
+.sfb-dialog { width: min(96vw, 1640px); max-width: none; max-height: 92vh; padding: 0; border: 0; border-radius: 10px; background: #fff; }
+.sfb-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+.sfb-dialog-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; }
+.sfb-dialog-bar button { background: none; border: 0; font: inherit; cursor: pointer; }
+.sfb-dialog-scroll { overflow: auto; max-height: calc(92vh - 48px); }
+.sfb-dialog-spread { display: flex; width: 1600px; margin: 0 auto; }
+.sfb-dialog-spread img { display: block; width: 800px; height: auto; }
+
+/* Research slideshow (src/components/research-slideshow.tsx): R&D slides as a carousel, each slide whole,
+   no frame and no crease (Beyond Binary, AF-Binary; Zafran 10 Dec 18:08). Every rule is rsl- and touches nothing else. */
+.rsl { margin-top: 22px; }
+.rsl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.rsl-note { margin: 0.5rem 0 0; font-size: var(--t-meta); }
+.rsl-stage { position: relative; margin-top: 0.875rem; touch-action: pan-y; }
+.rsl-viewport { overflow: hidden; border-radius: 6px; }
+.rsl-track { display: flex; transition: transform 450ms cubic-bezier(0.22, 0.61, 0.36, 1); }
+@media (prefers-reduced-motion: reduce) { .rsl-track { transition: none; } }
+.rsl-slide { flex: 0 0 100%; margin: 0; }
+.rsl-link { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.rsl-link:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+.rsl-slide img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+.rsl-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; color: #1d1d1f; background: rgba(255, 255, 255, 0.88); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22); }
+.rsl-arrow-l { left: 10px; }
+.rsl-arrow-r { right: 10px; }
+.rsl-arrow:disabled { opacity: 0; pointer-events: none; }
+.rsl-arrow:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+.rsl-cap { margin-top: 0.5rem; text-align: center; }
+.rsl-tip { margin-top: 0.25rem; text-align: center; }
+/* Evoke slideshow groups (Zafran 10 Dec 18:33): mixed shapes (wide logo, portrait poster and letter) sit whole and
+   centred in one fixed-height stage, so the page never jumps between slides; heading and note centred like the gallery groups. */
+.case-evoke .rsl { max-width: 720px; margin: 2.5rem auto 0; }
+.case-evoke .rsl-head { justify-content: center; }
+.case-evoke .rsl-note { text-align: center; }
+.case-evoke .rsl-head .lab { font-size: var(--type-m, 1.0625rem); font-weight: 600; color: inherit; letter-spacing: normal; text-transform: none; }
+.case-evoke .rsl-viewport { border-radius: 0; }
+/* Side padding keeps the arrows beside the image, never on it; very wide images (the logo) stop at 70% of the stage. */
+.case-evoke .rsl-slide { height: 560px; padding: 0 3.5rem; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+.case-evoke .rsl-link { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; }
+.case-evoke .rsl-slide img { width: auto; max-width: 70%; max-height: 100%; border-radius: 0.25rem; }
+@media (max-width: 599px) {
+  .case-evoke .rsl-slide { height: min(60vh, 440px); padding: 0 2.75rem; }
+  .case-evoke .rsl-slide img { max-width: 100%; }
+}
+@media (max-width: 899px) {
+  .rsl-arrow { width: 2rem; height: 2rem; }
+  .rsl-arrow-l { left: 6px; }
+  .rsl-arrow-r { right: 6px; }
+}

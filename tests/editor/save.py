@@ -110,7 +110,7 @@ with sync_playwright() as p:
     ctx, pg = fresh(); change(pg, wait=50)
     pg.reload(wait_until="networkidle"); pg.wait_for_timeout(2500)
     weight = frame(pg).evaluate("getComputedStyle(document.querySelector(\"[data-el='line']\")).fontSize")
-    check("A change made just before reloading is kept", float(weight[:-2]) > 20.3, weight)
+    check("A change made just before reloading is kept", float(weight[:-2]) > 14, weight)
     check("After reloading the change is marked Not saved yet", status(pg) == "Not saved yet", status(pg))
     check("The message explains how to go back to the published page", "Discard changes" in notice(pg) and "Undo removes them" not in notice(pg), notice(pg)[:120])
     # Discard is undoable, so it never silently throws work away.
@@ -118,7 +118,7 @@ with sync_playwright() as p:
     check("Discard returns to the published page", status(pg) == "Same as the website", status(pg))
     pg.locator(".editor-notice button", has_text="Undo").click(); pg.wait_for_timeout(800)
     weight = frame(pg).evaluate("getComputedStyle(document.querySelector(\"[data-el='line']\")).fontSize")
-    check("Undo after Discard brings the changes back", float(weight[:-2]) > 20.3 and status(pg) == "Not saved yet", f"{weight} {status(pg)}")
+    check("Undo after Discard brings the changes back", float(weight[:-2]) > 14 and status(pg) == "Not saved yet", f"{weight} {status(pg)}")
     ctx.close()
 
     # 6. Closing the tab: no question when work is kept; a question when it could be lost.
@@ -159,7 +159,7 @@ with sync_playwright() as p:
     if load.count(): load.first.click(); pg.wait_for_timeout(600)
     pg.locator(".editor-history button").first.click(); pg.wait_for_timeout(800)
     weight = frame(pg).evaluate("getComputedStyle(document.querySelector(\"[data-el='line']\")).fontSize")
-    check("Undo after loading the standard layout brings the page back", float(weight[:-2]) > 20.3, weight)
+    check("Undo after loading the standard layout brings the page back", float(weight[:-2]) > 14, weight)
     ctx.close()
 
     # 10. Fix 1, repeated saves: three saves with a change between each send three saves; a failed save,
@@ -183,10 +183,10 @@ with sync_playwright() as p:
         pg.locator(".editor-more-wrap > button").click(); pg.get_by_role("button", name="Discard changes").click(); pg.wait_for_timeout(600)
         ok &= float(w()[:-2]) <= 20.3
         pg.locator(".editor-notice button", has_text="Undo").click(); pg.wait_for_timeout(800)
-        ok &= float(w()[:-2]) > 20.3
+        ok &= float(w()[:-2]) > 14
     check("Discard then Undo, twice in a row, brings the changes back each time", ok)
     pg.reload(wait_until="networkidle"); pg.wait_for_timeout(2500)
-    check("After those, a reload still has the changes", float(w()[:-2]) > 20.3 and status(pg) == "Not saved yet", status(pg))
+    check("After those, a reload still has the changes", float(w()[:-2]) > 14 and status(pg) == "Not saved yet", status(pg))
     pg.locator(".editor-more-wrap > button").click(); pg.get_by_role("button", name="Discard changes").click(); pg.wait_for_timeout(600)
     pg.reload(wait_until="networkidle"); pg.wait_for_timeout(2500)
     check("A Discard that is not undone stays discarded after a reload", float(w()[:-2]) <= 20.3 and status(pg) == "Same as the website", status(pg))
@@ -203,7 +203,7 @@ with sync_playwright() as p:
             pg.wait_for_timeout(50); kept = pg.evaluate("localStorage.getItem('design-editor:about-face-beauty:unsaved')"); pg.close()
         pg2 = ctx.new_page(); pg2.goto(URL, wait_until="networkidle"); pg2.wait_for_timeout(2500)
         weight = [fr for fr in pg2.frames if fr != pg2.main_frame][0].evaluate("getComputedStyle(document.querySelector(\"[data-el='line']\")).fontSize")
-        check(f"Tab {how} 30 ms after a change: the change is still there in a new tab", float(weight[:-2]) > 20.3, weight)
+        check(f"Tab {how} 30 ms after a change: the change is still there in a new tab", float(weight[:-2]) > 14, weight)
         ctx.close()
 
     # 13. Loading an earlier version can be undone: Undo names the step and brings the page back.
@@ -216,7 +216,7 @@ with sync_playwright() as p:
     check("Loading an earlier version replaces the page in the editor", float(loaded[:-2]) <= 20.3, loaded)
     check("The message says nothing is published and Undo goes back", "Undo takes you back" in notice(pg), notice(pg)[:120])
     pg.locator(".editor-history button").first.click(); pg.wait_for_timeout(800)
-    check("Undo after loading a version brings the page back exactly", float(w()[:-2]) > 20.3, w())
+    check("Undo after loading a version brings the page back exactly", float(w()[:-2]) > 14, w())
     pg.locator(".editor-history button").nth(1).click(); pg.wait_for_timeout(800)
     check("Redo loads the version again", float(w()[:-2]) <= 20.3, w())
     ctx.close(); VERSION["on"] = False

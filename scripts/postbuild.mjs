@@ -12,12 +12,16 @@ import { execSync } from 'node:child_process'
 import matter from 'gray-matter'
 import { allOrder, assignColours, bandOrder, FOOTER, listings, tooSimilar } from '../src/lib/project-colours.js'
 import { coverFrame, coverSizes, croppedSizesFor } from '../src/lib/cover-image.js'
-import { isPhoto, variantPath, widthsFor } from '../src/lib/image-variants.js'
+import { BOOK_REF, bookPage } from '../src/lib/book-image.js'
+import { isPhoto, variantPath, widthsFor, PHONE_WALL_SIZES } from '../src/lib/image-variants.js'
 import sharp from 'sharp'
+import { parse as parseYaml } from 'yaml'
 import { ADDRESS_PATTERN, addressOf, overrideOf, pagePath } from '../src/lib/project-urls.js'
 import { historyIsShallow, redirectRegistry } from './redirects.mjs'
-import { mediaIn, publishedMedia } from './published-media.mjs'
+import { mediaIn, publishedBooks, publishedMedia } from './published-media.mjs'
+import { copyBooks, leakCheck, readIndex } from './publications-check.mjs'
 import { securityCheck } from './security-check.mjs'
+import { copyBoard } from './staging-board.mjs'
 
 const PREVIEW = process.env.VITE_SITE_MODE === 'preview'
 const DIST = 'dist'
@@ -84,6 +88,54 @@ if (site.clock && (site.clock.weather || site.clock.latitude !== undefined || si
   if (typeof lon !== 'number' || lon < -180 || lon > 180) errors.push(`Site settings: the homepage weather's longitude "${lon ?? ''}" is not valid. Use a number from -180 to 180, for example -1.5418 for Harrogate.`)
 }
 for (const m of siteText.match(/\/(media|files)\/[^\s"']+/g) ?? []) if (!existsSync(join('public', m))) errors.push(`Site settings: file not found: ${m}`)
+
+// ---- publications (books shown as flipbooks, and article links)
+const PUB_DIR = process.env.PUBLICATIONS_CONTENT || 'content/publications'
+const publications = existsSync(PUB_DIR) ? read(PUB_DIR).map((p) => ({ kind: 'Book', ...p })) : []
+const livePubs = publications.filter((p) => PREVIEW || p.status !== 'Draft')
+const draftPubs = publications.filter((p) => p.status === 'Draft')
+const bookIndex = readIndex()
+const projectSlugs = new Set(projects.map((p) => p.slug))
+for (const p of publications) {
+  const label = `Publication "${p.title ?? p.slug}"`
+  if (!ADDRESS_PATTERN.test(p.slug)) errors.push(`${label}: the file name may only use lowercase letters, numbers and hyphens.`)
+  // A Draft book may wait for its PDF: warn, so saving a new draft in the editor never breaks the build.
+  if (p.kind === 'Book' && !p.original) (p.status === 'Draft' ? warnings : errors).push(`${label}: fill in the PDF file name${p.status === 'Draft' ? ' before you publish it' : ''}.`)
+  if (p.kind === 'Article link' && !/^https:\/\//.test(p.url ?? '')) errors.push(`${label}: fill in the article's web address (starting https://).`)
+  if (p.project && !projectSlugs.has(p.project)) errors.push(`${label}: the related project "${p.project}" does not exist.`)
+}
+// Book pages used as project images ("book:<publication>/<page>", src/lib/book-image.js): the
+// publication must exist and be published wherever the project is, and the page must be in the book.
+const bookPages = Object.fromEntries(Object.entries(bookIndex).flatMap(([slug, { version }]) => {
+  const file = join(process.env.PUBLICATIONS_CACHE || '.publications', slug, version, 'book.json')
+  return existsSync(file) ? [[slug, { version, pages: JSON.parse(readFileSync(file, 'utf8')).pages.map((pg) => [pg.w, pg.h]) }]] : []
+}))
+const bookRefsIn = (value) => (typeof value === 'string' ? (value.startsWith('book:') ? [value] : []) : value && typeof value === 'object' ? Object.values(value).flatMap(bookRefsIn) : [])
+for (const p of projects) for (const ref of bookRefsIn(p)) {
+  const m = BOOK_REF.exec(ref)
+  const pub = m && publications.find((x) => x.slug === m[1] && x.kind === 'Book')
+  if (!m) errors.push(`Project "${p.slug}": "${ref}" is not a book page. Write it as book:<publication file name>/<page number>, for example book:h-m-marketing-report/1.`)
+  else if (!pub) errors.push(`Project "${p.slug}": "${ref}" names a publication that does not exist.`)
+  else if (pub.status === 'Draft' && p.status !== 'Draft' && !PREVIEW) errors.push(`Project "${p.slug}": "${ref}" uses a page of a draft publication.`)
+  else if (bookPage(ref, bookPages) === null) (bookPages[m[1]] ? errors : warnings).push(`Project "${p.slug}": ${bookPages[m[1]] ? `page ${m[2]} is not in "${pub.title}" (${bookPages[m[1]].pages.length} pages)` : `"${pub.title}" has no page images in this build, so ${ref} shows a placeholder`}.`)
+}
+// A book page's address for sharing images (the phone size, as for a book's own sharing image).
+const sharedImage = (path) => { const pg = bookPage(path, bookPages); return pg === undefined ? path : pg?.phone }
+for (const p of livePubs.filter((p) => p.kind === 'Book')) {
+  const v = bookIndex[p.slug]?.version
+  const file = v && join(process.env.PUBLICATIONS_CACHE || '.publications', p.slug, v, 'book.json')
+  if (!file || !existsSync(file)) continue
+  const pages = JSON.parse(readFileSync(file, 'utf8')).pages
+  const notes = new Map()
+  for (const n of p.pages ?? []) {
+    if (n.page > pages.length) warnings.push(`Publication "${p.title}": page ${n.page} has a description, but the book has ${pages.length} pages.`)
+    if (notes.has(n.page)) warnings.push(`Publication "${p.title}": page ${n.page} is listed twice in Page descriptions.`)
+    notes.set(n.page, n)
+  }
+  if (p.cover_page && p.cover_page > pages.length) warnings.push(`Publication "${p.title}": the cover page ${p.cover_page} does not exist (${pages.length} pages).`)
+  const bare = pages.map((pg, i) => i + 1).filter((n) => !pages[n - 1].text.length && !notes.get(n)?.description && !notes.get(n)?.text)
+  if (bare.length) warnings.push(`Publication "${p.title}": page${bare.length > 1 ? 's' : ''} ${bare.join(', ')} ${bare.length > 1 ? 'have' : 'has'} no text and no description yet, so Read as text says "Image only".`)
+}
 
 // ---- 1. real pages for direct links
 // The test site asks search engines not to index it. It stays public: this keeps drafts and
@@ -152,8 +204,26 @@ const page = (path, meta, isDraft = false) => {
   writeFileSync(join(DIST, path, 'index.html'), withHead(path, meta, isDraft))
   if (!isDraft) expected.set(join(path, 'index.html'), canonical(path))
 }
-writeFileSync(join(DIST, 'index.html'), withHead(''))
+// The desktop homepage's wallpaper is an <img> with a srcset (src/components/desktop/desktop.tsx), which the
+// browser would only find after the page's script has run. Naming it in the head starts the download at once:
+// the computer or the phone wallpaper by screen width, with the same copies and sizes as the page, so the
+// browser picks the same file and nothing loads twice.
+const desktopYml = existsSync('content/desktop.yml') ? parseYaml(readFileSync('content/desktop.yml', 'utf8')) : {}
+const wall = desktopYml?.wallpaper ?? {}
+const wallLink = async ([path, media]) => {
+  const file = join('public', path)
+  if (!isPhoto(path)) return `<link rel="preload" as="image" href="${encodeURI(path)}" media="${media}" fetchpriority="high" />`
+  const { width } = await sharp(file).metadata()
+  const srcset = [...widthsFor(width).map((w) => `${encodeURI(variantPath(path, w))} ${w}w`), `${encodeURI(path)} ${width}w`].join(', ')
+  return `<link rel="preload" as="image" href="${encodeURI(path)}" imagesrcset="${srcset}" imagesizes="${media.includes('max-width') ? PHONE_WALL_SIZES : '100vw'}" media="${media}" fetchpriority="high" />`
+}
+const wallPreload = (await Promise.all([[wall.desktop, '(min-width: 600px)'], [wall.phone, '(max-width: 599px)']]
+  .filter(([path]) => path && existsSync(join('public', path)))
+  .map(wallLink)))
+  .join('\n    ')
+writeFileSync(join(DIST, 'index.html'), withHead('', { preload: wallPreload || undefined }))
 page('about', { title: 'About' })
+page('contact', { title: 'Contact' })
 page('projects', { title: 'Projects', preload: await coverPreload(allOrder(live)[0], true) })
 const usedCats = new Set(live.map((p) => p.category))
 const draftOnly = (slug) => !live.some((p) => p.category === slug && p.status !== 'Draft')
@@ -163,15 +233,34 @@ for (const p of live) if (p.page_type === 'Full case study')
   page(pagePath(p.category, addressOf(p)), {
     title: p.seo?.title || p.title,
     description: plain(p.seo?.description || p.summary),
-    image: p.seo?.image || p.cover?.image,
+    image: sharedImage(p.seo?.image || p.cover?.image),
     preload: await coverPreload(p, false),
   }, p.status === 'Draft')
+
+// Publications pages. A book's sharing image is its cover page.
+const liveBooks = livePubs.filter((p) => p.kind === 'Book' && bookIndex[p.slug]?.version)
+if (livePubs.length) page('publications', { title: 'Publications' }, !livePubs.some((p) => p.status !== 'Draft'))
+for (const p of liveBooks) {
+  const cover = `/books/${p.slug}/${bookIndex[p.slug].version}/p${String(p.cover_page ?? 1).padStart(3, '0')}-phone.webp`
+  // On phones the flipbook opens on page 1, one page as wide as the screen less 68 px of margins
+  // (src/components/flipbook.tsx). The same image choices and width as the page itself, so the browser
+  // picks the same file, and it starts downloading with the page instead of after the scripts have run.
+  const pageFile = (s) => `/books/${p.slug}/${bookIndex[p.slug].version}/p001-${s}.webp`
+  const bookJson = join(process.env.PUBLICATIONS_CACHE || '.publications', p.slug, bookIndex[p.slug].version, 'book.json')
+  const { w: pw, h: ph } = existsSync(bookJson) ? JSON.parse(readFileSync(bookJson, 'utf8')).pages?.[0] ?? {} : {}
+  const wOf = (px) => Math.round(pw * Math.min(1, px / Math.max(pw, ph)))
+  const preload = pw ? `<link rel="preload" as="image" href="${encodeURI(pageFile('read'))}" imagesrcset="${encodeURI(pageFile('phone'))} ${wOf(1000)}w, ${encodeURI(pageFile('read'))} ${wOf(1600)}w" imagesizes="calc(100vw - 68px)" media="(max-width: 599px)" fetchpriority="high" />` : undefined
+  page(`publications/${p.slug}`, { title: p.title, description: plain(p.description), image: cover, preload }, p.status === 'Draft')
+  page(`publications/${p.slug}/text`, { title: `${p.title}: text`, description: plain(p.description) }, p.status === 'Draft')
+}
 
 // Old addresses: a small page at each one that sends visitors and search engines to the current
 // address (see scripts/redirects.mjs). GitHub Pages cannot send a real HTTP 301 redirect, so this
 // is the standard static alternative: an instant refresh, a script for browsers that ignore it, a
 // canonical link to the new address and a plain link. Search engines treat an instant refresh like
 // a permanent redirect, but more slowly and less certainly than a 301. Drafts get none in production.
+// Hosts such as Cloudflare Pages download only the latest version; fetch the rest of the history first.
+if (historyIsShallow()) try { execSync('git fetch --unshallow --quiet', { stdio: 'ignore', timeout: 120000 }) } catch { /* reported below */ }
 if (historyIsShallow()) errors.push('The save history is incomplete (a shallow copy), so old project addresses cannot be redirected. The build needs the full history.')
 const { redirects, conflicts } = redirectRegistry(live.filter((p) => p.page_type === 'Full case study'), published)
 for (const c of conflicts) warnings.push(`Old address shared by two projects: ${c}`)
@@ -198,7 +287,12 @@ ${PREVIEW ? `    ${NOINDEX}\n` : ''}    ${canonical(to)}
 // Which version of the content this copy of the site was built from. The visual editor reads it after
 // publishing, to tell you when your change is live (not only saved).
 const builtFrom = process.env.GITHUB_SHA || execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim()
-writeFileSync(join(DIST, 'version.json'), `${JSON.stringify({ commit: builtFrom })}\n`)
+// Staging (preview) builds also say whether the build machine has Poppler and whether the books were
+// made, so the private-books setup can be checked from the staging address (Option A). Never on the live site.
+const stagingInfo = PREVIEW
+  ? { poppler: (await import('./staging-books.mjs')).popplerVersion() ?? 'not installed' }
+  : {}
+writeFileSync(join(DIST, 'version.json'), `${JSON.stringify({ commit: builtFrom, ...stagingInfo })}\n`)
 writeFileSync(join(DIST, 'redirects.json'), JSON.stringify(Object.fromEntries([...redirects].map(([f, t]) => [`/${f}/`, `/${t}/`])), null, 2))
 if (redirects.size) console.log(`Old addresses redirected: ${[...redirects].map(([f, t]) => `/${f}/ -> /${t}/`).join(', ')}`)
 
@@ -239,20 +333,54 @@ if (!PREVIEW) {
   }
 }
 
+// ---- 2a. publications: page images of the books being published (see scripts/publications-check.mjs)
+const books = copyBooks(DIST, publishedBooks(PREVIEW))
+// Staging only: the Bin's investigation board (scripts/staging-board.mjs). Never part of the live build.
+const board = PREVIEW ? copyBoard(DIST) : null
+if (PREVIEW) writeFileSync(join(DIST, 'version.json'), `${JSON.stringify({ commit: builtFrom, ...stagingInfo, books: books.copied.map((b) => `${b.slug} (${b.pages} pages)`), board: board ? `${board.v} (${board.exhibits.length} exhibits)` : null })}\n`)
+for (const slug of books.missing) {
+  const msg = `Publication "${slug}": its pages have not been made, so it is left out. Run scripts/publications.mjs first (README, "Publications").`
+  // A Draft with no PDF yet has nothing to make (it only shows in previews): never an error.
+  const waiting = publications.some((p) => p.slug === slug && p.status === 'Draft' && !p.original)
+  if (process.env.GITHUB_ACTIONS && !waiting) errors.push(msg); else warnings.push(msg)
+}
+if (!PREVIEW) {
+  const built = walk(DIST).filter((f) => /\.(html|js|css|json|txt|xml)$/.test(f) && !f.startsWith(join(DIST, 'admin')) && !f.startsWith(join(DIST, 'books'))).map((f) => [f, readFileSync(f, 'utf8')])
+  for (const d of draftPubs) {
+    // The title only counts when nothing published shares it (a book often has its project's name).
+    const shared = [...live.map((p) => p.title), ...livePubs.map((p) => p.title)].includes(d.title)
+    for (const needle of [shared ? '' : d.title, d.description, `publications/${d.slug}`, `/books/${d.slug}`].filter(Boolean)) {
+      const hit = built.find(([, text]) => text.includes(needle))
+      if (hit) errors.push(`Draft publication "${d.slug}" was found in the production build (${relative(DIST, hit[0])}: "${needle}").`)
+    }
+    if (existsSync(join(DIST, 'books', d.slug))) errors.push(`Draft publication "${d.slug}" has page images in the production build.`)
+  }
+}
+
 // ---- 2b. responsive images
 // Smaller WebP copies of every published photo (see src/lib/image-variants.js). Made after the
 // step above, so only photos the website uses get copies. The originals are not changed.
 const photos = existsSync(join(DIST, 'media')) ? walk(join(DIST, 'media')).filter(isPhoto) : []
+// Four photos at a time (GitHub's runners have 4 cores); each photo's copies are the same as when they
+// were made one at a time. Problems are reported in the order of the photos, as before.
 let copies = 0
-for (const file of photos) {
-  const path = `/${relative(DIST, file).split('\\').join('/')}`
-  const { width } = await sharp(file).metadata()
-  if (!width) { errors.push(`Could not read the size of ${path}`); continue }
-  for (const w of widthsFor(width)) {
-    await sharp(file).resize({ width: w }).webp({ quality: 82, effort: 5 }).toFile(join(DIST, variantPath(path, w)))
-    copies++
+const unreadable = new Array(photos.length)
+let nextPhoto = 0
+const makeCopies = async () => {
+  while (nextPhoto < photos.length) {
+    const i = nextPhoto++
+    const file = photos[i]
+    const path = `/${relative(DIST, file).split('\\').join('/')}`
+    const { width } = await sharp(file).metadata()
+    if (!width) { unreadable[i] = `Could not read the size of ${path}`; continue }
+    for (const w of widthsFor(width)) {
+      await sharp(file).resize({ width: w }).webp({ quality: 82, effort: 5 }).toFile(join(DIST, variantPath(path, w)))
+      copies++
+    }
   }
 }
+await Promise.all(Array.from({ length: Math.min(4, photos.length) }, makeCopies))
+for (const e of unreadable) if (e) errors.push(e)
 
 // ---- 3. the website editor (Sveltia CMS) at /admin
 // Served from this website rather than a third-party CDN, at the exact version pinned in
@@ -278,6 +406,13 @@ if (!encodeSource.includes("from 'wasm-feature-detect'")) errors.push('The WebP 
 writeFileSync(encodeJs, encodeSource.replace("from 'wasm-feature-detect'", "from '../wasm-feature-detect/index.js'"))
 cpSync('src/admin/webp-fallback.js', join(ADMIN, 'webp-fallback.js'))
 cpSync('src/admin/design-link.js', join(ADMIN, 'design-link.js'))
+cpSync('src/admin/books-link.js', join(ADMIN, 'books-link.js'))
+// Publish status (src/admin/publish-status.js, with the shared rules in publish-core.js): follows the
+// latest save until the website serves it, or says why not. Loaded in the website editor and in Publication PDFs.
+cpSync('src/admin/publish-core.js', join(ADMIN, 'publish-core.js'))
+cpSync('src/admin/publish-status.js', join(ADMIN, 'publish-status.js'))
+const publishStatus = `<link rel="modulepreload" href="/admin/publish-core.js" integrity="${sri('src/admin/publish-core.js')}" crossorigin="anonymous" />
+    <script type="module" src="/admin/publish-status.js" integrity="${sri('src/admin/publish-status.js')}" crossorigin="anonymous"></script>`
 for (const f of ['jsquash-webp/codec/enc/webp_enc.wasm', 'jsquash-webp/codec/enc/webp_enc_simd.wasm']) if (!existsSync(join(VENDOR, f))) errors.push(`The WebP converter is missing ${f}`)
 // The editor holds a GitHub sign-in, so the page may only run code from this site and talk to
 // GitHub and the sign-in helper (Sveltia CMS Authenticator on Cloudflare), which renews it. Also allowed, as data only: the editor's fonts (jsDelivr), GitHub's status page, and
@@ -313,10 +448,124 @@ writeFileSync(join(ADMIN, 'index.html'), `<!doctype html>
     <script src="/admin/webp-fallback.js" integrity="${sri('src/admin/webp-fallback.js')}" crossorigin="anonymous"></script>
     <script src="/admin/sveltia-cms.js" integrity="${integrity}" crossorigin="anonymous"></script>
     <script src="/admin/design-link.js" integrity="${sri('src/admin/design-link.js')}" crossorigin="anonymous"></script>
+    ${publishStatus}
   </body>
 </html>
 `)
+// The Publication PDF uploader at /admin/books/: the same editor and security policy, with its own
+// settings (public/admin/books/config.yml) saving to the private repository portfolio-publications.
+// It is not pointed at the staging branch: PDFs live only on that repository's main, and a PDF does
+// nothing on the website until a Publication names it.
+writeFileSync(join(ADMIN, 'books', 'index.html'), `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    ${NOINDEX}
+    <meta http-equiv="Content-Security-Policy" content="${CSP}" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Publication PDFs · ${esc(siteName)}</title>
+  </head>
+  <body>
+    <script src="/admin/sveltia-cms.js" integrity="${integrity}" crossorigin="anonymous"></script>
+    <script src="/admin/books-link.js" integrity="${sri('src/admin/books-link.js')}" crossorigin="anonymous"></script>
+    ${publishStatus}
+  </body>
+</html>
+`)
+// The large PDF uploader at /admin/upload/ (src/admin/upload.js): sends a PDF of any size up to
+// 1 GB to the private release "publications" in 25 MB parts, using the editor's own sign-in, then
+// points the chosen Publication at it on the editor's branch. Same security policy as the editor.
+cpSync('src/admin/upload.js', join(ADMIN, 'upload.js'))
+mkdirSync(join(ADMIN, 'upload'), { recursive: true })
+writeFileSync(join(ADMIN, 'upload', 'index.html'), `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    ${NOINDEX}
+    <meta http-equiv="Content-Security-Policy" content="${CSP}" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Upload a large PDF · ${esc(siteName)}</title>
+    <style>
+      body { font: 16px/1.5 system-ui, -apple-system, sans-serif; margin: 0; background: #f5f5f7; color: #1d1d1f; }
+      main { max-width: 560px; margin: 40px auto; padding: 28px; background: #fff; border-radius: 14px; box-shadow: 0 1px 4px rgb(0 0 0 / 0.08); }
+      h1 { font-size: 1.4rem; margin: 0 0 8px; }
+      h2 { font-size: 1rem; margin: 28px 0 6px; }
+      p, li { color: #3a3a3c; }
+      label { display: block; font-weight: 600; margin: 18px 0 6px; }
+      label.inline { display: flex; gap: 8px; align-items: center; font-weight: 400; }
+      select, input[type=file] { width: 100%; font: inherit; min-height: 44px; }
+      button { font: inherit; min-height: 44px; padding: 0 20px; margin-top: 20px; border: 0; border-radius: 8px; background: #0071e3; color: #fff; cursor: pointer; }
+      button:disabled { background: #8e8e93; cursor: progress; }
+      button.secondary { background: #e8e8ed; color: #1d1d1f; margin-left: 8px; }
+      progress { width: 100%; height: 12px; margin-top: 16px; }
+      #status { margin-top: 16px; min-height: 1.5em; }
+      #status[data-kind=error] { color: #c00; }
+      #status[data-kind=ok] { color: #1a7f37; font-weight: 600; }
+      #size { font-size: 0.9rem; color: #6e6e73; }
+      a { color: #0066cc; }
+      @media (max-width: 600px) { main { margin: 0; border-radius: 0; min-height: 100vh; box-sizing: border-box; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Upload a large PDF</h1>
+      <p>For a Publication's PDF of any size up to 1 GB. The file goes to your private GitHub repository, never to the website, and the book's pages are made from it automatically.</p>
+      <p id="signin" hidden><a href="/admin/">Open the website editor to sign in</a></p>
+      <form id="form" hidden>
+        <label for="book">Publication</label>
+        <select id="book" required></select>
+        <label for="pdf">PDF file</label>
+        <input id="pdf" type="file" accept="application/pdf,.pdf" required />
+        <div id="size" aria-live="polite"></div>
+        <label class="inline"><input id="use" type="checkbox" checked /> Use this PDF for the Publication when it has uploaded</label>
+        <button id="go" type="submit">Upload</button><button id="retry" class="secondary" type="button" hidden>Try again</button>
+      </form>
+      <progress id="progress" hidden></progress>
+      <p id="status" role="status" aria-live="polite"></p>
+      <h2>Already uploaded</h2>
+      <p id="files-none" hidden>No PDFs yet.</p>
+      <ul id="files"></ul>
+      <p><a href="/admin/">Back to the website editor</a></p>
+    </main>
+    <script src="/admin/upload.js" integrity="${sri('src/admin/upload.js')}" crossorigin="anonymous"></script>
+  </body>
+</html>
+`)
+{
+  const books = existsSync(join(ADMIN, 'books', 'config.yml')) ? readFileSync(join(ADMIN, 'books', 'config.yml'), 'utf8') : ''
+  if (!/^\s+repo:\s*zafranzak98\/portfolio-publications\s*$/m.test(books)) errors.push('The PDF uploader (admin/books/config.yml) must save to the private repository zafranzak98/portfolio-publications.')
+}
 if (!existsSync(join(ADMIN, 'config.yml'))) errors.push('The website editor is missing its settings: admin/config.yml')
+// Staging safety. The editor saves to the branch named under "backend" in its settings, which is
+// main in public/admin/config.yml. A preview (staging) build points its own copy of the editor at
+// the branch being built instead, so uploads made there stay on that branch and never reach main
+// or the live site, and its title says "(staging)". Only the built copy changes: the source file
+// always says main, so merging a branch into main can never point the live editor at staging.
+// A production build checks that its editor saves to main, and stops otherwise.
+if (existsSync(join(ADMIN, 'config.yml'))) {
+  const configFile = join(ADMIN, 'config.yml')
+  const config = readFileSync(configFile, 'utf8')
+  const BRANCH_LINE = /^(backend:\n(?:(?:[ \t].*)?\n)*?[ \t]+branch:[ \t]*)(\S+)(.*)$/m
+  const current = config.match(BRANCH_LINE)?.[2]?.replace(/^['"]|['"]$/g, '')
+  if (!current) errors.push('The website editor settings (admin/config.yml) have no backend branch.')
+  else if (PREVIEW) {
+    let branch = process.env.CMS_BRANCH
+    if (!branch) try { branch = execSync('git rev-parse --abbrev-ref HEAD', { encoding: 'utf8' }).trim() } catch { branch = '' }
+    // A preview of main itself keeps saving to main, as the editor on main always has.
+    if (branch === 'main') { /* unchanged */ }
+    else if (!branch || branch === 'HEAD' || !/^[\w./-]+$/.test(branch))
+      errors.push(`Staging build: could not tell which branch is being built (got "${branch || 'nothing'}"). Set CMS_BRANCH to the staging branch so the staging editor never saves to main.`)
+    else {
+      const staged = config
+        .replace(BRANCH_LINE, (_, before, _old, after) => `${before}${branch}${after}`)
+        .replace(/^app_title:[ \t]*(.*)$/m, (_, title) => `app_title: ${title.replace(/^['"]|['"]$/g, '')} (staging)`)
+      writeFileSync(configFile, staged)
+      if (staged.match(BRANCH_LINE)?.[2] !== branch) errors.push('Staging build: could not point the editor at the staging branch.')
+    }
+  } else if (current !== 'main') errors.push(`The website editor would save to the branch "${current}" instead of main. public/admin/config.yml must say "branch: main".`)
+}
 
 // ---- project colours
 // The same assignment the website uses. Fails the build, leaving the published site as it was,
@@ -385,6 +634,13 @@ for (const f of walk(join(DIST, 'media')).filter((f) => /-w\d+\.webp$/.test(f)))
 if (siteSize > 500 * MB) warnings.push(`The published website is ${(siteSize / MB).toFixed(0)} MB. GitHub Pages allows up to 1 GB.${siteSize > 800 * MB ? ' URGENT.' : ''}`)
 if (repoSize > 500 * MB) warnings.push(`The repository is ${(repoSize / MB).toFixed(0)} MB. GitHub recommends staying under 1 GB.${repoSize > 800 * MB ? ' URGENT.' : ''}`)
 
+// Original PDFs must never be in the website (supplementary check; see scripts/publications-check.mjs).
+for (const problem of leakCheck(DIST)) errors.push(`Publications safety check: ${problem}`)
+const bookBytes = books.copied.reduce((n, b) => n + b.bytes, 0)
+// Planning ceiling for the whole website: 700 MB, keeping 30% of GitHub's 1 GB in reserve.
+if (siteSize > 950 * MB) errors.push(`The website is ${(siteSize / MB).toFixed(0)} MB, too close to GitHub Pages' 1 GB limit. Nothing is published.`)
+else if (siteSize > 700 * MB) warnings.push(`The website is ${(siteSize / MB).toFixed(0)} MB, above the 700 MB planning limit (GitHub allows 1 GB). Review the publications before adding more.`)
+
 const security = securityCheck()
 if (security.warning) warnings.push(security.warning)
 
@@ -392,6 +648,7 @@ const report = [
   `Mode: ${PREVIEW ? 'preview (drafts shown)' : 'production (drafts excluded)'}`,
   `Projects: ${live.length} built, ${PREVIEW ? 0 : drafts.length} draft(s) excluded`,
   `Responsive images: ${copies} smaller copies of ${photos.length} photos`,
+  `Publications: ${books.copied.map((b) => `${b.slug} ${b.pages} pages, ${(b.bytes / MB).toFixed(1)} MB`).join('; ') || 'none'} (${(bookBytes / MB).toFixed(1)} MB)`,
   `Published website: ${(siteSize / MB).toFixed(2)} MB of 1,024 MB (GitHub Pages limit)`,
   `Repository: ${(repoSize / MB).toFixed(2)} MB of 1,024 MB (GitHub recommendation)`,
   security.note,
@@ -402,4 +659,8 @@ const report = [
 console.log('\n' + report.join('\n') + '\n')
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### Site check\n\n' + report.map((r) => `- ${r}`).join('\n') + '\n')
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `warnings<<EOF\n${warnings.join('\n')}\nEOF\n`)
+await import('./icon-inventory.mjs').then((m) => m.iconInventory()).catch((e) => console.warn(`Icon inventory could not run: ${e.message}`)) // desktop and Dock icons: placeholder or installed (warnings only)
+await import('./icon-inventory.mjs').then((m) => m.contactsInventory()).catch((e) => console.warn(`Contacts assets inventory could not run: ${e.message}`)) // Contacts window images: uploaded or built-in fallback (warnings only)
+// Each error also as a GitHub error line, so the editors' publish status can show it in plain words.
+if (process.env.GITHUB_ACTIONS) for (const e of errors) console.log(`::error title=Site check::${e.replace(/%/g, '%25').replace(/\r?\n/g, ' ')}`)
 if (errors.length) process.exit(1)

@@ -2,9 +2,16 @@ import { PageLink } from '#/components/page-link'
 import { Fragment, createContext, useContext, useState, type CSSProperties, type ReactNode } from 'react'
 import CategoryIndex from '#/components/category-index'
 import Gallery from '#/components/gallery'
+import SpreadFlipbook from '#/components/spread-flipbook'
+import ResearchSlideshow from '#/components/research-slideshow'
+import InstagramArchive from '#/components/instagram-archive'
+import VideoInterviews from '#/components/video-interviews'
+import ThumbGallery, { MoodboardGallery, type Group } from '#/components/moodboard-gallery'
+import { titleCase } from '#/lib/title-case'
 import { Media } from '#/components/media'
 import OpeningVisual from '#/components/opening-visual'
 import { Rich } from '#/components/rich'
+import { allOrder } from '#/lib/project-colours.js'
 import { caseStudies, categoryName, highlightOnSage, openingOf, yearOf, type Img, type Project } from '#/lib/site'
 import { designProps, type Design } from './design'
 import { useElement, type Elements } from './elements'
@@ -18,19 +25,21 @@ import { label } from './labels'
 export const SECTIONS: [string, string, string?][] = [
   ['overview', 'Overview'],
   ['research', 'Research & thinking', 'Research'],
-  ['work', 'The work'],
+  ['work', 'The Work'],
   ['outcomes', 'Outcomes'],
 ]
 export const SECTION_BLOCKS: Record<string, string> = { Overview: 'overview', Research: 'research', Work: 'work', Outcomes: 'outcomes' }
+
+const hasBoards = (list?: Group[]) => Boolean(list?.some((g) => g.images.some((i) => i.image)))
 
 // A section with nothing in it is left out, so a project never shows empty headings.
 export function isFilled(p: Project, id: string) {
   const r = p.research
   switch (id) {
     case 'overview': return Boolean(p.objective || p.what_i_did || p.what_team_did)
-    case 'research': return Boolean(r?.stats?.length || r?.text || r?.extra || r?.moodboard)
-    case 'work': return Boolean(p.key_piece || p.supporting?.length || p.supporting_note || p.context || p.film || p.gallery?.some((g) => g.image) || p.gallery_note)
-    case 'outcomes': return Boolean(p.results?.length || p.outcome_note || p.skills?.length || p.link)
+    case 'research': return Boolean(r?.stats?.length || r?.text || r?.extra || r?.moodboard || r?.moodboards?.some((m) => m.image) || Boolean(r?.slides?.images.some((s) => s.image)) || hasBoards(p.analysis) || Boolean(p.interviews?.some((i) => i.url)) || Boolean(p.related_research?.title))
+    case 'work': return Boolean(p.key_piece || p.supporting?.length || p.supporting_note || p.context || p.film || p.gallery?.some((g) => g.image) || p.gallery_note || hasBoards(p.work_groups))
+    case 'outcomes': return Boolean(p.results?.length || p.outcome_note || p.skills?.length || p.link || p.publication_link)
   }
   return false
 }
@@ -54,11 +63,15 @@ export function CategoryNav({ design }: BlockProps) {
   return <div {...designProps(design, 'cs-index')}><CategoryIndex current={p.category} /></div>
 }
 
+// Case studies in the order of the All projects list (newest first), so a case study's "Project 3 of 7"
+// and its Previous and Next match the list's numbers.
+const listed = () => allOrder(caseStudies)
+
 export function Opening({ design, elements }: BlockProps) {
   const { p } = useCase()
   const el = useElement(elements)
   const o = openingOf(p)
-  const idx = caseStudies.findIndex((x) => x.slug === p.slug)
+  const idx = listed().findIndex((x) => x.slug === p.slug)
   return (
     <section {...designProps(design, highlightOnSage(p) ? 'cs-open on-sage' : 'cs-open', { background: o.bg, color: o.fg })}>
       <div className="cs-open-grid">
@@ -84,8 +97,8 @@ export function Facts({ design, elements }: BlockProps) {
     ['role', p.role],
     ['type', type],
     ['when', p.when],
-    ['deliverables', p.deliverables?.join(', ')],
-    ['tools', p.tools?.join(', ')],
+    ['deliverables', p.deliverables?.map(titleCase).join(', ')],
+    ['tools', p.tools?.map(titleCase).join(', ')],
   ] as const).filter(([, v]) => v)
   const fact = ([k, v]: (typeof facts)[number]) => (
     <div key={k}>
@@ -184,9 +197,41 @@ export function Research({ design, elements }: BlockProps) {
     <Sec id="research" title={label(p, 'research')} design={design} titleProps={el('title', { className: 'c', field: 'labels:research' })}>
       {r?.stats?.length ? <Figures items={r.stats} el={el} field="research:stats" /> : null}
       {r?.text && <p {...el('text', { className: 'lead', field: 'research:text', rich: true })}><Rich text={r.text} /></p>}
-      {r?.extra && <p {...el('extra', { className: 'body-text', field: 'research:extra', rich: true })}><Rich text={r.extra} /></p>}
+      {/* A blank line in "More detail" starts a new paragraph. Several paragraphs are edited in the
+          website editor, not typed over in the design editor, so one edit can't drop the others. */}
+      {r?.extra && (/\n\s*\n/.test(r.extra)
+        ? <div {...el('extra', { className: 'body-paras' })}>{r.extra.split(/\n\s*\n/).map((para, i) => <p key={i} className="body-text"><Rich text={para} /></p>)}</div>
+        : <p {...el('extra', { className: 'body-text', field: 'research:extra', rich: true })}><Rich text={r.extra} /></p>)}
+      {p.interviews?.length ? <VideoInterviews items={p.interviews} wrap={el('interviews')} /> : null}
       {r?.moodboard && <div {...el('moodboard', { className: 'mood' })}><Media img={r.moodboard} ratio="21/9" label="moodboard" sizes="(max-width: 899px) 100vw, 67vw" /></div>}
+      {r?.moodboards?.some((m) => m.image) && <MoodboardGallery items={r.moodboards} layout={r.moodboard_layout} wrap={el('moodboards')} />}
+      {p.analysis && <ThumbGallery groups={p.analysis} label="Analysis" wrap={el('analysis')} />}
+      {r?.slides?.images.length ? <ResearchSlideshow key={`${p.slug}-research-slides`} slides={r.slides.images} note={r.slides.note} title={r.slides.title || 'Research slides'} /> : null}
+      {p.related_research?.title && <RelatedResearch r={p.related_research} el={el} />}
+      {p.related_research?.title && p.related_research.spreads?.images.length ? <SpreadFlipbook key={`${p.slug}-spreads`} pages={p.related_research.spreads.images} note={p.related_research.spreads.note} title={p.related_research.spreads.title || 'Research spreads'} /> : null}
     </Sec>
+  )
+}
+
+// Earlier research of Zafran's own, kept visibly apart from the project's main (often team) work:
+// a labelled box with a short summary, its themes and links (9 Dec 22:23); optional research spreads follow it in their own small flipbook (10 Dec 08:48).
+function RelatedResearch({ r, el }: { r: NonNullable<Project['related_research']>; el: ElementFn }) {
+  const related = r.project ? caseStudies.find((x) => x.slug === r.project) : undefined
+  return (
+    <aside {...el('related', { className: 'rr' })} aria-labelledby="rr-title">
+      {r.tag && <span className="rr-tag">{r.tag}</span>}
+      <h3 id="rr-title" className="rr-title">{r.title}</h3>
+      {r.text && <p className="rr-text"><Rich text={r.text} /></p>}
+      {r.themes?.length ? <ul className="rr-themes" aria-label="Themes">{r.themes.map((t) => <li key={t}>{t}</li>)}</ul> : null}
+      {(related || r.links?.length) ? (
+        <p className="rr-links">
+          {related && <PageLink to={`/projects/${related.category}/${related.address}/`} className="text-link">{r.project_label || `How it led to ${related.title}`} →</PageLink>}
+          {r.links?.map((l) => l.url.startsWith('/')
+            ? <PageLink key={l.url} to={l.url} className="text-link">{l.label} →</PageLink>
+            : <a key={l.url} href={l.url} className="text-link" target="_blank" rel="noopener">{l.label} <span aria-hidden="true">↗</span></a>)}
+        </p>
+      ) : null}
+    </aside>
   )
 }
 
@@ -199,15 +244,18 @@ const GRID_SIZES: Record<number, string> = {
   3: '(max-width: 899px) 50vw, 30vw',
 }
 
-// The work: the same section on every project, laid out as approved for each one.
+// The Work: the same section on every project, laid out as approved for each one.
 function WorkContent({ p, el }: { p: Project; el: ElementFn }) {
   const sup = p.supporting ?? []
+  // Projects without a design of their own (publications such as We Matter Too) show pages whole: never cropped.
+  const whole = !p.design
   const grid = (framed = false) =>
     sup.length > 0 && (
       <div className={`work-grid cols-${sup.length}${framed ? ' work-grid-framed' : ''}`}>
         {sup.map((s, i) => (
           <figure key={i} {...el(`image-${i}`)}>
-            <Media img={s} ratio="4/5" sizes={GRID_SIZES[sup.length] ?? GRID_SIZES[3]} />
+            {/* Supporting images are shown whole at their own shape, never trimmed to 4:5 (Zafran, 9 Dec 23:37). */}
+            <Media img={s} ratio={whole || s.image ? 'auto' : '4/5'} sizes={GRID_SIZES[sup.length] ?? GRID_SIZES[3]} />
             {caption(s, el, `caption-${i}`, `supporting:${i}:caption`)}
           </figure>
         ))}
@@ -215,7 +263,8 @@ function WorkContent({ p, el }: { p: Project; el: ElementFn }) {
     )
   const key = p.key_piece && (
     <figure {...el('key', { className: 'work-key' })}>
-      <Media img={p.key_piece} ratio="16/9" sizes="(max-width: 899px) 100vw, 90vw" />
+      {/* The key piece is always shown whole at its own shape, never cropped to 16:9 (Zafran, 9 Dec 22:36). */}
+      <Media img={p.key_piece} ratio={whole || p.key_piece.image ? 'auto' : '16/9'} sizes="(max-width: 899px) 100vw, 90vw" />
       {caption(p.key_piece, el, 'key-caption', 'key_piece:caption')}
     </figure>
   )
@@ -237,7 +286,8 @@ function WorkContent({ p, el }: { p: Project; el: ElementFn }) {
     case 'evoke':
       return <>{key}{grid(true)}{note}</>
     default:
-      return <>{key}{grid()}{note}<Film p={p} el={el} /></>
+      // Cancel Me, Not!: the postcards and Instagram groups sit after the spreads, before the film (Zafran, 9 Dec 23:12).
+      return <>{key}{grid()}{note}{p.design === 'cancel-me-not' && p.work_groups && <ThumbGallery groups={p.work_groups} label="Gallery" wrap={el('work-groups')} />}<Film p={p} el={el} /></>
   }
 }
 
@@ -257,14 +307,17 @@ function Film({ p, el }: { p: Project; el: ElementFn }) {
   const url = p.film.url
   const embed = url && embedUrl(url)
   const title = p.film.caption ?? `${p.title} film`
+  const interviews = p.interviews?.some((i) => i.url)
   return (
+    <>
     <figure {...el('film', { className: 'film' })}>
       {url ? (
         embed ? (
           playing ? (
             <iframe src={`${embed}${embed.includes('?') ? '&' : '?'}autoplay=1`} title={title} allow="autoplay; fullscreen; picture-in-picture" ref={(f) => f?.focus()} />
           ) : (
-            <button type="button" className="film-ph film-start" onClick={() => setPlaying(true)}>
+            <button type="button" className={`film-ph film-start${p.film.thumbnail ? ' has-thumb' : ''}`} onClick={() => setPlaying(true)} aria-label={p.film.thumbnail ? `Play ${title}` : undefined}>
+              {p.film.thumbnail && <img className="film-thumb" src={p.film.thumbnail} alt={p.film.alt ?? ''} loading="lazy" />}
               <span className="play" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
               <span className="film-ph-label">Play {title}</span>
               <span className="film-note">Plays from {embed.includes('vimeo') ? 'Vimeo' : 'YouTube'}, which may collect information or store data once it starts.</span>
@@ -280,6 +333,14 @@ function Film({ p, el }: { p: Project; el: ElementFn }) {
         </div>
       )}
     </figure>
+    {embed && (
+      <p className="cap film-cap">
+        {p.film.caption && <span className="film-cap-title">{p.film.caption}</span>}
+        <a href={url} target="_blank" rel="noopener">Watch on {embed.includes('vimeo') ? 'Vimeo' : 'YouTube'} <span aria-hidden="true">↗</span></a>
+        {interviews && <a href="#research">Full Expert Interviews in Research &amp; thinking <span aria-hidden="true">↑</span></a>}
+      </p>
+    )}
+    </>
   )
 }
 
@@ -287,10 +348,20 @@ export function Work({ design, elements }: BlockProps) {
   const { p, shown } = useCase()
   const el = useElement(elements)
   if (!shown.includes('work')) return null
+  const tiles = p.work_groups?.filter((g) => !g.slideshow)
+  const slides = p.work_groups?.filter((g) => g.slideshow)
   return (
     <Sec id="work" title={label(p, 'work')} wide design={design} titleProps={el('title', { className: 'c', field: 'labels:work' })}>
+      {/* BERSIH: the posters come first, then the FAQ mock-up (Zafran, 9 Dec). */}
+      {p.design === 'bersih' && p.work_groups && <ThumbGallery groups={p.work_groups} label="Gallery" wrap={el('work-groups')} />}
       <WorkContent p={p} el={el} />
+      {p.design !== 'bersih' && p.design !== 'cancel-me-not' && tiles?.length ? <ThumbGallery groups={tiles} label="Gallery" wrap={el('work-groups')} /> : null}
+      {/* Groups marked slideshow show one image at a time, like the Full gallery (FC Yeah!, Zafran 9 Dec 23:23). */}
+      {/* Evoke's slideshow groups use the research slideshow (arrows on the image, swipe, dots), each image whole in a fixed-height stage (Zafran 10 Dec 18:33). */}
+      {p.design === 'evoke' && slides?.map((g, k) => <ResearchSlideshow key={`${p.slug}-slides-${k}`} slides={g.images} note={g.note} title={g.title || 'Gallery'} />)}
+      {p.design !== 'bersih' && p.design !== 'cancel-me-not' && p.design !== 'evoke' && slides?.map((g, k) => <Gallery key={`${p.slug}-slides-${k}`} images={g.images} note={g.note} title={g.title || 'Gallery'} />)}
       <Gallery key={p.slug} images={p.gallery} note={p.gallery_note} />
+      {p.instagram && <InstagramArchive {...p.instagram} />}
     </Sec>
   )
 }
@@ -307,9 +378,12 @@ export function Outcomes({ design, elements }: BlockProps) {
       {p.skills?.length ? (
         <div className="skills">
           <span {...el('skills-label', { className: 'lab', field: 'labels:skills' })}>{label(p, 'skills')}</span>
-          <p {...el('skills', { field: 'skills' })}>{p.skills.map((skill, i) => <Fragment key={skill}>{i > 0 && ' / '}<span>{skill}</span></Fragment>)}</p>
+          <p {...el('skills', { field: 'skills' })}>{p.skills.map((skill, i) => <Fragment key={skill}>{i > 0 && ' / '}<span>{titleCase(skill)}</span></Fragment>)}</p>
         </div>
       ) : null}
+      {/* The project's book in Publications, opened in the same tab (Zafran, 10 Dec 2026). */}
+      {p.publication_link && <PageLink to={p.publication_link.url} className="text-link ext-link">{p.publication_link.label} →</PageLink>}
+      {p.publication_link && p.link && <br />}
       {p.link && <a href={p.link.url} target="_blank" rel="noreferrer" className="text-link ext-link">{p.link.label} ↗</a>}
     </Sec>
   )
@@ -339,9 +413,9 @@ export function AlsoIn({ design, elements }: BlockProps) {
 export function PrevNext({ design }: BlockProps) {
   const { p } = useCase()
   if (caseStudies.length < 2) return null
-  const idx = caseStudies.findIndex((x) => x.slug === p.slug)
-  const prev = caseStudies[(idx - 1 + caseStudies.length) % caseStudies.length]
-  const next = caseStudies[(idx + 1) % caseStudies.length]
+  const idx = listed().findIndex((x) => x.slug === p.slug)
+  const prev = listed()[(idx - 1 + caseStudies.length) % caseStudies.length]
+  const next = listed()[(idx + 1) % caseStudies.length]
   return (
     <nav aria-label="More projects" {...designProps(design, 'pn')}>
       <PageLink to={`/projects/${prev.category}/${prev.address}/`} className="pn-prev d-only">

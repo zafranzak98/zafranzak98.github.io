@@ -11,3 +11,12 @@ declare module 'virtual:image-widths' {
 }
 
 declare const __BUILT_AT__: number
+declare const __EDITOR_BRANCH__: string
+// The Bin's investigation board (staging only, scripts/staging-board.mjs); null when the build has none.
+declare const __BIN_BOARD__: import('#/components/desktop/bin-board').BoardData | null
+
+// Made by the publications plugin in vite.config.ts: each published book's version and page sizes.
+declare module 'virtual:publications' {
+  const books: Record<string, { version: string; pages: [number, number][] }>
+  export default books
+}

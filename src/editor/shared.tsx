@@ -11,7 +11,8 @@ import { applyEdits, type Edits } from './elements'
 // (Demo: "published" means published in this browser.)
 
 // The one list of real addresses: everywhere else the editor is a demo (no sign-in, nothing saved to GitHub).
-export const SIGN_IN_HOSTS = ['zafranzak98.github.io', 'zafranzakaria.com']
+// A staging build also signs in on the staging address; its editor saves to the staging branch only.
+export const SIGN_IN_HOSTS = __EDITOR_BRANCH__ === 'main' ? ['zafranzak98.github.io', 'zafranzakaria.com'] : ['zafran-desktop-staging.pages.dev']
 export const UVE_DEMO = !SIGN_IN_HOSTS.includes(location.hostname)
 
 export const SHARED_KEY = (part: 'header' | 'footer') => `uve-demo:shared:${part}`
@@ -41,8 +42,29 @@ function SharedPart({ part, children }: { part: 'header' | 'footer'; children: R
 }
 
 // A page in the canvas with the shared parts around it, as visitors see it.
-export function SharedAround({ children, header, footer, editing }: { children: ReactNode; header?: HeaderWords; footer?: FooterWords; editing?: 'header' | 'footer' }) {
+// A page the redesigned site shows in its page window (a case study, About, Projects and the
+// categories) is drawn here inside the same window: the desktop's frame, title bar and the
+// page-window styles (page-window.css), with no site header or footer, as visitors see it.
+// The Homepage, Header and Footer keep the original frame: the redesign does not show them.
+export type WindowOf = { kind: 'project' | 'about' | 'projects'; title: string }
+
+export function SharedAround({ children, header, footer, editing, window }: { children: ReactNode; header?: HeaderWords; footer?: FooterWords; editing?: 'header' | 'footer'; window?: WindowOf }) {
   const words = useMemo(() => ({ header: header ?? publishedHeader(), footer: footer ?? publishedFooter() }), [header, footer])
+  if (window) return (
+    <SharedWords.Provider value={words}>
+      <div className="uve-desktop uve-stage">
+        <section className="window window-page focus uve-window" data-kind={window.kind} aria-label={`${window.title} (page window)`}>
+          <header className="window-bar" aria-hidden="true">
+            <span className="lights"><button type="button" className="light-close" tabIndex={-1} /><button type="button" className="light-min" tabIndex={-1} /><button type="button" className="light-zoom" tabIndex={-1} /></span>
+            <span className="window-title">{window.title}</span>
+          </header>
+          <div className="window-body page-window-body" data-page={window.kind}>
+            <div className="page" id="top">{children}</div>
+          </div>
+        </section>
+      </div>
+    </SharedWords.Provider>
+  )
   return (
     <SharedWords.Provider value={words}>
       <div className="page" id="top">

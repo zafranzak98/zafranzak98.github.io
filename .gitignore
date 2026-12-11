@@ -6,3 +6,7 @@ dist
 *.local
 .env
 __pycache__/
+.publications
+.bin-board
+.publications-test-dist
+tests/site/last-check.md
