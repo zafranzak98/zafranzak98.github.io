@@ -22,6 +22,7 @@ import { mediaIn, publishedBooks, publishedMedia } from './published-media.mjs'
 import { copyBooks, leakCheck, readIndex } from './publications-check.mjs'
 import { securityCheck } from './security-check.mjs'
 import { copyBoard } from './staging-board.mjs'
+import { STATIC_STYLE, aboutCopy, bookCopy, contactCopy, llmsTxt, nav, projectCopy, projectList, textCopy, wrap } from './static-copy.mjs'
 
 const PREVIEW = process.env.VITE_SITE_MODE === 'preview'
 const DIST = 'dist'
@@ -186,7 +187,7 @@ const coverPreload = async (p, inBand) => {
 // unused-media clean-up below never removes it.
 const SHARE = { image: '/share-image.jpg', imageSize: [1200, 630], imageAlt: 'Cancel Me, Not! booklet by Zafran Zakaria, open on two spreads' }
 if (!existsSync(join(DIST, SHARE.image))) errors.push(`The share image ${SHARE.image} is missing from the build.`)
-const withHead = (path, { title, description, image, imageSize, imageAlt, preload } = {}, isDraft = false) => {
+const withHead = (path, { title, description, image, imageSize, imageAlt, preload, body } = {}, isDraft = false) => {
   const fullTitle = esc(title ? `${title} · ${siteName}` : site.site_title)
   const text = description ? esc(description) : defaultDescription
   const tags = [
@@ -205,7 +206,23 @@ const withHead = (path, { title, description, image, imageSize, imageAlt, preloa
     .replace(/<title>.*?<\/title>/, `<title>${fullTitle}</title>`)
     .replace(DESCRIPTION, `<meta name="description" content="${text}" />`)
     .replace('  </head>', `${tags.map((t) => `    ${t}\n`).join('')}  </head>`)
+    .replace('  </head>', body ? `    ${STATIC_STYLE}\n  </head>` : '  </head>')
+    .replace('<div id="app"></div>', body ? `<div id="app">${wrap(`${staticNav}\n<main>\n${body}\n</main>`)}</div>` : '<div id="app"></div>')
 }
+// ---- plain-HTML copy of each page (scripts/static-copy.mjs), for tools that read pages without running
+// scripts. Only published pages are listed, so drafts never appear in a production page.
+const liveBooks = livePubs.filter((p) => p.kind === 'Book' && bookIndex[p.slug]?.version)
+const listedPubs = [...liveBooks, ...livePubs.filter((p) => p.kind === 'Article link' && p.url)].sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || a.title.localeCompare(b.title))
+const caseStudies = allOrder(live.filter((p) => p.page_type === 'Full case study'))
+const shownCats = categories.filter((c) => caseStudies.some((p) => p.category === c.slug)).sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
+const projectHref = (p) => `/${pagePath(p.category, addressOf(p))}/`
+const pubHref = (p) => (p.kind === 'Book' ? `/publications/${p.slug}/` : '')
+const imgSrc = (ref) => { const pg = bookPage(ref, bookPages); return pg === undefined ? ref : pg?.read }
+const staticCtx = { site, origin: PRODUCTION_URL, projects: caseStudies, categories: shownCats, publications: listedPubs, cv: site.cv, pathOf: projectHref, pubPath: pubHref }
+const staticNav = nav(staticCtx)
+const pubList = () => listedPubs.map((p) => p.kind === 'Book'
+  ? `<h2><a href="${pubHref(p)}">${esc(p.title)}</a></h2>\n<p>${esc(plain(p.description) ?? '')}</p>\n<p><a href="${pubHref(p)}text/">Text of every page</a></p>`
+  : `<h2><a href="${esc(p.url)}">${esc(p.title)}</a></h2>\n<p>${esc(p.source ?? 'Article')}</p>`).join('\n')
 const published = new Set(['']) // every page path written below
 const page = (path, meta, isDraft = false) => {
   published.add(path)
@@ -230,13 +247,16 @@ const wallPreload = (await Promise.all([[wall.desktop, '(min-width: 600px)'], [w
   .filter(([path]) => path && existsSync(join('public', path)))
   .map(wallLink)))
   .join('\n    ')
-writeFileSync(join(DIST, 'index.html'), withHead('', { ...SHARE, preload: wallPreload || undefined }))
-page('about', { title: 'About', ...SHARE })
-page('contact', { title: 'Contact', ...SHARE })
-page('projects', { title: 'Projects', ...SHARE, preload: await coverPreload(allOrder(live)[0], true) })
+writeFileSync(join(DIST, 'index.html'), withHead('', { ...SHARE, preload: wallPreload || undefined, body: [
+  `<h1>${esc(siteName)}</h1>`, `<p>${esc(plain(site.home_intro))}</p>`, `<p>${esc(plain(site.home_byline))}</p>`,
+  '<h2>Projects</h2>', projectList(caseStudies, projectHref, imgSrc, 3), listedPubs.length ? `<h2>Publications</h2>\n${pubList().replaceAll('<h2', '<h3').replaceAll('</h2>', '</h3>')}` : '',
+].join('\n') }))
+page('about', { title: 'About', ...SHARE, body: aboutCopy(about, imgSrc) })
+page('contact', { title: 'Contact', ...SHARE, body: contactCopy(site) })
+page('projects', { title: 'Projects', ...SHARE, preload: await coverPreload(allOrder(live)[0], true), body: `<h1>Projects</h1>\n<p>${esc(plain(site.projects_intro))}</p>\n${projectList(caseStudies, projectHref, imgSrc)}` })
 const usedCats = new Set(live.map((p) => p.category))
 const draftOnly = (slug) => !live.some((p) => p.category === slug && p.status !== 'Draft')
-for (const c of categories) if (usedCats.has(c.slug)) page(`projects/${c.slug}`, { title: c.name, ...SHARE, preload: await coverPreload(bandOrder(live.filter((p) => p.category === c.slug))[0], true) }, draftOnly(c.slug))
+for (const c of categories) if (usedCats.has(c.slug)) page(`projects/${c.slug}`, { title: c.name, ...SHARE, preload: await coverPreload(bandOrder(live.filter((p) => p.category === c.slug))[0], true), body: `<h1>${esc(c.name)}</h1>\n<p>${esc(plain(c.intro) ?? '')}</p>\n${projectList(bandOrder(caseStudies.filter((p) => p.category === c.slug)), projectHref, imgSrc)}` }, draftOnly(c.slug))
 // A project's search and sharing details fall back to its title, summary and cover image.
 for (const p of live) if (p.page_type === 'Full case study')
   page(pagePath(p.category, addressOf(p)), {
@@ -244,11 +264,11 @@ for (const p of live) if (p.page_type === 'Full case study')
     description: plain(p.seo?.description || p.summary),
     image: sharedImage(p.seo?.image || p.cover?.image),
     preload: await coverPreload(p, false),
+    body: projectCopy(p, categories.find((c) => c.slug === p.category), imgSrc),
   }, p.status === 'Draft')
 
 // Publications pages. A book's sharing image is its cover page.
-const liveBooks = livePubs.filter((p) => p.kind === 'Book' && bookIndex[p.slug]?.version)
-if (livePubs.length) page('publications', { title: 'Publications', ...SHARE }, !livePubs.some((p) => p.status !== 'Draft'))
+if (livePubs.length) page('publications', { title: 'Publications', ...SHARE, body: `<h1>Publications</h1>\n${pubList()}` }, !livePubs.some((p) => p.status !== 'Draft'))
 for (const p of liveBooks) {
   const cover = `/books/${p.slug}/${bookIndex[p.slug].version}/p${String(p.cover_page ?? 1).padStart(3, '0')}-phone.webp`
   // On phones the flipbook opens on page 1, one page as wide as the screen less 68 px of margins
@@ -259,8 +279,9 @@ for (const p of liveBooks) {
   const { w: pw, h: ph } = existsSync(bookJson) ? JSON.parse(readFileSync(bookJson, 'utf8')).pages?.[0] ?? {} : {}
   const wOf = (px) => Math.round(pw * Math.min(1, px / Math.max(pw, ph)))
   const preload = pw ? `<link rel="preload" as="image" href="${encodeURI(pageFile('read'))}" imagesrcset="${encodeURI(pageFile('phone'))} ${wOf(1000)}w, ${encodeURI(pageFile('read'))} ${wOf(1600)}w" imagesizes="calc(100vw - 68px)" media="(max-width: 599px)" fetchpriority="high" />` : undefined
-  page(`publications/${p.slug}`, { title: p.title, description: plain(p.description), image: cover, preload }, p.status === 'Draft')
-  page(`publications/${p.slug}/text`, { title: `${p.title}: text`, description: plain(p.description) }, p.status === 'Draft')
+  const book = existsSync(bookJson) ? JSON.parse(readFileSync(bookJson, 'utf8')) : null
+  page(`publications/${p.slug}`, { title: p.title, description: plain(p.description), image: cover, preload, body: bookCopy(p, book, (n) => pageFile('read').replace('p001-', `p${String(n).padStart(3, '0')}-`)) }, p.status === 'Draft')
+  page(`publications/${p.slug}/text`, { title: `${p.title}: text`, description: plain(p.description), body: textCopy(p, book?.pages) }, p.status === 'Draft')
 }
 
 // Old addresses: a small page at each one that sends visitors and search engines to the current
@@ -323,6 +344,7 @@ if (!PREVIEW) {
   const own = [...expected].filter(([file, tag]) => tag === canonical(dirname(file) === '.' ? '' : dirname(file))).map(([file]) => address(dirname(file) === '.' ? '' : dirname(file))).sort()
   writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${own.map((u) => `  <url><loc>${u.replace(/&/g, '&amp;')}</loc></url>`).join('\n')}\n</urlset>\n`)
   writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${PRODUCTION_URL}/sitemap.xml\n`)
+  writeFileSync(join(DIST, 'llms.txt'), llmsTxt(staticCtx))
 }
 
 // ---- 2. uploads nothing uses, and drafts hidden from the production website
