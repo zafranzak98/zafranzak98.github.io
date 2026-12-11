@@ -1,0 +1,77 @@
+# Publish staging to live: one click in GitHub (Actions > "Publish staging to live" > Run workflow).
+# Zafran's decision, 11 Dec 2026: staging stays a safe preview; this button puts it live.
+#
+# What it does, in order:
+# 1. Opens a pull request desktop-redesign -> main and merges it (so the deploy guard sees a merged
+#    pull request, exactly as if it had been merged by hand). Skipped if staging has nothing new.
+# 2. Moves desktop-redesign forward to the same commit as main, so edits made in the live editor
+#    also appear on staging and the two never drift apart.
+# 3. Starts the live publish (deploy.yml on main) and the staging build (staging.yml).
+# If the two branches conflict, nothing is merged or published and the run says so.
+name: Publish staging to live
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write       # merge into main, move desktop-redesign forward
+  pull-requests: write  # open and merge the pull request
+  actions: write        # start the live publish and the staging build
+
+concurrency:
+  group: publish-staging
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Merge staging into main, then sync staging with main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          say() { echo "$1"; echo "$1" >> "$GITHUB_STEP_SUMMARY"; }
+          stop() { echo "::error::$1"; echo "### Not published" >> "$GITHUB_STEP_SUMMARY"; echo "$1" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          git fetch -q origin main desktop-redesign
+          if [ -z "$(git rev-list origin/main..origin/desktop-redesign)" ]; then
+            say "Staging has nothing that is not already live."
+          else
+            n=$(gh api "repos/$REPO/pulls?state=open&head=${REPO%%/*}:desktop-redesign&base=main" --jq '.[0].number // empty')
+            if [ -z "$n" ]; then
+              n=$(gh api "repos/$REPO/pulls" -f title="Publish staging to live ($(date -u +'%d %b %H:%M') UTC)" \
+                    -f head=desktop-redesign -f base=main \
+                    -f body="Opened by the \"Publish staging to live\" button, run by @${GITHUB_ACTOR}." --jq .number) \
+                || stop "GitHub would not let this workflow open a pull request. In Settings > Actions > General, tick \"Allow GitHub Actions to create and approve pull requests\", then run it again."
+            fi
+            for i in 1 2 3 4 5 6; do
+              m=$(gh api "repos/$REPO/pulls/$n" --jq '.mergeable // "unknown"')
+              [ "$m" != "unknown" ] && break; sleep 5
+            done
+            [ "$m" = "true" ] || stop "Staging and live changed the same lines, so they cannot be merged automatically (pull request #$n). Ask Claude to resolve it."
+            gh api -X PUT "repos/$REPO/pulls/$n/merge" -f merge_method=merge >/dev/null \
+              || stop "Pull request #$n could not be merged. Nothing was published."
+            say "Merged staging into main (pull request #$n)."
+          fi
+          git fetch -q origin main desktop-redesign
+          if git merge-base --is-ancestor origin/desktop-redesign origin/main; then
+            if [ "$(git rev-parse origin/desktop-redesign)" != "$(git rev-parse origin/main)" ]; then
+              git push origin "$(git rev-parse origin/main):refs/heads/desktop-redesign"
+              say "Staging now matches live (live editor changes copied to staging)."
+            fi
+          else
+            stop "Staging got a new change while this ran. Run the button again."
+          fi
+      - name: Start the live publish and the staging build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api -X POST "repos/$REPO/actions/workflows/deploy.yml/dispatches" -f ref=main
+          gh api -X POST "repos/$REPO/actions/workflows/staging.yml/dispatches" -f ref=desktop-redesign
+          echo "Live publish started (about 12 minutes). Staging rebuild started." >> "$GITHUB_STEP_SUMMARY"
