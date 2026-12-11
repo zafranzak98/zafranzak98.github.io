@@ -208,8 +208,21 @@ jobs:
         env:
           PUBLICATIONS_TOKEN: ${{ secrets.PUBLICATIONS_TOKEN }}
         run: node scripts/publications.mjs
+      # Smaller copies of the photos made by earlier builds, reused when a photo has not changed (about 30 s
+      # saved per build). Only photos from this public repository are in it; a missing cache just means
+      # every copy is made again, as before.
+      - name: Fetch the photo copies cache
+        id: imgcache
+        continue-on-error: true
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .image-cache
+          key: live-images-${{ hashFiles('public/media/**') }}
+          restore-keys: live-images-
       - name: Production build and checks (drafts must be excluded)
         id: build
+        env:
+          IMAGE_CACHE: .image-cache
         run: bun run build
       # ---- book cache, part 2: only after the production build and its checks pass, and only when a book changed
       - name: Lock the book cache (only when a book changed)
@@ -240,6 +253,13 @@ jobs:
         with:
           path: ${{ runner.temp }}/live-books.tar.gpg
           key: live-books-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Save the photo copies cache
+        if: steps.imgcache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .image-cache
+          key: live-images-${{ hashFiles('public/media/**') }}
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist
