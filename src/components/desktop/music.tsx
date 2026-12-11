@@ -11,6 +11,9 @@ import './music.css'
 //
 // Click to load: nothing from Apple (scripts, cookies, requests) loads until the visitor presses Load.
 // The player never plays by itself; the visitor presses Play inside it.
+// Head start (Zafran, 11 Dec): when the pointer reaches Load, or it gets keyboard focus, the browser opens a
+// connection to Apple (preconnect: no page, no cookies, no data sent), so the player starts sooner once pressed.
+// A mouse press starts loading on pointer down rather than on release. Nothing connects to Apple before that.
 
 // An Apple Music playlist link, as shared from the Music app, or an embed link. Same pattern as content-collections.ts.
 const PLAYLIST = /^https:\/\/(?:embed\.)?music\.apple\.com\/([a-z]{2})\/playlist\/([^/?#]+)\/(pl\.[A-Za-z0-9.-]+)/
@@ -28,6 +31,16 @@ export function openUrl(link: string): string | null {
 // and the sandbox allows its sign-in window (popups) and remembering the sign-in (storage access).
 const ALLOW = 'autoplay *; encrypted-media *; fullscreen *; clipboard-write'
 const SANDBOX = 'allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation'
+
+// One preconnect per page. The player is a frame (not a CORS request), so no crossorigin attribute.
+function warmApple() {
+  if (typeof document === 'undefined' || document.querySelector('link[data-music-preconnect]')) return
+  const link = document.createElement('link')
+  link.rel = 'preconnect'
+  link.href = 'https://embed.music.apple.com'
+  link.dataset.musicPreconnect = ''
+  document.head.appendChild(link)
+}
 
 function NoteGlyph({ size = 18 }: { size?: number }) {
   return (
@@ -86,7 +99,7 @@ export function MusicBody({ icon }: { icon?: string }) {
                       {music.artists.map((a) => <li key={a}>{a}</li>)}
                     </ul>
                   )}
-                  <button type="button" className="music-load" onClick={() => setLoaded(true)}>
+                  <button type="button" className="music-load" onPointerEnter={warmApple} onFocus={warmApple} onPointerDown={(e) => { if (e.button === 0) { warmApple(); setLoaded(true) } }} onClick={() => setLoaded(true)}>
                     <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4l14 8-14 8z" /></svg>
                     Load Apple Music player
                   </button>
