@@ -211,14 +211,15 @@
 .light-zoom { --light: #2ac940; --light-hi: #7ee98c; --light-lo: #25bd3b; --light-rim: #27ac3a; --ink: #006400; --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.3 3.3h4.4L3.3 7.7zM8.7 8.7H4.3l4.4-4.4z' fill='%23000'/%3E%3C/svg%3E"); }
 .lights:hover > *, .lights:focus-within > * { color: var(--ink); }
 .window:not(.focus) .lights > * { --light: #d3d6d2; --light-hi: #e4e6e3; --light-lo: #c4c7c3; --light-rim: #b9bcb8; }
-/* Touch screens: each button gets a 44 px target (the size Apple and WCAG ask for a finger), with the
-   same 12 px circle in its centre. The targets sit side by side, so the circles are spaced further
-   apart than with a mouse, and the bar grows to 44 px to hold them. */
+/* Touch screens (Zafran, 11 Dec 2026: the same spacing as on the desktop): the circles stay 12 px and 8 px
+   apart, exactly as with a mouse. Each button's target is 20 px wide and 44 px tall, the full height of a
+   44 px bar, and the close button's target also reaches out to the window's left edge. */
 @media (pointer: coarse) {
   .window-bar { height: 44px; }
-  .lights { margin-left: -16px; }
-  .lights > * { width: 44px; height: 44px; }
-  .lights > *::before, .lights > *::after { left: 16px; top: 16px; }
+  .lights > * { height: 44px; }
+  .lights > *::before, .lights > *::after { top: 16px; }
+  .lights > :first-child { width: 26px; margin-left: -6px; }
+  .lights > :first-child::before, .lights > :first-child::after { left: 10px; }
 }
 .window-title { overflow: hidden; font: 500 13px/1 var(--ui); white-space: nowrap; text-overflow: ellipsis; }
 .window:not(.focus) .window-title { opacity: .5; }
