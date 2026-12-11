@@ -235,6 +235,10 @@ def t_music(pg, w, h):
     check(f"{w}: Load button is a real button with a clear name", load.count() == 1)
     b = load.bounding_box(); check(f"{w}: Load button is at least 36 px tall", b and b["height"] >= 36, b)
     check(f"{w}: subscription note shown before loading", "Apple Music subscribers" in m.locator(".music-note").inner_text())
+    pre = "document.querySelectorAll('link[rel=preconnect][data-music-preconnect]').length"
+    check(f"{w}: no connection to Apple is opened before the pointer reaches Load", pg.evaluate(pre) == 0)
+    load.hover(); settle(pg, 100)
+    check(f"{w}: hovering Load opens one early connection to Apple, without loading the player", pg.evaluate(pre) == 1 and m.locator("iframe").count() == 0)
     load.click(); settle(pg, 300)
     f = m.locator("iframe")
     src = f.get_attribute("src") or ""
