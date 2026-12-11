@@ -9,6 +9,7 @@ import { desktop } from '../../.content-collections/generated'
 import { categoryName, homepageProjects, projects, type Img, type Project } from './site'
 import { pagePath } from './project-urls.js'
 import { plainText } from '#/components/rich'
+import { bookOf, publicationBySlug } from './publications'
 
 export type WindowInfo = {
   title: string
@@ -21,12 +22,13 @@ export type WindowInfo = {
 }
 export type DesktopIcon = {
   id: string
-  kind: 'project' | 'folder' | 'document'
+  kind: 'project' | 'folder' | 'document' | 'book'
   label: string
   image: string
   x: number
   y: number
   opens?: 'publications' | 'photos'
+  href?: string // a book's flipbook (kind 'book' only)
   window?: WindowInfo
 }
 // Photos window albums (Zafran, 10 Dec 09:02), in the order the window lists them (the same list as content-collections.ts and the editor).
@@ -156,7 +158,31 @@ export function desktopIcons(): DesktopIcon[] {
     y: FOLDERS[id][1],
     opens: id,
   })
-  return [...icons, folder('publications', 'Publications'), folder('photos', 'Photos')]
+  return [...icons, folder('publications', 'Publications'), folder('photos', 'Photos'), ...graduatePortfolio()]
+}
+
+// The Graduate Portfolio shortcut (Zafran, 11 Dec 2026): one icon, for this one book only, that opens its
+// flipbook in Publications straight away, with no project entry or information window. It shows the book's
+// cover page, is labelled "Graduate Portfolio" and comes after every other icon, so no other icon moves.
+// It is left out when the build has no such book (a draft, or a build without the books).
+const GRADUATE_PORTFOLIO = 'zafran-zakaria-fashion-communicator-portfolio'
+const GRADUATE_PORTFOLIO_AT: [number, number] = [92.4, 29]
+function graduatePortfolio(): DesktopIcon[] {
+  const pub = publicationBySlug(GRADUATE_PORTFOLIO)
+  const book = bookOf(GRADUATE_PORTFOLIO)
+  if (!pub || !book) return []
+  const page = String(Math.min(pub.cover_page ?? 1, book.pages.length)).padStart(3, '0')
+  // A fixed place under the Publications folder, clear of every other icon at all desktop sizes.
+  const [x, y] = GRADUATE_PORTFOLIO_AT
+  return [{
+    id: `book-${GRADUATE_PORTFOLIO}`,
+    kind: 'book',
+    label: 'Graduate Portfolio',
+    image: `/books/${GRADUATE_PORTFOLIO}/${book.version}/p${page}-thumb.webp`,
+    x,
+    y,
+    href: `/publications/${GRADUATE_PORTFOLIO}/`,
+  }]
 }
 
 // The Dock, left to right in the order of content/desktop.yml. Icons with the same group sit
