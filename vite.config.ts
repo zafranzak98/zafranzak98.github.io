@@ -82,12 +82,12 @@ if (stagingBranch && !/^[\w./-]+$/.test(stagingBranch)) throw new Error(`CMS_BRA
 const config = defineConfig({
   // When this copy of the site was built: the editor uses it to tell whether a page it published has
   // reached the website yet.
-  // __BIN_BOARD__: the Bin's investigation board, in a staging (preview) build that fetched it
-  // (scripts/staging-board.mjs). Always null in the live build, which keeps the ordinary Bin.
+  // __BIN_BOARD__: the Bin's investigation board, when the build fetched it (scripts/staging-board.mjs).
+  // Null in a build without it, which shows the ordinary Bin list.
   define: {
     __BUILT_AT__: JSON.stringify(Date.now()),
     __EDITOR_BRANCH__: JSON.stringify(stagingBranch ?? 'main'),
-    __BIN_BOARD__: JSON.stringify(process.env.VITE_SITE_MODE === 'preview' ? readBoard() : null),
+    __BIN_BOARD__: JSON.stringify(readBoard()),
   },
   resolve: { tsconfigPaths: true },
   plugins: [
