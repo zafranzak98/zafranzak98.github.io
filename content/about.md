@@ -38,7 +38,7 @@ experience:
   - years: '2022'
     role: Freelance Graphic Designer
     organisation: BERSIH Malaysia
-    note: Designing election awareness campaign posters.
+    note: Designed election awareness campaign posters as part of Malaysia's 15th General Election.
   - years: 2018–2019
     role: Workshop Assistant
     organisation: Alia Bastamam KL
