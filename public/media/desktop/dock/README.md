@@ -16,6 +16,7 @@ Replacing a file changes only that one icon. The desktop layout, the order of th
 | dock-calendar.png | Calendar | Dock. Opens the Calendar (month view). | 512 x 512 px |
 | dock-stickies.png | Stickies | Dock. Adds a sticky note to the desktop. | 512 x 512 px |
 | dock-photos.png | Photos | Dock. Opens the Photos archive of work. | 512 x 512 px |
+| dock-music.png | Music | Dock. Opens the Music window (your Apple Music playlist). Left out of the live Dock until a playlist link is set. | 512 x 512 px |
 | dock-mail.png | Mail | Dock. Opens Contact. | 512 x 512 px |
 | dock-bin.png | Bin, full | Dock. Opens the Bin of References & Ideas. Shown while it has at least one reference. | 512 x 512 px |
 | dock-bin-empty.png | Bin, empty | Dock. Shown while the Bin of References & Ideas has no references. | 512 x 512 px |
@@ -89,6 +90,7 @@ Each time the website is built, it prints an "Icon inventory". It shows which ic
 | Error | dock-error.png | Around Sketch, 49 Apple App Icons | Placeholder |
 | Notes | dock-notes.png | Around Sketch, 49 Apple App Icons | Placeholder |
 | Photos | dock-photos.png | Around Sketch, 49 Apple App Icons | Placeholder |
+| Music | dock-music.png | Drawn by Claude as a stand-in (11 Dec 2026); replace with your own Music icon | Placeholder |
 | Calendar | dock-calendar.png | Around Sketch, 49 Apple App Icons | Placeholder |
 | Stickies | dock-stickies.png | Around Sketch, 49 Apple App Icons, or sourced separately | Placeholder |
 | Mail | dock-mail.png | Around Sketch, 49 Apple App Icons | Placeholder |

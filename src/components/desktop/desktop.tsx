@@ -11,6 +11,7 @@ import { useWindows, type WindowSize } from './use-windows'
 import { WindowFrame } from './window-frame'
 import { binBoard, boardWindowSize } from './bin-board'
 import { CalendarBody } from './calendar'
+import { MusicBody } from './music'
 import { Stickies, newSticky, type Sticky } from './stickies'
 import { AllProjectsBody, ContactBody, ErrorBody, HelpBody, NotesBody, ProjectBody, PhotosBody, ReferencesBody } from './window-bodies'
 import './desktop.css'
@@ -99,6 +100,7 @@ const OWN_SIZE: Record<string, WindowSize> = {
   contact: { w: 720, h: null },
   'all-projects': { w: 860, h: 540 }, // the Finder list with its sidebar (Zafran, 9 Dec 2026): room for Name, Kind and Date on one line
   calendar: { w: 680, h: 520 },
+  music: { w: 860, h: 560 }, // Music (Zafran, 11 Dec 2026): room for Apple's player with its cover beside the song list
   photos: { w: 1080, h: 680 }, // the archive opens large; it never covers the menu bar or the Dock
   bin: { w: 900, h: 620 }, // Bin of References & Ideas, as large as Photos
 }
@@ -312,6 +314,8 @@ export function Desktop({ page }: { page: ShellPage | null }) {
         return { title: 'Photos', variant: 'info', body: <PhotosBody /> }
       case 'calendar':
         return { title: 'Calendar', variant: 'info', body: <CalendarBody /> }
+      case 'music':
+        return { title: 'Music', variant: 'info', body: <MusicBody icon={dockIcon('music')} /> }
       case 'contact':
         return { title: 'Contacts', variant: 'info', body: <ContactBody /> }
       case 'all-projects':
@@ -329,7 +333,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   // ---------- menu bar ----------
   const shown = windows.filter((w) => !w.minimised)
   // Names for the menu bar: the front window's app, and each open window in the Window menu.
-  const APP_NAMES: Record<string, string> = { about: 'Notes', cv: 'Notes', photos: 'Photos', calendar: 'Calendar', contact: 'Contacts', publications: 'Publications', 'all-projects': 'All projects', error: settings.error.title, bin: 'Bin', help: 'Help' }
+  const APP_NAMES: Record<string, string> = { about: 'Notes', cv: 'Notes', photos: 'Photos', calendar: 'Calendar', music: 'Music', contact: 'Contacts', publications: 'Publications', 'all-projects': 'All projects', error: settings.error.title, bin: 'Bin', help: 'Help' }
   const windowName = (id: string) =>
     id === 'page' ? pageTitle : id.startsWith('project:') ? plainText(icons.find((i) => `project:${i.id}` === id)?.window?.title ?? id) : id === 'about' ? 'Notes: About me' : id === 'cv' ? 'Notes: CV' : (APP_NAMES[id] ?? id)
   const appName = !focusedId ? site.name : focusedId === 'page' || focusedId.startsWith('project:') ? windowName(focusedId) : (APP_NAMES[focusedId] ?? site.name)

@@ -39,6 +39,11 @@ dock:
     group: 2
     label: Photos
     icon: /media/desktop/dock/photos.webp
+  - key: music
+    opens: music
+    group: 2
+    label: Music
+    icon: /media/desktop/dock/musique.webp
   - key: mail
     opens: contact
     group: 3
@@ -106,6 +111,18 @@ interests:
   - Les Mills Body Pump
   - Photography
   - Travelling Around The World
+music:
+  playlist: https://music.apple.com/gb/playlist/zafran-zakarias-playlist/pl.u-xlyNEdkuA9j1x0
+  cover: /media/desktop/music/on-repeat-cover-terracotta.webp
+  title: On repeat
+  line: Songs I keep coming back to
+  artists:
+    - Halsey
+    - FKA twigs
+    - Slayyyter
+    - Charli xcx
+    - Caroline Polachek
+  theme: light
 error:
   title: Studio Error
   text: '"final-FINAL-v7.indd" could not be found. It was renamed "final-FINAL-v8.indd" at 2 a.m.'
