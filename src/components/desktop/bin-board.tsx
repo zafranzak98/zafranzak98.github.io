@@ -8,9 +8,10 @@ import './bin-board.css'
 // visitor drags to move, zooms with the buttons, the wheel or a pinch, and clicks an exhibit to bring it
 // up close with its label. The category bar lights the exhibits of one category.
 //
-// Staging only for now: the image holds other people's work that is not cleared for publication, so the
-// build hands the board over (__BIN_BOARD__) only in a staging build that fetched it from the private
-// repository (scripts/staging-board.mjs). In every other build this is null and the Bin shows its list.
+// The image is not in this repository: the build fetches it from the private repository and hands the
+// board over as __BIN_BOARD__ (scripts/staging-board.mjs explains why). On staging since 10 Dec 2026 and
+// on the live website since Zafran's "Publish it as is" (11 Dec 2026, 09:59). In a build without it
+// this is null and the Bin shows its list.
 export type BoardRect = [x: number, y: number, w: number, h: number] // in the image's own pixels
 export type BoardExhibit = { n: number; creator: string; work: string; year: string; medium: string; category: string; rects: BoardRect[] }
 export type BoardData = { v: string; width: number; height: number; small: string; large: string; alt: string; categories: string[]; exhibits: BoardExhibit[] }
