@@ -1,6 +1,6 @@
 ---
-intro: "I'm a creative communicator. Research-led campaigns, art direction, editorial, design and video, across fashion, culture and public conversation. A Malaysian graduate in Harrogate with a **First-Class Honours degree** in **Fashion Management and Communication**, and an experience at a **luxury fashion house in Kuala Lumpur**."
-intro_more: "I like work that starts with people: asking an audience what they really think, then turning it into words, images and film. My final project, Cancel Me, Not!, began with focus groups and interviews about cancel culture and grew into a campaign, an editorial booklet and a short film. The work I enjoy most sits across communications, content and creative campaigns."
+intro: I'm a creative communicator. Research-led campaigns, art direction, editorial, design and video, across fashion, culture and public conversation. A Malaysian graduate in Harrogate with a **First-Class Honours degree** in **Fashion Management and Communication**, and an experience at a **luxury fashion house in Kuala Lumpur**.
+intro_more: 'I like work that starts with people: asking an audience what they really think, then turning it into words, images and film. My final project, Cancel Me, Not!, began with focus groups and interviews about cancel culture and grew into a campaign, an editorial booklet and a short film. The work I enjoy most sits across communications, content and creative campaigns.'
 languages:
   - English
   - Bahasa Malaysia
@@ -24,23 +24,23 @@ education:
     note: My final project, Cancel Me, Not!, a campaign on cancellation culture, received a First-Class grade. Other projects included a rebrand for Forage Vintage and a campaign with French Connection UK.
 experience:
   - years: '2026'
-    role: Project Coordinator
-    organisation: Building Across Borders pilot
-    note: 'Freelance · Ali Rosli Consulting Ltd. Reviewed and grouped 114 expressions of interest for a UK career pilot, recommended five participants with backups, and coordinated the session across UK and Malaysian time zones.'
+    role: Project Coordinator (Building Across Borders UK Pilot)
+    organisation: Ali Rosli Consulting Ltd
+    note: Reviewed and grouped 114 expressions of interest for a UK career pilot, recommended five participants with backups, and coordinated the session across UK and Malaysian time zones.
   - years: 2024–2025
-    role: Senior Ambassador
+    role: Senior Student Recruitment, Events & Marketing Ambassador
     organisation: Sheffield Hallam University
-    note: 'Student Recruitment, Events & Marketing. Represented the university at 10+ recruitment and engagement events, including Open Days, and was promoted from Student Ambassador to Senior Ambassador.'
+    note: Represented the university at 10+ recruitment and engagement events, including Open Days, and was promoted from Student Ambassador to Senior Ambassador.
   - years: '2024'
     role: Marketing Work Experience
     organisation: Zebedee Talent
-    note: 'Researched and organised 100+ talent profiles, created and scheduled 20 social and event posts in Hootsuite, and reviewed their performance to identify peak engagement periods.'
+    note: Researched and organised 100+ talent profiles, created and scheduled 20 social and event posts in Hootsuite, and reviewed their performance to identify peak engagement periods.
   - years: '2022'
     role: Freelance Graphic Designer
     organisation: BERSIH Malaysia
-    note: Election awareness campaign posters
+    note: Designing election awareness campaign posters.
   - years: 2018–2019
     role: Workshop Assistant
-    organisation: Alia Bastamam, Kuala Lumpur
-    note: 50+ bespoke pieces, 10+ fashion events
+    organisation: Alia Bastamam KL
+    note: Worked on detailing and embellishments for 50+ bespoke pieces and supported 10+ fashion events.
 ---
