@@ -387,6 +387,8 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   ]
 
   const iconStyle = (icon: DesktopIcon, i: number): CSSProperties => {
+    // The Graduate Portfolio label is one line, so on the narrowest phones its icon moves left just enough to keep it on screen.
+    if (phone && icon.kind === 'book') { const at = phonePosition(i); return { ...at, left: `min(${at.left}px, calc(100% - 78px))` } }
     if (phone) return phonePosition(i)
     if (!wide && !moved[icon.id]) return tabletPosition(i, vw)
     const at = moved[icon.id] ?? icon
