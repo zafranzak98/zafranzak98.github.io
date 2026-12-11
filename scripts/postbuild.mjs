@@ -405,6 +405,14 @@ const photos = existsSync(join(DIST, 'media')) ? walk(join(DIST, 'media')).filte
 // Four photos at a time (GitHub's runners have 4 cores); each photo's copies are the same as when they
 // were made one at a time. Problems are reported in the order of the photos, as before.
 let copies = 0
+// Copies made by an earlier build are reused when the photo has not changed (the workflows keep
+// .image-cache between runs). A copy is named by the photo's contents, its width and the settings,
+// so a changed photo or setting always gets a new copy. Copies no longer used are removed below.
+const IMAGE_CACHE = process.env.IMAGE_CACHE || ''
+const VARIANT_SETTINGS = 'q82e5'
+const usedInCache = new Set()
+let reused = 0
+if (IMAGE_CACHE) mkdirSync(IMAGE_CACHE, { recursive: true })
 const unreadable = new Array(photos.length)
 let nextPhoto = 0
 const makeCopies = async () => {
@@ -414,14 +422,28 @@ const makeCopies = async () => {
     const path = `/${relative(DIST, file).split('\\').join('/')}`
     const { width } = await sharp(file).metadata()
     if (!width) { unreadable[i] = `Could not read the size of ${path}`; continue }
+    // Only photos from the public repository are cached (never private ones, such as the Bin board's).
+    const cacheable = IMAGE_CACHE && existsSync(join('public', path))
+    const hash = cacheable && createHash('sha256').update(readFileSync(file)).digest('hex')
     for (const w of widthsFor(width)) {
-      await sharp(file).resize({ width: w }).webp({ quality: 82, effort: 5 }).toFile(join(DIST, variantPath(path, w)))
+      const out = join(DIST, variantPath(path, w))
+      const cached = cacheable && join(IMAGE_CACHE, `${hash}-${w}-${VARIANT_SETTINGS}.webp`)
+      if (cached && existsSync(cached)) { cpSync(cached, out); reused++ }
+      else {
+        await sharp(file).resize({ width: w }).webp({ quality: 82, effort: 5 }).toFile(out)
+        if (cached) cpSync(out, cached)
+      }
+      if (cached) usedInCache.add(cached)
       copies++
     }
   }
 }
 await Promise.all(Array.from({ length: Math.min(4, photos.length) }, makeCopies))
 for (const e of unreadable) if (e) errors.push(e)
+if (IMAGE_CACHE) {
+  for (const name of readdirSync(IMAGE_CACHE)) if (!usedInCache.has(join(IMAGE_CACHE, name))) rmSync(join(IMAGE_CACHE, name))
+  console.log(`Responsive images: ${reused} of ${copies} copies reused from earlier builds.`)
+}
 
 // ---- 3. the website editor (Sveltia CMS) at /admin
 // Served from this website rather than a third-party CDN, at the exact version pinned in
@@ -643,14 +665,19 @@ if (process.env.GITHUB_ACTIONS) {
   try {
     const previous = await fetch(`${ORIGIN}/assets-manifest.json`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : { files: {} }))
     let kept = 0
-    for (const [name, since] of Object.entries(previous.files ?? {})) {
-      if (manifest.files[name] || !/^[\w.-]+$/.test(name) || now - Date.parse(since) > KEEP_ASSETS_FOR) continue
-      const res = await fetch(`${ORIGIN}/assets/${name}`)
-      if (!res.ok) continue
-      writeFileSync(join(DIST, 'assets', name), Buffer.from(await res.arrayBuffer()))
-      manifest.files[name] = since
-      kept++
+    const wanted = Object.entries(previous.files ?? {}).filter(([name, since]) => !manifest.files[name] && /^[\w.-]+$/.test(name) && now - Date.parse(since) <= KEEP_ASSETS_FOR)
+    // Eight downloads at a time instead of one after another; the files kept are the same.
+    const keepFiles = async () => {
+      for (let entry = wanted.shift(); entry; entry = wanted.shift()) {
+        const [name, since] = entry
+        const res = await fetch(`${ORIGIN}/assets/${name}`)
+        if (!res.ok) continue
+        writeFileSync(join(DIST, 'assets', name), Buffer.from(await res.arrayBuffer()))
+        manifest.files[name] = since
+        kept++
+      }
     }
+    await Promise.all(Array.from({ length: 8 }, keepFiles))
     console.log(`Kept ${kept} script and style files from earlier builds.`)
   } catch (e) {
     warnings.push(`Could not keep the previous build's scripts (${e.message}). Pages saved in a browser in the last 10 minutes may need a refresh.`)

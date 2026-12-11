@@ -10,3 +10,4 @@ __pycache__/
 .bin-board
 .publications-test-dist
 tests/site/last-check.md
+.image-cache
