@@ -171,6 +171,8 @@
 .desktop-icon.selected .desktop-icon-label { background: var(--select); color: #fff; text-shadow: none; }
 /* narrower labels on smaller screens, so neighbouring icons never overlap */
 @media (max-width: 1279px) { .desktop-icon { width: 112px; } .desktop-icon-label { max-width: 112px; font-size: 12px; } }
+/* The Graduate Portfolio shortcut's label stays on one line (Zafran, 11 Dec 2026), on every screen size. */
+.desktop-icon-book .desktop-icon-label { max-width: none; white-space: nowrap; }
 
 /* ---------- windows ---------- */
 .desktop-windows { position: fixed; inset: 0; z-index: 3; pointer-events: none; }

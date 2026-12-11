@@ -31,6 +31,8 @@ def published_projects():
 
 PROJECTS = published_projects()
 FOLDERS = ["publications", "photos"]
+# The Graduate Portfolio shortcut (11 Dec 2026): present only when the build has that book's pages.
+SHORTCUTS = ["book-zafran-zakaria-fashion-communicator-portfolio"]
 DOCK_WINDOWS = {"publications": "page",  # 9 Dec 2026: Publications opens the page itself, no small window
                  "all-projects": "all-projects", "error": "error",
                 "notes": "about", "calendar": "calendar", "photos": "photos", "mail": "contact", "bin": "bin"}
@@ -136,7 +138,7 @@ with sync_playwright() as p:
     def t_icons():
         ids = pg.evaluate("[...document.querySelectorAll('[data-desktop-icon]')].map(e => e.dataset.desktopIcon)")
         want = PROJECTS + FOLDERS
-        missing = [i for i in want if i not in ids]; extra = [i for i in ids if i not in want]
+        missing = [i for i in want if i not in ids]; extra = [i for i in ids if i not in want + SHORTCUTS]
         dupes = sorted({i for i in ids if ids.count(i) > 1})
         check(f"One icon per published project ({len(PROJECTS)}) plus the 2 folders", not missing and not dupes,
               f"missing {missing}, duplicated {dupes}")
