@@ -18,6 +18,9 @@ import './login-screen.css'
 // The page content is in the document underneath, so search engines and link previews are unaffected.
 
 const SEEN = 'login-screen-seen'
+// The professional descriptor under the name (Zafran, 11 Dec 2026): the title part of the "Homepage name
+// and title" setting (home_byline), the same words as About This Portfolio's Role and the Contacts card.
+const ROLE = (site.home_byline ?? '').split(', ').slice(1).join(', ')
 // Kept outside /media: the build publishes only the media that content refers to (postbuild.mjs).
 const MEMOJI = '/login/memoji.webp'
 const timeZone = site.clock?.time_zone ?? 'Europe/London'
@@ -125,6 +128,7 @@ function Screen({ locking, leaving, onEnter, onGone }: { locking: boolean; leavi
       <div className="login-user">
         <div className="login-avatar"><img src={asset(MEMOJI)} alt="" width="398" height="472" /></div>
         <p className="login-name">{site.name}</p>
+        {ROLE && <p className="login-role">{ROLE}</p>}
         <button type="button" className="login-enter" onClick={(e) => { e.stopPropagation(); if (!leaving) onEnter() }}>
           <span className="login-dot" aria-hidden="true" />
           <span className="login-click">Click or press any key to enter</span>
