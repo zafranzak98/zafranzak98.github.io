@@ -227,16 +227,20 @@ export function AboutIntro({ design, elements }: BlockProps) {
   const w = usePageWords(aboutWords)
   const el = useElement(elements)
   return (
+    <>
     <section aria-label="Intro" {...designProps(design, 'ix-sec')}>
       <div className="ix-label"><span className="lab">01</span><h2 {...el('intro-heading', { className: 'c', field: 'labels:intro' })}>{w.labels.intro}</h2></div>
       <div className="ix-body ix-body-intro">
         <p {...el('intro', { className: 'about-statement', field: 'intro', rich: true })}><Rich text={w.intro} highlight /></p>
         {w.intro_more && <p {...el('intro-more', { className: 'about-more', field: 'intro_more', rich: true })}><Rich text={w.intro_more} /></p>}
-        {w.languages?.length ? (
-          <p className="about-languages"><b {...el('languages-heading', { field: 'labels:languages' })}>{w.labels.languages}</b><br />{w.languages.map((l, i) => <span key={i}>{i > 0 && <><br className="d-only" /><span className="m-only"> · </span></>}<span {...el(`language-${i}`, { field: `languages:${i}` })}>{l}</span></span>)}</p>
-        ) : null}
       </div>
     </section>
+    {w.languages?.length ? (
+      <Section n="02" title={w.labels.languages} heading={el('languages-heading', { field: 'labels:languages' })}>
+        <p className="about-languages">{w.languages.map((l, i) => <span key={i}>{i > 0 && <br />}<span {...el(`language-${i}`, { field: `languages:${i}` })}>{l}</span></span>)}</p>
+      </Section>
+    ) : null}
+    </>
   )
 }
 
@@ -245,7 +249,7 @@ export function AboutSkills({ design, elements }: BlockProps) {
   const el = useElement(elements)
   if (!w.skills?.length) return null
   return (
-    <Section n="02" title={w.labels.skills} design={design} heading={el('skills-heading', { field: 'labels:skills' })}>
+    <Section n="03" title={w.labels.skills} design={design} heading={el('skills-heading', { field: 'labels:skills' })}>
       {w.skills.map((s, i) => (
         <div key={i} className="ix-row ix-row-plain">
           <b {...el(`skill-${i}`, { className: 'c ix-row-title', field: `skills:${i}:title` })}>{s.title}</b>
@@ -262,7 +266,7 @@ export function AboutEducation({ design, elements }: BlockProps) {
   const edu = w.education ?? []
   if (!edu.length) return null
   return (
-    <Section n="03" title={w.labels.education} design={design} heading={el('education-heading', { field: 'labels:education' })}>
+    <Section n="04" title={w.labels.education} design={design} heading={el('education-heading', { field: 'labels:education' })}>
       {edu.map((e, k) => (
         <div key={k} className="edu">
           {e.qualification && <EduRow label="Qualification"><b {...el(`edu-qualification-${k}`, { className: 'w600', field: `education:${k}:qualification` })}>{e.qualification}</b></EduRow>}
@@ -287,7 +291,7 @@ export function AboutExperience({ design, elements }: BlockProps) {
   const el = useElement(elements)
   if (!w.experience?.length) return null
   return (
-    <Section n="04" title={w.labels.experience} design={design} heading={el('experience-heading', { field: 'labels:experience' })}>
+    <Section n="05" title={w.labels.experience} design={design} heading={el('experience-heading', { field: 'labels:experience' })}>
       {w.experience.map((x, i) => (
         <div key={i} className="ix-row">
           <span {...el(`role-years-${i}`, { className: 'lab', field: `experience:${i}:years` })}>{x.years}</span>
