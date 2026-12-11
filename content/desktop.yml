@@ -39,6 +39,11 @@ dock:
     group: 2
     label: Photos
     icon: /media/desktop/dock/photos.webp
+  - key: music
+    opens: music
+    group: 2
+    label: Music
+    icon: /media/desktop/dock/dock-music.png
   - key: mail
     opens: contact
     group: 3
@@ -116,3 +121,14 @@ contact:
   linkedin_icon: /media/desktop/contacts/li-in-bug-square.webp
   photo: /media/desktop/contacts/memoji.webp
   descriptor: Marketing · Creative · Communications
+music:
+  playlist: ''
+  title: On repeat
+  line: Songs I keep coming back to
+  artists:
+    - Halsey
+    - FKA twigs
+    - Slayyyter
+    - Charli xcx
+    - Caroline Polachek
+  theme: light

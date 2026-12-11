@@ -193,11 +193,51 @@ def t_publications(pg, w, h):
         check(f"{w}: without the book's pages, no stand-in book is shown", books.count() == 0, names)
     pg.goto(BASE + "/", wait_until="networkidle"); settle(pg)
 
+MUSIC = SETTINGS.get("music") or {}
+PLAYLIST = (MUSIC.get("playlist") or "").strip()
+
 def t_dock(pg, w):
     keys = pg.evaluate("[...document.querySelectorAll('[data-dock]')].map(e => e.dataset.dock)")
-    check(f"{w}: Dock order", keys == ["publications", "all-projects", "cv", "error", "notes", "calendar", "stickies", "photos", "mail", "bin"], keys)
+    # Music sits after Photos; it is left out of production builds while no playlist link is set.
+    base = ["publications", "all-projects", "cv", "error", "notes", "calendar", "stickies", "photos", "mail", "bin"]
+    check(f"{w}: Dock order", [k for k in keys if k != "music"] == base and (keys.index("music") == keys.index("photos") + 1 if "music" in keys else not PLAYLIST), keys)
     imgs = pg.evaluate("[...document.querySelectorAll('[data-dock] img')].map(i => i.complete && i.naturalWidth > 0)")
     check(f"{w}: every Dock icon loads", imgs and all(imgs), imgs)
+
+# Music (Zafran, 11 Dec 2026): a Music-app style window around Apple's free player, loaded only on request.
+def t_music(pg, w, h):
+    if not dock(pg, "music").count():
+        check(f"{w}: Music left out of the Dock (no playlist link, production build)", not PLAYLIST); return
+    apple = []
+    pg.on("request", lambda r: "apple.com" in r.url and apple.append(r.url))
+    dock(pg, "music").click(); settle(pg)
+    m = win(pg, "music")
+    check(f"{w}: Music window opens", m.is_visible())
+    check(f"{w}: Music window fits the screen", inside(m.bounding_box(), w, h))
+    title = MUSIC.get("title") or "Music"
+    check(f"{w}: Music shows the playlist name", m.locator(".music-title").inner_text().strip() == title)
+    check(f"{w}: sidebar shown on computers, hidden on phones", m.locator(".music-side").is_visible() == (w >= 600))
+    if not PLAYLIST:
+        check(f"{w}: without a link, the window says where to add one", "Desktop and Dock" in m.locator(".music-empty").inner_text()); pg.keyboard.press("Escape"); settle(pg); return
+    check(f"{w}: nothing from Apple loads before Load is pressed", m.locator("iframe").count() == 0 and not apple, apple[:3])
+    load = m.get_by_role("button", name="Load Apple Music player")
+    check(f"{w}: Load button is a real button with a clear name", load.count() == 1)
+    b = load.bounding_box(); check(f"{w}: Load button is at least 36 px tall", b and b["height"] >= 36, b)
+    check(f"{w}: subscription note shown before loading", "Apple Music subscribers" in m.locator(".music-note").inner_text())
+    load.click(); settle(pg, 300)
+    f = m.locator("iframe")
+    src = f.get_attribute("src") or ""
+    check(f"{w}: Apple's player loads after Load", f.count() == 1 and re.match(r"^https://embed\.music\.apple\.com/[a-z]{2}/playlist/[^/]+/pl\.[\w.-]+\?theme=(light|dark)$", src), src)
+    check(f"{w}: player has a title for screen readers", (f.get_attribute("title") or "").startswith("Apple Music player"))
+    check(f"{w}: player may play full songs and open Apple's sign-in", "encrypted-media" in (f.get_attribute("allow") or "") and "allow-popups" in (f.get_attribute("sandbox") or ""))
+    check(f"{w}: nothing autoplays (no autoplay in the address)", "autoplay" not in src)
+    check(f"{w}: focus moves to the player's box after Load", m.evaluate("e => document.activeElement === e.querySelector('.music-player')"))
+    fb = f.bounding_box(); check(f"{w}: player is at least 300 px tall and inside the window", fb and fb["height"] >= 300 and inside(fb, w, h), fb)
+    pg.keyboard.press("Escape"); settle(pg)
+    check(f"{w}: Music window closes", not win(pg, "music").count() or not win(pg, "music").is_visible())
+    dock(pg, "music").click(); settle(pg)
+    check(f"{w}: reopening starts unloaded again", win(pg, "music").locator("iframe").count() == 0)
+    win(pg, "music").locator(".light-close").click(); settle(pg)
 
 with sync_playwright() as pw:
     br = pw.chromium.launch()
@@ -207,6 +247,7 @@ with sync_playwright() as pw:
         run(f"{w}: Calendar", t_calendar, pg, w, h)
         run(f"{w}: Photos", t_photos, pg, w, h)
         run(f"{w}: Publications", t_publications, pg, w, h)
+        run(f"{w}: Music", t_music, pg, w, h)
         run(f"{w}: Stickies", t_stickies, pg, w, h)
         pg.context.close()
     check("No console errors", not errors, errors[:5])

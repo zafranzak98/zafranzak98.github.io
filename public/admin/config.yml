@@ -673,6 +673,18 @@ collections:
               - { name: alt, label: Description (for screen readers), widget: string }
               - { name: credit, label: Credit, widget: string, required: false }
           - { name: interests, label: Interests (Notes window), widget: list, required: false, hint: One per line. }
+          - name: music
+            label: Music window
+            widget: object
+            required: false
+            collapsed: false
+            hint: 'The Music icon in the Dock opens a window like the Mac Music app, with your playlist in Apple''s free official player. Everyone can play 30-second previews; visitors with Apple Music sign in inside the player to hear full songs. Nothing from Apple loads until a visitor presses Load Apple Music player, and nothing plays by itself. While the playlist link is empty, the Music icon is left out of the live website''s Dock.'
+            fields:
+              - { name: playlist, label: Apple Music playlist link, widget: string, required: false, pattern: ['^$|^https://(embed\.)?music\.apple\.com/[a-z]{2}/playlist/[^/?#]+/pl\.[A-Za-z0-9.-]+/?(\?[^#]*)?$', 'Paste the playlist''s Apple Music link, for example https://music.apple.com/gb/playlist/on-repeat/pl.u-AbCd123'], hint: 'In the Music app, open the playlist, click the three dots, choose Share › Copy Link, and paste the link here.' }
+              - { name: title, label: Playlist name shown in the window, widget: string, required: false, default: On repeat }
+              - { name: line, label: Line beside the name, widget: string, required: false, hint: 'For example "Songs I keep coming back to". Leave empty for none.' }
+              - { name: artists, label: Artists shown before the player loads, widget: list, required: false, hint: 'One per line, up to 12. Shown with the Load button, so visitors see what is in the playlist before anything from Apple loads.' }
+              - { name: theme, label: Player colour, widget: select, required: false, default: light, options: [{ label: Light, value: light }, { label: Dark, value: dark }], hint: 'Apple''s player can only be shown light or dark. Light matches the Music window.' }
           - name: error
             label: Joke error message
             widget: object
