@@ -7,7 +7,7 @@
 // 5. Check the content and report sizes against GitHub's limits.
 import { createHash } from 'node:crypto'
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, appendFileSync } from 'node:fs'
-import { join, relative } from 'node:path'
+import { dirname, join, relative } from 'node:path'
 import { execSync } from 'node:child_process'
 import matter from 'gray-matter'
 import { allOrder, assignColours, bandOrder, FOOTER, listings, tooSimilar } from '../src/lib/project-colours.js'
@@ -305,6 +305,15 @@ for (const f of walk(DIST).filter((f) => f.endsWith('.html') && !f.startsWith(jo
   const want = expected.get(relative(DIST, f))
   if (want ? found.length !== 1 || found[0] !== want.replace(' />', '>') && found[0] !== want : found.length)
     errors.push(`Wrong canonical address on ${relative(DIST, f)}: ${found.join(' ') || 'none'}${want ? ` (expected ${want})` : ''}`)
+}
+
+// Sitemap for search engines (production only; the test site is noindex). It lists each page that
+// names itself as canonical, so old addresses that only redirect and draft pages are left out.
+// robots.txt points to it; Cloudflare adds its own content-signal notes above this file's lines.
+if (!PREVIEW) {
+  const own = [...expected].filter(([file, tag]) => tag === canonical(dirname(file) === '.' ? '' : dirname(file))).map(([file]) => address(dirname(file) === '.' ? '' : dirname(file))).sort()
+  writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${own.map((u) => `  <url><loc>${u.replace(/&/g, '&amp;')}</loc></url>`).join('\n')}\n</urlset>\n`)
+  writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${PRODUCTION_URL}/sitemap.xml\n`)
 }
 
 // ---- 2. uploads nothing uses, and drafts hidden from the production website
