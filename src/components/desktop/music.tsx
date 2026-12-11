@@ -42,6 +42,10 @@ function warmApple() {
   document.head.appendChild(link)
 }
 
+// Apple's player stays on its grey placeholder if it gets no referrer (verified on live 11 Dec 14:25, after
+// Cloudflare's security headers set Referrer-Policy: same-origin for the whole site). This frame alone sends the
+// browser default: just https://zafranzakaria.com, never the page path.
+
 function NoteGlyph({ size = 18 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
@@ -117,6 +121,7 @@ export function MusicBody({ icon }: { icon?: string }) {
                   src={src}
                   title={`Apple Music player: ${music.title}`}
                   allow={ALLOW}
+                  referrerPolicy="strict-origin-when-cross-origin"
                   sandbox={SANDBOX}
                   loading="eager"
                 />
