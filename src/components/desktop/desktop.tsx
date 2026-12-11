@@ -205,6 +205,12 @@ export function Desktop({ page }: { page: ShellPage | null }) {
     openWindow(name, variant, opener)
   }
 
+  // The Graduate Portfolio shortcut opens its flipbook in the page window, as a book chosen in Publications does.
+  const openBook = (href: string, opener?: HTMLElement) => {
+    if (opener) openers.current.set('page', opener) // closing the book gives focus back to the icon
+    if (!showPageIfCurrent(href)) navigate({ to: href })
+  }
+
   // Back to the homepage address closes the project windows that lent it. One listener for the desktop's
   // lifetime, reading the latest state through a ref, so it is never missing while the router re-renders.
   const onHome = useRef(() => {})
@@ -427,6 +433,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
               setSelected(icon.id)
               if (icon.window) openProject(icon, opener)
               else if (icon.opens) openNamed(icon.opens, opener)
+              else if (icon.href) openBook(icon.href, opener)
             }}
           />
         ))}
