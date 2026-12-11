@@ -1,16 +1,31 @@
-# Publish staging to live: one click in GitHub (Actions > "Publish staging to live" > Run workflow).
-# Zafran's decision, 11 Dec 2026: staging stays a safe preview; this button puts it live.
+# Publish staging to live, automatically.
+# Zafran's decision, 11 Dec 2026 14:51: whenever a staging build passes and is published to staging,
+# the live site follows on its own; he never has to run anything in GitHub. (Before that, 10:19, this
+# was a button he ran by hand. Running it by hand still works as a backup.)
+#
+# When it runs: after every "Staging (desktop-redesign)" run that finished successfully AND actually
+# published to staging. A failed or skipped staging build publishes nothing. Pages marked Draft are
+# never on the live site (the production build leaves them out), so unfinished pages stay off it.
+# It publishes only the exact commit that staging just built: if staging got a newer change while it
+# was building, this run does nothing and the next staging build publishes the newer change instead.
 #
 # What it does, in order:
 # 1. Opens a pull request desktop-redesign -> main and merges it (so the deploy guard sees a merged
 #    pull request, exactly as if it had been merged by hand). Skipped if staging has nothing new.
 # 2. Moves desktop-redesign forward to the same commit as main, so edits made in the live editor
 #    also appear on staging and the two never drift apart.
-# 3. Starts the live publish (deploy.yml on main) and the staging build (staging.yml).
+# 3. Starts the live publish (deploy.yml on main) only if something was merged, and the staging build
+#    (staging.yml) only if step 2 moved staging (so the editor's publish status sees staging serve the
+#    new commit). That staging build triggers this workflow once more, which finds nothing new and
+#    stops, so it never loops.
 # If the two branches conflict, nothing is merged or published and the run says so.
 name: Publish staging to live
 
 on:
+  workflow_run:
+    workflows: ["Staging (desktop-redesign)"]
+    types: [completed]
+    branches: [desktop-redesign]
   workflow_dispatch:
 
 permissions:
@@ -24,15 +39,44 @@ concurrency:
 
 jobs:
   publish:
+    # Automatic runs: only after a staging build that succeeded.
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-      - name: Merge staging into main, then sync staging with main
+      - name: Did staging build and publish this exact version?
+        id: check
+        if: github.event_name == 'workflow_run'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          RUN: ${{ github.event.workflow_run.id }}
+          BUILT: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          # The staging run passes without publishing when its Cloudflare key is missing; never put
+          # anything live that staging did not actually show.
+          pub=$(gh api "repos/$REPO/actions/runs/$RUN/jobs" --jq '[.jobs[].steps[] | select(.name == "Publish to Cloudflare Pages (staging only)") | .conclusion][0] // "missing"')
+          head=$(gh api "repos/$REPO/branches/desktop-redesign" --jq .commit.sha)
+          if [ "$pub" != "success" ]; then
+            echo "Staging build $BUILT was not published to staging ($pub), so nothing goes live." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "go=no" >> "$GITHUB_OUTPUT"
+          elif [ "$head" != "$BUILT" ]; then
+            echo "Staging has a newer change ($head) than the build that just passed ($BUILT). The next staging build publishes it." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "go=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.check.outputs.go != 'no'
+        with:
+          fetch-depth: 0
+      - name: Merge staging into main, then sync staging with main
+        id: sync
+        if: steps.check.outputs.go != 'no'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BUILT: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
           say() { echo "$1"; echo "$1" >> "$GITHUB_STEP_SUMMARY"; }
@@ -45,7 +89,7 @@ jobs:
             if [ -z "$n" ]; then
               n=$(gh api "repos/$REPO/pulls" -f title="Publish staging to live ($(date -u +'%d %b %H:%M') UTC)" \
                     -f head=desktop-redesign -f base=main \
-                    -f body="Opened by the \"Publish staging to live\" button, run by @${GITHUB_ACTOR}." --jq .number) \
+                    -f body="Opened automatically by the \"Publish staging to live\" workflow after a staging build passed." --jq .number) \
                 || stop "GitHub would not let this workflow open a pull request. In Settings > Actions > General, tick \"Allow GitHub Actions to create and approve pull requests\", then run it again."
             fi
             for i in 1 2 3 4 5 6; do
@@ -53,25 +97,38 @@ jobs:
               [ "$m" != "unknown" ] && break; sleep 5
             done
             [ "$m" = "true" ] || stop "Staging and live changed the same lines, so they cannot be merged automatically (pull request #$n). Ask Claude to resolve it."
-            gh api -X PUT "repos/$REPO/pulls/$n/merge" -f merge_method=merge >/dev/null \
+            # Merge exactly the version staging built (automatic runs) or showed when the run began (by hand):
+            # GitHub refuses the merge if desktop-redesign moved in the meantime.
+            want="${BUILT:-$(git rev-parse origin/desktop-redesign)}"
+            gh api -X PUT "repos/$REPO/pulls/$n/merge" -f merge_method=merge -f sha="$want" >/dev/null \
               || stop "Pull request #$n could not be merged. Nothing was published."
             say "Merged staging into main (pull request #$n)."
+            echo "merged=yes" >> "$GITHUB_OUTPUT"
           fi
           git fetch -q origin main desktop-redesign
           if git merge-base --is-ancestor origin/desktop-redesign origin/main; then
             if [ "$(git rev-parse origin/desktop-redesign)" != "$(git rev-parse origin/main)" ]; then
               git push origin "$(git rev-parse origin/main):refs/heads/desktop-redesign"
               say "Staging now matches live (live editor changes copied to staging)."
+              echo "moved=yes" >> "$GITHUB_OUTPUT"
             fi
           else
-            stop "Staging got a new change while this ran. Run the button again."
+            # A newer staging change arrived after the merge. The merged version still goes live below;
+            # the newer change goes live after its own staging build passes.
+            say "Staging got a newer change while this ran. It goes live after its own staging build passes."
           fi
       - name: Start the live publish and the staging build
+        if: steps.sync.outputs.merged == 'yes' || steps.sync.outputs.moved == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          gh api -X POST "repos/$REPO/actions/workflows/deploy.yml/dispatches" -f ref=main
-          gh api -X POST "repos/$REPO/actions/workflows/staging.yml/dispatches" -f ref=desktop-redesign
-          echo "Live publish started (about 12 minutes). Staging rebuild started." >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ steps.sync.outputs.merged }}" = "yes" ]; then
+            gh api -X POST "repos/$REPO/actions/workflows/deploy.yml/dispatches" -f ref=main
+            echo "Live publish started (about 2 to 3 minutes)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "${{ steps.sync.outputs.moved }}" = "yes" ]; then
+            gh api -X POST "repos/$REPO/actions/workflows/staging.yml/dispatches" -f ref=desktop-redesign
+            echo "Staging rebuild started." >> "$GITHUB_STEP_SUMMARY"
+          fi
