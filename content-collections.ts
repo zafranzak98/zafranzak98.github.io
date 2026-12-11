@@ -328,6 +328,8 @@ const desktop = defineSingleton({
     music: z
       .object({
         playlist: z.union([z.literal(''), z.string().regex(APPLE_MUSIC_PLAYLIST, 'must be an Apple Music playlist link, such as https://music.apple.com/gb/playlist/on-repeat/pl.u-...')]).optional(),
+        // The playlist's cover, shown before the player loads (the site cannot read it from Apple without loading Apple's player).
+        cover: z.string().refine((v) => v === '' || v.startsWith('/media/'), 'must be an image in /media/').nullable().optional(),
         title: z.string().max(60).optional(),
         line: z.string().max(120).optional(),
         artists: z.array(z.string().max(60)).max(12).optional(),

@@ -225,6 +225,12 @@ def t_music(pg, w, h):
     if not PLAYLIST:
         check(f"{w}: without a link, the window says where to add one", "Desktop and Dock" in m.locator(".music-empty").inner_text()); pg.keyboard.press("Escape"); settle(pg); return
     check(f"{w}: nothing from Apple loads before Load is pressed", m.locator("iframe").count() == 0 and not apple, apple[:3])
+    if MUSIC.get("cover"):
+        c = m.locator("img.music-cover-image")
+        ok = c.count() == 1 and c.evaluate("i => i.complete && i.naturalWidth > 0 && Math.abs(i.clientWidth - i.clientHeight) <= 1")
+        check(f"{w}: the uploaded playlist cover shows, square and loaded", ok)
+    else:
+        check(f"{w}: without a cover, the stand-in square shows", m.locator("div.music-cover").count() == 1)
     load = m.get_by_role("button", name="Load Apple Music player")
     check(f"{w}: Load button is a real button with a clear name", load.count() == 1)
     b = load.bounding_box(); check(f"{w}: Load button is at least 36 px tall", b and b["height"] >= 36, b)

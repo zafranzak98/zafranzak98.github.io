@@ -73,7 +73,11 @@ export function MusicBody({ icon }: { icon?: string }) {
           ) : !loaded ? (
             <>
               <div className="music-intro">
-                <div className="music-cover" aria-hidden="true"><NoteGlyph size={44} /></div>
+                {music.cover ? (
+                  <img className="music-cover music-cover-image" {...imageProps(music.cover, '(max-width: 599px) 140px, 170px')} alt="" width="170" height="170" decoding="async" />
+                ) : (
+                  <div className="music-cover" aria-hidden="true"><NoteGlyph size={44} /></div>
+                )}
                 <div className="music-intro-text">
                   <div className="music-intro-title">{music.title}</div>
                   <div className="music-intro-by">{site.name}</div>

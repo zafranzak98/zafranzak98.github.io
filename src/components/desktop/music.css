@@ -21,6 +21,8 @@
 .music-content { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; overflow: auto; padding: 16px 20px 16px; }
 .music-intro { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 22px; align-items: start; }
 .music-cover { display: grid; place-items: center; aspect-ratio: 1; border-radius: 8px; color: #fff; background: linear-gradient(160deg, #fb5c74, #fa233b 55%, #c2132b); box-shadow: 0 8px 24px -8px rgba(0, 0, 0, .45); }
+/* An uploaded cover is shown whole in the same square, never stretched. */
+.music-cover-image { display: block; width: 100%; height: auto; object-fit: cover; background: none; }
 .music-intro-text { min-width: 0; }
 .music-intro-title { margin: 4px 0 0; font-size: 24px; font-weight: 700; line-height: 1.15; }
 .music-intro-by { margin: 2px 0 12px; font-size: var(--type-xl); color: var(--win-text-2); }
