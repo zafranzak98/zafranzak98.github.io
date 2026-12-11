@@ -349,6 +349,7 @@
 .page-window-body .about-languages { margin-top: 12px; font-size: var(--type-m); line-height: 1.5; }
 .page-window-body .about-languages b { font-weight: 600; }
 /* Languages uses the same text style as the Skills descriptions (Zafran, 11 Dec 2026). */
+.page-window-body[data-page="about"] .ix-body p.edu-note,
 .page-window-body[data-page="about"] .ix-body > p.about-languages { margin-top: 0; font-size: var(--type-m); line-height: 1.5; color: var(--win-text-2); }
 /* Rows: a key on the left, title and note on the right, as the Information window's rows. */
 .page-window-body :is(.ix-row, .edu-row) {
