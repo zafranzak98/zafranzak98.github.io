@@ -60,17 +60,17 @@ photos:
     album: INTI Subang
     year: '2022'
     month: June
-    alt: 'Notes on an iPad and in a notebook at a studio desk'
+    alt: Notes on an iPad and in a notebook at a studio desk
   - image: /media/desktop/photos/2022-02.jpg
     album: INTI Subang
     year: '2022'
     month: June
-    alt: 'A Prada window display model in a glass case at the INTI ICAD campus'
+    alt: A Prada window display model in a glass case at the INTI ICAD campus
   - image: /media/desktop/photos/2022-03.jpg
     album: INTI Subang
     year: '2022'
     month: June
-    alt: 'A selfie in a black face mask in the studio, with a classmate smiling in the background'
+    alt: A selfie in a black face mask in the studio, with a classmate smiling in the background
   - image: /media/desktop/photos/2022-04.jpg
     album: INTI Subang
     year: '2022'
@@ -81,30 +81,31 @@ photos:
     album: INTI Subang
     year: '2022'
     month: July
-    alt: 'Eight classmates dressed in black, standing together in the INTI ICAD foyer'
+    alt: Eight classmates dressed in black, standing together in the INTI ICAD foyer
   - image: /media/desktop/photos/2022-06.jpg
     album: INTI Subang
     year: '2022'
     project: we-matter-too-the-handbook-of-lgbtq
-    alt: 'Standing behind the We Matter Too stand, with a rainbow flag, zines and postcards on the table'
+    alt: Standing behind the We Matter Too stand, with a rainbow flag, zines and postcards on the table
   - image: /media/desktop/photos/2022-07.jpg
     album: INTI Subang
     year: '2022'
-    alt: 'Wearing a patchwork tote bag made from denim, red fabric and tartan'
+    alt: Wearing a patchwork tote bag made from denim, red fabric and tartan
   - image: /media/desktop/photos/2022-08.jpg
     album: INTI Subang
     year: '2022'
-    alt: 'Classmates in the studio holding up the patchwork denim tote bag'
+    alt: Classmates in the studio holding up the patchwork denim tote bag
 interests:
-  - 'New music: Halsey, Hozier, NIKI, FKA twigs'
-  - Festivals
-  - Cinema and exhibitions
-  - Architecture and interiors
-  - Beauty brands, creators and publications
-  - Independent fashion brands, such as Lucy & Yak
-  - Politics and pop culture
-  - Gaming
-  - The gym
+  - 'Artists on My Radar: Halsey, Hozier, NIKI, FKA twigs, Lana Del Rey, Olivia Rodrigo, Slayyyter, Charli xcx, Ethel Cain, Caroline Polachek and Lorde'
+  - Festivals, Concerts
+  - Cinema, Exhibitions
+  - Architecture, Interiors
+  - Beauty brands, Creators and Publications
+  - Politics and Pop-Culture
+  - Fortnite, Overwatch, Marvel Rivals, GTA VI
+  - Les Mills Body Pump
+  - Photography
+  - Travelling Around The World
 error:
   title: Studio Error
   text: '"final-FINAL-v7.indd" could not be found. It was renamed "final-FINAL-v8.indd" at 2 a.m.'
