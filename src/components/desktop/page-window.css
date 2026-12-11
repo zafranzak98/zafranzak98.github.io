@@ -348,6 +348,7 @@
 .page-window-body .about-more { margin: 10px 0 0; max-width: none; font-size: var(--type-m); line-height: 1.55; }
 .page-window-body .about-languages { margin-top: 12px; font-size: var(--type-m); line-height: 1.5; }
 .page-window-body .about-languages b { font-weight: 600; }
+.page-window-body .ix-body > .about-languages { margin-top: 0; }
 /* Rows: a key on the left, title and note on the right, as the Information window's rows. */
 .page-window-body :is(.ix-row, .edu-row) {
   display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 12px; align-items: baseline;
