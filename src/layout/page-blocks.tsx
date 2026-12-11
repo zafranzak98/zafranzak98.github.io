@@ -271,7 +271,7 @@ export function AboutEducation({ design, elements }: BlockProps) {
           {e.years && <EduRow label="Years"><span {...el(`edu-years-${k}`, { className: 'terra', field: `education:${k}:years` })}>{e.years}</span></EduRow>}
           {e.result && (
             <div className="edu-row edu-last">
-              <span className="edu-key">Result</span>
+              <span className="edu-key">Grade</span>
               <span className="edu-val"><span {...el(`edu-result-${k}`, { field: `education:${k}:result` })}><Rich text={`**${e.result}**`} highlight /></span></span>
               {e.note && <p {...el(`edu-note-${k}`, { className: 'edu-note', field: `education:${k}:note`, rich: true })}><Rich text={e.note} /></p>}
             </div>

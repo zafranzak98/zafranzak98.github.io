@@ -100,7 +100,7 @@ const NAMES: [RegExp, string][] = [
   [/^edu-course-(\d+)$/, 'Course'],
   [/^edu-institution-(\d+)$/, 'Institution'],
   [/^edu-years-(\d+)$/, 'Years'],
-  [/^edu-result-(\d+)$/, 'Result'],
+  [/^edu-result-(\d+)$/, 'Grade'],
   [/^edu-note-(\d+)$/, 'Education note'],
   [/^role-years-(\d+)$/, 'Role years'],
   [/^role-org-(\d+)$/, 'Organisation'],
