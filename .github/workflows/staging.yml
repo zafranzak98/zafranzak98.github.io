@@ -125,9 +125,21 @@ jobs:
             echo "::warning::The book cache could not be unlocked or did not pass the checks, so it was not used. Every book is made from the PDFs (as before the cache)."
           fi
 
+      # Smaller copies of the photos made by earlier builds, reused when a photo has not changed (about 30 s
+      # saved per build). Only photos from this public repository are in it; a missing cache just means
+      # every copy is made again, as before.
+      - name: Fetch the photo copies cache
+        id: imgcache
+        continue-on-error: true
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .image-cache
+          key: staging-images-${{ hashFiles('public/media/**') }}
+          restore-keys: staging-images-
       - name: Preview build (editors save to desktop-redesign only)
         env:
           CMS_BRANCH: ${{ github.ref_name }}
+          IMAGE_CACHE: .image-cache
           # The key goes to the build only when staging is protected, so a book never appears on an open site.
           PUBLICATIONS_TOKEN: ${{ steps.access.outputs.protected == 'yes' && secrets.STAGING_PUBLICATIONS_TOKEN || '' }}
         run: |
@@ -180,6 +192,14 @@ jobs:
         with:
           path: ${{ runner.temp }}/staging-books.tar.gpg
           key: staging-books-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Save the photo copies cache
+        if: steps.imgcache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .image-cache
+          key: staging-images-${{ hashFiles('public/media/**') }}
 
       - name: Publish to Cloudflare Pages (staging only)
         if: steps.has.outputs.cloudflare == 'yes'
