@@ -274,7 +274,7 @@ main a:hover, .site-header a:hover, .menu-panel a:hover { color: var(--terra); }
 }
 .about-languages b { font-weight: 600; }
 /* Languages is its own numbered section (Zafran, 11 Dec 2026): no offset from the intro. */
-.ix-body > .about-languages { margin: 0; font-size: var(--t-body); }
+.ix-body > .about-languages { margin: 0; font-size: var(--t-small); line-height: 1.5; }
 .ix-row { display: grid; grid-template-columns: 7.5rem repeat(8, minmax(0, 1fr)); column-gap: var(--gut); align-items: start; padding: 1.5rem 0; border-bottom: 1px solid var(--terra); }
 .ix-row:first-child { padding-top: 0; }
 .ix-row > .lab { grid-column: 1; }
