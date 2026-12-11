@@ -69,7 +69,7 @@ function Card({ iv, onPlay, index }: { iv: Interview; onPlay: (start?: string) =
           </button>
         ) : null}
         <button type="button" className="iv-btn" onClick={() => onPlay()}>Play here</button>
-        <a className="iv-yt" href={iv.url} target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true">↗</span></a>
+        <a className="iv-yt" href={iv.url} target="_blank" rel="noopener" aria-label={`Watch on YouTube: ${heading} (opens in a new tab)`}>Watch on YouTube <span aria-hidden="true">↗</span></a>
       </div>
       {iv.moments?.length ? (
         <ol id={listId} className="iv-moments" hidden={!open}>

@@ -263,7 +263,7 @@
 .notes { display: grid; grid-template-columns: 120px 1fr; height: 100%; }
 .notes-tabs { padding: 6px 0; background: rgba(0, 0, 0, .035); border-right: 1px solid rgba(0, 0, 0, .1); }
 .notes-tabs button { display: flex; justify-content: space-between; width: 100%; padding: 6px 10px; font-size: 12.5px; text-align: left; }
-.notes-tabs button span { opacity: .5; }
+.notes-tabs button span { opacity: .68; } /* .5 was 3.1:1 against the sidebar; .68 gives at least 4.8:1 (WCAG AA) */
 .notes-tabs button.on { background: rgba(0, 0, 0, .09); font-weight: 600; }
 .notes-page { overflow: auto; padding: 10px 14px 18px; background: #fff; }
 .notes-page p { margin: 0 0 9px; }

@@ -161,6 +161,48 @@ jobs:
       - name: Poppler (makes the book pages from the PDFs)
         if: hashFiles('scripts/publications.mjs') != ''
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils > /dev/null && pdftoppm -v 2>&1 | head -1
+      # ---- book cache, part 1: reuse the book pages made by an earlier live build, so only a new or changed
+      # PDF is turned into pages (as on staging). The cache is encrypted, because this repository is public and
+      # it can hold pages of draft books; its passphrase is derived from PUBLICATIONS_TOKEN, so there is no extra
+      # secret. If it cannot be unlocked or fails a check (for example after the key is renewed), every book is
+      # made from the PDFs as before.
+      - name: Fetch the book cache (encrypted)
+        id: bookcache
+        if: hashFiles('scripts/publications.mjs') != ''
+        continue-on-error: true
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/live-books.tar.gpg
+          key: live-books-${{ github.run_id }}
+          restore-keys: live-books-
+      - name: Unlock the book cache
+        id: unlock
+        if: steps.bookcache.outputs.cache-matched-key != ''
+        env:
+          TOKEN: ${{ secrets.PUBLICATIONS_TOKEN }}
+        run: |
+          set -uo pipefail
+          enc="$RUNNER_TEMP/live-books.tar.gpg"; tarball="$RUNNER_TEMP/live-books.tar"
+          use=no
+          if [ -n "$TOKEN" ] && gpg --batch --quiet --pinentry-mode loopback \
+               --passphrase-file <(printf 'live-books-cache:%s' "$TOKEN" | sha256sum | cut -d' ' -f1) \
+               --output "$tarball" --decrypt "$enc" 2>/dev/null; then
+            # Only plain files and folders inside .publications/ are accepted.
+            if tar -tvf "$tarball" > "$RUNNER_TEMP/list.txt" \
+               && ! awk '{print substr($1,1,1)}' "$RUNNER_TEMP/list.txt" | grep -qv '[-d]' \
+               && ! tar -tf "$tarball" | grep -qvE '^\.publications(/|$)' \
+               && ! tar -tf "$tarball" | grep -qE '(^|/)\.\.(/|$)'; then
+              rm -rf .publications && tar -xf "$tarball" --no-same-owner && use=yes
+            fi
+          fi
+          rm -f "$enc" "$tarball" "$RUNNER_TEMP/list.txt"
+          if [ "$use" = yes ] && [ -f .publications/index.json ]; then
+            echo "index=$(sha256sum .publications/index.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+            echo "Book cache unlocked ($(du -sh .publications | cut -f1)): unchanged books are reused."
+          else
+            rm -rf .publications
+            echo "::warning::The book cache could not be unlocked or did not pass the checks, so every book is made from the PDFs."
+          fi
       - name: Book pages from the private PDFs (read-only key PUBLICATIONS_TOKEN)
         if: hashFiles('scripts/publications.mjs') != ''
         env:
@@ -169,6 +211,35 @@ jobs:
       - name: Production build and checks (drafts must be excluded)
         id: build
         run: bun run build
+      # ---- book cache, part 2: only after the production build and its checks pass, and only when a book changed
+      - name: Lock the book cache (only when a book changed)
+        id: lock
+        continue-on-error: true # a cache problem never stops the site from being published
+        if: hashFiles('scripts/publications.mjs') != ''
+        env:
+          TOKEN: ${{ secrets.PUBLICATIONS_TOKEN }}
+          BEFORE: ${{ steps.unlock.outputs.index }}
+        run: |
+          set -euo pipefail
+          if [ -z "$TOKEN" ] || [ ! -f .publications/index.json ]; then echo "No books in this build, so there is nothing to save."; exit 0; fi
+          now=$(sha256sum .publications/index.json | cut -d' ' -f1)
+          if [ "$now" = "$BEFORE" ]; then echo "No book changed, so the cache is not saved again."; exit 0; fi
+          # Nothing but page images, page text and the index may be in it (never a PDF).
+          if find .publications -type f ! \( -name '*.webp' -o -name '*.json' \) | grep -q .; then
+            echo "::warning::.publications holds a file that is not a page image or index, so the book cache is not saved."; exit 0
+          fi
+          tar -cf - .publications | gpg --batch --yes --quiet --pinentry-mode loopback \
+            --passphrase-file <(printf 'live-books-cache:%s' "$TOKEN" | sha256sum | cut -d' ' -f1) \
+            --symmetric --cipher-algo AES256 --compress-algo none --output "$RUNNER_TEMP/live-books.tar.gpg"
+          echo "Book cache locked: $(du -h "$RUNNER_TEMP/live-books.tar.gpg" | cut -f1)."
+          echo "save=yes" >> "$GITHUB_OUTPUT"
+      - name: Save the book cache
+        if: steps.lock.outputs.save == 'yes'
+        continue-on-error: true
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/live-books.tar.gpg
+          key: live-books-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist

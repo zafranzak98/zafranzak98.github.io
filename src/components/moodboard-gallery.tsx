@@ -76,7 +76,8 @@ export default function ThumbGallery({ groups, label = 'Gallery', count = false,
   const shown = groups.map((g) => ({ ...g, images: g.images.filter((i) => i.image) })).filter((g) => g.images.length)
   if (!shown.length) return null
   const items: Item[] = shown.flatMap((g) => g.images.map((img) => ({ img, name: nameOf(img, g, label) })))
-  const Title = shown.length > 1 || shown[0].title ? 'h4' : 'span'
+  // h3: these group titles sit directly under a section's h2 (an h4 here skipped a heading level).
+  const Title = shown.length > 1 || shown[0].title ? 'h3' : 'span'
   let offset = 0
   return (
     <div {...wrap} className={`mbg${(wrap?.className as string | undefined) ? ` ${wrap!.className}` : ''}`}>
