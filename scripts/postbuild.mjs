@@ -180,7 +180,13 @@ const coverPreload = async (p, inBand) => {
   const srcset = [...widthsFor(width).map((w) => `${encodeURI(variantPath(path, w))} ${w}w`), `${encodeURI(path)} ${width}w`].join(', ')
   return `<link rel="preload" as="image" href="${encodeURI(path)}" imagesrcset="${srcset}" imagesizes="${sizes}" fetchpriority="high" />`
 }
-const withHead = (path, { title, description, image, preload } = {}, isDraft = false) => {
+// Share image for pages that have no image of their own (Home, About, Contact, Projects and its
+// category pages, Publications): the Cancel Me, Not! booklet spreads at 1200 x 630, the size link
+// previews use (Zafran's choice, 11 Dec 2026). It lives at the site root, outside /media, so the
+// unused-media clean-up below never removes it.
+const SHARE = { image: '/share-image.jpg', imageSize: [1200, 630], imageAlt: 'Cancel Me, Not! booklet by Zafran Zakaria, open on two spreads' }
+if (!existsSync(join(DIST, SHARE.image))) errors.push(`The share image ${SHARE.image} is missing from the build.`)
+const withHead = (path, { title, description, image, imageSize, imageAlt, preload } = {}, isDraft = false) => {
   const fullTitle = esc(title ? `${title} · ${siteName}` : site.site_title)
   const text = description ? esc(description) : defaultDescription
   const tags = [
@@ -189,7 +195,10 @@ const withHead = (path, { title, description, image, preload } = {}, isDraft = f
     `<meta property="og:title" content="${fullTitle}" />`,
     `<meta property="og:description" content="${text}" />`,
     ...(isDraft ? [] : [`<meta property="og:url" content="${address(path)}" />`, canonical(path)]),
-    ...(image ? [`<meta property="og:image" content="${ORIGIN}${encodeURI(image)}" />`, `<meta name="twitter:card" content="summary_large_image" />`] : []),
+    ...(image ? [`<meta property="og:image" content="${ORIGIN}${encodeURI(image)}" />`,
+      ...(imageSize ? [`<meta property="og:image:width" content="${imageSize[0]}" />`, `<meta property="og:image:height" content="${imageSize[1]}" />`] : []),
+      ...(imageAlt ? [`<meta property="og:image:alt" content="${esc(imageAlt)}" />`] : []),
+      `<meta name="twitter:card" content="summary_large_image" />`] : []),
     ...(preload ? [preload] : []),
   ]
   return html
@@ -221,13 +230,13 @@ const wallPreload = (await Promise.all([[wall.desktop, '(min-width: 600px)'], [w
   .filter(([path]) => path && existsSync(join('public', path)))
   .map(wallLink)))
   .join('\n    ')
-writeFileSync(join(DIST, 'index.html'), withHead('', { preload: wallPreload || undefined }))
-page('about', { title: 'About' })
-page('contact', { title: 'Contact' })
-page('projects', { title: 'Projects', preload: await coverPreload(allOrder(live)[0], true) })
+writeFileSync(join(DIST, 'index.html'), withHead('', { ...SHARE, preload: wallPreload || undefined }))
+page('about', { title: 'About', ...SHARE })
+page('contact', { title: 'Contact', ...SHARE })
+page('projects', { title: 'Projects', ...SHARE, preload: await coverPreload(allOrder(live)[0], true) })
 const usedCats = new Set(live.map((p) => p.category))
 const draftOnly = (slug) => !live.some((p) => p.category === slug && p.status !== 'Draft')
-for (const c of categories) if (usedCats.has(c.slug)) page(`projects/${c.slug}`, { title: c.name, preload: await coverPreload(bandOrder(live.filter((p) => p.category === c.slug))[0], true) }, draftOnly(c.slug))
+for (const c of categories) if (usedCats.has(c.slug)) page(`projects/${c.slug}`, { title: c.name, ...SHARE, preload: await coverPreload(bandOrder(live.filter((p) => p.category === c.slug))[0], true) }, draftOnly(c.slug))
 // A project's search and sharing details fall back to its title, summary and cover image.
 for (const p of live) if (p.page_type === 'Full case study')
   page(pagePath(p.category, addressOf(p)), {
@@ -239,7 +248,7 @@ for (const p of live) if (p.page_type === 'Full case study')
 
 // Publications pages. A book's sharing image is its cover page.
 const liveBooks = livePubs.filter((p) => p.kind === 'Book' && bookIndex[p.slug]?.version)
-if (livePubs.length) page('publications', { title: 'Publications' }, !livePubs.some((p) => p.status !== 'Draft'))
+if (livePubs.length) page('publications', { title: 'Publications', ...SHARE }, !livePubs.some((p) => p.status !== 'Draft'))
 for (const p of liveBooks) {
   const cover = `/books/${p.slug}/${bookIndex[p.slug].version}/p${String(p.cover_page ?? 1).padStart(3, '0')}-phone.webp`
   // On phones the flipbook opens on page 1, one page as wide as the screen less 68 px of margins
