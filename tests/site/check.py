@@ -97,7 +97,7 @@ projects = [f for f in changed if re.fullmatch(r'content/projects/[^/]+\.md', f)
 content_only = bool(changed) and all(re.fullmatch(r'content/projects/[^/]+\.md', f) or f.startswith('public/media/projects/') for f in changed)
 all_pages = ['/' + str(Path(f).parent.relative_to(ROOT / 'dist')).strip('.').strip('/') for f in glob.glob(str(ROOT / 'dist/**/index.html'), recursive=True)]
 all_pages = sorted({(p.rstrip('/') + '/').replace('//', '/') for p in all_pages if not p.startswith('/admin')})
-srv = [subprocess.Popen([sys.executable, str(ROOT / 'tests/editor/serve.py'), str(d), str(port)]) for d, port in ((ROOT / 'dist', 4310), (CACHE / 'baseline/dist', 4311))]
+srv = [subprocess.Popen([sys.executable, str(ROOT / 'tests/serve.py'), str(d), str(port)]) for d, port in ((ROOT / 'dist', 4310), (CACHE / 'baseline/dist', 4311))]
 time.sleep(1.5)
 own = set()
 if FULL or not content_only or not projects:

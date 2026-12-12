@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 
-// Design settings a block can carry, chosen in the design editor. Every value is optional:
-// a block with no settings renders exactly as the site's own styles define it.
+// Design settings a block can carry, saved in content/layouts by the former design editor. Every
+// value is optional: a block with no settings renders exactly as the site's own styles define it.
 // Values come from the site's existing palette, spacing and type scale, so choices stay
 // within the approved design while still covering colour, spacing, position, size and layout.
 
@@ -16,20 +16,8 @@ const COLOUR_VAR: Record<Colour, string> = {
   Terracotta: 'var(--terra)',
 }
 
-// Measured contrast between palette colours (WCAG ratio), used for warnings in the editor.
-const HEX: Record<Colour, string> = { Olive: '#484527', Sage: '#A3B18A', 'Light sage': '#CDD5BE', 'Off-white': '#EEF1ED', Terracotta: '#9A3F24' }
-const luminance = (hex: string) => {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b
-}
-export const contrast = (a: Colour, b: Colour) => {
-  const [x, y] = [luminance(HEX[a]), luminance(HEX[b])].sort((m, n) => n - m)
-  return (x + 0.05) / (y + 0.05)
-}
-
 // Space above or below a block, in rem: the steps the site already uses between elements.
-export const SPACES = ['0', '0.5', '1', '2', '3.5', '5.5'] as const
-export type Space = (typeof SPACES)[number]
+type Space = '0' | '0.5' | '1' | '2' | '3.5' | '5.5'
 
 export type Design = {
   background?: Colour
@@ -71,15 +59,4 @@ export function designProps(d: Design | undefined, className = '', style: CSSPro
   for (const [kind, tokens] of [[d.textSize, TEXT_TOKENS], [d.headingSize, HEADING_TOKENS]] as const)
     if (kind) for (const [name, base] of tokens) vars[name] = `calc(${base} * ${SCALE[kind]})`
   return { className: [...new Set(classes.filter(Boolean))].join(' '), style: { ...style, ...vars } as CSSProperties }
-}
-
-// Plain-language warnings shown on a block while editing; they never block a save.
-export function designWarnings(d: Design | undefined, defaultText: Colour = 'Olive', defaultBg: Colour = 'Off-white') {
-  if (!d?.textColour && !d?.background) return []
-  const fg = d.textColour ?? defaultText
-  const bg = d.background ?? defaultBg
-  const ratio = contrast(fg, bg)
-  if (fg === bg) return [`Text and background are both ${fg}: the text cannot be seen.`]
-  if (ratio < 4.5) return [`${fg} text on ${bg} measures ${ratio.toFixed(2)}:1. Small text needs 4.5:1 to be readable for everyone; large headings need 3:1.`]
-  return []
 }

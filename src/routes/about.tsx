@@ -5,7 +5,7 @@ import { useTitle } from '#/lib/title'
 
 export const Route = createFileRoute('/about')({ component: About })
 
-// The About page's sections as published from the visual editor, or in their standard order.
+// The About page's sections in the order of its saved layout (content/layouts), or in their standard order.
 function About() {
   useTitle('About')
   return (

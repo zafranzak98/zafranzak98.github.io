@@ -14,7 +14,7 @@ export const mediaIn = (value, out = new Set()) => {
   return out
 }
 
-// Saved design-editor layouts (content/layouts/<project file name>.json) of the projects being
+// Saved page layouts (content/layouts/<project file name>.json) of the projects being
 // published: drafts are left out of production.
 export function publishedLayouts(preview) {
   const dir = 'content/layouts'

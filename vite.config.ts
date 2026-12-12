@@ -34,7 +34,7 @@ function imageWidths(): Plugin {
   }
 }
 
-// Saved design-editor layouts (content/layouts), keyed by project file name. In production,
+// Saved page layouts (content/layouts), keyed by project file name. In production,
 // layouts of draft projects are left out, like everything else about drafts.
 function layouts(): Plugin {
   const id = 'virtual:layouts'
@@ -73,20 +73,12 @@ function publications(): Plugin {
   }
 }
 
-// The branch the design editor (U.V.E) saves to. Always main, except in a staging (preview) build of
-// another branch, whose editor saves to that branch only (Zafran, 6 Dec: staging edits go to
-// desktop-redesign, never main). The same rule as the website editor's copy in scripts/postbuild.mjs.
-const stagingBranch = process.env.VITE_SITE_MODE === 'preview' && process.env.CMS_BRANCH && process.env.CMS_BRANCH !== 'main' ? process.env.CMS_BRANCH : null
-if (stagingBranch && !/^[\w./-]+$/.test(stagingBranch)) throw new Error(`CMS_BRANCH "${stagingBranch}" is not a branch name`)
-
 const config = defineConfig({
-  // When this copy of the site was built: the editor uses it to tell whether a page it published has
-  // reached the website yet.
+  // __BUILT_AT__: when this copy of the site was built (shown in About This Portfolio).
   // __BIN_BOARD__: the Bin's investigation board, when the build fetched it (scripts/staging-board.mjs).
   // Null in a build without it, which shows the ordinary Bin list.
   define: {
     __BUILT_AT__: JSON.stringify(Date.now()),
-    __EDITOR_BRANCH__: JSON.stringify(stagingBranch ?? 'main'),
     __BIN_BOARD__: JSON.stringify(readBoard()),
   },
   resolve: { tsconfigPaths: true },
@@ -98,9 +90,6 @@ const config = defineConfig({
     layouts(),
     publications(),
   ],
-  // The design editor is its own page (design.html), built beside the website and moved to
-  // /admin/design/ after the build. Visitors to the website never load it.
-  build: { rollupOptions: { input: { main: 'index.html', design: 'design.html' } } },
 })
 
 export default config
