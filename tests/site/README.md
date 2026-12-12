@@ -4,7 +4,7 @@
 
 ```bash
 bun run build
-python3 tests/editor/serve.py dist 4310 &   # on the editor-ux branch; any static server works
+python3 tests/serve.py dist 4310 &   # any static server works
 python3 tests/site/covers.py                # or: python3 tests/site/covers.py http://localhost:PORT
 ```
 

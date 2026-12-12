@@ -1,7 +1,7 @@
 # Project covers across the website: every place a cover appears, every project, at seven widths.
 # A cover must not be cropped by more than 2% of its width or height, and no image on these pages
 # may be stretched. Run from the repository root after `bun run build` and
-# `python3 tests/editor/serve.py dist 4310 &` (or pass another address).
+# `python3 tests/serve.py dist 4310 &` (or pass another address).
 import sys, json
 from playwright.sync_api import sync_playwright
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:4310"

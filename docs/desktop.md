@@ -63,11 +63,10 @@ The automatic checks run on every publish. If the site does not build, the live 
 
 ## How to restore
 
-There are three ways back, from smallest to largest.
+There are two ways back, from smallest to largest.
 
 1. **One setting or image.** Open /admin and change it back. For a Dock or desktop icon, choose the earlier image again.
-2. **The old homepage blocks.** The homepage that existed before the desktop is kept in the website editor (U.V.E). Open the editor, open History, and choose the version from before the desktop. This restores the old homepage content. It does not remove the desktop code on its own.
-3. **The whole desktop change.** Undo the merge on GitHub (see the rollback steps below). Before the desktop is merged, a tag named `pre-desktop` will be created on `main`. It marks the last version of the site without the desktop, so it is always possible to return to it.
+2. **The whole desktop change.** Undo the merge on GitHub (see the rollback steps below). Before the desktop is merged, a tag named `pre-desktop` will be created on `main`. It marks the last version of the site without the desktop, so it is always possible to return to it.
 
 ## Preview
 
@@ -81,7 +80,7 @@ First build the site and start a local server (any free port number works):
 
 ```bash
 bun run build:preview
-python3 tests/editor/serve.py dist 4310 &
+python3 tests/serve.py dist 4310 &
 ```
 
 Then run any of these:

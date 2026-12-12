@@ -11,9 +11,8 @@
   color: #1d1d1f;
 }
 /* Shared window tokens: the values the desktop's windows use, named once so the page window's
-   content (page-window.css) speaks the same visual language. The design editor (/admin/design/,
-   .uve-desktop) uses the same tokens, so it looks like part of the desktop. */
-.desktop, .uve-desktop {
+   content (page-window.css) speaks the same visual language. */
+.desktop {
   --ui: -apple-system, BlinkMacSystemFont, 'Instrument Sans Variable', system-ui, sans-serif;
   --select: #2f6fde;
   --win-bg: rgba(240, 240, 242, .94);  /* window body */
