@@ -1,6 +1,6 @@
 import { Fragment, memo, type ReactNode } from 'react'
 
-// Simple formatting in text from the website editor and the design editor. Everything else stays plain text.
+// Simple formatting in text from the website editor. Everything else stays plain text.
 //   *bold*        → bold, in the same typeface and colour (only the weight changes)
 //   _italic_      → italic
 //   ++underline++ → underlined

@@ -1,5 +1,5 @@
 // The publish status rules (src/admin/publish-core.js), without a browser: every state of the latest
-// save, and every kind of build failure with who needs to act. Run: node tests/editor/publish_core.mjs
+// save, and every kind of build failure with who needs to act. Run: node tests/admin/publish_core.mjs
 import { assess, describe, explain } from '../../src/admin/publish-core.js'
 
 let passed = 0, failed = 0

@@ -13,7 +13,7 @@ import './login-screen.css'
 //   opens straight away;
 // - once per visit: after entering (or after arriving on any other page first) it stays away until the
 //   browser tab is closed (sessionStorage);
-// - never inside a frame (the visual editor's previews) or in an automated browser (navigator.webdriver),
+// - never inside a frame or in an automated browser (navigator.webdriver),
 //   so the site's checks and tests see the desktop as before. Add ?login to the address to see it anyway.
 // The page content is in the document underneath, so search engines and link previews are unaffected.
 
