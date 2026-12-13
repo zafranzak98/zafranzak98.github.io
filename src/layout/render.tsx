@@ -6,9 +6,8 @@ import { Case, SECTION_BLOCKS, SECTIONS, isFilled } from './case-blocks'
 import { freeBlocks } from './free-blocks'
 
 // Page layouts. A layout is the list of blocks on a page, in order, with each block's settings:
-// the same data the design editor saves (content/layouts/<project file name>.json). A project
-// with no saved layout uses the standard one, which reproduces the approved template exactly.
-// The website draws layouts itself, without loading the editor, so visitors download nothing extra.
+// saved in content/layouts/<project file name>.json. A project with no saved layout uses the
+// standard one, which reproduces the approved template exactly.
 
 export type Item = { type: string; props: Record<string, unknown> & { id: string } }
 export type Layout = { root: { props?: Record<string, unknown> }; content: Item[] }

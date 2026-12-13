@@ -1,8 +1,8 @@
 // Publish status panel for the website editor (/admin) and Publication PDFs (/admin/books/).
 //
 // Sveltia's own "Published" only means GitHub accepted the save. This panel follows what happens
-// next, for the LATEST save on the editor's branch, whoever made it (this editor, the visual editor,
-// the PDF uploader or Claude): Saved, Building, Published (only once the website itself serves that
+// next, for the LATEST save on the editor's branch, whoever made it (this editor, the PDF uploader
+// or Claude): Saved, Building, Published (only once the website itself serves that
 // version, read from its /version.json), Failed with the reason and who needs to act, or Taking
 // longer than usual. It shows the current state every time the editor opens, so you can publish,
 // leave, and see the result when you come back.

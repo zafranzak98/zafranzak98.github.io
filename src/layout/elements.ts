@@ -1,9 +1,9 @@
-import { createContext, useContext, type CSSProperties } from 'react'
+import type { CSSProperties } from 'react'
 import { COLOURS, type Colour } from './design'
 
-// Settings for single elements inside a block (a heading, a figure, a label, an image), chosen in
-// the design editor. Each screen size has its own values; Tablet follows Desktop and Phone follows
-// Tablet unless set. Sizes match the site's own breakpoints: Phone up to 899px, Tablet 900 to 1279px.
+// Settings for single elements inside a block (a heading, a figure, a label, an image), saved in
+// content/layouts by the former design editor. Each screen size has its own values; Tablet follows
+// Desktop and Phone follows Tablet unless set. Sizes match the site's own breakpoints: Phone up to 899px, Tablet 900 to 1279px.
 
 export const SCREENS = ['desktop', 'tablet', 'phone'] as const
 export type Screen = (typeof SCREENS)[number]
@@ -50,7 +50,6 @@ export const PLACES = ['start', 'center', 'end'] as const
 export type Place = (typeof PLACES)[number]
 export const COVER_SIZES = ['small', 'standard', 'large', 'xl'] as const
 export type CoverSize = (typeof COVER_SIZES)[number]
-export const COVER_NAMES: Record<CoverSize, string> = { small: 'Small', standard: 'Standard', large: 'Large', xl: 'Extra large' }
 export type ElementStyle = Partial<Record<Screen, ElementLook>>
 export type Elements = Record<string, ElementStyle>
 
@@ -76,20 +75,15 @@ function cssFor(look: ElementLook): [string, string][] {
   return out
 }
 
-// In the design editor every element is marked so it can be clicked; on the website it is not,
-// so an element without settings keeps exactly the markup it always had.
-export const Editing = createContext(false)
-
-export type ElementOptions = { className?: string; style?: CSSProperties; field?: string; rich?: boolean; breaks?: boolean }
+// An element without settings keeps exactly the markup it always had.
+export type ElementOptions = { className?: string; style?: CSSProperties }
 
 export function useElement(elements: Elements | undefined) {
-  const editing = useContext(Editing)
-  return (key: string, { className, style, field, rich, breaks }: ElementOptions = {}) => {
+  return (key: string, { className, style }: ElementOptions = {}) => {
     const classes = className ? [className] : []
     const vars: Record<string, string> = {}
-    // Hidden at a size: the website leaves it out there; the editor shows it faded, so it can be shown again.
-    const hiddenAt = SCREENS.filter((screen) => lookAt(elements?.[key], screen).hidden)
-    if (!editing) for (const screen of hiddenAt) classes.push(`el-hidden-${SHORT[screen]}`)
+    // Hidden at a size: the website leaves it out there.
+    for (const screen of SCREENS) if (lookAt(elements?.[key], screen).hidden) classes.push(`el-hidden-${SHORT[screen]}`)
     for (const screen of SCREENS) {
       const cover = elements?.[key]?.[screen]?.cover
       if (cover && COVER_SIZES.includes(cover)) classes.push(`el-cover-${SHORT[screen]}-${cover}`)
@@ -106,14 +100,9 @@ export function useElement(elements: Elements | undefined) {
     return {
       className: classes.length ? classes.join(' ') : undefined,
       style: Object.keys(merged).length ? merged : undefined,
-      ...(editing && { 'data-el': key, ...(field && { 'data-edit': field }), ...(field && rich && { 'data-rich': '' }), ...(field && rich && breaks && { 'data-breaks': '' }), ...(hiddenAt.length && { 'data-el-hidden': hiddenAt.map((s) => SHORT[s]).join(' ') }) }),
     }
   }
 }
-
-// The same look for a second copy of an element's words (shown on phones only, say), without the
-// editor's markers, so the editor still has one part to choose.
-export const lookOnly = ({ className, style }: { className?: string; style?: CSSProperties }) => ({ className, style })
 
 // The value an element shows at a screen size, following the larger sizes when not set there.
 export function lookAt(style: ElementStyle | undefined, screen: Screen): ElementLook {

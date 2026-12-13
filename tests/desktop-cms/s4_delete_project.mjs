@@ -63,7 +63,7 @@ await run('S4', async (tmp) => {
   })
 
   // The old address, served as GitHub Pages would: the site's not-found page with a 404 status.
-  const server = spawn('python3', [join(repo, 'tests/editor/serve.py'), join(tmp, 'dist'), String(PORT)], { stdio: 'ignore' })
+  const server = spawn('python3', [join(repo, 'tests/serve.py'), join(tmp, 'dist'), String(PORT)], { stdio: 'ignore' })
   try {
     let res
     for (let i = 0; i < 50 && !res; i++) {

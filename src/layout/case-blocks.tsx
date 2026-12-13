@@ -17,7 +17,7 @@ import { designProps, type Design } from './design'
 import { useElement, type Elements } from './elements'
 import { label } from './labels'
 
-// The parts of a case study page, as blocks the design editor can arrange and restyle.
+// The parts of a case study page, as blocks a saved layout (content/layouts) can arrange and restyle.
 // Each one renders exactly the markup the page always had; design settings, when present,
 // are added to its outer element.
 
@@ -80,8 +80,8 @@ export function Opening({ design, elements }: BlockProps) {
             {categoryName(p.category)} · {yearOf(p)} · Project {idx + 1} of {caseStudies.length}
             {p.status === 'Draft' && <span className="draft-badge">Draft</span>}
           </span>
-          <h1 {...el('title', { className: 'c cs-title', field: 'title' })}>{p.title}</h1>
-          <p {...el('line', { className: 'cs-line', field: 'summary', rich: true })}><span><Rich text={p.summary} /></span></p>
+          <h1 {...el('title', { className: 'c cs-title' })}>{p.title}</h1>
+          <p {...el('line', { className: 'cs-line' })}><span><Rich text={p.summary} /></span></p>
         </div>
         <div {...el('image', { className: 'cs-open-visual' })}><OpeningVisual p={p} /></div>
       </div>
@@ -102,8 +102,8 @@ export function Facts({ design, elements }: BlockProps) {
   ] as const).filter(([, v]) => v)
   const fact = ([k, v]: (typeof facts)[number]) => (
     <div key={k}>
-      <span {...el(`label-${k}`, { className: 'lab', field: `labels:${k}` })}>{label(p, k)}</span>
-      <span {...el(`value-${k}`, { className: 'fact-val', field: k, rich: true })}><Rich text={v} /></span>
+      <span {...el(`label-${k}`, { className: 'lab' })}>{label(p, k)}</span>
+      <span {...el(`value-${k}`, { className: 'fact-val' })}><Rich text={v} /></span>
     </div>
   )
   return (
@@ -162,12 +162,12 @@ type ElementFn = ReturnType<typeof useElement>
 const Wrap = ({ props, children }: { props: Record<string, unknown>; children: ReactNode }) => (Object.values(props).some((v) => v !== undefined) ? <div {...props}>{children}</div> : <>{children}</>)
 const plain: ElementFn = (_key, { className, style } = {}) => ({ className, style })
 
-const Figures = ({ items, big, el = plain, field }: { items: { figure: string; label: string }[]; big?: boolean; el?: ElementFn; field?: string }) => (
+const Figures = ({ items, big, el = plain }: { items: { figure: string; label: string }[]; big?: boolean; el?: ElementFn }) => (
   <div className={big ? 'figures figures-big' : 'figures'}>
     {items.map((f, i) => (
       <div key={i}>
-        <b {...el(`figure-${i}`, { className: 'c', style: { '--chars': Math.max(3, [...f.figure].length) } as CSSProperties, field: field && `${field}:${i}:figure` })}>{f.figure}</b>
-        <span {...el(`figure-label-${i}`, { field: field && `${field}:${i}:label`, rich: true })}><Rich text={f.label} /></span>
+        <b {...el(`figure-${i}`, { className: 'c', style: { '--chars': Math.max(3, [...f.figure].length) } as CSSProperties })}>{f.figure}</b>
+        <span {...el(`figure-label-${i}`)}><Rich text={f.label} /></span>
       </div>
     ))}
   </div>
@@ -178,11 +178,11 @@ export function Overview({ design, elements }: BlockProps) {
   const el = useElement(elements)
   if (!shown.includes('overview')) return null
   return (
-    <Sec id="overview" title={label(p, 'overview')} design={design} titleProps={el('title', { className: 'c', field: 'labels:overview' })}>
-      {p.objective && <p {...el('lead', { className: 'lead', field: 'objective', rich: true })}><Rich text={p.objective} highlight /></p>}
+    <Sec id="overview" title={label(p, 'overview')} design={design} titleProps={el('title', { className: 'c' })}>
+      {p.objective && <p {...el('lead', { className: 'lead' })}><Rich text={p.objective} highlight /></p>}
       <div className={p.what_team_did ? 'did did-two' : 'did'}>
-        {p.what_i_did && <div><span {...el('label-did', { className: 'lab', field: 'labels:what_i_did' })}>{label(p, 'what_i_did')}</span><p {...el('did', { field: 'what_i_did', rich: true })}><Rich text={p.what_i_did} highlight /></p></div>}
-        {p.what_team_did && <div><span {...el('label-team', { className: 'lab', field: 'labels:what_team_did' })}>{label(p, 'what_team_did')}</span><p {...el('team', { field: 'what_team_did', rich: true })}><Rich text={p.what_team_did} highlight /></p></div>}
+        {p.what_i_did && <div><span {...el('label-did', { className: 'lab' })}>{label(p, 'what_i_did')}</span><p {...el('did')}><Rich text={p.what_i_did} highlight /></p></div>}
+        {p.what_team_did && <div><span {...el('label-team', { className: 'lab' })}>{label(p, 'what_team_did')}</span><p {...el('team')}><Rich text={p.what_team_did} highlight /></p></div>}
       </div>
     </Sec>
   )
@@ -194,14 +194,13 @@ export function Research({ design, elements }: BlockProps) {
   if (!shown.includes('research')) return null
   const r = p.research
   return (
-    <Sec id="research" title={label(p, 'research')} design={design} titleProps={el('title', { className: 'c', field: 'labels:research' })}>
-      {r?.stats?.length ? <Figures items={r.stats} el={el} field="research:stats" /> : null}
-      {r?.text && <p {...el('text', { className: 'lead', field: 'research:text', rich: true })}><Rich text={r.text} /></p>}
-      {/* A blank line in "More detail" starts a new paragraph. Several paragraphs are edited in the
-          website editor, not typed over in the design editor, so one edit can't drop the others. */}
+    <Sec id="research" title={label(p, 'research')} design={design} titleProps={el('title', { className: 'c' })}>
+      {r?.stats?.length ? <Figures items={r.stats} el={el} /> : null}
+      {r?.text && <p {...el('text', { className: 'lead' })}><Rich text={r.text} /></p>}
+      {/* A blank line in "More detail" starts a new paragraph. */}
       {r?.extra && (/\n\s*\n/.test(r.extra)
         ? <div {...el('extra', { className: 'body-paras' })}>{r.extra.split(/\n\s*\n/).map((para, i) => <p key={i} className="body-text"><Rich text={para} /></p>)}</div>
-        : <p {...el('extra', { className: 'body-text', field: 'research:extra', rich: true })}><Rich text={r.extra} /></p>)}
+        : <p {...el('extra', { className: 'body-text' })}><Rich text={r.extra} /></p>)}
       {p.interviews?.length ? <VideoInterviews items={p.interviews} wrap={el('interviews')} /> : null}
       {r?.moodboard && <div {...el('moodboard', { className: 'mood' })}><Media img={r.moodboard} ratio="21/9" label="moodboard" sizes="(max-width: 899px) 100vw, 67vw" /></div>}
       {r?.moodboards?.some((m) => m.image) && <MoodboardGallery items={r.moodboards} layout={r.moodboard_layout} wrap={el('moodboards')} />}
@@ -235,7 +234,7 @@ function RelatedResearch({ r, el }: { r: NonNullable<Project['related_research']
   )
 }
 
-const caption = (img: Img | undefined, el: ElementFn, key: string, field: string) => img?.caption && <p {...el(key, { className: 'cap', field, rich: true })}><Rich text={img.caption} /></p>
+const caption = (img: Img | undefined, el: ElementFn, key: string) => img?.caption && <p {...el(key, { className: 'cap' })}><Rich text={img.caption} /></p>
 
 // How wide supporting images are shown: one, two or three across (two across on a phone).
 const GRID_SIZES: Record<number, string> = {
@@ -256,7 +255,7 @@ function WorkContent({ p, el }: { p: Project; el: ElementFn }) {
           <figure key={i} {...el(`image-${i}`)}>
             {/* Supporting images are shown whole at their own shape, never trimmed to 4:5 (Zafran, 9 Dec 23:37). */}
             <Media img={s} ratio={whole || s.image ? 'auto' : '4/5'} sizes={GRID_SIZES[sup.length] ?? GRID_SIZES[3]} />
-            {caption(s, el, `caption-${i}`, `supporting:${i}:caption`)}
+            {caption(s, el, `caption-${i}`)}
           </figure>
         ))}
       </div>
@@ -265,10 +264,10 @@ function WorkContent({ p, el }: { p: Project; el: ElementFn }) {
     <figure {...el('key', { className: 'work-key' })}>
       {/* The key piece is always shown whole at its own shape, never cropped to 16:9 (Zafran, 9 Dec 22:36). */}
       <Media img={p.key_piece} ratio={whole || p.key_piece.image ? 'auto' : '16/9'} sizes="(max-width: 899px) 100vw, 90vw" />
-      {caption(p.key_piece, el, 'key-caption', 'key_piece:caption')}
+      {caption(p.key_piece, el, 'key-caption')}
     </figure>
   )
-  const note = p.supporting_note && <p {...el('note', { className: 'cap', field: 'supporting_note', rich: true })}><Rich text={p.supporting_note} /></p>
+  const note = p.supporting_note && <p {...el('note', { className: 'cap' })}><Rich text={p.supporting_note} /></p>
   switch (p.design) {
     case 'bersih':
       return (
@@ -278,7 +277,7 @@ function WorkContent({ p, el }: { p: Project; el: ElementFn }) {
           {p.context && (
             <div className="work-context">
               <Wrap props={el('context')}><Media img={p.context} ratio="9/16" sizes="(max-width: 899px) 33vw, 30vw" /></Wrap>
-              <p {...el('context-text', { field: 'context:text', rich: true })}><Rich text={p.context.text} /></p>
+              <p {...el('context-text')}><Rich text={p.context.text} /></p>
             </div>
           )}
         </>
@@ -351,7 +350,7 @@ export function Work({ design, elements }: BlockProps) {
   const tiles = p.work_groups?.filter((g) => !g.slideshow)
   const slides = p.work_groups?.filter((g) => g.slideshow)
   return (
-    <Sec id="work" title={label(p, 'work')} wide design={design} titleProps={el('title', { className: 'c', field: 'labels:work' })}>
+    <Sec id="work" title={label(p, 'work')} wide design={design} titleProps={el('title', { className: 'c' })}>
       {/* BERSIH: the posters come first, then the FAQ mock-up (Zafran, 9 Dec). */}
       {p.design === 'bersih' && p.work_groups && <ThumbGallery groups={p.work_groups} label="Gallery" wrap={el('work-groups')} />}
       <WorkContent p={p} el={el} />
@@ -371,14 +370,14 @@ export function Outcomes({ design, elements }: BlockProps) {
   const el = useElement(elements)
   if (!shown.includes('outcomes')) return null
   return (
-    <Sec id="outcomes" title={label(p, 'outcomes')} design={design} titleProps={el('title', { className: 'c', field: 'labels:outcomes' })}>
-      {p.results_label && <span {...el('results-label', { className: 'lab', field: 'results_label', rich: true })}><Rich text={p.results_label} /></span>}
-      {p.results?.length ? <Figures items={p.results} big el={el} field="results" /> : null}
-      {p.outcome_note && <p {...el('note', { className: 'body-text outcome-note', field: 'outcome_note', rich: true })}><Rich text={p.outcome_note} /></p>}
+    <Sec id="outcomes" title={label(p, 'outcomes')} design={design} titleProps={el('title', { className: 'c' })}>
+      {p.results_label && <span {...el('results-label', { className: 'lab' })}><Rich text={p.results_label} /></span>}
+      {p.results?.length ? <Figures items={p.results} big el={el} /> : null}
+      {p.outcome_note && <p {...el('note', { className: 'body-text outcome-note' })}><Rich text={p.outcome_note} /></p>}
       {p.skills?.length ? (
         <div className="skills">
-          <span {...el('skills-label', { className: 'lab', field: 'labels:skills' })}>{label(p, 'skills')}</span>
-          <p {...el('skills', { field: 'skills' })}>{p.skills.map((skill, i) => <Fragment key={skill}>{i > 0 && ' / '}<span>{titleCase(skill)}</span></Fragment>)}</p>
+          <span {...el('skills-label', { className: 'lab' })}>{label(p, 'skills')}</span>
+          <p {...el('skills')}>{p.skills.map((skill, i) => <Fragment key={skill}>{i > 0 && ' / '}<span>{titleCase(skill)}</span></Fragment>)}</p>
         </div>
       ) : null}
       {/* The project's book in Publications, opened in the same tab (Zafran, 10 Dec 2026). */}

@@ -4,8 +4,7 @@
    that already exists: Projects the Bin and All projects Finder views, About the Notes window, Contact
    the Contacts window, a case study an enlarged "Information about" window, the 404 the Error dialog.
 
-   Every rule is scoped to .page-window-body. The design editor (/admin/design/) draws the same blocks
-   inside the same window (editor/shared.tsx), so it shows pages as visitors see them.
+   Every rule is scoped to .page-window-body.
 
    Sizes follow the WINDOW, not the screen: the body is a size container named "page", spacing uses cqi
    (a share of the window's width) or px, and layout changes use @container queries. !important is used
@@ -42,7 +41,7 @@
   line-height: 1.5;
   font-stretch: 100%;
 }
-/* Text given a size in the design editor keeps all nine steps of its scale apart in the window, so
+/* Text given a size in a saved layout keeps all nine steps of its scale apart in the window, so
    every "Larger text" step shows and a saved size stays distinct. Untouched text is unchanged. */
 .page-window-body :is(.el-size-d, .el-size-t, .el-size-p) {
   --t-meta: 11px; --t-small: 12px; --t-body: 13px; --t-lead: 15px; --t-statement: 17px;
@@ -106,7 +105,7 @@
 }
 .page-window-body .cs-open-grid { background-image: linear-gradient(rgb(240, 240, 242), rgb(240, 240, 242)); display: grid; grid-template-columns: var(--pw-cover, 200px) minmax(0, 1fr); column-gap: clamp(16px, 3cqi, 24px); align-items: center; background-color: inherit; }
 .page-window-body .case-evoke .cs-open-grid { --pw-cover-std: 280px; }
-/* A cover size chosen in the design editor, per screen, at the same breakpoints as the site's own
+/* A cover size set in a saved layout, per screen, at the same breakpoints as the site's own
    size settings (computer from 1280px, tablet 900 to 1279px, phone below 900px). */
 .page-window-body .cs-open-grid { --pw-cover: var(--pw-cover-std, 200px); }
 .page-window-body .cs-open-grid:has(> .el-cover-d-small) { --pw-cover: 160px; }

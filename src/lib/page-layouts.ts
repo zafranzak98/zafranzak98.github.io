@@ -1,11 +1,10 @@
 import savedLayouts from 'virtual:layouts'
 
-// Saved visual-editor layouts of the website's pages (content/layouts/page-<key>.json), shared by
-// the website and the editor. A page's layout holds its sections in order with their settings, and
-// `root.props.words`: every word change published from the editor. Words that also live in a content
-// file the website editor (/admin) edits are written to that file when publishing; the layout keeps
-// them only as a record, so Versions can bring them back. The other words (header, footer, labels)
-// live only in the layout, and the website reads them from there.
+// Saved layouts of the website's pages (content/layouts/page-<key>.json), made with the former design
+// editor. A page's layout holds its sections in order with their settings, and `root.props.words`:
+// the word changes published from that editor. Words that also live in a content file the website
+// editor (/admin) edits were written to that file; the layout keeps them only as a record. The other
+// words (labels) live only in the layout, and the website reads them from there.
 
 export type Edits = Record<string, string>
 export type PageItem = { type: string; props: Record<string, unknown> & { id: string } }
@@ -17,9 +16,7 @@ export const savedPage = (key: string): PageLayout | undefined => (savedLayouts 
 // Where a page's word is kept when it also lives in a content file: the file and the field in it.
 // Category names (category:<slug>) are handled with the category files, as on case studies.
 const ABOUT = /^(intro|intro_more|portrait_caption|languages:\d+|portrait:(image|alt)|(skills|experience):\d+:[a-z_]+|education:[^:]+:[a-z_]+)$/
-const HOME = /^(home_intro|home_byline|availability|areas_of_focus:\d+:label|clock:(city|time_zone|line|show|weather))$/
 export function fileTarget(key: string, field: string): { path: string; field: string } | null {
-  if (key === 'home' && HOME.test(field)) return { path: 'content/site.yml', field }
   if (key === 'projects' && field === 'intro') return { path: 'content/site.yml', field: 'projects_intro' }
   if (key === 'about' && ABOUT.test(field)) return { path: 'content/about.md', field }
   const category = key.match(/^category:(.+)$/)
@@ -45,6 +42,3 @@ export function withOwnWords<T>(key: string, words: T): T {
   }
   return copy as T
 }
-
-// The settings of the shared header's or footer's single section, as published.
-export const sharedElements = (part: 'header' | 'footer') => savedPage(part)?.content.find((i) => i.type === (part === 'header' ? 'Header' : 'Footer'))?.props.elements as never

@@ -41,29 +41,6 @@ const catSlugs = new Set(categories.map((c) => c.slug))
 const live = projects.filter((p) => PREVIEW || p.status !== 'Draft')
 const drafts = projects.filter((p) => p.status === 'Draft')
 
-// ---- the design editor: Vite builds it as design.html; it lives at /admin/design/ beside the
-// website editor, with a security policy that only allows code from this site and talks only to
-// GitHub (to save layouts). Moved first, so the page checks below treat it like /admin.
-const DESIGN_CSP = [
-  "default-src 'self'",
-  "script-src 'self'",
-  "style-src 'self' 'unsafe-inline'",
-  "font-src 'self'",
-  "img-src 'self' blob: data:",
-  "connect-src 'self' https://api.github.com",
-  "frame-src 'self'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'none'",
-].join('; ')
-if (existsSync(join(DIST, 'design.html'))) {
-  mkdirSync(join(DIST, 'admin', 'design'), { recursive: true })
-  const editorPage = readFileSync(join(DIST, 'design.html'), 'utf8')
-    .replace('<meta name="robots"', `<meta http-equiv="Content-Security-Policy" content="${DESIGN_CSP}" />\n    <meta name="referrer" content="no-referrer" />\n    <meta name="robots"`)
-  writeFileSync(join(DIST, 'admin', 'design', 'index.html'), editorPage)
-  rmSync(join(DIST, 'design.html'))
-} else errors.push('The design editor page (design.html) was not built.')
-
 // ---- content checks
 for (const p of projects) {
   if (!ADDRESS_PATTERN.test(p.slug)) errors.push(`Project "${p.slug}": the file name may only use lowercase letters, numbers and hyphens.`)
@@ -314,8 +291,8 @@ ${PREVIEW ? `    ${NOINDEX}\n` : ''}    ${canonical(to)}
   writeFileSync(join(DIST, from, 'index.html'), doc)
   expected.set(join(from, 'index.html'), canonical(to))
 }
-// Which version of the content this copy of the site was built from. The visual editor reads it after
-// publishing, to tell you when your change is live (not only saved).
+// Which version of the content this copy of the site was built from. The website editor's publish status
+// reads it after a save, to tell you when your change is live (not only saved).
 const builtFrom = process.env.GITHUB_SHA || execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim()
 // Staging (preview) builds also say whether the build machine has Poppler and whether the books were
 // made, so the private-books setup can be checked from the staging address (Option A). Never on the live site.
@@ -468,7 +445,7 @@ const encodeSource = readFileSync(encodeJs, 'utf8')
 if (!encodeSource.includes("from 'wasm-feature-detect'")) errors.push('The WebP converter has changed shape: update the copy step in scripts/postbuild.mjs.')
 writeFileSync(encodeJs, encodeSource.replace("from 'wasm-feature-detect'", "from '../wasm-feature-detect/index.js'"))
 cpSync('src/admin/webp-fallback.js', join(ADMIN, 'webp-fallback.js'))
-cpSync('src/admin/design-link.js', join(ADMIN, 'design-link.js'))
+cpSync('src/admin/admin-links.js', join(ADMIN, 'admin-links.js'))
 cpSync('src/admin/books-link.js', join(ADMIN, 'books-link.js'))
 // Publish status (src/admin/publish-status.js, with the shared rules in publish-core.js): follows the
 // latest save until the website serves it, or says why not. Loaded in the website editor and in Publication PDFs.
@@ -510,7 +487,7 @@ writeFileSync(join(ADMIN, 'index.html'), `<!doctype html>
   <body>
     <script src="/admin/webp-fallback.js" integrity="${sri('src/admin/webp-fallback.js')}" crossorigin="anonymous"></script>
     <script src="/admin/sveltia-cms.js" integrity="${integrity}" crossorigin="anonymous"></script>
-    <script src="/admin/design-link.js" integrity="${sri('src/admin/design-link.js')}" crossorigin="anonymous"></script>
+    <script src="/admin/admin-links.js" integrity="${sri('src/admin/admin-links.js')}" crossorigin="anonymous"></script>
     ${publishStatus}
   </body>
 </html>

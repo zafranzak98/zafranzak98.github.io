@@ -7,7 +7,7 @@
 # website serves the latest save (or a later one that includes it); a newer save supersedes an older
 # one; failures with their reason and who needs to act; stuck builds; the state after a reload; staging
 # vs website wording; read-only use of GitHub and its request limits; keyboard and screen readers (axe).
-# Run after `CMS_BRANCH=desktop-redesign bun run build:preview` and `python3 tests/editor/serve.py dist 4390 &`.
+# Run after `CMS_BRANCH=desktop-redesign bun run build:preview` and `python3 tests/serve.py dist 4390 &`.
 import json, os, re, sys, time
 from playwright.sync_api import sync_playwright
 

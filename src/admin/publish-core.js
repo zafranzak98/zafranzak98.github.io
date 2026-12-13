@@ -1,8 +1,8 @@
-// Publish status, shared by the website editor (/admin), Publication PDFs (/admin/books) and the visual
-// editor (/admin/design): what state the latest save is in, and why a build failed, in plain words.
-// Pure functions only: no network, no page. src/admin/publish-status.js and src/editor/deploy.ts
-// collect the facts (the branch's latest save, GitHub's record of its build, and the version the
-// website itself serves from /version.json) and pass them here.
+// Publish status, shared by the website editor (/admin) and Publication PDFs (/admin/books): what
+// state the latest save is in, and why a build failed, in plain words.
+// Pure functions only: no network, no page. src/admin/publish-status.js collects the facts (the
+// branch's latest save, GitHub's record of its build, and the version the website itself serves
+// from /version.json) and passes them here.
 //
 // "Published" is only ever said when the website serves the latest save, or a later version that
 // includes it. A finished build, or GitHub accepting a save, is never enough.
