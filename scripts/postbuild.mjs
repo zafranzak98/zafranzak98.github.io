@@ -162,7 +162,7 @@ const coverPreload = async (p, inBand) => {
 // category pages, Publications): the Cancel Me, Not! booklet spreads at 1200 x 630, the size link
 // previews use (Zafran's choice, 11 Dec 2026). It lives at the site root, outside /media, so the
 // unused-media clean-up below never removes it.
-const SHARE = { image: '/share-image.jpg', imageSize: [1200, 630], imageAlt: 'Cancel Me, Not! booklet by Zafran Zakaria, open on two spreads' }
+const SHARE = { image: '/share-image-desktop.jpg', imageSize: [1200, 630], imageAlt: 'Zafran Zakaria\'s portfolio desktop: project icons, menu bar and Dock over a hillside wallpaper' }
 if (!existsSync(join(DIST, SHARE.image))) errors.push(`The share image ${SHARE.image} is missing from the build.`)
 const withHead = (path, { title, description, image, imageSize, imageAlt, preload, body } = {}, isDraft = false) => {
   const fullTitle = esc(title ? `${title} · ${siteName}` : site.site_title)
