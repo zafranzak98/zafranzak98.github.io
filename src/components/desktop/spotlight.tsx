@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react'
 import { search, suggestions, type Evidence, type Result, type Segment, type SpotDoc, type Strength, type Who } from '#/lib/spotlight'
 import { asset, cvUrl, imageProps, mailto, site } from '#/lib/site'
 import { titleCase } from '#/lib/title-case'
@@ -244,9 +244,27 @@ export default function Spotlight({ initialQuery, iconFor, onClose, onOpenPage, 
 function RowMeta({ doc }: { doc: SpotDoc }) {
   const plain = doc.labels.filter((l) => l !== 'Proposal')
   const proposal = doc.labels.includes('Proposal')
+  const role = useRef<HTMLSpanElement>(null)
+  // A long role is shortened by whole words with "…" here rather than by CSS, which leaves a gap
+  // between the "…" and the " · " that follows it.
+  useLayoutEffect(() => {
+    const el = role.current
+    const text = doc.subtitle
+    if (!el || !text) return
+    el.textContent = text
+    if (el.scrollWidth <= el.clientWidth) return
+    const words = text.split(' ')
+    let n = words.length - 1
+    while (n >= 1) {
+      el.textContent = words.slice(0, n).join(' ').replace(/[\s,;:&·-]+$/, '') + '…'
+      if (el.scrollWidth <= el.clientWidth) break
+      n--
+    }
+  }, [doc.subtitle])
   return (
     <span className="spot-row-meta">
-      {doc.subtitle && <span className="spot-row-role">{doc.subtitle}</span>}
+      {doc.subtitle && <span ref={role} className="spot-row-role" title={doc.subtitle} aria-hidden="true">{doc.subtitle}</span>}
+      {doc.subtitle && <span className="visually-hidden">{doc.subtitle}</span>}
       {plain.length > 0 && <span className="spot-row-kind">{doc.subtitle ? '\u00a0· ' : ''}{plain.join(' · ')}</span>}
       {proposal && <span className="spot-badge spot-badge-proposal" title="A proposal: it was not commissioned or carried out">Proposal</span>}
     </span>
