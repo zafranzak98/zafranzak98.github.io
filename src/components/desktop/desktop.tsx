@@ -120,7 +120,7 @@ const OWN_SIZE: Record<string, WindowSize> = {
   contact: { w: 720, h: null },
   'all-projects': { w: 860, h: 540 }, // the Finder list with its sidebar (Zafran, 9 Dec 2026): room for Name, Kind and Date on one line
   calendar: { w: 680, h: 520 },
-  music: { w: 860, h: 560 }, // Music (Zafran, 11 Dec 2026): room for Apple's player with its cover beside the song list
+  music: { w: 960, h: 640 }, // Music (Zafran, 19 Dec 2026): the library sidebar, Now Playing with YouTube's player, and the queue
   photos: { w: 1080, h: 680 }, // the archive opens large; it never covers the menu bar or the Dock
   bin: { w: 900, h: 620 }, // Bin of References & Ideas, as large as Photos
 }
@@ -133,9 +133,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   const [icons] = useState(desktopIcons)
   const [dock] = useState(() => withSpotlight(dockItems()))
   const settings = desktopSettings()
-  const { windows: all, focusedId, open, focus, close, park, minimise, minimiseAll, update } = useWindows()
-  // Open windows; a parked one (Music after it is closed) is out of sight and out of every menu.
-  const windows = all.filter((w) => !w.parked)
+  const { windows, focusedId, open, focus, close, minimise, minimiseAll, update } = useWindows()
   const [selected, setSelected] = useState<string | null>(null)
   const binEmpty = !settings.references.length && !binBoard // the Bin shows its empty icon while it holds nothing: no references and no investigation board
   const [moved, setMoved] = useState<Record<string, { x: number; y: number }>>({})
@@ -249,9 +247,9 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   }
   const closeWindow = (id: string) => {
     if (id === 'page') return leavePage() // the window closes when the address leaves the page (below)
-    // Music is parked, not closed, so Apple's player stays loaded for the next opening (Zafran, 11 Dec).
-    if (id === 'music') park(id)
-    else close(id)
+    // Closing Music removes YouTube's player, so the music stops: YouTube does not allow a player that keeps
+    // playing out of sight (Zafran, 19 Dec).
+    close(id)
     pendingFocus.current = openers.current.get(id) ?? id // no opener: the next window takes focus
     openers.current.delete(id)
   }
@@ -395,7 +393,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
       case 'calendar':
         return { title: 'Calendar', variant: 'info', body: <CalendarBody /> }
       case 'music':
-        return { title: 'Music', variant: 'info', body: <MusicBody icon={dockIcon('music')} /> }
+        return { title: 'Music', variant: 'info', body: <MusicBody /> }
       case 'contact':
         return { title: 'Contacts', variant: 'info', body: <ContactBody /> }
       case 'all-projects':
@@ -521,7 +519,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
       </div>
 
       <div className="desktop-windows">
-        {all.map((state) => {
+        {windows.map((state) => {
           const content = windowContent(state.id)
           if (!content) return null
           return (
