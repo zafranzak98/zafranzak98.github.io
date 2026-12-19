@@ -10,6 +10,7 @@ Replacing a file changes only that one icon. The desktop layout, the order of th
 | --- | --- | --- | --- |
 | dock-publications.png | Publications | Dock. Opens the Publications flipbook. | 512 x 512 px |
 | dock-all-projects.png | All projects | Dock. Opens the list of all projects. | 512 x 512 px |
+| spotlight.webp | Spotlight | Dock. Opens Recruiter Spotlight, the search for skills and experience. Changed in the website editor under Recruiter Spotlight, not under Desktop and Dock. | 512 x 512 px |
 | dock-cv.png | CV | Dock. Opens the CV PDF in a new tab. | 512 x 512 px |
 | dock-error.png | Error | Dock. Opens the joke error message. | 512 x 512 px |
 | dock-notes.png | Notes | Dock. Opens Notes (About me, CV and Interests). | 512 x 512 px |

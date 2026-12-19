@@ -531,7 +531,7 @@ singletons:
           - { name: years, label: Years, widget: string }
           - { name: role, label: Role, widget: string }
           - { name: organisation, label: Organisation, widget: string, required: false }
-          - { name: note, label: Note, widget: string, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
+          - { name: note, label: Note, widget: text, required: false, hint: 'What you did, in two to four sentences. Recruiter Spotlight also uses these words as evidence when someone searches. Wrap words in *single asterisks* to make them bold.' }
 
   - name: site
     label: Site settings
@@ -695,3 +695,32 @@ singletons:
           - { name: note, label: Why it inspires you, widget: text, required: false, hint: 'Optional, a sentence or two (up to 300 characters).' }
           - { name: link, label: Link to the source, widget: string, required: false, pattern: ['^https://', 'Start with https://'], hint: 'Optional. Where the work can be seen, for example the artist or brand page. Opens in a new tab.' }
           - { name: alt, label: Description (for screen readers), widget: string, hint: 'What the image shows, in a few words.' }
+  - name: spotlight
+    label: Recruiter Spotlight
+    icon: search
+    file: content/spotlight.yml
+    format: yaml
+    media_folder: /public/media/desktop/dock
+    public_folder: /media/desktop/dock
+    description: 'The search recruiters open from the Dock, the magnifying glass in the menu bar, or Cmd+K. It finds evidence in your projects and in About > Experience automatically, so a new project is searchable with nothing to do here. This page only says which words mean the same thing.'
+    fields:
+      - name: dock
+        label: Dock icon
+        widget: object
+        required: false
+        fields:
+          - { name: label, label: Name, widget: string, default: Spotlight }
+          - { name: icon, label: Icon, widget: image, choose_url: false, accept: 'image/png,image/webp', hint: 'Square, transparent PNG or WebP, 512 x 512 pixels or larger.' }
+      - { name: suggestions, label: Suggested searches, widget: list, required: false, hint: 'Shown as one-click searches when Spotlight opens, in this order. Up to 12.' }
+      - name: terms
+        label: Search words
+        label_singular: Search word
+        widget: list
+        collapsed: true
+        summary: '{{fields.term}}'
+        hint: 'Each entry is something a recruiter might search for. It never links a skill to a project: the evidence always comes from what your projects and experience actually say.'
+        fields:
+          - { name: term, label: Search term, widget: string, hint: 'What a recruiter types, for example Social media.' }
+          - { name: also, label: Other ways to say it, widget: list, required: false, hint: 'Searching for any of these counts as the search term, for example socials or social media marketing.' }
+          - { name: words, label: Words that count as evidence, widget: list, hint: 'If your own work mentions one of these, the result is shown as evidence, for example Hootsuite or Instagram.' }
+          - { name: related, label: Words that are only related, widget: list, required: false, hint: 'If your work mentions only these, the result is shown as related, never as evidence. For example "campaign" is related to Campaign planning, but does not prove it.' }
