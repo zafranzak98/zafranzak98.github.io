@@ -26,15 +26,15 @@ experience:
   - years: '2026'
     role: Project Coordinator (Building Across Borders UK Pilot)
     organisation: Ali Rosli Consulting Ltd
-    note: Reviewed and grouped 114 expressions of interest for a UK career pilot, recommended five participants with backups, and coordinated the session across UK and Malaysian time zones.
+    note: Reviewed and grouped 114 expressions of interest for a UK career pilot connecting Malaysian professionals with UK opportunities, organising applications by sector and recurring career challenges. Recommended five participants and reserve candidates, providing a rationale for each selection. Managed invitations, confirmations, reminders and enquiries by email. Coordinated the session across UK and Malaysian time zones, replaced withdrawals using the reserve list and collected feedback from two of the three participants.
   - years: 2024–2025
     role: Senior Student Recruitment, Events & Marketing Ambassador
     organisation: Sheffield Hallam University
-    note: Represented the university at 10+ recruitment and engagement events, including Open Days, and was promoted from Student Ambassador to Senior Ambassador.
+    note: Represented Sheffield Hallam University at 10+ recruitment, marketing and engagement events, including Open Days, speaking with prospective students, parents and visitors. Led campus tours, answered enquiries from families, took part in student panels and created promotional content to support student recruitment. Promoted from Student Ambassador to Senior Ambassador following positive performance and staff recommendations.
   - years: '2024'
     role: Marketing Work Experience
     organisation: Zebedee Talent
-    note: Researched and organised 100+ talent profiles, created and scheduled 20 social and event posts in Hootsuite, and reviewed their performance to identify peak engagement periods.
+    note: Researched and organised 100+ talent profiles to support the agency's roster management and outreach. Created and scheduled 20 social media and event posts using Hootsuite, then reviewed their performance to identify peak engagement periods and inform content scheduling.
   - years: '2022'
     role: Freelance Graphic Designer
     organisation: BERSIH Malaysia

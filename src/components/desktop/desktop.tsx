@@ -1,6 +1,8 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { desktopIcons, desktopSettings, dockItems, type DesktopIcon } from '#/lib/desktop'
+import { desktopIcons, desktopSettings, dockItems, type DesktopIcon, type DockItem } from '#/lib/desktop'
+import type { SpotDoc } from '#/lib/spotlight'
+import { spotlightDock } from '#/lib/spotlight-dock'
 import { asset, imageProps, listIndex, site } from '#/lib/site'
 import { PHONE_WALL_SIZES } from '#/lib/image-variants'
 import { plainText } from '#/components/rich'
@@ -16,6 +18,24 @@ import { Stickies, newSticky, type Sticky } from './stickies'
 import { AllProjectsBody, ContactBody, ErrorBody, HelpBody, NotesBody, ProjectBody, PhotosBody, ReferencesBody } from './window-bodies'
 import './desktop.css'
 import './page-window.css'
+
+// Recruiter Spotlight (Zafran, 19 Dec 2026). On staging (the preview build) it is always on. On the live site
+// it stays off until Zafran approves it: then SPOTLIGHT_LIVE becomes true. Switched off, the live build holds
+// none of its code (the condition is fixed at build time, so the bundler leaves the panel out).
+const SPOTLIGHT_LIVE = false
+const SPOTLIGHT = SPOTLIGHT_LIVE || import.meta.env.VITE_SITE_MODE === 'preview'
+const loadSpotlight = () => import('./spotlight')
+const Spotlight = SPOTLIGHT ? lazy(loadSpotlight) : null
+const SPOTLIGHT_DOCK: DockItem = { key: 'spotlight', label: spotlightDock.label, opens: 'spotlight', icon: spotlightDock.icon, group: 1 }
+// The Spotlight Dock item sits after All projects.
+const withSpotlight = (items: DockItem[]) => {
+  if (!SPOTLIGHT || items.some((d) => d.opens === 'spotlight')) return items
+  const at = items.findIndex((d) => d.opens === 'all-projects')
+  const out = [...items]
+  out.splice(at < 0 ? 0 : at + 1, 0, { ...SPOTLIGHT_DOCK, group: at < 0 ? (items[0]?.group ?? 1) : items[at].group })
+  return out
+}
+const queryParam = () => (SPOTLIGHT && typeof location !== 'undefined' ? new URLSearchParams(location.search).get('q') : null)
 
 // The desktop with icons, windows and a Dock (approved concept, round 5). It is the shell of the whole
 // public site: src/routes/__root.tsx keeps one desktop on screen for every page, and every page other than
@@ -111,7 +131,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   const wide = useMedia('(min-width: 1024px)')
   const vw = useViewportWidth()
   const [icons] = useState(desktopIcons)
-  const [dock] = useState(dockItems)
+  const [dock] = useState(() => withSpotlight(dockItems()))
   const settings = desktopSettings()
   const { windows: all, focusedId, open, focus, close, park, minimise, minimiseAll, update } = useWindows()
   // Open windows; a parked one (Music after it is closed) is out of sight and out of every menu.
@@ -138,6 +158,55 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   }
   const navigate = useNavigate()
   const pageTitle = usePageTitle()
+
+  // ---------- Recruiter Spotlight ----------
+  // A shared search link (?q=events) opens Spotlight with that search on arrival.
+  const [spot, setSpot] = useState<{ query: string } | null>(() => {
+    const q = queryParam()
+    return q !== null ? { query: q } : null
+  })
+  const spotOpener = useRef<HTMLElement | null>(null)
+  const openSpotlight = (opener?: HTMLElement | null) => {
+    if (!SPOTLIGHT) return
+    spotOpener.current = opener ?? (document.activeElement as HTMLElement | null)
+    setSpot((s) => s ?? { query: '' })
+  }
+  const closeSpotlight = (refocus = true) => {
+    setSpot(null)
+    // The search link's ?q= goes when Spotlight closes, so a later refresh does not reopen it.
+    if (new URLSearchParams(location.search).has('q')) {
+      const url = new URL(location.href)
+      url.searchParams.delete('q')
+      History.prototype.replaceState.call(history, history.state, '', url.pathname + url.search + url.hash)
+    }
+    const back = spotOpener.current
+    spotOpener.current = null
+    if (refocus && back?.isConnected) requestAnimationFrame(() => back.focus({ preventScroll: true }))
+  }
+  // The panel's code (about 7 KB) loads once the page is idle, so Spotlight opens at once; it is never in the first load.
+  useEffect(() => {
+    if (!SPOTLIGHT) return
+    const idle = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 2500))
+    idle(() => void loadSpotlight(), { timeout: 5000 })
+  }, [])
+  // Cmd+K (Mac) or Ctrl+K, and "/" when not typing in a field, open Spotlight; Cmd/Ctrl+K again closes it.
+  useEffect(() => {
+    if (!SPOTLIGHT) return
+    const onKey = (e: KeyboardEvent) => {
+      const typing = (e.target as HTMLElement | null)?.closest?.('input, textarea, select, [contenteditable="true"]')
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') {
+        if (document.querySelector('.login-screen')) return // not over the lock screen
+        e.preventDefault()
+        if (spot) closeSpotlight()
+        else openSpotlight()
+      } else if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !typing && !spot && !document.querySelector('dialog[open], .login-screen')) {
+        e.preventDefault()
+        openSpotlight()
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  })
 
   // Where keyboard focus goes after the next change: into a window that opened, or back to whatever
   // opened a window that closed.
@@ -194,6 +263,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   const openProject = (icon: DesktopIcon, opener?: HTMLElement) => openWindow(`project:${icon.id}`, 'info', opener)
   const openNamed = (name: string, opener?: HTMLElement) => {
     if (name === 'stickies') return addNote() // each click on Stickies adds a note
+    if (name === 'spotlight') return spot ? closeSpotlight() : openSpotlight(opener)
     // Publications (Zafran, 9 Dec 2026): no small information window; the Dock icon and the desktop folder
     // open the Publications page itself, with its sidebar.
     if (name === 'publications') {
@@ -300,7 +370,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       // Not while a page's own dialog (such as the flipbook's enlarged view) is open: Escape closes that.
-      if (e.key === 'Escape' && focusedId && !e.defaultPrevented && !document.querySelector('dialog[open]')) {
+      if (e.key === 'Escape' && focusedId && !e.defaultPrevented && !spot && !document.querySelector('dialog[open]')) {
         e.preventDefault()
         closeWindow(focusedId)
       }
@@ -348,6 +418,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
     id === 'page' ? pageTitle : id.startsWith('project:') ? plainText(icons.find((i) => `project:${i.id}` === id)?.window?.title ?? id) : id === 'about' ? 'Notes: About me' : id === 'cv' ? 'Notes: CV' : (APP_NAMES[id] ?? id)
   const appName = !focusedId ? site.name : focusedId === 'page' || focusedId.startsWith('project:') ? windowName(focusedId) : (APP_NAMES[focusedId] ?? site.name)
   const [copied, setCopied] = useState(false)
+  const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
   const arrange = () => {
     shown
       .slice()
@@ -383,7 +454,10 @@ export function Desktop({ page }: { page: ShellPage | null }) {
       { label: 'Minimise', disabled: !focusedId, onSelect: () => focusedId && minimiseWindow(focusedId) },
       { label: 'Close all', disabled: !windows.length, onSelect: () => windows.forEach((w) => closeWindow(w.id)) },
     ] },
-    { name: 'Help', items: [{ label: 'How to use this desktop', onSelect: () => openNamed('help') }] },
+    { name: 'Help', items: [
+      ...(SPOTLIGHT ? [{ label: `Search skills and experience (${isMac ? '⌘' : 'Ctrl+'}K)`, onSelect: () => openSpotlight() }] : []),
+      { label: 'How to use this desktop', onSelect: () => openNamed('help') },
+    ] },
   ]
 
   const iconStyle = (icon: DesktopIcon, i: number): CSSProperties => {
@@ -394,6 +468,11 @@ export function Desktop({ page }: { page: ShellPage | null }) {
     const at = moved[icon.id] ?? icon
     return { left: `${at.x}%`, top: `${at.y}%` }
   }
+  // Spotlight's result icons: a project's own desktop icon, Notes for experience, Books for publications.
+  const spotIcon = (doc: SpotDoc) =>
+    doc.kind === 'project' ? (() => { const icon = icons.find((i) => i.id === doc.project?.slug); return icon ? iconImage(icon) : undefined })()
+      : doc.kind === 'experience' ? dockIcon('about')
+        : dockIcon('publications')
   const iconImage = (icon: DesktopIcon) => (icon.kind === 'document' ? settings.documentIcon : icon.image)
   const phoneHeight = phonePosition(icons.length - 1).top + 200
 
@@ -415,7 +494,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
         <img {...wallDesktop} alt={settings.wallpaper.alt ?? ''} decoding="async" fetchPriority="high" />
       </picture>
 
-      <MenuBar appName={appName} menus={menus} compact={phone} onAbout={() => showPageIfCurrent('/about/') || navigate({ to: '/about/' })} />
+      <MenuBar appName={appName} menus={menus} compact={phone} onAbout={() => showPageIfCurrent('/about/') || navigate({ to: '/about/' })} onSpotlight={SPOTLIGHT ? (el) => (spot ? closeSpotlight() : openSpotlight(el)) : undefined} spotlightOpen={!!spot} shortcut={isMac ? '⌘K' : 'Ctrl+K'} />
 
       <div
         className="desktop-icons"
@@ -467,9 +546,30 @@ export function Desktop({ page }: { page: ShellPage | null }) {
         })}
       </div>
 
+      {Spotlight && spot && (
+        <Suspense fallback={null}>
+          <Spotlight
+            initialQuery={spot.query}
+            iconFor={spotIcon}
+            onClose={() => closeSpotlight()}
+            onOpenPage={(href) => {
+              closeSpotlight(false)
+              if (/^https?:/.test(href)) window.open(href, '_blank', 'noopener,noreferrer')
+              else if (!showPageIfCurrent(href)) navigate({ to: href })
+            }}
+            onQuickLook={(slug) => {
+              const icon = icons.find((i) => i.id === slug && i.window)
+              closeSpotlight(false)
+              if (icon) openProject(icon)
+            }}
+            onOpenCv={() => { closeSpotlight(false); openNamed('cv') }}
+          />
+        </Suspense>
+      )}
+
       <Stickies notes={notes} focusId={newNote} onChange={changeNote} onFront={frontNote} onDelete={deleteNote} />
 
-      <Dock items={dock} isOpen={(opens) => (opens === 'stickies' ? notes.length > 0 : opens === 'publications' ? !!pagePath?.startsWith('/publications') : windows.some((w) => w.id === opens))} onOpen={(opens, opener) => openNamed(opens, opener)} binEmpty={binEmpty} />
+      <Dock items={dock} isOpen={(opens) => (opens === 'spotlight' ? !!spot : opens === 'stickies' ? notes.length > 0 : opens === 'publications' ? !!pagePath?.startsWith('/publications') : windows.some((w) => w.id === opens))} onOpen={(opens, opener) => openNamed(opens, opener)} binEmpty={binEmpty} />
     </div>
   )
 }

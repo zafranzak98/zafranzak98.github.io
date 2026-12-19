@@ -16,7 +16,9 @@ export type MenuItem =
 
 export type Menu = { name: string; items: MenuItem[] }
 
-export function MenuBar({ appName, menus, compact, onAbout }: { appName: string; menus: Menu[]; compact: boolean; onAbout?: () => void }) {
+type SpotlightProps = { onSpotlight?: (opener: HTMLElement) => void; spotlightOpen?: boolean; shortcut?: string }
+
+export function MenuBar({ appName, menus, compact, onAbout, onSpotlight, spotlightOpen, shortcut }: { appName: string; menus: Menu[]; compact: boolean; onAbout?: () => void } & SpotlightProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
   const bar = useRef<HTMLDivElement>(null)
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
@@ -136,6 +138,22 @@ export function MenuBar({ appName, menus, compact, onAbout }: { appName: string;
       <span className="menubar-status" aria-hidden="true">
         {!compact && <StatusIcons />}
       </span>
+      {/* Recruiter Spotlight: the magnifying glass where a Mac has it, beside the clock (Zafran, 19 Dec 2026). */}
+      {onSpotlight && (
+        <button
+          type="button"
+          className={`menubar-spotlight${spotlightOpen ? ' open' : ''}`}
+          aria-label={`Spotlight: search skills and experience${shortcut ? ` (${shortcut})` : ''}`}
+          aria-expanded={spotlightOpen}
+          title={`Search skills and experience${shortcut ? ` (${shortcut})` : ''}`}
+          onClick={(e) => onSpotlight(e.currentTarget)}
+        >
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+            <circle cx="8.3" cy="8.3" r="5.7" fill="none" stroke="currentColor" strokeWidth="1.8" />
+            <path d="M12.6 12.6l4.6 4.6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+        </button>
+      )}
       <MenuWeather />
       <Clock />
     </div>

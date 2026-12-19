@@ -1,0 +1,89 @@
+# Recruiter Spotlight: the words recruiters search for, and the words in the portfolio that count as a match.
+# This file never links a skill to a project. It only says which words mean the same thing; the evidence
+# always comes from the project pages and the About experience entries themselves.
+#   words:   a match here is direct evidence (for example "Hootsuite" for Social media).
+#   related: a match here is shown as related only, never as proof of the skill (for example "campaign"
+#            for Campaign planning).
+# Short words such as "pr" only match as whole words. Upper or lower case makes no difference.
+
+# Spotlight in the Dock: its name and icon.
+dock:
+  label: Spotlight
+  icon: /media/desktop/dock/spotlight.webp
+
+# Shown as one-click searches when Spotlight opens, in this order.
+suggestions:
+  - Social media
+  - Campaign planning
+  - Events
+  - Audience research
+  - Content creation
+  - Copywriting
+  - Video
+  - PR
+
+terms:
+  - term: Social media
+    also: [social, socials, smm, social media marketing, social media management]
+    words: [social media, instagram, instagram account, social content, social content planning, social assets, social and event posts, posts, reels, hootsuite, tiktok, ar filters, content calendar, peak engagement]
+    related: [linkedin article, digital content]
+  - term: Campaign planning
+    also: [campaigns, campaign management, campaign strategy, campaign development]
+    words: [campaign planning, planned the social media, content calendar, creative strategy, campaign concept, campaign messaging]
+    related: [campaign, campaigns, campaign imagery, campaign visuals, campaign posters, election awareness]
+  - term: Events
+    also: [event, event management, event planning, event coordination, events and engagement, experiential]
+    words: [events, open days, showcase, campus tours, event photography, event concept, event support, event review, coordinated the session, clothes swap, runway, spatial layout]
+    related: [event, recruitment, engagement, student panels]
+  - term: Audience research
+    also: [market research, consumer research, research, user research, insight, insights, consumer insight]
+    words: [audience research, interviews, interview, interviewing, interviewed, focus groups, focus group, survey, surveys, survey respondents, questionnaire, consumer research, market research, primary research, competitor analysis]
+    related: [trend research, historical research, research]
+  - term: Content creation
+    also: [content, content creator, content production, digital content, creative content]
+    words: [content, content assets, social assets, posts, reels, short film, film, video, graphics, graphic design, posters, booklet, zine, editorial content, photography, campaign visuals, ar filters, digital content, promotional content]
+    related: [mock-ups, moodboards]
+  - term: Copywriting
+    also: [writing, copy, copywriter, content writing, editorial writing, writer, written communication]
+    words: [copywriting, wrote, writing, editorial writing, the copy, article, press release, messaging, campaign messaging, editorial content]
+    related: [report, booklet, zine, handbook]
+  - term: Video
+    also: [video editing, film, filming, videography, video production]
+    words: [video, short film, film, filmed, reels, video editing, premiere pro, final cut pro, edited]
+    related: [photography]
+  - term: PR
+    also: [public relations, press, media relations, communications, comms, reputation management]
+    words: [press release, public relations, media relations, press]
+    related: [linkedin article, article, campaign messaging, awareness, brand reputation, reputation, cancel culture, trust, public engagement]
+  - term: Marketing
+    also: [digital marketing, marketing assistant, marketing executive, brand marketing]
+    words: [marketing, marketing report, marketing mix, 7ps, brand strategy, market research, competitor analysis, swot, pestle, brand audit, social media strategy, promotional content]
+    related: [brand, rebrand, campaign]
+  - term: Graphic design
+    also: [design, designer, visual design, layout]
+    words: [graphic design, designed, design, posters, layout design, publication design, visual identity, typography, visual hierarchy, logo, indesign, illustrator, canva]
+    related: [mock-ups]
+  - term: Photography
+    also: [photo, photoshoot, art direction, shoot, shoots]
+    words: [photography, photoshoot, art direction, shoot, shoots, campaign imagery, images, event photography, nikon]
+    related: [moodboards, casting]
+  - term: Brand
+    also: [branding, brand identity, rebrand, brand communications]
+    words: [brand identity, rebrand, visual identity, branding, brand guidelines, brand collaboration, brand strategy, logo]
+    related: [brand, campaign]
+  - term: Trend research
+    also: [trends, trend forecasting, forecasting]
+    words: [trend research, trend, forecast, trend-led, beyond binary]
+    related: [research]
+  - term: Project coordination
+    also: [coordination, coordinator, organisation, organising, project management, admin, administration, stakeholder management, stakeholders]
+    words: [coordinated, coordination, project coordinator, coordinating, organised, keeping projects on track, time zones, reviewed and grouped, expressions of interest, invitations, enquiries, client communication, shoot coordination, cross-team collaboration]
+    related: [led, team]
+  - term: Leadership
+    also: [team leader, leading, lead, managing a team, team management]
+    words: [led, team leader, team lead, leadership, led the five-person team, promoted, senior ambassador]
+    related: [team, coordinated]
+  - term: Public engagement
+    also: [customer service, outreach, community, engagement, stakeholder engagement]
+    words: [public engagement, engagement events, prospective students, parents and visitors, enquiries, outreach, campus tours, awareness]
+    related: [audience, community]

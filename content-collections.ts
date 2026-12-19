@@ -342,6 +342,16 @@ const desktop = defineSingleton({
   }),
 })
 
+// Recruiter Spotlight (Zafran, 19 Dec 2026): the words recruiters search for and the portfolio words that
+// match them. It links words to words only; the evidence always comes from the projects and About.
+const term = z.object({ term: z.string().min(1).max(40), also: z.array(z.string()).optional(), words: z.array(z.string()).min(1), related: z.array(z.string()).optional() })
+const spotlight = defineSingleton({
+  name: 'spotlight',
+  filePath: './content/spotlight.yml',
+  parser: 'yaml',
+  schema: z.object({ dock: z.object({ label: z.string().min(1).max(24), icon: z.string().startsWith('/media/') }).optional(), suggestions: z.array(z.string()).max(12).optional(), terms: z.array(term) }),
+})
+
 export default defineConfig({
-  content: [projects, categories, about, site, publications, desktop],
+  content: [projects, categories, about, site, publications, desktop, spotlight],
 })
