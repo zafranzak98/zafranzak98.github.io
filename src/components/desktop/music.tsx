@@ -201,6 +201,8 @@ export function MusicBody() {
     const on = !shuffle
     setShuffle(on)
     player.current?.setShuffle(on)
+    // YouTube reorders the playlist when the next song starts, so say so rather than leave the queue looking unchanged.
+    setNotice(on ? 'Shuffle is on. The new order starts with the next song.' : 'Shuffle is off. The playlist order returns with the next song.')
     window.setTimeout(sync, 300)
   }
   const toggleRepeat = () => {
