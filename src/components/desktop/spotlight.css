@@ -1,6 +1,6 @@
 /* Recruiter Spotlight (src/components/desktop/spotlight.tsx): a Mac-style Spotlight panel, in the desktop's
    own window tokens (desktop.css). Wide screens: results on the left, the case study on the right.
-   Under 720 px of panel width: one column, and the case study opens as a second screen. Phones: full screen. */
+   Up to 820 px wide (phones and tablets in portrait): one column, and the case study opens as a second screen. Phones: full screen. */
 
 .spot-scrim {
   position: fixed;
@@ -75,22 +75,28 @@
 .spot-note { margin: 6px 6px 8px; padding: 8px 10px; border-radius: 8px; background: rgba(253, 189, 47, .2); font-size: var(--type-s); line-height: 1.35; }
 .spot-list, .spot-list ul { margin: 0; padding: 0; list-style: none; }
 .spot-list .spot-group { margin: 10px 8px 4px; }
-.spot-row { display: flex; gap: 12px; align-items: flex-start; padding: 9px 10px 9px 8px; border-radius: 8px; cursor: default; }
-.spot-row + .spot-row { margin-top: 2px; }
+.spot-row { display: flex; gap: 10px; align-items: center; padding: 6px 10px 6px 8px; border-radius: 6px; cursor: default; }
+.spot-row + .spot-row { margin-top: 1px; }
 .spot-row[aria-selected='true'] { background: var(--select); color: #fff; }
 /* One slot for every icon: covers fill its height, square app icons its width; both start at the list's left edge */
-.spot-row-icon { flex: none; width: 32px; height: 40px; object-fit: contain; object-position: left top; }
-span.spot-row-icon { height: 32px; border-radius: 8px; background: rgba(0, 0, 0, .06); }
-.spot-row-text { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding-top: 1px; }
-.spot-row-title { font: 600 var(--type-m)/1.25 var(--ui); }
-.spot-row-sub { font-size: var(--type-s); line-height: 1.4; }
-.spot-row-reason { font-size: var(--type-s); line-height: 1.4; color: var(--win-text-2); }
-.spot-row[aria-selected='true'] .spot-row-reason { color: #fff; }
+.spot-row-icon { flex: none; width: 28px; height: 36px; object-fit: contain; object-position: left center; }
+span.spot-row-icon { height: 28px; border-radius: 7px; background: rgba(0, 0, 0, .06); }
+/* Two lines, like a Finder row: the title, then the role and the kind of work in grey */
+.spot-row-text { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.spot-row-title { overflow: hidden; font: 600 var(--type-m)/1.35 var(--ui); white-space: nowrap; text-overflow: ellipsis; }
+.spot-row-meta { display: flex; align-items: center; min-width: 0; font-size: var(--type-s); line-height: 1.35; color: var(--win-text-2); white-space: nowrap; }
+.spot-row-role { overflow: hidden; min-width: 0; text-overflow: ellipsis; }
+.spot-row-kind { flex: none; }
+.spot-row-meta .spot-badge-proposal { flex: none; margin-left: 6px; padding: 0 6px; font-size: 11px; line-height: 16px; }
+.spot-row[aria-selected='true'] .spot-row-meta { color: #fff; }
+/* Touch screens before any arrow key: nothing looks selected */
+.spot-nosel .spot-row[aria-selected='true'] { background: none; color: inherit; }
+.spot-nosel .spot-row[aria-selected='true'] .spot-row-meta { color: var(--win-text-2); }
+.spot-nosel .spot-row[aria-selected='true'] .spot-badge { background: rgba(0, 0, 0, .07); color: var(--win-text); }
+.spot-nosel .spot-row[aria-selected='true'] .spot-badge-proposal { background: rgba(253, 189, 47, .35); }
 
 .spot-badges { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-.spot-badges-s { display: flex; margin: 1px 0 2px; }
 .spot-badge { padding: 2px 7px; border-radius: 999px; background: rgba(0, 0, 0, .07); font: 500 var(--type-xs)/1.3 var(--ui); color: var(--win-text); white-space: nowrap; }
-.spot-badges-s .spot-badge { padding: 1px 7px; font-size: 11px; }
 .spot-badge-proposal { background: rgba(253, 189, 47, .35); }
 .spot-row[aria-selected='true'] .spot-badge { background: rgba(0, 0, 0, .28); color: #fff; }
 
@@ -134,11 +140,12 @@ span.spot-row-icon { height: 32px; border-radius: 8px; background: rgba(0, 0, 0,
 /* Shortlisting footer */
 .spot-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 9px 16px; border-top: 1px solid var(--win-divider); background: rgba(236, 236, 240, .7); font-size: var(--type-s); }
 .spot-foot-lead { font-weight: 600; color: var(--win-text-2); }
-.spot-foot-link { color: var(--win-link); font: 600 var(--type-s)/1.3 var(--ui); text-decoration: underline; text-underline-offset: 2px; }
+.spot-foot-link { display: inline-flex; align-items: center; color: var(--win-link); font: 600 var(--type-s)/1.3 var(--ui); text-decoration: none; }
+.spot-foot-link:hover { text-decoration: underline; text-underline-offset: 2px; }
 .spot-keys { margin-left: auto; color: var(--win-text-2); font-size: var(--type-xs); }
 
 /* One column: tablets in portrait and narrow windows */
-@media (max-width: 760px) {
+@media (max-width: 820px) { /* keep in step with NARROW in spotlight.tsx */
   .spot-body { display: block; height: var(--spot-h); }
   .spot-results { height: 100%; border-right: 0; }
   .spot-view { display: none; height: 100%; }
@@ -157,7 +164,7 @@ span.spot-row-icon { height: 32px; border-radius: 8px; background: rgba(0, 0, 0,
   .spot-input { font-size: 18px; } /* 16 px or more: phones do not zoom into the field */
   .spot-view, .spot-results { padding-bottom: 16px; }
   .spot-foot { padding-bottom: calc(9px + env(safe-area-inset-bottom)); }
-  .spot-row { padding: 10px 10px 10px 8px; }
+  .spot-row { padding: 9px 10px 9px 8px; }
   .spot-chip { padding: 9px 14px; }
 }
 @media (max-width: 599px) {
