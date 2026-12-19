@@ -224,7 +224,7 @@ export default function Spotlight({ initialQuery, iconFor, onClose, onOpenPage, 
 
 function RowIcon({ src }: { src?: string }) {
   if (!src) return <span className="spot-row-icon" aria-hidden="true" />
-  return <img className="spot-row-icon" {...imageProps(src, '40px')} alt="" width="32" height="32" draggable={false} />
+  return <img className="spot-row-icon" {...imageProps(src, '40px')} alt="" width="32" height="40" draggable={false} />
 }
 
 function Badges({ doc, small }: { doc: SpotDoc; small?: boolean }) {
@@ -287,8 +287,10 @@ function Why({ evidence, term }: { evidence: Evidence[]; term: string }) {
         {evidence.slice(0, 3).map((e, i) => (
           <li key={i} className={e.related ? 'spot-why-related' : undefined}>
             <span className={`spot-who spot-who-${e.who}`}>{WHO[e.who]}</span>
-            <span className="spot-why-from">{e.label}{e.related ? ', related' : ''}:</span>{' '}
-            <q><Marked segments={e.segments} /></q>
+            <span>
+              <span className="spot-why-from">{e.label}{e.related ? ', related' : ''}:</span>{' '}
+              <q><Marked segments={e.segments} /></q>
+            </span>
           </li>
         ))}
       </ul>
@@ -302,10 +304,11 @@ function Viewer({ r, term, icon, onPrimary, onQuickLook, onOpenPage, onOpenCv }:
   const { doc } = r
   const head = (
     <header className="spot-view-head">
-      {icon && <img {...imageProps(icon, '56px')} alt="" width="48" height="48" draggable={false} />}
+      {icon && <img {...imageProps(icon, '56px')} alt="" width="44" height="60" draggable={false} />}
       <div>
         <h2>{doc.title}</h2>
-        <p>{[doc.subtitle, doc.when].filter(Boolean).join(' · ')}</p>
+        {doc.subtitle && <p>{doc.subtitle}</p>}
+        {doc.when && <p className="spot-when">{doc.when}</p>}
         <Badges doc={doc} />
       </div>
     </header>
