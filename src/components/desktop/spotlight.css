@@ -32,7 +32,7 @@
 @media (prefers-reduced-motion: reduce) { .spot { animation: none; } }
 
 /* The search field */
-.spot-bar { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+.spot-bar { display: flex; align-items: center; gap: 8px; padding: 12px 10px 12px 14px; }
 .spot-has-query .spot-bar { border-bottom: 1px solid var(--win-divider); }
 .spot-glass { flex: none; color: var(--win-text-2); }
 .spot-input {
@@ -49,11 +49,10 @@
 .spot-input::-webkit-search-cancel-button { display: none; }
 .desktop .spot :focus-visible { outline: 2px solid var(--select); outline-offset: 1px; }
 .desktop .spot .spot-input:focus-visible { outline: none; }
-.spot-clear {
-  flex: none; width: 20px; height: 20px; border-radius: 50%;
-  background: rgba(0, 0, 0, .28); color: #fff; font: 600 15px/18px var(--ui); text-align: center;
-}
-.spot-close { flex: none; padding: 4px 8px; border-radius: 6px; color: var(--win-link); font: 500 var(--type-m)/1 var(--ui); }
+.spot-clear { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-right: -2px; padding: 0; border-radius: 50%; color: #a1a1a6; }
+.spot-clear:hover { color: #8e8e93; }
+.spot-clear svg { display: block; }
+.spot-close { flex: none; display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 6px; color: var(--win-link); font: 500 var(--type-m)/1 var(--ui); }
 .spot-close:hover { background: var(--win-hover); }
 
 /* Empty search: what to try */
