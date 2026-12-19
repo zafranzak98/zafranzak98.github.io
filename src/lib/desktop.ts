@@ -192,8 +192,8 @@ export const defaultDockIcon = (key: string) => `/media/desktop/dock/dock-${key}
 // The Bin comes last, after a divider, with its full and empty images from its own settings. It opens "Bin of References & Ideas".
 export function dockItems(): DockItem[] {
   const items: DockItem[] = desktop.dock
-    // Music shows once a playlist link is set; preview builds (staging) always show it, so the editor field can be tried there.
-    .filter(({ opens }) => opens !== 'music' || !!desktop.music?.playlist || import.meta.env.VITE_SITE_MODE === 'preview')
+    // Music shows once a playlist is added; preview builds (staging) always show it, so the editor list can be tried there.
+    .filter(({ opens }) => opens !== 'music' || !!desktop.music?.playlists?.length || import.meta.env.VITE_SITE_MODE === 'preview')
     .map(({ key, label, opens, icon, group }) => ({ key, label, opens, icon: icon || defaultDockIcon(key), group }))
   const group = Math.max(0, ...items.map((i) => i.group)) + 1
   const bin = desktop.bin
@@ -223,12 +223,7 @@ export function desktopSettings() {
     },
     documentIcon: desktop.document_icon,
     music: {
-      playlist: desktop.music?.playlist || '',
-      title: desktop.music?.title || 'Music',
-      cover: desktop.music?.cover || '',
-      line: desktop.music?.line || '',
-      artists: desktop.music?.artists ?? [],
-      theme: (desktop.music?.theme ?? 'light') as 'light' | 'dark',
+      playlists: (desktop.music?.playlists ?? []) as { name: string; link: string; description?: string }[],
     },
   }
 }
