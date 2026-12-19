@@ -139,7 +139,15 @@ export default function Spotlight({ initialQuery, iconFor, onClose, onOpenPage, 
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onInputKey}
           />
-          {query && <button type="button" className="spot-clear" aria-label="Clear search" onClick={() => { setQuery(''); input.current?.focus() }}>×</button>}
+          {query && (
+            <button type="button" className="spot-clear" aria-label="Clear search" onClick={() => { setQuery(''); input.current?.focus() }}>
+              {/* The Mac's clear button: a grey circle with a white cross, drawn so it sits exactly centred. */}
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                <circle cx="8" cy="8" r="8" fill="currentColor" />
+                <path d="M5.4 5.4l5.2 5.2M10.6 5.4l-5.2 5.2" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
+              </svg>
+            </button>
+          )}
           <button type="button" className="spot-close" onClick={onClose}>Close</button>
         </div>
 
