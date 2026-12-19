@@ -69,24 +69,25 @@
 .spot-chip:hover { background: var(--select); color: #fff; box-shadow: none; }
 
 /* Results and case study */
-.spot-body { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); height: var(--spot-h); min-height: 0; }
+.spot-body { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); height: var(--spot-h); min-height: 0; }
 .spot-results { min-height: 0; overflow: auto; padding: 6px 8px 10px; border-right: 1px solid var(--win-divider); overscroll-behavior: contain; }
 .spot-status { margin: 4px 8px 2px; font-size: var(--type-xs); color: var(--win-text-2); }
 .spot-note { margin: 6px 6px 8px; padding: 8px 10px; border-radius: 8px; background: rgba(253, 189, 47, .2); font-size: var(--type-s); line-height: 1.35; }
 .spot-list, .spot-list ul { margin: 0; padding: 0; list-style: none; }
 .spot-list .spot-group { margin: 10px 8px 4px; }
-.spot-row { display: flex; gap: 10px; align-items: flex-start; padding: 7px 8px; border-radius: 8px; cursor: default; }
+.spot-row { display: flex; gap: 12px; align-items: flex-start; padding: 9px 10px; border-radius: 8px; cursor: default; }
+.spot-row + .spot-row { margin-top: 2px; }
 .spot-row[aria-selected='true'] { background: var(--select); color: #fff; }
-.spot-row-icon { flex: none; width: 32px; height: 32px; object-fit: contain; }
+.spot-row-icon { flex: none; width: 36px; height: 36px; object-fit: contain; object-position: center; }
 span.spot-row-icon { border-radius: 8px; background: rgba(0, 0, 0, .06); }
-.spot-row-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.spot-row-text { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; padding-top: 1px; }
 .spot-row-title { font: 600 var(--type-m)/1.25 var(--ui); }
 .spot-row-sub { font-size: var(--type-s); line-height: 1.3; }
 .spot-row-reason { font-size: var(--type-s); line-height: 1.3; color: var(--win-text-2); }
 .spot-row[aria-selected='true'] .spot-row-reason { color: #fff; }
 
 .spot-badges { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-.spot-badges-s { margin: 0 0 0 6px; vertical-align: 1px; }
+.spot-badges-s { display: flex; margin: 1px 0 2px; }
 .spot-badge { padding: 2px 7px; border-radius: 999px; background: rgba(0, 0, 0, .07); font: 500 var(--type-xs)/1.3 var(--ui); color: var(--win-text); white-space: nowrap; }
 .spot-badges-s .spot-badge { padding: 1px 6px; font-size: 10px; }
 .spot-badge-proposal { background: rgba(253, 189, 47, .35); }
@@ -151,7 +152,7 @@ span.spot-row-icon { border-radius: 8px; background: rgba(0, 0, 0, .06); }
   .spot-input { font-size: 18px; } /* 16 px or more: phones do not zoom into the field */
   .spot-view, .spot-results { padding-bottom: 16px; }
   .spot-foot { padding-bottom: calc(9px + env(safe-area-inset-bottom)); }
-  .spot-row { padding: 10px 8px; }
+  .spot-row { padding: 10px; }
   .spot-chip { padding: 9px 14px; }
 }
 @media (max-width: 599px) {

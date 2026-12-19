@@ -187,7 +187,8 @@ export default function Spotlight({ initialQuery, iconFor, onClose, onOpenPage, 
                           >
                             <RowIcon src={iconFor(r.doc)} />
                             <span className="spot-row-text">
-                              <span className="spot-row-title">{r.doc.title}<Badges doc={r.doc} small /></span>
+                              <span className="spot-row-title">{r.doc.title}</span>
+                              <Badges doc={r.doc} small />
                               {r.doc.subtitle && <span className="spot-row-sub">{r.doc.subtitle}</span>}
                               <span className="spot-row-reason">{r.reason}</span>
                             </span>
