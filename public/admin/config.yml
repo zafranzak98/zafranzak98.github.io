@@ -42,6 +42,15 @@ media_libraries:
           quality: 85
           width: 2400
           height: 2400
+  # Not needed here: stock photo libraries (Pexels, Pixabay, Unsplash; each needs its own key and the
+  # photos are not your work) and creating images in the editor (AI, camera, screenshot, QR code).
+  stock_assets: false
+  image_creation: false
+
+# Switched off (Zafran, 19 Dec): the AI Assistant panel, new in Sveltia 5. It needs a paid API key
+# and the site does not use it.
+editor:
+  assistant: false
 
 # Web addresses use plain letters, numbers and hyphens only.
 slug:
@@ -57,7 +66,7 @@ collections:
     icon: work
     description: >-
       Every project, in the order shown on the website. Drafts appear only on the test website.
-      The tabs follow the project page from top to bottom. In any text box, **double asterisks**
+      The tabs follow the project page from top to bottom, with order, address and search settings last. In any text box, **double asterisks**
       highlight words and *single asterisks* make them bold.
     folder: content/projects
     extension: md
@@ -96,7 +105,7 @@ collections:
             label: Title
             widget: string
             maxlength: 60
-            hint: The project name. The page's web address follows it, unless Web address (near the end of this form) is filled in.
+            hint: The project name. The page's web address follows it, unless Web address (in the Settings tab) is filled in.
           - name: status
             label: Status
             widget: select
@@ -331,7 +340,7 @@ collections:
               - { name: label, label: Link text, widget: string }
               - { name: url, label: Web address, widget: string, pattern: ['^(https://\S+|/\S*)$', 'Start with https:// for another website, or with / for a page on this site, for example /publications/h-m-marketing-report/'], hint: 'Another website: the full address starting https://. A page on this site: its address starting with /, for example /publications/h-m-marketing-report/ for a book in Publications.' }
       - name: settings
-        label: Desktop, order and sharing
+        label: Settings
         fields:
           - name: homepage_label
             label: Subtitle in the desktop window
