@@ -83,11 +83,13 @@ jobs:
           echo "Production branch (the staging address): $production. Git connection: $source."
           [ "$production" = "$PRODUCTION_BRANCH" ] || { echo "::error::The project's production branch is '$production', not $PRODUCTION_BRANCH. Publishing could replace staging, so nothing was published."; exit 1; }
           [ "$production" != "$PREVIEW_BRANCH" ] || { echo "::error::$PREVIEW_BRANCH is the production branch. Nothing was published."; exit 1; }
-          # A Git connection is accepted only with every automatic deployment switched off.
+          # A Git connection is accepted only if Cloudflare builds no branch by itself: automatic
+          # production builds off, and automatic preview builds set to None. (deployments_enabled on its
+          # own builds nothing when both of those are off.) Staging is set up this way since 6 Dec.
           if [ "$source" != null ]; then
-            auto=$(jq -r '[.result.source.config.deployments_enabled, .result.source.config.production_deployments_enabled, .result.source.config.preview_deployment_setting] | map(tostring) | join(" ")' <<<"$answer")
-            [ "$auto" = "false false none" ] || { echo "::error::The project is connected to Git with automatic deployments on ($auto), so Cloudflare could publish $PREVIEW_BRANCH by itself. Nothing was published."; exit 1; }
-            echo "Git connection present, but every automatic deployment is off ($auto)."
+            auto=$(jq -r '[.result.source.config.production_deployments_enabled, .result.source.config.preview_deployment_setting] | map(tostring) | join(" ")' <<<"$answer")
+            [ "$auto" = "false none" ] || { echo "::error::Cloudflare builds branches from Git by itself (production builds, preview setting: $auto), so it could publish $PREVIEW_BRANCH on its own. Nothing was published."; exit 1; }
+            echo "Git connection present, but Cloudflare builds no branch by itself (production builds off, preview builds: none)."
           fi
 
       - name: The preview and every deployment address are behind Cloudflare Access
