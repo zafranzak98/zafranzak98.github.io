@@ -217,12 +217,18 @@ function snippet(text: string, re: RegExp[]): Segment[] {
   const sentences = text.split(SENTENCE)
   const hits = (s: string) => re.some((r) => { r.lastIndex = 0; return r.test(s) })
   let s = sentences.find(hits) ?? sentences[0]
-  // Long sentences are cut around the first match.
-  if (s.length > 240) {
+  // Long sentences are cut to the words around the first match (whole words only), so the quote points
+  // at the evidence instead of repeating the paragraph that the case study shows in full underneath.
+  const MAX = 130
+  if (s.length > MAX + 20) {
     let at = Infinity
     for (const r of re) { r.lastIndex = 0; const m = r.exec(s); if (m && m.index < at) at = m.index }
-    const start = Math.max(0, Math.min(at - 80, s.length - 220))
-    s = (start > 0 ? '…' : '') + s.slice(start, start + 220).trim() + (start + 220 < s.length ? '…' : '')
+    if (at === Infinity) at = 0
+    let start = Math.max(0, Math.min(at - 45, s.length - MAX))
+    let end = Math.min(s.length, start + MAX)
+    if (start > 0) { const sp = s.indexOf(' ', start); if (sp > 0 && sp < at) start = sp + 1 }
+    if (end < s.length) { const sp = s.lastIndexOf(' ', end); if (sp > at) end = sp }
+    s = (start > 0 ? '…' : '') + s.slice(start, end).replace(/(\s+(the|a|an|and|or|of|to|its|his|her|for|with|in|on|at|by))+$/i, '').replace(/[\s,;:]+$/, '') + (end < s.length ? '…' : '')
   }
   // Split into marked and unmarked parts (rendered as text, never as HTML).
   const marks: [number, number][] = []
