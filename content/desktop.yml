@@ -75,7 +75,8 @@ music:
   playlists:
     - name: Pop Girlies
       link: https://music.youtube.com/playlist?list=RDCLAK5uy_mhhHS_Wwh1mcUTZp_3fbLkGu3hASgnm5U
-      description: A soundtrack to figuring it all out.
+      description: A soundtrack to figuring it all out
+      cover: /media/desktop/music/unnamed.webp
 error:
   title: Studio Error
   text: '"final-FINAL-v7.indd" could not be found. It was renamed "final-FINAL-v8.indd" at 2 a.m.'
