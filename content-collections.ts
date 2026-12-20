@@ -333,6 +333,7 @@ const desktop = defineSingleton({
               name: z.string().min(1).max(60),
               link: z.string().regex(YOUTUBE_PLAYLIST, 'must be a YouTube or YouTube Music playlist link, such as https://music.youtube.com/playlist?list=PL...'),
               description: z.string().max(120).optional(),
+              cover: z.string().optional(),
             }),
           )
           .optional(),

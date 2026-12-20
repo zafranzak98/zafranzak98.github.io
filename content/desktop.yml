@@ -53,13 +53,39 @@ bin:
   label: Bin
   icon_full: /media/desktop/dock/s-trashfull-2x.webp
   icon_empty: /media/desktop/dock/s-trashempty-2x.webp
-publications_icon: /media/desktop/dock/livres.webp
-photos_icon: /media/desktop/dock/photos.webp
-document_icon: /media/desktop/dock/desktop-document.png
 wallpaper:
   desktop: /media/desktop/wallpaper-desktop.webp
   phone: /media/desktop/wallpaper-phone.webp
   alt: Zafran sitting on a hill above Sheffield, looking out over the city
+publications_icon: /media/desktop/dock/livres.webp
+photos_icon: /media/desktop/dock/photos.webp
+document_icon: /media/desktop/dock/desktop-document.png
+interests:
+  - 'Artists on My Radar: Halsey, Hozier, NIKI, FKA twigs, Lana Del Rey, Olivia Rodrigo, Slayyyter, Charli xcx, Ethel Cain, Caroline Polachek and Lorde'
+  - Festivals, Concerts
+  - Cinema, Exhibitions
+  - Architecture, Interiors
+  - Fashion and Beauty brands
+  - Politics, Pop-Culture
+  - Fortnite, Overwatch, Marvel Rivals, GTA VI
+  - Les Mills Body Pump, RPM
+  - Photography
+  - Travelling around the world
+music:
+  playlists:
+    - name: Pop Girlies
+      link: https://music.youtube.com/playlist?list=RDCLAK5uy_mhhHS_Wwh1mcUTZp_3fbLkGu3hASgnm5U
+      description: A soundtrack to figuring it all out.
+error:
+  title: Studio Error
+  text: '"final-FINAL-v7.indd" could not be found. It was renamed "final-FINAL-v8.indd" at 2 a.m.'
+  button: Make a coffee and try again
+contact:
+  email_icon: /media/desktop/contacts/mail.webp
+  instagram_icon: /media/desktop/contacts/modern-new-instagram-gradient-icon-vector.webp
+  linkedin_icon: /media/desktop/contacts/linkedin-512.webp
+  photo: /media/desktop/contacts/memoji.webp
+  descriptor: Creative Communicator
 photos:
   - image: /media/desktop/photos/2022-01.jpg
     album: INTI Subang
@@ -100,29 +126,3 @@ photos:
     album: INTI Subang
     year: '2022'
     alt: Classmates in the studio holding up the patchwork denim tote bag
-interests:
-  - 'Artists on My Radar: Halsey, Hozier, NIKI, FKA twigs, Lana Del Rey, Olivia Rodrigo, Slayyyter, Charli xcx, Ethel Cain, Caroline Polachek and Lorde'
-  - Festivals, Concerts
-  - Cinema, Exhibitions
-  - Architecture, Interiors
-  - Fashion and Beauty brands
-  - Politics, Pop-Culture
-  - Fortnite, Overwatch, Marvel Rivals, GTA VI
-  - Les Mills Body Pump, RPM
-  - Photography
-  - Travelling around the world
-music:
-  playlists:
-    - name: Pop picks
-      link: https://music.youtube.com/playlist?list=RDCLAK5uy_mhhHS_Wwh1mcUTZp_3fbLkGu3hASgnm5U
-      description: A soundtrack to figuring it all out.
-error:
-  title: Studio Error
-  text: '"final-FINAL-v7.indd" could not be found. It was renamed "final-FINAL-v8.indd" at 2 a.m.'
-  button: Make a coffee and try again
-contact:
-  email_icon: /media/desktop/contacts/mail.webp
-  instagram_icon: /media/desktop/contacts/modern-new-instagram-gradient-icon-vector.webp
-  linkedin_icon: /media/desktop/contacts/linkedin-512.webp
-  photo: /media/desktop/contacts/memoji.webp
-  descriptor: Creative Communicator
