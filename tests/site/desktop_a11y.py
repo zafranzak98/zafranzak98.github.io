@@ -187,7 +187,7 @@ with sync_playwright() as p:
     # Escape closes it and focus returns to its Dock button. Stickies makes a note and focuses its text instead.
     def t_dock_apps(w, h):
         q = page(br, w, h)
-        keys = q.eval_on_selector_all("button[data-dock]", "e => e.map(x => [x.dataset.dock, x.getAttribute('aria-label') || x.textContent.trim()])")
+        keys = q.eval_on_selector_all("button[data-dock]", "e => e.filter(x => x.getClientRects().length).map(x => [x.dataset.dock, x.getAttribute('aria-label') || x.textContent.trim()])")
         for key, label in keys:
             check(f"Dock {w} {key}: button has a name", label, label)
             q.locator(f"button[data-dock='{key}']").first.focus(); q.keyboard.press("Enter"); q.wait_for_timeout(500)
@@ -195,15 +195,6 @@ with sync_playwright() as p:
                 check(f"Dock {w} stickies: a new note's text is focused and labelled",
                       q.evaluate("document.activeElement.matches('.sticky-text[aria-label]')"))
                 v = axe(q); check(f"Dock {w} stickies: axe with a note (no serious or critical issues)", not v, v)
-                continue
-            if key == "spotlight":  # Recruiter Spotlight: a modal search panel, not a window
-                q.wait_for_selector(".spot-input")
-                check(f"Dock {w} spotlight: focus moves into the named search dialog",
-                      q.evaluate("document.activeElement.matches('.spot-input') && !!document.activeElement.closest('[role=dialog][aria-modal=true][aria-label]')"))
-                v = axe(q); check(f"Dock {w} spotlight: axe (no serious or critical issues)", not v, v)
-                q.keyboard.press("Escape"); q.wait_for_timeout(400)
-                check(f"Dock {w} spotlight: Escape closes it and focus returns to its Dock button",
-                      not q.locator(".spot").count() and q.evaluate("document.activeElement?.dataset?.dock === 'spotlight'"))
                 continue
             d = q.evaluate("""() => { const wn = document.activeElement?.closest('[data-window]');
               return wn && [wn.dataset.window, wn.getAttribute('role'), !!(wn.getAttribute('aria-label') || wn.getAttribute('aria-labelledby'))] }""")

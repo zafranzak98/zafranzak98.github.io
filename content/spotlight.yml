@@ -6,11 +6,6 @@
 #            for Campaign planning).
 # Short words such as "pr" only match as whole words. Upper or lower case makes no difference.
 
-# Spotlight in the Dock: its name and icon.
-dock:
-  label: Spotlight
-  icon: /media/desktop/dock/spotlight.webp
-
 # Shown as one-click searches when Spotlight opens, in this order.
 suggestions:
   - Social media

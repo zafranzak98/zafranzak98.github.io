@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react'
 import { search, suggestions, type Evidence, type Result, type Segment, type SpotDoc, type Strength, type Who } from '#/lib/spotlight'
 import { asset, cvUrl, imageProps, mailto, site } from '#/lib/site'
 import { titleCase } from '#/lib/title-case'
@@ -20,6 +20,7 @@ type Props = {
   onQueryChange?: (query: string) => void
 }
 
+const NARROW = '(max-width: 820px)' // keep in step with spotlight.css
 const STRENGTH: Record<Strength, string> = { direct: 'Strongest evidence', team: 'Team work', related: 'Related, not direct evidence' }
 const WHO: Record<Who, string> = { me: 'Mine', team: 'Team', context: 'Background' }
 
@@ -39,6 +40,10 @@ export default function Spotlight({ initialQuery, iconFor, onClose, onOpenPage, 
   const [active, setActive] = useState(0)
   const [viewing, setViewing] = useState(false) // narrow screens: the case study is showing instead of the list
   const [copied, setCopied] = useState(false)
+  // Touch screens: no row looks selected until the arrow keys are used (or a row is tapped beside the case study).
+  const [showSel, setShowSel] = useState(() => !matchMedia('(hover: none)').matches)
+  const keyboard = useRef(false) // was the last step taken with the keyboard?
+  const results_ = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const listId = useId()
@@ -51,10 +56,20 @@ export default function Spotlight({ initialQuery, iconFor, onClose, onOpenPage, 
   // Keep the chosen row in view while moving with the arrow keys.
   useEffect(() => { panel.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' }) }, [active])
 
-  const narrow = () => !!panel.current && panel.current.offsetWidth < 720
+  // One column (the list, then the case study with a Back button) on phones and tablets in portrait.
+  const narrow = () => matchMedia(NARROW).matches
+  const view = () => {
+    setViewing(true)
+    // Move focus to the case study: this also closes a phone's keyboard, which would otherwise cover it.
+    requestAnimationFrame(() => panel.current?.querySelector<HTMLElement>('.spot-view')?.focus({ preventScroll: true }))
+  }
+  const back = () => {
+    setViewing(false)
+    requestAnimationFrame(() => (keyboard.current ? input.current?.focus() : results_.current?.focus({ preventScroll: true })))
+  }
   const open = (r: Result | undefined) => {
     if (!r) return
-    if (narrow()) return setViewing(true)
+    if (narrow()) return view()
     primary(r)
   }
   const primary = (r: Result) => {
@@ -69,7 +84,7 @@ export default function Spotlight({ initialQuery, iconFor, onClose, onOpenPage, 
       e.preventDefault()
       e.stopPropagation()
       e.nativeEvent.stopImmediatePropagation()
-      if (viewing) { setViewing(false); requestAnimationFrame(() => input.current?.focus()) }
+      if (viewing) { keyboard.current = true; back() }
       else onClose()
       return
     }
@@ -86,9 +101,12 @@ export default function Spotlight({ initialQuery, iconFor, onClose, onOpenPage, 
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       if (!results.length) return
       e.preventDefault()
+      keyboard.current = true
+      setShowSel(true)
       setActive((i) => (i + (e.key === 'ArrowDown' ? 1 : -1) + results.length) % results.length)
     } else if (e.key === 'Enter') {
       e.preventDefault()
+      keyboard.current = true
       open(current)
     }
   }
@@ -111,11 +129,12 @@ export default function Spotlight({ initialQuery, iconFor, onClose, onOpenPage, 
     <div className="spot-scrim" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
       <div
         ref={panel}
-        className={`spot${query.trim() ? ' spot-has-query' : ''}${viewing ? ' spot-viewing' : ''}`}
+        className={`spot${query.trim() ? ' spot-has-query' : ''}${viewing ? ' spot-viewing' : ''}${showSel ? '' : ' spot-nosel'}`}
         role="dialog"
         aria-modal="true"
         aria-label={`Spotlight: search ${site.name}'s experience`}
         onKeyDown={onKey}
+        onPointerDown={() => { keyboard.current = false }}
       >
         <div className="spot-bar">
           <Glass />
@@ -155,7 +174,7 @@ export default function Spotlight({ initialQuery, iconFor, onClose, onOpenPage, 
           <Intro onPick={(s) => setQuery(s)} />
         ) : (
           <div className="spot-body">
-            <div className="spot-results" tabIndex={0} role="region" aria-label="Search results">
+            <div ref={results_} className="spot-results" tabIndex={0} role="region" aria-label="Search results">
               <p className="spot-status" role="status">
                 {results.length === 0
                   ? `No results for “${result.query}”.`
@@ -181,16 +200,14 @@ export default function Spotlight({ initialQuery, iconFor, onClose, onOpenPage, 
                             role="option"
                             aria-selected={r === current}
                             className="spot-row"
-                            onPointerMove={() => i !== active && !narrow() && setActive(i)}
-                            onClick={() => { setActive(i); if (narrow()) setViewing(true) }}
+                            onPointerMove={(e) => e.pointerType === 'mouse' && i !== active && !narrow() && setActive(i)}
+                            onClick={() => { setActive(i); if (narrow()) view(); else setShowSel(true) }}
                             onDoubleClick={() => primary(r)}
                           >
                             <RowIcon src={iconFor(r.doc)} />
                             <span className="spot-row-text">
                               <span className="spot-row-title">{r.doc.title}</span>
-                              <Badges doc={r.doc} small />
-                              {r.doc.subtitle && <span className="spot-row-sub">{r.doc.subtitle}</span>}
-                              <span className="spot-row-reason">{r.reason}</span>
+                              <RowMeta doc={r.doc} />
                             </span>
                           </li>
                         ))}
@@ -202,7 +219,7 @@ export default function Spotlight({ initialQuery, iconFor, onClose, onOpenPage, 
             </div>
             {current && (
               <section className="spot-view" aria-label={`${current.doc.title}: why it matches`} tabIndex={-1}>
-                <button type="button" className="spot-back" onClick={() => { setViewing(false); requestAnimationFrame(() => input.current?.focus()) }}>‹ Results</button>
+                <button type="button" className="spot-back" onClick={back}>‹ Results</button>
                 <Viewer r={current} term={result.term ?? result.query} icon={iconFor(current.doc)} onPrimary={() => primary(current)} onQuickLook={onQuickLook} onOpenPage={onOpenPage} onOpenCv={onOpenCv} />
               </section>
             )}
@@ -222,9 +239,41 @@ export default function Spotlight({ initialQuery, iconFor, onClose, onOpenPage, 
   )
 }
 
+// A result's second line, like Finder's grey detail text: the role, then what kind of work it was.
+// "Proposal" keeps its yellow label so it is never mistaken for work that was carried out.
+function RowMeta({ doc }: { doc: SpotDoc }) {
+  const plain = doc.labels.filter((l) => l !== 'Proposal')
+  const proposal = doc.labels.includes('Proposal')
+  const role = useRef<HTMLSpanElement>(null)
+  // A long role is shortened by whole words with "…" here rather than by CSS, which leaves a gap
+  // between the "…" and the " · " that follows it.
+  useLayoutEffect(() => {
+    const el = role.current
+    const text = doc.subtitle
+    if (!el || !text) return
+    el.textContent = text
+    if (el.scrollWidth <= el.clientWidth) return
+    const words = text.split(' ')
+    let n = words.length - 1
+    while (n >= 1) {
+      el.textContent = words.slice(0, n).join(' ').replace(/[\s,;:&·-]+$/, '') + '…'
+      if (el.scrollWidth <= el.clientWidth) break
+      n--
+    }
+  }, [doc.subtitle])
+  return (
+    <span className="spot-row-meta">
+      {doc.subtitle && <span ref={role} className="spot-row-role" title={doc.subtitle} aria-hidden="true">{doc.subtitle}</span>}
+      {doc.subtitle && <span className="visually-hidden">{doc.subtitle}</span>}
+      {plain.length > 0 && <span className="spot-row-kind">{doc.subtitle ? '\u00a0· ' : ''}{plain.join(' · ')}</span>}
+      {proposal && <span className="spot-badge spot-badge-proposal" title="A proposal: it was not commissioned or carried out">Proposal</span>}
+    </span>
+  )
+}
+
 function RowIcon({ src }: { src?: string }) {
   if (!src) return <span className="spot-row-icon" aria-hidden="true" />
-  return <img className="spot-row-icon" {...imageProps(src, '40px')} alt="" width="32" height="40" draggable={false} />
+  return <img className="spot-row-icon" {...imageProps(src, '40px')} alt="" width="28" height="36" draggable={false} />
 }
 
 function Badges({ doc, small }: { doc: SpotDoc; small?: boolean }) {

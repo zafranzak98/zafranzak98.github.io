@@ -25,7 +25,8 @@ def new_page(br, w, h):
     ctx = br.new_context(viewport={"width": w, "height": h}, is_mobile=w < 600, has_touch=w < 600)
     pg = ctx.new_page(); pg.set_default_timeout(4000)
     # Requests to other sites (web fonts, weather) are blocked in some test machines: not the page's fault.
-    pg.on("console", lambda m: m.type == "error" and "ERR_TUNNEL" not in m.text and "ERR_PROXY" not in m.text and errors.append(m.text))
+    # The Music test's deliberately blocked song (BLOCKED0000) gets the expected 401 from the stand-in oEmbed.
+    pg.on("console", lambda m: m.type == "error" and "ERR_TUNNEL" not in m.text and "ERR_PROXY" not in m.text and "BLOCKED0000" not in (m.location or {}).get("url", "") and errors.append(m.text))
     pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.goto(BASE + "/", wait_until="networkidle"); pg.wait_for_timeout(500)
     return pg
@@ -242,57 +243,152 @@ def t_publications(pg, w, h):
     pg.goto(BASE + "/", wait_until="networkidle"); settle(pg)
 
 MUSIC = SETTINGS.get("music") or {}
-PLAYLIST = (MUSIC.get("playlist") or "").strip()
+PLAYLISTS = MUSIC.get("playlists") or []
+PLAYLIST = PLAYLISTS[0]["link"] if PLAYLISTS else ""
 
 def t_dock(pg, w):
     keys = pg.evaluate("[...document.querySelectorAll('[data-dock]')].map(e => e.dataset.dock)")
     # Music sits after Photos; it is left out of production builds while no playlist link is set.
     base = ["publications", "all-projects", "cv", "error", "notes", "calendar", "stickies", "photos", "mail", "bin"]
     # Recruiter Spotlight sits after All projects (always on staging; on the live site once approved).
-    if "spotlight" in keys: base.insert(2, "spotlight")
     check(f"{w}: Dock order", [k for k in keys if k != "music"] == base and (keys.index("music") == keys.index("photos") + 1 if "music" in keys else not PLAYLIST), keys)
     imgs = pg.evaluate("[...document.querySelectorAll('[data-dock] img')].map(i => i.complete && i.naturalWidth > 0)")
     check(f"{w}: every Dock icon loads", imgs and all(imgs), imgs)
 
-# Music (Zafran, 11 Dec 2026): a Music-app style window around Apple's free player; it loads when the window opens and stays loaded after closing.
+# Music (Zafran, 19 Dec 2026): a Mac Music-style library of YouTube Music playlists, played through YouTube's
+# IFrame Player API. The test machine cannot reach YouTube, so YouTube's API script, player and oEmbed answers are
+# replaced by a stand-in that behaves like the documented API (FAKE_YT below); the real player is checked on staging.
+FAKE_YT = r"""
+(() => {
+  const ids = Array.from({length: 40}, (_, i) => i === 6 ? 'BLOCKED0000' : 'vid' + String(i).padStart(8, '0'));
+  window.__yt = { calls: [] };
+  const rec = (n, a) => window.__yt.calls.push([n, ...a]);
+  class Player {
+    constructor(el, opts) {
+      this.el = el; this.ev = opts.events || {}; this.list = ids.slice(); this.i = 0; this.state = -1; this.t = 0; this.vol = 100; this.muted = false; this.loop = false;
+      window.__yt.player = this;
+      setTimeout(() => { this.ev.onReady && this.ev.onReady(); this.set(5); }, 50);
+      setInterval(() => { if (this.state === 1) { this.t += 0.5; if (this.t >= 200) this.next(true); } }, 500);
+    }
+    set(s) { this.state = s; this.ev.onStateChange && this.ev.onStateChange({ data: s }); }
+    load(i) { this.i = i; this.t = 0; if (this.list[i] === 'BLOCKED0000') { this.set(-1); this.ev.onError && this.ev.onError({ data: 150 }); } else this.set(1); }
+    next(auto) { if (this.i < this.list.length - 1) this.load(this.i + 1); else if (this.loop) this.load(0); else this.set(0); }
+    playVideo() { rec('playVideo', []); if (this.list[this.i] === 'BLOCKED0000') return this.load(this.i); this.set(1); }
+    pauseVideo() { rec('pauseVideo', []); this.set(2); }
+    stopVideo() { rec('stopVideo', []); this.set(5); }
+    nextVideo() { rec('nextVideo', []); this.next(); }
+    previousVideo() { rec('previousVideo', []); this.load(Math.max(0, this.i - 1)); }
+    playVideoAt(i) { rec('playVideoAt', [i]); this.load(i); }
+    seekTo(s) { rec('seekTo', [s]); this.t = s; }
+    cuePlaylist(a) { rec('cuePlaylist', [a.list]); this.list = ids.slice(0, 12); this.i = 0; this.t = 0; this.set(5); }
+    setShuffle(on) { rec('setShuffle', [on]); if (on) this.list = this.list.slice().reverse(); }
+    setLoop(on) { rec('setLoop', [on]); this.loop = on; }
+    setVolume(v) { rec('setVolume', [v]); this.vol = v; }
+    getVolume() { return this.vol; }
+    mute() { rec('mute', []); this.muted = true; } unMute() { rec('unMute', []); this.muted = false; } isMuted() { return this.muted; }
+    getPlayerState() { return this.state; } getCurrentTime() { return this.t; } getDuration() { return this.state === -1 ? 0 : 200; }
+    getPlaylist() { return this.list; } getPlaylistIndex() { return this.i; } destroy() {}
+  }
+  window.YT = { Player };
+  window.onYouTubeIframeAPIReady && window.onYouTubeIframeAPIReady();
+})();
+"""
+def fake_youtube(pg):
+    pg.route("https://www.youtube.com/iframe_api", lambda r: r.fulfill(status=200, content_type="text/javascript", body=FAKE_YT))
+    pg.route("https://www.youtube-nocookie.com/**", lambda r: r.fulfill(status=200, content_type="text/html", body="<body style='margin:0;background:#111'></body>"))
+    def oembed(r):
+        if "BLOCKED0000" in r.request.url: return r.fulfill(status=401, body="Unauthorized")
+        if "playlist%3Flist" in r.request.url:  # a playlist's own cover
+            return r.fulfill(status=200, content_type="application/json", headers={"access-control-allow-origin": "*"}, body='{"title": "A playlist", "thumbnail_url": "https://i.ytimg.com/vi/COVER000000/hqdefault.jpg"}')
+        n = int(re.search(r"vid(\d{8})", r.request.url).group(1)) if re.search(r"vid(\d{8})", r.request.url) else 0
+        body = {"title": "360", "author_name": "Charli XCX - Topic"} if n % 2 else {"title": f"Troye Sivan - Song {n} (Official Video)", "author_name": "TroyeSivanVEVO"}
+        r.fulfill(status=200, content_type="application/json", headers={"access-control-allow-origin": "*"}, body=__import__("json").dumps(body))
+    pg.route("https://www.youtube.com/oembed**", oembed)
+    pg.route("https://i.ytimg.com/**", lambda r: r.fulfill(status=200, content_type="image/svg+xml", body="<svg xmlns='http://www.w3.org/2000/svg' width='320' height='180'><rect width='320' height='180' fill='#c43'/></svg>"))
+
 def t_music(pg, w, h):
     if not dock(pg, "music").count():
-        check(f"{w}: Music left out of the Dock (no playlist link, production build)", not PLAYLIST); return
-    apple = []
-    pg.on("request", lambda r: "apple.com" in r.url and apple.append(r.url))
-    dock(pg, "music").click(); settle(pg)
+        check(f"{w}: Music left out of the Dock (no playlists, production build)", not PLAYLISTS); return
+    fake_youtube(pg)
+    calls = lambda: pg.evaluate("(window.__yt && window.__yt.calls || []).map(c => c[0])")
+    dock(pg, "music").click(); settle(pg, 900)
     m = win(pg, "music")
     check(f"{w}: Music window opens", m.is_visible())
     check(f"{w}: Music window fits the screen", inside(m.bounding_box(), w, h))
-    title = MUSIC.get("title") or "Music"
-    check(f"{w}: Music shows the playlist name", m.locator(".music-title").inner_text().strip() == title)
-    if w >= 600:
-        want = next((d.get("icon") for d in SETTINGS.get("dock", []) if d.get("opens") == "music"), "") or ""
-        src = m.locator(".music-side-icon").get_attribute("src") or ""
-        stem = os.path.splitext(os.path.basename(want))[0]
-        check(f"{w}: sidebar shows the Music icon from the Dock, and it loads", stem and stem in src and m.locator(".music-side-icon").evaluate("i => i.complete && i.naturalWidth > 0"), src)
-    check(f"{w}: sidebar shown on computers, hidden on phones", m.locator(".music-side").is_visible() == (w >= 600))
-    if not PLAYLIST:
-        check(f"{w}: without a link, the window says where to add one", "Desktop and Dock" in m.locator(".music-empty").inner_text()); pg.keyboard.press("Escape"); settle(pg); return
-    f = m.locator("iframe")
+    if not PLAYLISTS:
+        check(f"{w}: without playlists, the window says where to add them", "Desktop and Dock" in m.locator(".music-empty").inner_text()); pg.keyboard.press("Escape"); settle(pg); return
+    names = [p["name"] for p in PLAYLISTS]
+    side = [x.strip() for x in m.locator(".music-pl-name").all_inner_texts()]
+    check(f"{w}: sidebar lists every playlist from the editor, in order", side == names, side)
+    cover = m.locator(".music-pl-icon img").first
+    want = "https://i.ytimg.com/vi/COVER000000/mqdefault.jpg"
+    check(f"{w}: a playlist shows YouTube's cover for it, without black bars", cover.count() and cover.get_attribute("src") == want, cover.get_attribute("src") if cover.count() else None)
+    if w < 600:
+        check(f"{w}: phones open on the playlist list", m.locator(".music-side").is_visible() and not m.locator(".music-main").is_visible())
+        m.locator(".music-side-item").first.click(); settle(pg)
+        check(f"{w}: choosing a playlist shows it, with a way back", m.locator(".music-main").is_visible() and m.locator(".music-back").is_visible() and not m.locator(".music-side").is_visible())
+    else:
+        check(f"{w}: sidebar and playlist side by side on computers", m.locator(".music-side").is_visible() and m.locator(".music-main").is_visible())
+    check(f"{w}: the first playlist is shown", m.locator(".music-title").inner_text().strip() == names[0])
+    f = m.locator(".music-yt iframe")
     src = f.get_attribute("src") or ""
-    check(f"{w}: Apple's player loads as soon as the window opens (Zafran, 11 Dec 14:54)", f.count() == 1 and re.match(r"^https://embed\.music\.apple\.com/[a-z]{2}/playlist/[^/]+/pl\.[\w.-]+\?theme=(light|dark)$", src), src)
-    check(f"{w}: player sends the site's address to Apple (it stays blank without it)", f.get_attribute("referrerpolicy") == "strict-origin-when-cross-origin")
-    check(f"{w}: player has a title for screen readers", (f.get_attribute("title") or "").startswith("Apple Music player"))
-    check(f"{w}: player may play full songs and open Apple's sign-in", "encrypted-media" in (f.get_attribute("allow") or "") and "allow-popups" in (f.get_attribute("sandbox") or ""))
-    check(f"{w}: nothing autoplays (no autoplay in the address)", "autoplay" not in src)
-    check(f"{w}: the note says the player comes from Apple and links its privacy note", "Apple Music subscribers" in m.locator(".music-note").inner_text() and m.locator(".music-note a[href*='apple.com/legal/privacy']").count() == 1)
+    pid = re.search(r"list=([\w-]+)", PLAYLIST).group(1)
+    check(f"{w}: YouTube's player, privacy-enhanced, with the playlist and the API switched on", src.startswith("https://www.youtube-nocookie.com/embed/videoseries?") and f"list={pid}" in src and "enablejsapi=1" in src and "controls=0" in src, src)
+    check(f"{w}: nothing autoplays", "autoplay=1" not in src and "playVideo" not in calls())
+    check(f"{w}: player sends the site's address to YouTube (required)", f.get_attribute("referrerpolicy") == "strict-origin-when-cross-origin")
+    fb = f.bounding_box()
+    check(f"{w}: YouTube's player is at least 200 x 200 and inside the window", fb and fb["width"] >= 200 and fb["height"] >= 200 and inside(fb, w, h), fb)
+    hit = pg.evaluate("([x, y]) => document.elementFromPoint(x, y)?.tagName", [fb["x"] + fb["width"] / 2, fb["y"] + fb["height"] / 2]) if fb else ""
+    corners = pg.evaluate("(b) => [[b.x+3,b.y+3],[b.x+b.width-3,b.y+3],[b.x+3,b.y+b.height-3],[b.x+b.width-3,b.y+b.height-3]].map(([x,y]) => document.elementFromPoint(x,y)?.tagName)", fb) if fb else []
+    check(f"{w}: nothing covers any part of YouTube's player", hit == "IFRAME" and all(c == "IFRAME" for c in corners), [hit, corners])
+    note = m.locator(".music-note")
+    check(f"{w}: the note links YouTube's Terms and Google's Privacy Policy", note.locator("a[href='https://www.youtube.com/t/terms']").count() == 1 and note.locator("a[href='https://policies.google.com/privacy']").count() == 1)
+    check(f"{w}: Open in YouTube goes to the playlist", note.locator(".music-open").get_attribute("href") == PLAYLIST)
+    pg.wait_for_function("document.querySelectorAll('[data-window=music] .music-row').length === 40", timeout=5000)
+    check(f"{w}: the queue lists the playlist's songs", m.locator(".music-row").count() == 40)
+    pg.wait_for_timeout(800)
+    t0 = m.locator(".music-row .ti-title").nth(0).inner_text().strip(); t1 = m.locator(".music-row .ti-title").nth(1).inner_text().strip()
+    check(f"{w}: titles are tidied (no '(Official Video)', artist split off)", t0 == "Song 0" and t1 == "360", [t0, t1])
+    if w >= 600:
+        a0 = m.locator(".music-row .ar").nth(0).inner_text().strip(); a1 = m.locator(".music-row .ar").nth(1).inner_text().strip()
+        check(f"{w}: artists come from the title or the channel without ' - Topic'", a0 == "Troye Sivan" and a1 == "Charli XCX", [a0, a1])
+    check(f"{w}: a song that cannot be embedded is marked in the queue", "off" in (m.locator(".music-row").nth(6).get_attribute("class") or ""))
+    m.locator(".music-play").click(); settle(pg, 700)
+    check(f"{w}: Play starts the first song and Now Playing shows it", "playVideo" in calls() and m.locator(".music-np-title").inner_text().strip() == "Song 0" and m.locator(".music-play").get_attribute("aria-label") == "Pause")
+    m.locator("button[aria-label='Next song']").click(); settle(pg, 700)
+    check(f"{w}: Next moves to the second song", "aria-current" in (m.locator(".music-row").nth(1).evaluate("e => e.getAttributeNames().join(' ')")), m.locator(".music-np-title").inner_text())
+    m.locator(".music-row").nth(4).click(); settle(pg, 700)
+    check(f"{w}: clicking a song in the queue plays it", m.locator(".music-row").nth(4).get_attribute("aria-current") == "true")
+    m.locator(".music-row").nth(6).click(); settle(pg, 1800)
+    check(f"{w}: a blocked song is skipped with a short note", m.locator(".music-row").nth(7).get_attribute("aria-current") == "true" and "Skipped" in m.locator(".music-status").inner_text(), m.locator(".music-status").inner_text())
+    m.locator("button[aria-label='Repeat playlist']").click(); settle(pg)
+    check(f"{w}: Repeat uses the API's setLoop", "setLoop" in calls() and m.locator("button[aria-label='Repeat playlist']").get_attribute("aria-pressed") == "true")
+    m.locator("button[aria-label='Shuffle']").click(); settle(pg, 700)
+    check(f"{w}: Shuffle uses the API's setShuffle and the queue follows", "setShuffle" in calls() and m.locator(".music-row .ti-title").nth(0).inner_text().strip() != "Song 0")
+    if w >= 600:
+        check(f"{w}: volume control on computers", m.locator(".music-volume input").is_visible())
+        m.locator(".music-volume input").fill("30"); settle(pg)
+        check(f"{w}: volume uses the API's setVolume", ["setVolume", 30] in pg.evaluate("window.__yt.calls"))
+        if len(PLAYLISTS) > 1:
+            m.locator(".music-side-item").nth(1).click(); settle(pg, 700)
+            check(f"{w}: choosing another playlist cues it without playing", "cuePlaylist" in calls() and m.locator(".music-title").inner_text().strip() == names[1])
+    else:
+        check(f"{w}: no volume slider on phones (they use their own buttons)", not m.locator(".music-volume").is_visible())
+    m.locator(".music-play").click() if m.locator(".music-play").get_attribute("aria-label") == "Play" else None; settle(pg, 500)
+    n_pause = calls().count("pauseVideo")
+    if w < 600:
+        m.locator(".music-back").click(); settle(pg, 700)
+        check(f"{w}: going back to the list pauses the hidden player", calls().count("pauseVideo") > n_pause)
+    else:
+        m.locator(".light-min").click(); settle(pg, 700)
+        check(f"{w}: minimising Music pauses the player (no playing out of sight)", calls().count("pauseVideo") > n_pause)
+        dock(pg, "music").click(); settle(pg, 700)
+        m = win(pg, "music")
     check(f"{w}: focus is in the Music window", m.evaluate("e => e.contains(document.activeElement)"))
-    fb = f.bounding_box(); check(f"{w}: player is at least 300 px tall and inside the window", fb and fb["height"] >= 300 and inside(fb, w, h), fb)
-    pg.keyboard.press("Escape"); settle(pg)
-    check(f"{w}: Music window closes", not win(pg, "music").count() or not win(pg, "music").is_visible())
-    check(f"{w}: closed Music shows no open dot in the Dock", "is-open" not in (dock(pg, "music").get_attribute("class") or ""))
-    pg.evaluate("document.querySelector('[data-window=music] iframe').dataset.mark = 'kept'")
-    dock(pg, "music").click(); settle(pg)
-    m = win(pg, "music")
-    check(f"{w}: reopening shows the same player, already loaded", m.is_visible() and m.locator("iframe[data-mark=kept]").count() == 1 and len([u for u in apple if 'embed.music.apple.com' in u]) <= 1, apple[:3])
-    check(f"{w}: reopened Music window fits the screen", inside(m.bounding_box(), w, h))
     m.locator(".light-close").click(); settle(pg)
+    check(f"{w}: closing Music removes YouTube's player, so the music stops", pg.locator("[data-window='music'] iframe").count() == 0)
+    check(f"{w}: closed Music shows no open dot in the Dock", "is-open" not in (dock(pg, "music").get_attribute("class") or ""))
+    pg.unroute_all()
 
 with sync_playwright() as pw:
     br = pw.chromium.launch()
