@@ -718,7 +718,6 @@ singletons:
                   - { name: name, label: Name, widget: string, hint: 'Shown in the sidebar, for example On repeat.' }
                   - { name: link, label: YouTube Music or YouTube playlist link, widget: string, pattern: ['^https://(www\.|m\.|music\.)?youtube\.com/(playlist|watch)\?([^#]*&)?list=[A-Za-z0-9_-]{10,}', 'Paste the playlist''s link, for example https://music.youtube.com/playlist?list=PL...'], hint: 'In YouTube Music, open the playlist, choose Share › Copy link, and paste it here. A youtube.com playlist link works too.' }
                   - { name: description, label: Description, widget: string, required: false, hint: 'Optional. A short line shown beside the name, for example Songs I keep coming back to.' }
-                  - { name: cover, label: Cover, widget: image, required: false, media_folder: /public/media/desktop/music, public_folder: /media/desktop/music, hint: 'Optional. A square picture for the playlist in the sidebar. Left empty, the cover YouTube shows for the playlist is used when YouTube provides one (not for YouTube Music''s own mixes).' }
           - name: error
             label: Joke error message
             widget: object

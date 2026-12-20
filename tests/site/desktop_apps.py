@@ -321,8 +321,8 @@ def t_music(pg, w, h):
     side = [x.strip() for x in m.locator(".music-pl-name").all_inner_texts()]
     check(f"{w}: sidebar lists every playlist from the editor, in order", side == names, side)
     cover = m.locator(".music-pl-icon img").first
-    want = PLAYLISTS[0].get("cover") or "https://i.ytimg.com/vi/COVER000000/mqdefault.jpg"
-    check(f"{w}: a playlist shows its Cover, or YouTube's cover for it without black bars", cover.count() and cover.get_attribute("src") == want, cover.get_attribute("src") if cover.count() else None)
+    want = "https://i.ytimg.com/vi/COVER000000/mqdefault.jpg"
+    check(f"{w}: a playlist shows YouTube's cover for it, without black bars", cover.count() and cover.get_attribute("src") == want, cover.get_attribute("src") if cover.count() else None)
     if w < 600:
         check(f"{w}: phones open on the playlist list", m.locator(".music-side").is_visible() and not m.locator(".music-main").is_visible())
         m.locator(".music-side-item").first.click(); settle(pg)

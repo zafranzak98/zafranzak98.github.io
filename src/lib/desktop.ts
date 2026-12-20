@@ -223,7 +223,7 @@ export function desktopSettings() {
     },
     documentIcon: desktop.document_icon,
     music: {
-      playlists: (desktop.music?.playlists ?? []) as { name: string; link: string; description?: string; cover?: string }[],
+      playlists: (desktop.music?.playlists ?? []) as { name: string; link: string; description?: string }[],
     },
   }
 }
