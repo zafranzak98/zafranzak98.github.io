@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { desktopSettings } from '#/lib/desktop'
-import { embedSrc, errorText, formatTime, loadYouTubeApi, playlistId, STATE, trackInfo, type TrackInfo, type YTPlayer } from '#/lib/youtube'
+import { embedSrc, errorText, formatTime, loadYouTubeApi, playlistCover, playlistId, STATE, trackInfo, type TrackInfo, type YTPlayer } from '#/lib/youtube'
 import './music.css'
 
 // Music window (Zafran, 19 Dec 2026): a Mac Music-style library of Zafran's own YouTube Music playlists.
@@ -55,6 +55,17 @@ export function MusicBody() {
     [],
   )
   const [selected, setSelected] = useState(0)
+  // Sidebar covers: the cover YouTube shows for each playlist (Zafran, 20 Dec 2026), the grey note icon when there is none.
+  const [covers, setCovers] = useState<Record<string, string>>({})
+  useEffect(() => {
+    let stop = false
+    for (const p of playlists) {
+      playlistCover(p.id).then((c) => !stop && c && setCovers((m) => ({ ...m, [p.id]: c })))
+    }
+    return () => {
+      stop = true
+    }
+  }, [playlists])
   const [phoneView, setPhoneView] = useState<'list' | 'player'>('list') // phones show one at a time, like the iPhone Music app
   const [origin] = useState(() => (typeof location === 'undefined' ? '' : location.origin))
   const [src] = useState(() => (playlists[0] ? embedSrc(playlists[0].id, origin) : ''))
@@ -247,7 +258,7 @@ export function MusicBody() {
           {playlists.map((p, i) => (
             <li key={p.id + i}>
               <button type="button" className={`music-side-item${i === selected ? ' on' : ''}`} aria-current={i === selected ? 'true' : undefined} onClick={() => choose(i)}>
-                <span className="music-pl-icon" aria-hidden="true"><Icon name="note" size={12} /></span>
+                <span className="music-pl-icon" aria-hidden="true">{covers[p.id] ? <img src={covers[p.id]} alt="" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" /> : <Icon name="note" size={12} />}</span>
                 <span className="music-pl-text">
                   <span className="music-pl-name">{p.name}</span>
                   {p.description && <span className="music-pl-desc">{p.description}</span>}
