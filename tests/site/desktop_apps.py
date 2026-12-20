@@ -293,11 +293,14 @@ FAKE_YT = r"""
   window.onYouTubeIframeAPIReady && window.onYouTubeIframeAPIReady();
 })();
 """
+# With a Cover in the editor, the stand-in plays a YouTube Music playlist (no oEmbed cover) to check the fallback.
+NO_YT_COVER = bool(PLAYLISTS and PLAYLISTS[0].get("cover"))
 def fake_youtube(pg):
     pg.route("https://www.youtube.com/iframe_api", lambda r: r.fulfill(status=200, content_type="text/javascript", body=FAKE_YT))
     pg.route("https://www.youtube-nocookie.com/**", lambda r: r.fulfill(status=200, content_type="text/html", body="<body style='margin:0;background:#111'></body>"))
     def oembed(r):
         if "BLOCKED0000" in r.request.url: return r.fulfill(status=401, body="Unauthorized")
+        if "playlist%3Flist" in r.request.url and NO_YT_COVER: return r.fulfill(status=404, body="Not Found")  # YouTube Music's own playlists
         if "playlist%3Flist" in r.request.url:  # a playlist's own cover
             return r.fulfill(status=200, content_type="application/json", headers={"access-control-allow-origin": "*"}, body='{"title": "A playlist", "thumbnail_url": "https://i.ytimg.com/vi/COVER000000/hqdefault.jpg"}')
         n = int(re.search(r"vid(\d{8})", r.request.url).group(1)) if re.search(r"vid(\d{8})", r.request.url) else 0
@@ -321,8 +324,8 @@ def t_music(pg, w, h):
     side = [x.strip() for x in m.locator(".music-pl-name").all_inner_texts()]
     check(f"{w}: sidebar lists every playlist from the editor, in order", side == names, side)
     cover = m.locator(".music-pl-icon img").first
-    want = "https://i.ytimg.com/vi/COVER000000/mqdefault.jpg"
-    check(f"{w}: a playlist shows YouTube's cover for it, without black bars", cover.count() and cover.get_attribute("src") == want, cover.get_attribute("src") if cover.count() else None)
+    want = PLAYLISTS[0].get("cover") if NO_YT_COVER else "https://i.ytimg.com/vi/COVER000000/mqdefault.jpg"
+    check(f"{w}: a playlist shows YouTube's cover, or the editor's Cover when YouTube gives none", cover.count() and cover.get_attribute("src") == want, cover.get_attribute("src") if cover.count() else None)
     if w < 600:
         check(f"{w}: phones open on the playlist list", m.locator(".music-side").is_visible() and not m.locator(".music-main").is_visible())
         m.locator(".music-side-item").first.click(); settle(pg)
