@@ -25,7 +25,8 @@ def new_page(br, w, h):
     ctx = br.new_context(viewport={"width": w, "height": h}, is_mobile=w < 600, has_touch=w < 600)
     pg = ctx.new_page(); pg.set_default_timeout(4000)
     # Requests to other sites (web fonts, weather) are blocked in some test machines: not the page's fault.
-    pg.on("console", lambda m: m.type == "error" and "ERR_TUNNEL" not in m.text and "ERR_PROXY" not in m.text and errors.append(m.text))
+    # The Music test's deliberately blocked song (BLOCKED0000) gets the expected 401 from the stand-in oEmbed.
+    pg.on("console", lambda m: m.type == "error" and "ERR_TUNNEL" not in m.text and "ERR_PROXY" not in m.text and "BLOCKED0000" not in (m.location or {}).get("url", "") and errors.append(m.text))
     pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.goto(BASE + "/", wait_until="networkidle"); pg.wait_for_timeout(500)
     return pg
