@@ -352,6 +352,23 @@ if (!PREVIEW) {
 
 // ---- 2a. publications: page images of the books being published (see scripts/publications-check.mjs)
 const books = copyBooks(DIST, publishedBooks(PREVIEW))
+// Editor thumbnails for book-page covers (src/admin/book-cover.js, Zafran 20 Dec 2026). Sveltia can
+// only show a list thumbnail from an uploaded image or a web address, not from book:<publication>/<page>.
+// So each book page used as a cover is also published at an address that never changes when the PDF
+// is replaced, /books/<publication>/cover-p<page>.webp (the page image the site already makes, not new
+// artwork), and the editor's Cover artwork field stores that address. The website itself never uses it.
+const SITE_URL = 'https://zafranzakaria.com'
+const coverArtworkUrl = (ref) => { const m = BOOK_REF.exec(ref ?? ''); return m ? `${SITE_URL}/books/${m[1]}/cover-p${m[2]}.webp` : undefined }
+for (const p of projects) {
+  const ref = p.cover?.image
+  const m = typeof ref === 'string' ? BOOK_REF.exec(ref) : null
+  const stored = p.cover?.artwork
+  if (m) {
+    const pg = bookPage(ref, bookPages)
+    if (pg && books.copied.some((b) => b.slug === m[1])) cpSync(join(DIST, pg.phone), join(DIST, 'books', m[1], `cover-p${m[2]}.webp`))
+    if (stored !== coverArtworkUrl(ref)) warnings.push(`Project "${p.slug}": its editor thumbnail address does not match its cover (${ref}). Open the project in the website editor and save it once to update it.`)
+  } else if (stored) warnings.push(`Project "${p.slug}": it has an editor thumbnail address but its cover is not a book page. Open it in the website editor and save it once to clear it.`)
+}
 // The Bin's investigation board, when this build fetched it (scripts/staging-board.mjs).
 const board = copyBoard(DIST)
 if (!PREVIEW && board) writeFileSync(join(DIST, 'version.json'), `${JSON.stringify({ commit: builtFrom, board: `${board.v} (${board.exhibits.length} exhibits)` })}\n`)
@@ -446,6 +463,11 @@ if (!encodeSource.includes("from 'wasm-feature-detect'")) errors.push('The WebP 
 writeFileSync(encodeJs, encodeSource.replace("from 'wasm-feature-detect'", "from '../wasm-feature-detect/index.js'"))
 cpSync('src/admin/webp-fallback.js', join(ADMIN, 'webp-fallback.js'))
 cpSync('src/admin/admin-links.js', join(ADMIN, 'admin-links.js'))
+// Book pages for the editor's "Cover artwork" field (src/admin/book-cover.js): for each book this
+// build publishes, its page-image version, page count and title, so the editor shows the same page
+// image the website uses for a book:<publication>/<page> cover.
+cpSync('src/admin/book-cover.js', join(ADMIN, 'book-cover.js'))
+writeFileSync(join(ADMIN, 'book-pages.json'), JSON.stringify({ site: SITE_URL, books: Object.fromEntries(livePubs.filter((p) => p.kind === 'Book' && bookPages[p.slug]).map((p) => [p.slug, { version: bookPages[p.slug].version, pages: bookPages[p.slug].pages.length, title: p.title }])) }))
 cpSync('src/admin/books-link.js', join(ADMIN, 'books-link.js'))
 // Publish status (src/admin/publish-status.js, with the shared rules in publish-core.js): follows the
 // latest save until the website serves it, or says why not. Loaded in the website editor and in Publication PDFs.
@@ -454,6 +476,30 @@ cpSync('src/admin/publish-status.js', join(ADMIN, 'publish-status.js'))
 const publishStatus = `<link rel="modulepreload" href="/admin/publish-core.js" integrity="${sri('src/admin/publish-core.js')}" crossorigin="anonymous" />
     <script type="module" src="/admin/publish-status.js" integrity="${sri('src/admin/publish-status.js')}" crossorigin="anonymous"></script>`
 for (const f of ['jsquash-webp/codec/enc/webp_enc.wasm', 'jsquash-webp/codec/enc/webp_enc_simd.wasm']) if (!existsSync(join(VENDOR, f))) errors.push(`The WebP converter is missing ${f}`)
+// Libraries Sveltia 5 loads on demand from unpkg.com (Immutable.js at start-up, the others when an
+// image, SVG, slug or rich text needs them). The exact versions it asks for come installed with it, so
+// they are published here and an import map sends each unpkg address to this copy: no code is fetched
+// from another website. A version that does not match stops the build, so an upgrade cannot leave the
+// editor half working.
+const UNPKG_LIBS = {
+  immutable: ['dist/immutable.es.js'],
+  '@sindresorhus/transliterate': ['index.js', 'replacements.js', 'locale-replacements.js'],
+  exifr: ['dist/lite.esm.mjs'],
+  svgo: ['dist/svgo.browser.js'],
+  turndown: ['lib/turndown.browser.es.js'],
+}
+const cmsSource = readFileSync(join(CMS, 'sveltia-cms.js'), 'utf8')
+const importMap = { imports: {} }
+for (const [name, files] of Object.entries(UNPKG_LIBS)) {
+  const wanted = cmsSource.match(new RegExp(`"?${name.replace(/[/@]/g, (c) => `\\${c}`)}"?:\`[\\^~]?([\\d.]+)\``))?.[1]
+  const installed = JSON.parse(readFileSync(join('node_modules', name, 'package.json'), 'utf8')).version
+  if (!wanted || wanted !== installed) { errors.push(`The website editor asks for ${name} ${wanted || '(not found)'}, but ${installed} is installed: update UNPKG_LIBS in scripts/postbuild.mjs.`); continue }
+  const local = `/admin/vendor/unpkg/${name}@${installed}/`
+  for (const f of files) cpSync(join('node_modules', name, f), join(DIST, local, f))
+  importMap.imports[`https://unpkg.com/${name}@${installed}/`] = local
+}
+const importMapJson = JSON.stringify(importMap)
+const importMapHash = `'sha256-${createHash('sha256').update(importMapJson).digest('base64')}'`
 // The editor holds a GitHub sign-in, so the page may only run code from this site and talk to
 // GitHub and the sign-in helper (Sveltia CMS Authenticator on Cloudflare), which renews it. Also allowed, as data only: the editor's fonts (jsDelivr), GitHub's status page, and
 // the editor's version number and interface wording for its pinned version (unpkg.com).
@@ -462,10 +508,10 @@ for (const f of ['jsquash-webp/codec/enc/webp_enc.wasm', 'jsquash-webp/codec/enc
 // or any other way of running text as JavaScript, and the converter itself is served from here.
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'wasm-unsafe-eval'",
+  `script-src 'self' 'wasm-unsafe-eval' ${importMapHash}`,
   "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
   "font-src 'self' https://cdn.jsdelivr.net",
-  "img-src 'self' blob: data: https://*.githubusercontent.com",
+  `img-src 'self' blob: data: https://*.githubusercontent.com ${SITE_URL}/books/`,
   "media-src 'self' blob: https://*.githubusercontent.com",
   `connect-src 'self' blob: data: https://api.github.com https://*.githubusercontent.com https://sveltia-cms-auth.zafranzak98.workers.dev https://www.githubstatus.com https://unpkg.com/@sveltia/cms/package.json https://unpkg.com/@sveltia/cms@${CMS_VERSION}/locales/`,
   "worker-src 'self' blob:",
@@ -483,11 +529,13 @@ writeFileSync(join(ADMIN, 'index.html'), `<!doctype html>
     <meta http-equiv="Content-Security-Policy" content="${CSP}" />
     <meta name="referrer" content="no-referrer" />
     <title>Website editor · ${esc(siteName)}</title>
+    <script type="importmap">${importMapJson}</script>
   </head>
   <body>
     <script src="/admin/webp-fallback.js" integrity="${sri('src/admin/webp-fallback.js')}" crossorigin="anonymous"></script>
     <script src="/admin/sveltia-cms.js" integrity="${integrity}" crossorigin="anonymous"></script>
     <script src="/admin/admin-links.js" integrity="${sri('src/admin/admin-links.js')}" crossorigin="anonymous"></script>
+    <script src="/admin/book-cover.js" integrity="${sri('src/admin/book-cover.js')}" crossorigin="anonymous"></script>
     ${publishStatus}
   </body>
 </html>
