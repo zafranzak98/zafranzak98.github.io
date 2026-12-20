@@ -15,7 +15,7 @@ import './music.css'
 // Song titles come from YouTube's public oEmbed endpoint and are tidied (see cleanTitle in src/lib/youtube.ts).
 // The Apple Music version this replaced is backed up in the project files (backups/music-apple-20261219/).
 
-type Playlist = { name: string; link: string; description?: string; id: string }
+type Playlist = { name: string; link: string; description?: string; cover?: string; id: string }
 
 const TERMS = 'https://www.youtube.com/t/terms'
 const PRIVACY = 'https://policies.google.com/privacy'
@@ -55,7 +55,8 @@ export function MusicBody() {
     [],
   )
   const [selected, setSelected] = useState(0)
-  // Sidebar covers: the cover YouTube shows for each playlist (Zafran, 20 Dec 2026), the grey note icon when there is none.
+  // Sidebar covers (Zafran, 20 Dec 2026): the cover YouTube shows for each playlist; when YouTube gives none (its own
+  // YouTube Music playlists), the Cover image from the editor; otherwise the grey note icon.
   const [covers, setCovers] = useState<Record<string, string>>({})
   useEffect(() => {
     let stop = false
@@ -258,7 +259,7 @@ export function MusicBody() {
           {playlists.map((p, i) => (
             <li key={p.id + i}>
               <button type="button" className={`music-side-item${i === selected ? ' on' : ''}`} aria-current={i === selected ? 'true' : undefined} onClick={() => choose(i)}>
-                <span className="music-pl-icon" aria-hidden="true">{covers[p.id] ? <img src={covers[p.id]} alt="" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" /> : <Icon name="note" size={12} />}</span>
+                <span className="music-pl-icon" aria-hidden="true">{covers[p.id] || p.cover ? <img src={covers[p.id] || p.cover} alt="" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" /> : <Icon name="note" size={12} />}</span>
                 <span className="music-pl-text">
                   <span className="music-pl-name">{p.name}</span>
                   {p.description && <span className="music-pl-desc">{p.description}</span>}
