@@ -270,8 +270,8 @@ const PHOTO_ALBUMS = ['INTI Subang', 'Sheffield Hallam University'] as const
 // Bin of References & Ideas (the Bin's window): other people's work Zafran admires (Zafran, 6 Dec 2026). Same list as src/lib/desktop.ts.
 // Each value is "<category>: <type>", so a reference's type always belongs to its category.
 const REFERENCE_TYPES = ['Music: Album artwork', 'Music: Music videos', 'Music: Visual eras', 'Fashion: Campaigns', 'Fashion: Editorials', 'Fashion: Styling', 'Photography: Composition', 'Photography: Lighting', 'Photography: Visual storytelling', 'Design: Typography', 'Design: Layouts', 'Design: Visual identities', 'Culture: Films', 'Culture: Art', 'Culture: Publications', 'Other: Interesting creative ideas', 'Other: Miscellaneous references and inspiration'] as const
-// An Apple Music playlist link (share link or embed link). Same pattern as src/components/desktop/music.tsx.
-const APPLE_MUSIC_PLAYLIST = /^https:\/\/(embed\.)?music\.apple\.com\/[a-z]{2}\/playlist\/[^/?#]+\/pl\.[A-Za-z0-9.-]+\/?(\?[^#]*)?$/
+// A YouTube or YouTube Music playlist link (any link with list=<playlist id>). Same pattern as src/lib/youtube.ts.
+const YOUTUBE_PLAYLIST = /^https:\/\/(?:www\.|m\.|music\.)?youtube\.com\/(?:playlist|watch)\?(?:[^#]*&)?list=[A-Za-z0-9_-]{10,}/
 const dockOpens = z.enum(['publications', 'all-projects', 'cv', 'error', 'about', 'calendar', 'stickies', 'photos', 'contact', 'music'])
 const dockImage = z.string().refine((v) => v === '' || v.startsWith('/media/'), 'must be an image in /media/').nullable().optional()
 const desktop = defineSingleton({
@@ -323,17 +323,19 @@ const desktop = defineSingleton({
     // No longer used (the Bin became References, 6 Dec 2026); still accepted so older saves keep building.
     bin_text: z.string().optional(),
     bin_items: z.array(z.string()).optional(),
-    // Music window (Zafran, 11 Dec 2026): Apple's free official playlist player inside a Music-style window.
-    // playlist is the playlist's Apple Music share link; left empty, the Music icon is left out of the live Dock.
+    // Music window (Zafran, 19 Dec 2026): his own YouTube Music playlists, played with YouTube's official player.
+    // Left without playlists, the Music icon is left out of the live Dock.
     music: z
       .object({
-        playlist: z.union([z.literal(''), z.string().regex(APPLE_MUSIC_PLAYLIST, 'must be an Apple Music playlist link, such as https://music.apple.com/gb/playlist/on-repeat/pl.u-...')]).optional(),
-        // The playlist's cover, shown before the player loads (the site cannot read it from Apple without loading Apple's player).
-        cover: z.string().refine((v) => v === '' || v.startsWith('/media/'), 'must be an image in /media/').nullable().optional(),
-        title: z.string().max(60).optional(),
-        line: z.string().max(120).optional(),
-        artists: z.array(z.string().max(60)).max(12).optional(),
-        theme: z.enum(['light', 'dark']).optional(),
+        playlists: z
+          .array(
+            z.object({
+              name: z.string().min(1).max(60),
+              link: z.string().regex(YOUTUBE_PLAYLIST, 'must be a YouTube or YouTube Music playlist link, such as https://music.youtube.com/playlist?list=PL...'),
+              description: z.string().max(120).optional(),
+            }),
+          )
+          .optional(),
       })
       .optional(),
     contact: z
@@ -342,6 +344,16 @@ const desktop = defineSingleton({
   }),
 })
 
+// Recruiter Spotlight (Zafran, 19 Dec 2026): the words recruiters search for and the portfolio words that
+// match them. It links words to words only; the evidence always comes from the projects and About.
+const term = z.object({ term: z.string().min(1).max(40), also: z.array(z.string()).optional(), words: z.array(z.string()).min(1), related: z.array(z.string()).optional() })
+const spotlight = defineSingleton({
+  name: 'spotlight',
+  filePath: './content/spotlight.yml',
+  parser: 'yaml',
+  schema: z.object({ suggestions: z.array(z.string()).max(12).optional(), terms: z.array(term) }),
+})
+
 export default defineConfig({
-  content: [projects, categories, about, site, publications, desktop],
+  content: [projects, categories, about, site, publications, desktop, spotlight],
 })

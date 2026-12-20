@@ -531,7 +531,7 @@ singletons:
           - { name: years, label: Years, widget: string }
           - { name: role, label: Role, widget: string }
           - { name: organisation, label: Organisation, widget: string, required: false }
-          - { name: note, label: Note, widget: string, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
+          - { name: note, label: Note, widget: text, required: false, hint: 'What you did, in two to four sentences. Recruiter Spotlight also uses these words as evidence when someone searches. Wrap words in *single asterisks* to make them bold.' }
 
   - name: site
     label: Site settings
@@ -651,15 +651,19 @@ singletons:
         widget: object
         required: false
         collapsed: false
-        hint: 'The Music icon in the Dock opens a window like the Mac Music app, with your playlist in Apple''s free official player. Everyone can play 30-second previews; visitors with Apple Music sign in inside the player to hear full songs. Nothing from Apple loads until a visitor presses Load Apple Music player, and nothing plays by itself. While the playlist link is empty, the Music icon is left out of the live website''s Dock.'
+        hint: 'The Music icon in the Dock opens a window like the Mac Music app, with your playlists in the sidebar. Songs play in YouTube''s official player, shown in Now Playing, so visitors hear full songs without an account (YouTube may show ads, and the odd song can only be played on YouTube). Nothing plays by itself, and closing the window stops the music. While the list is empty, the Music icon is left out of the live website''s Dock.'
         fields:
-          - { name: playlist, label: Apple Music playlist link, widget: string, required: false, pattern: ['^$|^https://(embed\.)?music\.apple\.com/[a-z]{2}/playlist/[^/?#]+/pl\.[A-Za-z0-9.-]+/?(\?[^#]*)?$', 'Paste the playlist''s Apple Music link, for example https://music.apple.com/gb/playlist/on-repeat/pl.u-AbCd123'], hint: 'In the Music app, open the playlist, click the three dots, choose Share › Copy Link, and paste the link here.' }
-          - { name: cover, label: Playlist cover, widget: image, required: false, choose_url: false, accept: 'image/jpeg,image/png,image/webp', media_folder: /public/media/desktop/music, public_folder: /media/desktop/music, hint: 'The square picture shown before the player loads. Upload the same cover you use for the playlist in Apple Music (square, at least 600 by 600 pixels). The website cannot fetch it from Apple by itself, because nothing from Apple loads until a visitor presses Load. Left empty, a red square with a music note is shown. Once the player loads, Apple shows the playlist''s own cover from Apple Music.' }
-          - { name: title, label: Playlist name shown in the window, widget: string, required: false, default: On repeat }
-          - { name: line, label: Line beside the name, widget: string, required: false, hint: 'For example "Songs I keep coming back to". Leave empty for none.' }
-          # Kept as it is when you edit, but not shown: the current Music window does not use it.
-          - { name: artists, widget: hidden }
-          - { name: theme, label: Player colour, widget: select, required: false, default: light, options: [{ label: Light, value: light }, { label: Dark, value: dark }], hint: 'Apple''s player can only be shown light or dark. Light matches the Music window.' }
+          - name: playlists
+            label: Playlists
+            label_singular: Playlist
+            widget: list
+            required: false
+            summary: '{{fields.name}}'
+            hint: 'Add as many as you like with Add Playlist, drag them to change the order, and Remove takes one out. The first one opens when a visitor opens Music. Each playlist must be Public or Unlisted on YouTube.'
+            fields:
+              - { name: name, label: Name, widget: string, hint: 'Shown in the sidebar, for example On repeat.' }
+              - { name: link, label: YouTube Music or YouTube playlist link, widget: string, pattern: ['^https://(www\.|m\.|music\.)?youtube\.com/(playlist|watch)\?([^#]*&)?list=[A-Za-z0-9_-]{10,}', 'Paste the playlist''s link, for example https://music.youtube.com/playlist?list=PL...'], hint: 'In YouTube Music, open the playlist, choose Share › Copy link, and paste it here. A youtube.com playlist link works too.' }
+              - { name: description, label: Description, widget: string, required: false, hint: 'Optional. A short line shown beside the name, for example Songs I keep coming back to.' }
       - name: error
         label: Joke error message
         widget: object
@@ -695,3 +699,23 @@ singletons:
           - { name: note, label: Why it inspires you, widget: text, required: false, hint: 'Optional, a sentence or two (up to 300 characters).' }
           - { name: link, label: Link to the source, widget: string, required: false, pattern: ['^https://', 'Start with https://'], hint: 'Optional. Where the work can be seen, for example the artist or brand page. Opens in a new tab.' }
           - { name: alt, label: Description (for screen readers), widget: string, hint: 'What the image shows, in a few words.' }
+  - name: spotlight
+    label: Recruiter Spotlight
+    icon: search
+    file: content/spotlight.yml
+    format: yaml
+    description: 'The search recruiters open from the magnifying glass in the menu bar, or Cmd+K. It finds evidence in your projects and in About > Experience automatically, so a new project is searchable with nothing to do here. This page only says which words mean the same thing.'
+    fields:
+      - { name: suggestions, label: Suggested searches, widget: list, required: false, hint: 'Shown as one-click searches when Spotlight opens, in this order. Up to 12.' }
+      - name: terms
+        label: Search words
+        label_singular: Search word
+        widget: list
+        collapsed: true
+        summary: '{{fields.term}}'
+        hint: 'Each entry is something a recruiter might search for. It never links a skill to a project: the evidence always comes from what your projects and experience actually say.'
+        fields:
+          - { name: term, label: Search term, widget: string, hint: 'What a recruiter types, for example Social media.' }
+          - { name: also, label: Other ways to say it, widget: list, required: false, hint: 'Searching for any of these counts as the search term, for example socials or social media marketing.' }
+          - { name: words, label: Words that count as evidence, widget: list, hint: 'If your own work mentions one of these, the result is shown as evidence, for example Hootsuite or Instagram.' }
+          - { name: related, label: Words that are only related, widget: list, required: false, hint: 'If your work mentions only these, the result is shown as related, never as evidence. For example "campaign" is related to Campaign planning, but does not prove it.' }

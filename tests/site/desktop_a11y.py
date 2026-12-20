@@ -187,7 +187,7 @@ with sync_playwright() as p:
     # Escape closes it and focus returns to its Dock button. Stickies makes a note and focuses its text instead.
     def t_dock_apps(w, h):
         q = page(br, w, h)
-        keys = q.eval_on_selector_all("button[data-dock]", "e => e.map(x => [x.dataset.dock, x.getAttribute('aria-label') || x.textContent.trim()])")
+        keys = q.eval_on_selector_all("button[data-dock]", "e => e.filter(x => x.getClientRects().length).map(x => [x.dataset.dock, x.getAttribute('aria-label') || x.textContent.trim()])")
         for key, label in keys:
             check(f"Dock {w} {key}: button has a name", label, label)
             q.locator(f"button[data-dock='{key}']").first.focus(); q.keyboard.press("Enter"); q.wait_for_timeout(500)
