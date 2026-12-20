@@ -94,9 +94,8 @@ collections:
       - status
       - { field: category, label: Category }
       - { field: page_type, label: Page }
-      - { field: year, label: Year }
       - { field: order, label: Order }
-    thumbnail: cover.image
+    thumbnail: [cover.image, cover.artwork]
     field_groups:
       - name: basics
         label: Basics
@@ -132,6 +131,9 @@ collections:
             fields:
               - { name: image, label: Image, widget: image, required: false }
               - { name: alt, label: Image description, widget: string, required: false, hint: Describe the image for people who cannot see it. }
+              # Filled in by the editor itself (src/admin/book-cover.js): shows a book-page cover and keeps the
+              # list thumbnail's address. The website never reads it.
+              - { name: artwork, label: Cover artwork, widget: book_cover_preview, required: false, hint: 'Filled in automatically. When the cover is a page of a PDF book (book:publication/page), the Image field above stays blank because the website makes that picture when it builds; this shows the page and gives the project list its thumbnail.' }
           - name: page_type
             label: Page type
             widget: select
@@ -426,7 +428,6 @@ collections:
       - { field: title, label: Publication }
       - { field: kind, label: Type }
       - status
-      - { field: year, label: Year }
       - { field: order, label: Order }
     field_groups:
       - name: details
