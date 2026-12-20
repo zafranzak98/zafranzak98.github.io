@@ -37,7 +37,7 @@
   // scripts/postbuild.mjs, which publishes the image there. Empty for an uploaded cover.
   const thumbnailFor = (value, site) => {
     const m = typeof value === 'string' ? REF.exec(value.trim()) : null
-    return m ? `${site}/books/${m[1]}/cover-p${m[2]}.webp` : ''
+    return m ? `${site}/book-covers/${m[1]}/p${m[2]}.webp` : ''
   }
 
   const coverValue = (entry) => {

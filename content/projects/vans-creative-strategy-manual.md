@@ -11,7 +11,7 @@ opening_colour: Light sage
 cover:
   image: book:creative-strategy-manual-vans-collaboration-proposal/1
   alt: 'Creative Strategy Manual cover: a skater in Vans standing on a skateboard, with Xpression Set Free in graffiti lettering and the Vans logo'
-  artwork: https://zafranzakaria.com/books/creative-strategy-manual-vans-collaboration-proposal/cover-p1.webp
+  artwork: https://zafranzakaria.com/book-covers/creative-strategy-manual-vans-collaboration-proposal/p1.webp
 role: Creative Strategist
 project_type: Individual project
 type_detail: Collaboration proposal for Vans Off The Wall

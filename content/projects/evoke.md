@@ -12,7 +12,7 @@ opening_colour: Sage
 cover:
   image: book:evoke-creative-consultancy-report/1
   alt: 'Evoke report cover: a model in a skull T-shirt and orange tartan against a graffiti shutter, with the Forage Vintage logo and the title Fashion Management 2 - Final Report'
-  artwork: https://zafranzakaria.com/books/evoke-creative-consultancy-report/cover-p1.webp
+  artwork: https://zafranzakaria.com/book-covers/evoke-creative-consultancy-report/p1.webp
 cover_before:
   alt: Before the rebrand
 role: Team Leader & Creative Director
