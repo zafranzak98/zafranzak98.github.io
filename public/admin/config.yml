@@ -781,17 +781,8 @@ singletons:
     icon: search
     file: content/spotlight.yml
     format: yaml
-    media_folder: /public/media/desktop/dock
-    public_folder: /media/desktop/dock
-    description: 'The search recruiters open from the Dock, the magnifying glass in the menu bar, or Cmd+K. It finds evidence in your projects and in About > Experience automatically, so a new project is searchable with nothing to do here. This page only says which words mean the same thing.'
+    description: 'The search recruiters open from the magnifying glass in the menu bar, or Cmd+K. It finds evidence in your projects and in About > Experience automatically, so a new project is searchable with nothing to do here. This page only says which words mean the same thing.'
     fields:
-      - name: dock
-        label: Dock icon
-        widget: object
-        required: false
-        fields:
-          - { name: label, label: Name, widget: string, default: Spotlight }
-          - { name: icon, label: Icon, widget: image, choose_url: false, accept: 'image/png,image/webp', hint: 'Square, transparent PNG or WebP, 512 x 512 pixels or larger.' }
       - { name: suggestions, label: Suggested searches, widget: list, required: false, hint: 'Shown as one-click searches when Spotlight opens, in this order. Up to 12.' }
       - name: terms
         label: Search words

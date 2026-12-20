@@ -1,8 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { desktopIcons, desktopSettings, dockItems, type DesktopIcon, type DockItem } from '#/lib/desktop'
+import { desktopIcons, desktopSettings, dockItems, type DesktopIcon } from '#/lib/desktop'
 import type { SpotDoc } from '#/lib/spotlight'
-import { spotlightDock } from '#/lib/spotlight-dock'
 import { asset, imageProps, listIndex, site } from '#/lib/site'
 import { PHONE_WALL_SIZES } from '#/lib/image-variants'
 import { plainText } from '#/components/rich'
@@ -19,22 +18,13 @@ import { AllProjectsBody, ContactBody, ErrorBody, HelpBody, NotesBody, ProjectBo
 import './desktop.css'
 import './page-window.css'
 
-// Recruiter Spotlight (Zafran, 19 Dec 2026). On staging (the preview build) it is always on. On the live site
-// it stays off until Zafran approves it: then SPOTLIGHT_LIVE becomes true. Switched off, the live build holds
-// none of its code (the condition is fixed at build time, so the bundler leaves the panel out).
-const SPOTLIGHT_LIVE = false
+// Recruiter Spotlight (Zafran, 19 Dec 2026; live from 20 Dec). Opened from the menu bar magnifier, Cmd/Ctrl+K
+// or "/", never from the Dock (Zafran, 19 Dec 23:55). Set SPOTLIGHT_LIVE to false to take it off the live site
+// again: the live build then holds none of its code (the condition is fixed at build time).
+const SPOTLIGHT_LIVE = true
 const SPOTLIGHT = SPOTLIGHT_LIVE || import.meta.env.VITE_SITE_MODE === 'preview'
 const loadSpotlight = () => import('./spotlight')
 const Spotlight = SPOTLIGHT ? lazy(loadSpotlight) : null
-const SPOTLIGHT_DOCK: DockItem = { key: 'spotlight', label: spotlightDock.label, opens: 'spotlight', icon: spotlightDock.icon, group: 1 }
-// The Spotlight Dock item sits after All projects.
-const withSpotlight = (items: DockItem[]) => {
-  if (!SPOTLIGHT || items.some((d) => d.opens === 'spotlight')) return items
-  const at = items.findIndex((d) => d.opens === 'all-projects')
-  const out = [...items]
-  out.splice(at < 0 ? 0 : at + 1, 0, { ...SPOTLIGHT_DOCK, group: at < 0 ? (items[0]?.group ?? 1) : items[at].group })
-  return out
-}
 const queryParam = () => (SPOTLIGHT && typeof location !== 'undefined' ? new URLSearchParams(location.search).get('q') : null)
 
 // The desktop with icons, windows and a Dock (approved concept, round 5). It is the shell of the whole
@@ -131,7 +121,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
   const wide = useMedia('(min-width: 1024px)')
   const vw = useViewportWidth()
   const [icons] = useState(desktopIcons)
-  const [dock] = useState(() => withSpotlight(dockItems()))
+  const [dock] = useState(() => dockItems())
   const settings = desktopSettings()
   const { windows, focusedId, open, focus, close, minimise, minimiseAll, update } = useWindows()
   const [selected, setSelected] = useState<string | null>(null)
@@ -567,7 +557,7 @@ export function Desktop({ page }: { page: ShellPage | null }) {
 
       <Stickies notes={notes} focusId={newNote} onChange={changeNote} onFront={frontNote} onDelete={deleteNote} />
 
-      <Dock items={dock} isOpen={(opens) => (opens === 'spotlight' ? !!spot : opens === 'stickies' ? notes.length > 0 : opens === 'publications' ? !!pagePath?.startsWith('/publications') : windows.some((w) => w.id === opens))} onOpen={(opens, opener) => openNamed(opens, opener)} binEmpty={binEmpty} />
+      <Dock items={dock} isOpen={(opens) => (opens === 'stickies' ? notes.length > 0 : opens === 'publications' ? !!pagePath?.startsWith('/publications') : windows.some((w) => w.id === opens))} onOpen={(opens, opener) => openNamed(opens, opener)} binEmpty={binEmpty} />
     </div>
   )
 }
