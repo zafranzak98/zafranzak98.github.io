@@ -25,7 +25,8 @@ def new_page(br, w, h):
     ctx = br.new_context(viewport={"width": w, "height": h}, is_mobile=w < 600, has_touch=w < 600)
     pg = ctx.new_page(); pg.set_default_timeout(4000)
     # Requests to other sites (web fonts, weather) are blocked in some test machines: not the page's fault.
-    pg.on("console", lambda m: m.type == "error" and "ERR_TUNNEL" not in m.text and "ERR_PROXY" not in m.text and errors.append(m.text))
+    # The Music test's deliberately blocked song (BLOCKED0000) gets the expected 401 from the stand-in oEmbed.
+    pg.on("console", lambda m: m.type == "error" and "ERR_TUNNEL" not in m.text and "ERR_PROXY" not in m.text and "BLOCKED0000" not in (m.location or {}).get("url", "") and errors.append(m.text))
     pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.goto(BASE + "/", wait_until="networkidle"); pg.wait_for_timeout(500)
     return pg
@@ -297,10 +298,13 @@ def fake_youtube(pg):
     pg.route("https://www.youtube-nocookie.com/**", lambda r: r.fulfill(status=200, content_type="text/html", body="<body style='margin:0;background:#111'></body>"))
     def oembed(r):
         if "BLOCKED0000" in r.request.url: return r.fulfill(status=401, body="Unauthorized")
+        if "playlist%3Flist" in r.request.url:  # a playlist's own cover
+            return r.fulfill(status=200, content_type="application/json", headers={"access-control-allow-origin": "*"}, body='{"title": "A playlist", "thumbnail_url": "https://i.ytimg.com/vi/COVER000000/hqdefault.jpg"}')
         n = int(re.search(r"vid(\d{8})", r.request.url).group(1)) if re.search(r"vid(\d{8})", r.request.url) else 0
         body = {"title": "360", "author_name": "Charli XCX - Topic"} if n % 2 else {"title": f"Troye Sivan - Song {n} (Official Video)", "author_name": "TroyeSivanVEVO"}
         r.fulfill(status=200, content_type="application/json", headers={"access-control-allow-origin": "*"}, body=__import__("json").dumps(body))
     pg.route("https://www.youtube.com/oembed**", oembed)
+    pg.route("https://i.ytimg.com/**", lambda r: r.fulfill(status=200, content_type="image/svg+xml", body="<svg xmlns='http://www.w3.org/2000/svg' width='320' height='180'><rect width='320' height='180' fill='#c43'/></svg>"))
 
 def t_music(pg, w, h):
     if not dock(pg, "music").count():
@@ -316,6 +320,9 @@ def t_music(pg, w, h):
     names = [p["name"] for p in PLAYLISTS]
     side = [x.strip() for x in m.locator(".music-pl-name").all_inner_texts()]
     check(f"{w}: sidebar lists every playlist from the editor, in order", side == names, side)
+    cover = m.locator(".music-pl-icon img").first
+    want = "https://i.ytimg.com/vi/COVER000000/mqdefault.jpg"
+    check(f"{w}: a playlist shows YouTube's cover for it, without black bars", cover.count() and cover.get_attribute("src") == want, cover.get_attribute("src") if cover.count() else None)
     if w < 600:
         check(f"{w}: phones open on the playlist list", m.locator(".music-side").is_visible() and not m.locator(".music-main").is_visible())
         m.locator(".music-side-item").first.click(); settle(pg)

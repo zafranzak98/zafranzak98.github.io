@@ -132,6 +132,22 @@ export function trackInfo(videoId: string): Promise<TrackInfo> {
   return p
 }
 
+// A playlist's cover as YouTube shows it: oEmbed gives the thumbnail of a video in it (normally the first) for
+// playlists people made; YouTube Music's own mixes (RD...) get no answer. The 16:9 "mq" size has no black bars.
+const covers = new Map<string, Promise<string | null>>()
+export function playlistCover(list: string): Promise<string | null> {
+  let p = covers.get(list)
+  if (!p) {
+    const url = `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/playlist?list=${list}`)}`
+    p = fetch(url)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { thumbnail_url?: string } | null) => (d?.thumbnail_url ? d.thumbnail_url.replace(/\/hqdefault\.jpg/, '/mqdefault.jpg') : null))
+      .catch(() => null)
+    covers.set(list, p)
+  }
+  return p
+}
+
 export function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) return '0:00'
   const s = Math.floor(seconds)

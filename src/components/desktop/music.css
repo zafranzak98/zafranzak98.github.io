@@ -17,6 +17,7 @@
 .music-side-item.on { background: rgba(0, 0, 0, .09); font-weight: 600; }
 .music-side-item:focus-visible { outline: 2px solid var(--select); outline-offset: -2px; }
 .music-pl-icon { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 5px; background: linear-gradient(180deg, #b9b9bd, #8e8e93); color: #fff; }
+.music-pl-icon img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
 .music-pl-text { display: flex; flex: 1; flex-direction: column; min-width: 0; }
 .music-pl-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .music-pl-desc { display: none; }
