@@ -298,10 +298,13 @@ def fake_youtube(pg):
     pg.route("https://www.youtube-nocookie.com/**", lambda r: r.fulfill(status=200, content_type="text/html", body="<body style='margin:0;background:#111'></body>"))
     def oembed(r):
         if "BLOCKED0000" in r.request.url: return r.fulfill(status=401, body="Unauthorized")
+        if "playlist%3Flist" in r.request.url:  # a playlist's own cover
+            return r.fulfill(status=200, content_type="application/json", headers={"access-control-allow-origin": "*"}, body='{"title": "A playlist", "thumbnail_url": "https://i.ytimg.com/vi/COVER000000/hqdefault.jpg"}')
         n = int(re.search(r"vid(\d{8})", r.request.url).group(1)) if re.search(r"vid(\d{8})", r.request.url) else 0
         body = {"title": "360", "author_name": "Charli XCX - Topic"} if n % 2 else {"title": f"Troye Sivan - Song {n} (Official Video)", "author_name": "TroyeSivanVEVO"}
         r.fulfill(status=200, content_type="application/json", headers={"access-control-allow-origin": "*"}, body=__import__("json").dumps(body))
     pg.route("https://www.youtube.com/oembed**", oembed)
+    pg.route("https://i.ytimg.com/**", lambda r: r.fulfill(status=200, content_type="image/svg+xml", body="<svg xmlns='http://www.w3.org/2000/svg' width='320' height='180'><rect width='320' height='180' fill='#c43'/></svg>"))
 
 def t_music(pg, w, h):
     if not dock(pg, "music").count():
@@ -317,6 +320,9 @@ def t_music(pg, w, h):
     names = [p["name"] for p in PLAYLISTS]
     side = [x.strip() for x in m.locator(".music-pl-name").all_inner_texts()]
     check(f"{w}: sidebar lists every playlist from the editor, in order", side == names, side)
+    cover = m.locator(".music-pl-icon img").first
+    want = PLAYLISTS[0].get("cover") or "https://i.ytimg.com/vi/COVER000000/mqdefault.jpg"
+    check(f"{w}: a playlist shows its Cover, or YouTube's cover for it without black bars", cover.count() and cover.get_attribute("src") == want, cover.get_attribute("src") if cover.count() else None)
     if w < 600:
         check(f"{w}: phones open on the playlist list", m.locator(".music-side").is_visible() and not m.locator(".music-main").is_visible())
         m.locator(".music-side-item").first.click(); settle(pg)
