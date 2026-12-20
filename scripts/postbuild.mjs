@@ -355,17 +355,17 @@ const books = copyBooks(DIST, publishedBooks(PREVIEW))
 // Editor thumbnails for book-page covers (src/admin/book-cover.js, Zafran 20 Dec 2026). Sveltia can
 // only show a list thumbnail from an uploaded image or a web address, not from book:<publication>/<page>.
 // So each book page used as a cover is also published at an address that never changes when the PDF
-// is replaced, /books/<publication>/cover-p<page>.webp (the page image the site already makes, not new
+// is replaced, /book-covers/<publication>/p<page>.webp (the page image the site already makes, not new
 // artwork), and the editor's Cover artwork field stores that address. The website itself never uses it.
 const SITE_URL = 'https://zafranzakaria.com'
-const coverArtworkUrl = (ref) => { const m = BOOK_REF.exec(ref ?? ''); return m ? `${SITE_URL}/books/${m[1]}/cover-p${m[2]}.webp` : undefined }
+const coverArtworkUrl = (ref) => { const m = BOOK_REF.exec(ref ?? ''); return m ? `${SITE_URL}/book-covers/${m[1]}/p${m[2]}.webp` : undefined }
 for (const p of projects) {
   const ref = p.cover?.image
   const m = typeof ref === 'string' ? BOOK_REF.exec(ref) : null
   const stored = p.cover?.artwork
   if (m) {
     const pg = bookPage(ref, bookPages)
-    if (pg && books.copied.some((b) => b.slug === m[1])) cpSync(join(DIST, pg.phone), join(DIST, 'books', m[1], `cover-p${m[2]}.webp`))
+    if (pg && books.copied.some((b) => b.slug === m[1])) cpSync(join(DIST, pg.phone), join(DIST, 'book-covers', m[1], `p${m[2]}.webp`))
     if (stored !== coverArtworkUrl(ref)) warnings.push(`Project "${p.slug}": its editor thumbnail address does not match its cover (${ref}). Open the project in the website editor and save it once to update it.`)
   } else if (stored) warnings.push(`Project "${p.slug}": it has an editor thumbnail address but its cover is not a book page. Open it in the website editor and save it once to clear it.`)
 }
@@ -511,7 +511,7 @@ const CSP = [
   `script-src 'self' 'wasm-unsafe-eval' ${importMapHash}`,
   "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
   "font-src 'self' https://cdn.jsdelivr.net",
-  `img-src 'self' blob: data: https://*.githubusercontent.com ${SITE_URL}/books/`,
+  `img-src 'self' blob: data: https://*.githubusercontent.com ${SITE_URL}/book-covers/`,
   "media-src 'self' blob: https://*.githubusercontent.com",
   `connect-src 'self' blob: data: https://api.github.com https://*.githubusercontent.com https://sveltia-cms-auth.zafranzak98.workers.dev https://www.githubstatus.com https://unpkg.com/@sveltia/cms/package.json https://unpkg.com/@sveltia/cms@${CMS_VERSION}/locales/`,
   "worker-src 'self' blob:",
