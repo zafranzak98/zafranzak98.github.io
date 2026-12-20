@@ -250,7 +250,6 @@ def t_dock(pg, w):
     # Music sits after Photos; it is left out of production builds while no playlist link is set.
     base = ["publications", "all-projects", "cv", "error", "notes", "calendar", "stickies", "photos", "mail", "bin"]
     # Recruiter Spotlight sits after All projects (always on staging; on the live site once approved).
-    if "spotlight" in keys: base.insert(2, "spotlight")
     check(f"{w}: Dock order", [k for k in keys if k != "music"] == base and (keys.index("music") == keys.index("photos") + 1 if "music" in keys else not PLAYLIST), keys)
     imgs = pg.evaluate("[...document.querySelectorAll('[data-dock] img')].map(i => i.complete && i.naturalWidth > 0)")
     check(f"{w}: every Dock icon loads", imgs and all(imgs), imgs)
