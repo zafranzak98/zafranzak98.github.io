@@ -351,7 +351,7 @@ const spotlight = defineSingleton({
   name: 'spotlight',
   filePath: './content/spotlight.yml',
   parser: 'yaml',
-  schema: z.object({ dock: z.object({ label: z.string().min(1).max(24), icon: z.string().startsWith('/media/') }).optional(), suggestions: z.array(z.string()).max(12).optional(), terms: z.array(term) }),
+  schema: z.object({ suggestions: z.array(z.string()).max(12).optional(), terms: z.array(term) }),
 })
 
 export default defineConfig({
