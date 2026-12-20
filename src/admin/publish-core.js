@@ -24,16 +24,14 @@ const RUNNING = ['queued', 'waiting', 'pending', 'requested', 'in_progress']
 // Where saves go. The editors save to desktop-redesign until launch (staging), then to main (the website).
 export function place(branch) {
   const live = branch === 'main'
-  // The private editor preview (branch cms-preview) has its own workflow and never reaches staging or live.
-  const preview = branch === 'cms-preview'
   return {
     live,
-    name: live ? 'your website' : preview ? 'the editor preview' : 'staging',
-    workflow: live ? 'deploy.yml' : preview ? 'cms-preview.yml' : 'staging.yml',
+    name: live ? 'your website' : 'staging',
+    workflow: live ? 'deploy.yml' : 'staging.yml',
     // Typical build time, shown as a guide while building. Staging keeps the book pages in an encrypted
     // cache (9 Dec 2026), so a save builds in about 1.5 minutes; only a changed PDF forces the full ~10-minute rebuild.
     minutes: live ? 2 : 2,
-    after: live ? '' : preview ? 'Staging and the live website are unchanged.' : 'The live website is unchanged until launch.',
+    after: live ? '' : 'The live website is unchanged until launch.',
   }
 }
 

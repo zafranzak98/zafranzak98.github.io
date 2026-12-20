@@ -42,15 +42,6 @@ media_libraries:
           quality: 85
           width: 2400
           height: 2400
-  # Not needed here: stock photo libraries (Pexels, Pixabay, Unsplash; each needs its own key and the
-  # photos are not your work) and creating images in the editor (AI, camera, screenshot, QR code).
-  stock_assets: false
-  image_creation: false
-
-# Switched off (Zafran, 19 Dec): the AI Assistant panel, new in Sveltia 5. It needs a paid API key
-# and the site does not use it.
-editor:
-  assistant: false
 
 # Web addresses use plain letters, numbers and hyphens only.
 slug:
@@ -66,8 +57,7 @@ collections:
     icon: work
     description: >-
       Every project, in the order shown on the website. Drafts appear only on the test website.
-      The tabs follow the project page from top to bottom, with order, address and search settings last. In any text box, **double asterisks**
-      highlight words and *single asterisks* make them bold.
+      Each form follows its page from top to bottom, with order and search settings at the end.
     folder: content/projects
     extension: md
     format: frontmatter
@@ -87,315 +77,307 @@ collections:
     view_filters:
       - { name: drafts, label: Drafts, field: status, pattern: Draft }
       - { name: published, label: Published, field: status, pattern: Published }
-      - { name: case_studies, label: Full case studies, field: page_type, pattern: Full case study }
-      - { name: listed_only, label: Listed only, field: page_type, pattern: Listed only }
-    table_columns:
-      - { field: title, label: Project }
-      - status
-      - { field: category, label: Category }
-      - { field: page_type, label: Page }
-      - { field: year, label: Year }
-      - { field: order, label: Order }
     thumbnail: cover.image
-    field_groups:
-      - name: basics
-        label: Basics
+    fields:
+      # ---- Basics
+      - name: title
+        label: Title
+        widget: string
+        maxlength: 60
+        hint: The project name. The page's web address follows it, unless Web address (near the end of this form) is filled in.
+      - name: status
+        label: Status
+        widget: select
+        options: [Draft, Published]
+        default: Draft
+        hint: Draft shows the project on this test website only. Published also puts it on zafranzakaria.com.
+      - name: category
+        label: Category
+        widget: relation
+        collection: categories
+        value_field: '{{slug}}'
+        search_fields: [name]
+        display_fields: [name]
+      - name: summary
+        label: Summary
+        widget: text
+        maxlength: 220
+        hint: 'One or two sentences shown in project lists and at the top of the page. Wrap words in *single asterisks* to make them bold.'
+
+      - name: cover
+        label: Cover image
+        widget: object
+        required: false
+        hint: The project's main picture, shown in project lists, on its desktop icon and at the top of its page.
         fields:
-          - name: title
-            label: Title
-            widget: string
-            maxlength: 60
-            hint: The project name. The page's web address follows it, unless Web address (in the Settings tab) is filled in.
-          - name: status
-            label: Status
-            widget: select
-            options: [Draft, Published]
-            default: Draft
-            hint: Draft shows the project on this test website only. Published also puts it on zafranzakaria.com.
-          - name: category
-            label: Category
-            widget: relation
-            collection: categories
-            value_field: '{{slug}}'
-            search_fields: [name]
-            display_fields: [name]
-          - name: summary
-            label: Summary
-            widget: text
-            maxlength: 220
-            hint: 'One or two sentences shown in project lists and at the top of the page. Wrap words in *single asterisks* to make them bold.'
-          - name: cover
-            label: Cover image
-            widget: object
-            required: false
-            hint: The project's main picture, shown in project lists, on its desktop icon and at the top of its page.
-            fields:
-              - { name: image, label: Image, widget: image, required: false }
-              - { name: alt, label: Image description, widget: string, required: false, hint: Describe the image for people who cannot see it. }
-          - name: page_type
-            label: Page type
-            widget: select
-            options: [Full case study, Listed only]
-            default: Full case study
-            hint: A full case study has its own page. Listed only appears in the project lists without a page.
-      - name: facts
-        label: Project facts
-        fields:
-          - { name: role, label: Your role, widget: string, maxlength: 60 }
-          - name: project_type
-            label: Project type
-            widget: select
-            options: [Individual project, Team project (lead), Team project (member), Freelance, University project, Personal project]
-          - { name: type_detail, label: Project type detail, widget: string, required: false, hint: 'For example "team of five, student agency module".' }
-          - { name: when, label: When, widget: string, hint: 'For example "Sep–Dec 2023".' }
-          - { name: year, label: Year, widget: number, value_type: int, required: false, hint: Sets the order on the All projects page (newest first) and shows on the homepage. }
-          - { name: deliverables, label: Deliverables, widget: list, required: false, hint: "One per line, in Title Case, for example Art Direction for Photography (short words like and, a, to, for stay lowercase). The page shows them this way anyway." }
-          - { name: tools, label: Tools, widget: list, required: false, hint: "One per line, in Title Case, for example Art Direction for Photography (short words like and, a, to, for stay lowercase). The page shows them this way anyway." }
-      - name: overview
-        label: Overview
-        fields:
-          - { name: objective, label: Objective, widget: text, required: false, hint: 'Wrap words in **double asterisks** to highlight them, or *single asterisks* to make them bold.' }
-          - { name: what_i_did, label: What I did, widget: text, required: false, hint: 'Wrap words in **double asterisks** to highlight them, or *single asterisks* to make them bold.' }
-          - { name: what_team_did, label: What the team delivered, widget: text, required: false, hint: 'For team projects. Wrap words in **double asterisks** to highlight them, or *single asterisks* to make them bold.' }
+          - { name: image, label: Image, widget: image, required: false }
+          - { name: alt, label: Image description, widget: string, required: false, hint: Describe the image for people who cannot see it. }
+      - name: page_type
+        label: Page type
+        widget: select
+        options: [Full case study, Listed only]
+        default: Full case study
+        hint: A full case study has its own page. Listed only appears in the project lists without a page.
+
+      # ---- Project facts (the box at the top of the page)
+      - { name: role, label: Your role, widget: string, maxlength: 60 }
+      - name: project_type
+        label: Project type
+        widget: select
+        options: [Individual project, Team project (lead), Team project (member), Freelance, University project, Personal project]
+      - { name: type_detail, label: Project type detail, widget: string, required: false, hint: 'For example "team of five, student agency module".' }
+      - { name: when, label: When, widget: string, hint: 'For example "Sep–Dec 2023".' }
+      - { name: year, label: Year, widget: number, value_type: int, required: false, hint: Sets the order on the All projects page (newest first) and shows on the homepage. }
+      - { name: deliverables, label: Deliverables, widget: list, required: false, hint: "One per line, in Title Case, for example Art Direction for Photography (short words like and, a, to, for stay lowercase). The page shows them this way anyway." }
+      - { name: tools, label: Tools, widget: list, required: false, hint: "One per line, in Title Case, for example Art Direction for Photography (short words like and, a, to, for stay lowercase). The page shows them this way anyway." }
+
+      # ---- Overview
+      - { name: objective, label: Objective, widget: text, required: false, hint: 'Wrap words in **double asterisks** to highlight them, or *single asterisks* to make them bold.' }
+      - { name: what_i_did, label: What I did, widget: text, required: false, hint: 'Wrap words in **double asterisks** to highlight them, or *single asterisks* to make them bold.' }
+      - { name: what_team_did, label: What the team delivered, widget: text, required: false, hint: 'For team projects. Wrap words in **double asterisks** to highlight them, or *single asterisks* to make them bold.' }
+
+      # ---- Research & thinking
       - name: research
         label: Research
+        widget: object
+        required: false
+        collapsed: true
+        hint: 'Research figures, findings, moodboards and research slides.'
         fields:
-          - name: research
-            label: Research
+          - name: stats
+            label: Research figures
+            widget: list
+            required: false
+            max: 4
+            fields: &figure
+              - { name: figure, label: Figure, widget: string, maxlength: 12, hint: 'The number or short value only, for example "50+", "20%" or "First-Class". Put any words in Label.' }
+              - { name: label, label: Label, widget: string, hint: 'Wrap words in *single asterisks* to make them bold.' }
+          - { name: text, label: What you found, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
+          - { name: extra, label: More detail, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
+          - { name: moodboard_layout, label: Moodboards layout, widget: select, required: false, options: [{ label: 'Grid', value: grid }, { label: 'Pairs: Current and Proposed side by side', value: pairs }, { label: 'Row: boards side by side at the same height, each at its own shape', value: row }], default: grid, hint: 'Pairs: list the moodboards in order current, proposed, current, proposed. The gallery then shows two matching groups, Current and Proposed, with each pair in the same position.' }
+          - { name: moodboards, label: Moodboards, widget: list, required: false, hint: 'A set of moodboards shown as a compact gallery of equal thumbnails, each board whole (never cropped) and opening enlarged when clicked. Use the caption for its theme, for example Brands.', fields: &image [{ name: image, label: Image, widget: image, required: false }, { name: alt, label: Image description, widget: string, required: false, hint: Describe the image for people who cannot see it. }, { name: caption, label: Caption, widget: string, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }] }
+          - name: slides
+            label: Research slides
             widget: object
             required: false
-            hint: 'Research figures, findings, moodboards and research slides.'
+            collapsed: true
+            hint: 'Optional. Research slides (for example an R&D presentation), each shown whole at the end of Research & thinking as a slideshow with left and right arrows. Clicking a slide opens it full size.'
             fields:
-              - name: stats
-                label: Research figures
+              - { name: title, label: Slideshow title, widget: string, required: false }
+              - { name: note, label: Note, widget: string, required: false }
+              - name: images
+                label: Slides (in order)
                 widget: list
-                required: false
-                max: 4
-                fields: &figure
-                  - { name: figure, label: Figure, widget: string, maxlength: 12, hint: 'The number or short value only, for example "50+", "20%" or "First-Class". Put any words in Label.' }
-                  - { name: label, label: Label, widget: string, hint: 'Wrap words in *single asterisks* to make them bold.' }
-              - { name: text, label: What you found, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
-              - { name: extra, label: More detail, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
-              - { name: moodboard_layout, label: Moodboards layout, widget: select, required: false, options: [{ label: 'Grid', value: grid }, { label: 'Pairs: Current and Proposed side by side', value: pairs }, { label: 'Row: boards side by side at the same height, each at its own shape', value: row }], default: grid, hint: 'Pairs: list the moodboards in order current, proposed, current, proposed. The gallery then shows two matching groups, Current and Proposed, with each pair in the same position.' }
-              - { name: moodboards, label: Moodboards, widget: list, required: false, hint: 'A set of moodboards shown as a compact gallery of equal thumbnails, each board whole (never cropped) and opening enlarged when clicked. Use the caption for its theme, for example Brands.', fields: &image [{ name: image, label: Image, widget: image, required: false }, { name: alt, label: Image description, widget: string, required: false, hint: Describe the image for people who cannot see it. }, { name: caption, label: Caption, widget: string, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }] }
-              - name: slides
-                label: Research slides
-                widget: object
-                required: false
-                collapsed: true
-                hint: 'Optional. Research slides (for example an R&D presentation), each shown whole at the end of Research & thinking as a slideshow with left and right arrows. Clicking a slide opens it full size.'
                 fields:
-                  - { name: title, label: Slideshow title, widget: string, required: false }
-                  - { name: note, label: Note, widget: string, required: false }
-                  - name: images
-                    label: Slides (in order)
-                    widget: list
-                    fields:
-                      - { name: image, label: Image, widget: image }
-                      - { name: alt, label: Description for screen readers, widget: string, required: false }
-                      - { name: caption, label: Caption, widget: string, required: false }
-          - name: interviews
-            label: Expert interviews
+                  - { name: image, label: Image, widget: image }
+                  - { name: alt, label: Description for screen readers, widget: string, required: false }
+                  - { name: caption, label: Caption, widget: string, required: false }
+      - name: interviews
+        label: Expert interviews
+        widget: list
+        required: false
+        collapsed: true
+        hint: 'Long recordings, such as hour-long interviews, shown in Research & thinking as compact cards instead of full players. Visitors read the main points and can play the video in a window or open it on YouTube.'
+        fields:
+          - { name: title, label: Title, widget: string, hint: 'For example Expert Series 1.' }
+          - { name: url, label: Video link, widget: string, hint: 'The YouTube link, kept exactly as entered.' }
+          - { name: name, label: Expert name, widget: string, required: false }
+          - { name: role, label: Role and organisation, widget: string, required: false }
+          - { name: duration, label: Running time, widget: string, required: false, hint: 'For example 1:04:12.' }
+          - { name: thumbnail, label: Thumbnail, widget: image, required: false, hint: 'Optional still from the video. Left empty, a plain tile with a play button is shown.' }
+          - { name: alt, label: Thumbnail description, widget: string, required: false }
+          - { name: takeaways, label: Key takeaways, widget: list, required: false, field: { name: point, label: Point, widget: string }, hint: 'Up to three short sentences, so visitors get the value without watching.' }
+          - name: moments
+            label: Key moments
             widget: list
             required: false
-            collapsed: true
-            hint: 'Long recordings, such as hour-long interviews, shown in Research & thinking as compact cards instead of full players. Visitors read the main points and can play the video in a window or open it on YouTube.'
+            hint: 'Times in the video, for example 18:45 or 1:02:05. Each one opens the video at that point.'
             fields:
-              - { name: title, label: Title, widget: string, hint: 'For example Expert Series 1.' }
-              - { name: url, label: Video link, widget: string, hint: 'The YouTube link, kept exactly as entered.' }
-              - { name: name, label: Expert name, widget: string, required: false }
-              - { name: role, label: Role and organisation, widget: string, required: false }
-              - { name: duration, label: Running time, widget: string, required: false, hint: 'For example 1:04:12.' }
-              - { name: thumbnail, label: Thumbnail, widget: image, required: false, hint: 'Optional still from the video. Left empty, a plain tile with a play button is shown.' }
-              - { name: alt, label: Thumbnail description, widget: string, required: false }
-              - { name: takeaways, label: Key takeaways, widget: list, required: false, field: { name: point, label: Point, widget: string }, hint: 'Up to three short sentences, so visitors get the value without watching.' }
-              - name: moments
-                label: Key moments
+              - { name: time, label: Time, widget: string, pattern: ['^\d{1,2}(:\d{2}){1,2}$', 'A time such as 18:45 or 1:02:05'] }
+              - { name: label, label: What it covers, widget: string }
+      - name: analysis
+        label: Analysis
+        widget: list
+        required: false
+        collapsed: true
+        hint: 'Analysis pages, such as a SWOT or a marketing mix, in titled groups shown after the research as a compact gallery of equal thumbnails. Keep pages that belong together in one group, in their original order. Each image is shown whole (never cropped) and opens enlarged when clicked.'
+        fields:
+          - { name: title, label: Group title, widget: string, required: false }
+          - { name: note, label: Note, widget: string, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
+          - { name: rows, label: Row sizes, widget: list, field: { name: size, label: Images in row, widget: number, value_type: int, min: 1 }, required: false, hint: 'Optional. Leave empty for equal thumbnails. To show each image at its own shape in rows instead, list how many images go in each row, for example 1, 3, 3.' }
+          - { name: images, label: Images, widget: list, fields: *image }
+
+      - name: related_research
+        label: Earlier research (my own)
+        widget: object
+        required: false
+        collapsed: true
+        hint: 'Optional. Your own earlier research that is not part of this project, shown as a separate labelled box at the end of Research & thinking. No quotes or participant names.'
+        fields:
+          - { name: tag, label: Label, widget: string, required: false, hint: 'Small label above the heading, for example "My own study · Nov 2024".' }
+          - { name: title, label: Heading, widget: string }
+          - { name: text, label: Summary, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
+          - { name: themes, label: Themes, widget: list, required: false }
+          - { name: project, label: Related project, widget: relation, required: false, collection: projects, value_field: '{{slug}}', search_fields: [title], display_fields: [title], hint: 'Optional. Adds a link to the project this research led to.' }
+          - { name: project_label, label: Related project link text, widget: string, required: false, hint: 'Leave empty for "How it led to <project title>".' }
+          - name: spreads
+            label: Research spreads
+            widget: object
+            required: false
+            collapsed: true
+            hint: 'Optional. Pages from your research, shown under the box as a small flipbook of two-page spreads, at screen size with no full-size link. Add pages in order: left page, right page, left page, right page. Put each spread''s caption on its left page. Use the note to say what is your work and what belongs to others.'
+            fields:
+              - { name: title, label: Flipbook title, widget: string, required: false }
+              - { name: note, label: Note, widget: string, required: false }
+              - name: images
+                label: Pages (in order, left then right)
                 widget: list
-                required: false
-                hint: 'Times in the video, for example 18:45 or 1:02:05. Each one opens the video at that point.'
                 fields:
-                  - { name: time, label: Time, widget: string, pattern: ['^\d{1,2}(:\d{2}){1,2}$', 'A time such as 18:45 or 1:02:05'] }
-                  - { name: label, label: What it covers, widget: string }
-          - name: analysis
-            label: Analysis
-            widget: list
-            required: false
-            collapsed: true
-            hint: 'Analysis pages, such as a SWOT or a marketing mix, in titled groups shown after the research as a compact gallery of equal thumbnails. Keep pages that belong together in one group, in their original order. Each image is shown whole (never cropped) and opens enlarged when clicked.'
-            fields:
-              - { name: title, label: Group title, widget: string, required: false }
-              - { name: note, label: Note, widget: string, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
-              - { name: rows, label: Row sizes, widget: list, field: { name: size, label: Images in row, widget: number, value_type: int, min: 1 }, required: false, hint: 'Optional. Leave empty for equal thumbnails. To show each image at its own shape in rows instead, list how many images go in each row, for example 1, 3, 3.' }
-              - { name: images, label: Images, widget: list, fields: *image }
-          - name: related_research
-            label: Earlier research (my own)
-            widget: object
-            required: false
-            collapsed: true
-            hint: 'Optional. Your own earlier research that is not part of this project, shown as a separate labelled box at the end of Research & thinking. No quotes or participant names.'
-            fields:
-              - { name: tag, label: Label, widget: string, required: false, hint: 'Small label above the heading, for example "My own study · Nov 2024".' }
-              - { name: title, label: Heading, widget: string }
-              - { name: text, label: Summary, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
-              - { name: themes, label: Themes, widget: list, required: false }
-              - { name: project, label: Related project, widget: relation, required: false, collection: projects, value_field: '{{slug}}', search_fields: [title], display_fields: [title], hint: 'Optional. Adds a link to the project this research led to.' }
-              - { name: project_label, label: Related project link text, widget: string, required: false, hint: 'Leave empty for "How it led to <project title>".' }
-              - name: spreads
-                label: Research spreads
-                widget: object
-                required: false
-                collapsed: true
-                hint: 'Optional. Pages from your research, shown under the box as a small flipbook of two-page spreads, at screen size with no full-size link. Add pages in order: left page, right page, left page, right page. Put each spread''s caption on its left page. Use the note to say what is your work and what belongs to others.'
-                fields:
-                  - { name: title, label: Flipbook title, widget: string, required: false }
-                  - { name: note, label: Note, widget: string, required: false }
-                  - name: images
-                    label: Pages (in order, left then right)
-                    widget: list
-                    fields:
-                      - { name: image, label: Image, widget: image }
-                      - { name: alt, label: Description for screen readers, widget: string, required: false }
-                      - { name: caption, label: Caption, widget: string, required: false }
-      - name: work
-        label: The work
+                  - { name: image, label: Image, widget: image }
+                  - { name: alt, label: Description for screen readers, widget: string, required: false }
+                  - { name: caption, label: Caption, widget: string, required: false }
+
+      # ---- The Work
+      - { name: key_piece, label: Key piece, widget: object, required: false, hint: The main image of the work., fields: *image }
+      - name: supporting
+        label: Supporting images
+        widget: list
+        required: false
+        max: 3
+        collapsed: true
+        fields: *image
+      - { name: supporting_note, label: Supporting images note, widget: string, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
+      - name: film
+        label: Film
+        widget: object
+        required: false
         fields:
-          - { name: key_piece, label: Key piece, widget: object, required: false, hint: The main image of the work., fields: *image }
-          - name: supporting
-            label: Supporting images
-            widget: list
-            required: false
-            max: 3
-            collapsed: true
-            fields: *image
-          - { name: supporting_note, label: Supporting images note, widget: string, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
-          - name: film
-            label: Film
-            widget: object
-            required: false
-            fields:
-              - { name: url, label: Video link, widget: string, required: false, hint: A YouTube or Vimeo link. }
-              - { name: caption, label: Caption, widget: string, required: false }
-              - { name: thumbnail, label: Thumbnail, widget: image, required: false, hint: 'A still shown before the film plays, ideally 16:9 (for example the YouTube thumbnail). Nothing loads from YouTube until the visitor presses play.' }
-              - { name: alt, label: Thumbnail description, widget: string, required: false }
-          - name: gallery
-            label: Gallery
-            widget: list
-            required: false
-            collapsed: true
-            hint: Drag to reorder.
-            fields: *image
-          - name: work_groups
-            label: Work groups
-            widget: list
-            required: false
-            collapsed: true
-            hint: 'The Gallery: titled groups of the work, shown in order after the key piece and supporting images as a compact gallery of equal thumbnails. Keep pages that belong together in one group, in their original order. Each image is shown whole (never cropped) and opens enlarged when clicked.'
-            fields:
-              - { name: title, label: Group title, widget: string, required: false }
-              - { name: note, label: Note, widget: string, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
-              - { name: rows, label: Row sizes, widget: list, field: { name: size, label: Images in row, widget: number, value_type: int, min: 1 }, required: false, hint: 'Optional. Leave empty for equal thumbnails. To show each image at its own shape in rows instead, list how many images go in each row, for example 1, 3, 3.' }
-              - { name: slideshow, label: Show as a slideshow, widget: boolean, required: false, default: false, hint: 'On: the group is shown one image at a time with arrows, instead of thumbnails.' }
-              - { name: images, label: Images, widget: list, fields: *image }
-          - name: instagram
-            label: Instagram posts
-            widget: object
-            required: false
-            collapsed: true
-            hint: 'Selected posts from the project''s Instagram account, shown as a grid under the work. Each picture links to its post. Pictures are shown whole, never cropped.'
-            fields:
-              - { name: username, label: Instagram username, widget: string, hint: 'Only the username, for example the.wemattertoo (no @ or link). Adds a "View the full archive and follow" link under the grid.' }
-              - { name: intro, label: Line above the grid, widget: string, required: false }
-              - name: posts
-                label: Posts
-                widget: list
-                required: false
-                fields:
-                  - { name: image, label: Picture, widget: image, choose_url: false, accept: 'image/jpeg,image/png,image/webp', media_folder: /public/media/projects, public_folder: /media/projects }
-                  - { name: alt, label: Picture description, widget: string, required: false }
-                  - { name: label, label: Label, widget: string, required: false, hint: 'For example 1970s' }
-                  - { name: title, label: Title, widget: string, required: false, hint: 'One line on what the post shows, for example Queer Nation, founded 1990' }
-                  - { name: url, label: Instagram post link, widget: string, type: url }
-      - name: outcomes
-        label: Outcomes
+          - { name: url, label: Video link, widget: string, required: false, hint: A YouTube or Vimeo link. }
+          - { name: caption, label: Caption, widget: string, required: false }
+          - { name: thumbnail, label: Thumbnail, widget: image, required: false, hint: 'A still shown before the film plays, ideally 16:9 (for example the YouTube thumbnail). Nothing loads from YouTube until the visitor presses play.' }
+          - { name: alt, label: Thumbnail description, widget: string, required: false }
+      - name: gallery
+        label: Gallery
+        widget: list
+        required: false
+        collapsed: true
+        hint: Drag to reorder.
+        fields: *image
+      - name: work_groups
+        label: Work groups
+        widget: list
+        required: false
+        collapsed: true
+        hint: 'The Gallery: titled groups of the work, shown in order after the key piece and supporting images as a compact gallery of equal thumbnails. Keep pages that belong together in one group, in their original order. Each image is shown whole (never cropped) and opens enlarged when clicked.'
         fields:
-          - { name: results_label, label: Results heading, widget: string, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
-          - { name: results, label: Results, widget: list, required: false, max: 4, fields: *figure }
-          - { name: outcome_note, label: Outcome note, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
-          - { name: skills, label: Skills shown, widget: list, required: false, hint: "One per line, in Title Case, for example Art Direction for Photography (short words like and, a, to, for stay lowercase). The page shows them this way anyway." }
-          - name: publication_link
-            label: Link to the publication
-            widget: object
-            required: false
-            hint: 'Shown in Outcomes and opened in the same tab. Only for a project whose own book is in Publications.'
-            fields:
-              - { name: label, label: Link text, widget: string, hint: 'For example "Read the full report in Publications".' }
-              - { name: url, label: Publication address, widget: string, pattern: ['^/publications/[^/]+/$', 'A Publications address, for example /publications/h-m-marketing-report/'] }
-          - name: link
-            label: External link
-            widget: object
-            required: false
-            collapsed: true
-            fields:
-              - { name: label, label: Link text, widget: string }
-              - { name: url, label: Web address, widget: string, pattern: ['^(https://\S+|/\S*)$', 'Start with https:// for another website, or with / for a page on this site, for example /publications/h-m-marketing-report/'], hint: 'Another website: the full address starting https://. A page on this site: its address starting with /, for example /publications/h-m-marketing-report/ for a book in Publications.' }
-      - name: settings
-        label: Settings
+          - { name: title, label: Group title, widget: string, required: false }
+          - { name: note, label: Note, widget: string, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
+          - { name: rows, label: Row sizes, widget: list, field: { name: size, label: Images in row, widget: number, value_type: int, min: 1 }, required: false, hint: 'Optional. Leave empty for equal thumbnails. To show each image at its own shape in rows instead, list how many images go in each row, for example 1, 3, 3.' }
+          - { name: slideshow, label: Show as a slideshow, widget: boolean, required: false, default: false, hint: 'On: the group is shown one image at a time with arrows, instead of thumbnails.' }
+          - { name: images, label: Images, widget: list, fields: *image }
+      - name: instagram
+        label: Instagram posts
+        widget: object
+        required: false
+        collapsed: true
+        hint: 'Selected posts from the project''s Instagram account, shown as a grid under the work. Each picture links to its post. Pictures are shown whole, never cropped.'
         fields:
-          - name: homepage_label
-            label: Subtitle in the desktop window
-            widget: string
-            maxlength: 70
+          - { name: username, label: Instagram username, widget: string, hint: 'Only the username, for example the.wemattertoo (no @ or link). Adds a "View the full archive and follow" link under the grid.' }
+          - { name: intro, label: Line above the grid, widget: string, required: false }
+          - name: posts
+            label: Posts
+            widget: list
             required: false
-            hint: Short line under the title in the project's desktop window, for example "Team Leader, student agency". Leave empty to show the category name.
-          - name: order
-            label: Order in project lists
-            widget: number
-            value_type: int
-            required: false
-            hint: Lower numbers come first in All projects, on the Projects and category pages. Projects without a number come last, in alphabetical order.
-          - name: homepage_order
-            label: Order of desktop icons
-            widget: number
-            value_type: int
-            required: false
-            hint: Order of the project icons on the desktop. Lower numbers come first. Leave empty to follow Order in project lists.
-          - name: opening_colour
-            label: Project colour
-            widget: select
-            options: [Olive, Sage, Light sage, Off-white, Terracotta]
-            default: Olive
-            hint: The project's preferred colour, for its band on the Projects pages and the opening of its case study. If it would match or look too close to a neighbouring project, the website automatically shows the nearest distinct colour from the palette instead, the same on every page.
-          - name: url
-            label: Web address
-            widget: string
-            required: false
-            pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters and numbers, with single hyphens between words if you want them, for example bersihmalaysia or af-binary.']
-            hint: 'Usually leave this empty: the address is made from the title (AF-Binary becomes af-binary) and follows any rename. Fill it in only to choose a different address; it then stays the same when the title changes. Old addresses always keep working.'
-          - name: desktop
-            label: Desktop icon (optional)
-            widget: object
-            required: false
-            collapsed: true
-            hint: Leave empty and the project appears on the desktop automatically, using its title and cover image.
             fields:
-              - { name: label, label: Name under the icon, widget: string, required: false, maxlength: 32, hint: Defaults to the project title. }
-              - { name: icon, label: Icon image, widget: image, required: false, hint: Defaults to the cover image. }
-          - name: seo
-            label: Search and sharing (optional)
-            widget: object
-            required: false
-            hint: Leave empty to use the title, summary and cover image automatically.
-            fields:
-              - { name: title, label: Page title in search results, widget: string, required: false, maxlength: 60, hint: Defaults to the project title. }
-              - { name: description, label: Description in search results, widget: text, required: false, maxlength: 160, hint: Defaults to the summary. }
-              - { name: image, label: Image when shared, widget: image, required: false, hint: 'Defaults to the cover image. Shown when the page is shared on LinkedIn, WhatsApp and similar.' }
-          # Kept as they are when you edit, but not shown. "design" picks a bespoke page design (chosen
-          # with Zafran only). "featured" (old homepage switch) and "cover_before" (rebrand before image)
-          # have not been used since the site went live; their saved values stay in the files.
-          - { name: design, widget: hidden }
-          - { name: featured, widget: hidden }
-          - { name: cover_before, widget: hidden }
+              - { name: image, label: Picture, widget: image, choose_url: false, accept: 'image/jpeg,image/png,image/webp', media_folder: /public/media/projects, public_folder: /media/projects }
+              - { name: alt, label: Picture description, widget: string, required: false }
+              - { name: label, label: Label, widget: string, required: false, hint: 'For example 1970s' }
+              - { name: title, label: Title, widget: string, required: false, hint: 'One line on what the post shows, for example Queer Nation, founded 1990' }
+              - { name: url, label: Instagram post link, widget: string, type: url }
+
+
+      # ---- Outcomes
+      - { name: results_label, label: Results heading, widget: string, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
+      - { name: results, label: Results, widget: list, required: false, max: 4, fields: *figure }
+      - { name: outcome_note, label: Outcome note, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
+      - { name: skills, label: Skills shown, widget: list, required: false, hint: "One per line, in Title Case, for example Art Direction for Photography (short words like and, a, to, for stay lowercase). The page shows them this way anyway." }
+      - name: publication_link
+        label: Link to the publication
+        widget: object
+        required: false
+        hint: 'Shown in Outcomes and opened in the same tab. Only for a project whose own book is in Publications.'
+        fields:
+          - { name: label, label: Link text, widget: string, hint: 'For example "Read the full report in Publications".' }
+          - { name: url, label: Publication address, widget: string, pattern: ['^/publications/[^/]+/$', 'A Publications address, for example /publications/h-m-marketing-report/'] }
+      - name: link
+        label: External link
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: label, label: Link text, widget: string }
+          - { name: url, label: Web address, widget: string, pattern: ['^(https://\S+|/\S*)$', 'Start with https:// for another website, or with / for a page on this site, for example /publications/h-m-marketing-report/'], hint: 'Another website: the full address starting https://. A page on this site: its address starting with /, for example /publications/h-m-marketing-report/ for a book in Publications.' }
+
+      # ---- Lists, order and address
+      - name: homepage_label
+        label: Subtitle in the desktop window
+        widget: string
+        maxlength: 70
+        required: false
+        hint: Short line under the title in the project's desktop window, for example "Team Leader, student agency". Leave empty to show the category name.
+      - name: order
+        label: Order in project lists
+        widget: number
+        value_type: int
+        required: false
+        hint: Lower numbers come first in All projects, on the Projects and category pages. Projects without a number come last, in alphabetical order.
+      - name: homepage_order
+        label: Order of desktop icons
+        widget: number
+        value_type: int
+        required: false
+        hint: Order of the project icons on the desktop. Lower numbers come first. Leave empty to follow Order in project lists.
+      - name: opening_colour
+        label: Project colour
+        widget: select
+        options: [Olive, Sage, Light sage, Off-white, Terracotta]
+        default: Olive
+        hint: The project's preferred colour, for its band on the Projects pages and the opening of its case study. If it would match or look too close to a neighbouring project, the website automatically shows the nearest distinct colour from the palette instead, the same on every page.
+      - name: url
+        label: Web address
+        widget: string
+        required: false
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters and numbers, with single hyphens between words if you want them, for example bersihmalaysia or af-binary.']
+        hint: 'Usually leave this empty: the address is made from the title (AF-Binary becomes af-binary) and follows any rename. Fill it in only to choose a different address; it then stays the same when the title changes. Old addresses always keep working.'
+      - name: desktop
+        label: Desktop icon (optional)
+        widget: object
+        required: false
+        collapsed: true
+        hint: Leave empty and the project appears on the desktop automatically, using its title and cover image.
+        fields:
+          - { name: label, label: Name under the icon, widget: string, required: false, maxlength: 32, hint: Defaults to the project title. }
+          - { name: icon, label: Icon image, widget: image, required: false, hint: Defaults to the cover image. }
+
+
+      # ---- Search and sharing
+      - name: seo
+        label: Search and sharing (optional)
+        widget: object
+        required: false
+        hint: Leave empty to use the title, summary and cover image automatically.
+        fields:
+          - { name: title, label: Page title in search results, widget: string, required: false, maxlength: 60, hint: Defaults to the project title. }
+          - { name: description, label: Description in search results, widget: text, required: false, maxlength: 160, hint: Defaults to the summary. }
+          - { name: image, label: Image when shared, widget: image, required: false, hint: 'Defaults to the cover image. Shown when the page is shared on LinkedIn, WhatsApp and similar.' }
+
+
+      # Kept as they are when you edit, but not shown. "design" picks a bespoke page design (chosen
+      # with Zafran only). "featured" (old homepage switch) and "cover_before" (rebrand before image)
+      # have not been used since the site went live; their saved values stay in the files.
+      - { name: design, widget: hidden }
+      - { name: featured, widget: hidden }
+      - { name: cover_before, widget: hidden }
 
   - name: publications
     label: Publications
@@ -418,85 +400,66 @@ collections:
     sortable_fields:
       fields: [order, title, status]
       default: { field: order, direction: ascending }
-    view_filters:
-      - { name: books, label: Books, field: kind, pattern: Book }
-      - { name: articles, label: Article links, field: kind, pattern: Article link }
-      - { name: drafts, label: Drafts, field: status, pattern: Draft }
-    table_columns:
-      - { field: title, label: Publication }
-      - { field: kind, label: Type }
-      - status
-      - { field: year, label: Year }
-      - { field: order, label: Order }
-    field_groups:
-      - name: details
-        label: Details
+    fields:
+      - { name: title, label: Title, widget: string, maxlength: 80 }
+      - name: status
+        label: Status
+        widget: select
+        options: [Draft, Published]
+        default: Draft
+        hint: Drafts appear only on the test website.
+      - name: kind
+        label: Type
+        widget: select
+        options: [Book, Article link]
+        default: Book
+        hint: A book is read as a flipbook on this website. An article link opens an article published elsewhere, such as LinkedIn.
+      - { name: order, label: Order, widget: number, value_type: int, required: false, hint: Lower numbers come first. }
+      - { name: description, label: Short description, widget: text, required: false, maxlength: 400, hint: 'One or two sentences. Wrap words in *single asterisks* to make them bold.' }
+      - name: project
+        label: Related project
+        widget: relation
+        collection: projects
+        value_field: '{{slug}}'
+        search_fields: [title]
+        display_fields: [title]
+        required: false
+        hint: Optional. The publication links to this project's page.
+      - { name: year, label: Year, widget: number, value_type: int, required: false }
+      - name: original
+        label: PDF file name (books only)
+        widget: string
+        required: false
+        hint: >-
+          The PDF's exact file name as shown in "Publication PDFs" (top bar), for example
+          cancel-me-not.pdf. PDFs in the private Publications release on GitHub also work. If it does not match, nothing is published and the email lists the names it found.
+      - name: pdf_layout
+        label: PDF layout (books only)
+        widget: select
+        options: [Automatic, Single pages, Spreads]
+        default: Automatic
+        required: false
+        hint: >-
+          Automatic works for most books: a PDF exported as spreads (two pages side by side) is split into
+          single pages. Choose Single pages if a wide page is being split by mistake.
+      - { name: cover_page, label: Cover page (books only), widget: number, value_type: int, required: false, min: 1, hint: The page shown on the Publications page. Leave empty for page 1. }
+      - { name: url, label: Article web address (article links only), widget: string, required: false, hint: 'The full address, starting https://' }
+      - { name: source, label: Published on (article links only), widget: string, required: false, hint: For example LinkedIn. }
+      - { name: cover, label: Cover image (article links only), widget: image, required: false, media_folder: /public/media/publications, public_folder: /media/publications, hint: 'The picture shown for the article under Articles in Publications.' }
+      - name: pages
+        label: Page descriptions and text corrections (books only)
+        label_singular: Page
+        widget: list
+        required: false
+        collapsed: true
+        summary: 'Page {{fields.page}}'
+        hint: >-
+          For Read as text and screen readers. Describe pages that are mostly images. The words on each page
+          are read from the PDF automatically; fill in Corrected text only if they come out wrong.
         fields:
-          - { name: title, label: Title, widget: string, maxlength: 80 }
-          - name: status
-            label: Status
-            widget: select
-            options: [Draft, Published]
-            default: Draft
-            hint: Drafts appear only on the test website.
-          - name: kind
-            label: Type
-            widget: select
-            options: [Book, Article link]
-            default: Book
-            hint: A book is read as a flipbook on this website. An article link opens an article published elsewhere, such as LinkedIn.
-          - { name: order, label: Order, widget: number, value_type: int, required: false, hint: Lower numbers come first. }
-          - { name: description, label: Short description, widget: text, required: false, maxlength: 400, hint: 'One or two sentences. Wrap words in *single asterisks* to make them bold.' }
-          - name: project
-            label: Related project
-            widget: relation
-            collection: projects
-            value_field: '{{slug}}'
-            search_fields: [title]
-            display_fields: [title]
-            required: false
-            hint: Optional. The publication links to this project's page.
-          - { name: year, label: Year, widget: number, value_type: int, required: false }
-      - name: book
-        label: Book
-        fields:
-          - name: original
-            label: PDF file name (books only)
-            widget: string
-            required: false
-            hint: >-
-              The PDF's exact file name as shown in "Publication PDFs" (top bar), for example
-              cancel-me-not.pdf. PDFs in the private Publications release on GitHub also work. If it does not match, nothing is published and the email lists the names it found.
-          - name: pdf_layout
-            label: PDF layout (books only)
-            widget: select
-            options: [Automatic, Single pages, Spreads]
-            default: Automatic
-            required: false
-            hint: >-
-              Automatic works for most books: a PDF exported as spreads (two pages side by side) is split into
-              single pages. Choose Single pages if a wide page is being split by mistake.
-          - { name: cover_page, label: Cover page (books only), widget: number, value_type: int, required: false, min: 1, hint: The page shown on the Publications page. Leave empty for page 1. }
-          - name: pages
-            label: Page descriptions and text corrections (books only)
-            label_singular: Page
-            widget: list
-            required: false
-            collapsed: true
-            summary: 'Page {{fields.page}}'
-            hint: >-
-              For Read as text and screen readers. Describe pages that are mostly images. The words on each page
-              are read from the PDF automatically; fill in Corrected text only if they come out wrong.
-            fields:
-              - { name: page, label: Page number, widget: number, value_type: int, min: 1, hint: As shown in the flipbook. }
-              - { name: description, label: Image description, widget: text, required: false, hint: What the images on this page show. }
-              - { name: text, label: Corrected text, widget: text, required: false, hint: Replaces the words read from the PDF for this page. Leave a blank line between paragraphs. }
-      - name: article
-        label: Article link
-        fields:
-          - { name: url, label: Article web address (article links only), widget: string, required: false, hint: 'The full address, starting https://' }
-          - { name: source, label: Published on (article links only), widget: string, required: false, hint: For example LinkedIn. }
-          - { name: cover, label: Cover image (article links only), widget: image, required: false, media_folder: /public/media/publications, public_folder: /media/publications, hint: 'The picture shown for the article under Articles in Publications.' }
+          - { name: page, label: Page number, widget: number, value_type: int, min: 1, hint: As shown in the flipbook. }
+          - { name: description, label: Image description, widget: text, required: false, hint: What the images on this page show. }
+          - { name: text, label: Corrected text, widget: text, required: false, hint: Replaces the words read from the PDF for this page. Leave a blank line between paragraphs. }
 
   - name: categories
     label: Categories
@@ -513,7 +476,6 @@ collections:
     sortable_fields:
       fields: [order, name]
       default: { field: order, direction: ascending }
-    table_columns: [name, order]
     fields:
       - { name: name, label: Name, widget: string, maxlength: 40 }
       - { name: intro, label: Introduction, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
@@ -528,125 +490,101 @@ singletons:
     format: frontmatter
     media_folder: /public/media/about
     public_folder: /media/about
-    field_groups:
-      - name: intro
-        label: Introduction
+    fields:
+      - { name: intro, label: Introduction, widget: text, hint: 'Wrap words in **double asterisks** to highlight them, or *single asterisks* to make them bold.' }
+      - { name: intro_more, label: More about you, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
+      - { name: languages, label: Languages, widget: list, required: false }
+      - name: portrait
+        label: Portrait
+        widget: object
+        required: false
         fields:
-          - { name: intro, label: Introduction, widget: text, hint: 'Wrap words in **double asterisks** to highlight them, or *single asterisks* to make them bold.' }
-          - { name: intro_more, label: More about you, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
-          - { name: languages, label: Languages, widget: list, required: false }
-          - name: portrait
-            label: Portrait
-            widget: object
-            required: false
-            fields:
-              - { name: image, label: Image, widget: image, required: false }
-              - { name: alt, label: Image description, widget: string, required: false }
-          - { name: portrait_caption, label: Portrait caption, widget: string, required: false }
+          - { name: image, label: Image, widget: image, required: false }
+          - { name: alt, label: Image description, widget: string, required: false }
+      - { name: portrait_caption, label: Portrait caption, widget: string, required: false }
       - name: skills
         label: Skills
+        widget: list
+        required: false
+        summary: '{{fields.title}}'
         fields:
-          - name: skills
-            label: Skills
-            widget: list
-            required: false
-            summary: '{{fields.title}}'
-            fields:
-              - { name: title, label: Skill, widget: string }
-              - { name: text, label: Description, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
+          - { name: title, label: Skill, widget: string }
+          - { name: text, label: Description, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
       - name: education
         label: Education
+        widget: list
+        required: false
+        summary: '{{fields.qualification}} {{fields.course}}'
         fields:
-          - name: education
-            label: Education
-            widget: list
-            required: false
-            summary: '{{fields.qualification}} {{fields.course}}'
-            fields:
-              - { name: qualification, label: Qualification, widget: string }
-              - { name: course, label: Course, widget: string, required: false }
-              - { name: institution, label: Institution, widget: string, required: false }
-              - { name: years, label: Years, widget: string, required: false }
-              - { name: result, label: Result, widget: string, required: false }
-              - { name: note, label: Note, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
+          - { name: qualification, label: Qualification, widget: string }
+          - { name: course, label: Course, widget: string, required: false }
+          - { name: institution, label: Institution, widget: string, required: false }
+          - { name: years, label: Years, widget: string, required: false }
+          - { name: result, label: Result, widget: string, required: false }
+          - { name: note, label: Note, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
       - name: experience
         label: Experience
+        widget: list
+        required: false
+        summary: '{{fields.years}} · {{fields.role}}'
         fields:
-          - name: experience
-            label: Experience
-            widget: list
-            required: false
-            summary: '{{fields.years}} · {{fields.role}}'
-            fields:
-              - { name: years, label: Years, widget: string }
-              - { name: role, label: Role, widget: string }
-              - { name: organisation, label: Organisation, widget: string, required: false }
-              - { name: note, label: Note, widget: text, required: false, hint: 'What you did, in two to four sentences. Recruiter Spotlight also uses these words as evidence when someone searches. Wrap words in *single asterisks* to make them bold.' }
+          - { name: years, label: Years, widget: string }
+          - { name: role, label: Role, widget: string }
+          - { name: organisation, label: Organisation, widget: string, required: false }
+          - { name: note, label: Note, widget: text, required: false, hint: 'What you did, in two to four sentences. Recruiter Spotlight also uses these words as evidence when someone searches. Wrap words in *single asterisks* to make them bold.' }
 
   - name: site
     label: Site settings
     icon: settings
     file: content/site.yml
     format: yaml
-    field_groups:
-      - name: general
-        label: General
+    fields:
+      - { name: site_title, label: Website title, widget: string, hint: Shown in the browser tab on the desktop. }
+      - { name: name, label: Your name, widget: string }
+      - { name: home_intro, label: Short introduction, widget: text, hint: 'Shown in the About me notes on the desktop, and read by search engines. Wrap words in **double asterisks** to highlight them, or *single asterisks* to make them bold.' }
+      - { name: home_byline, label: Name and job title, widget: string, required: false, hint: 'Your name, a comma, then your title, for example: Zafran Zakaria, Creative Communicator. The title is shown on the sign-in screen, in About This Portfolio and on the Contacts card.' }
+      - name: areas_of_focus
+        label: Areas of focus
+        widget: list
+        summary: '{{fields.label}}'
+        hint: 'Listed under "I can do..." in the About me notes.'
         fields:
-          - { name: site_title, label: Website title, widget: string, hint: Shown in the browser tab on the desktop. }
-          - { name: name, label: Your name, widget: string }
-          - { name: home_intro, label: Short introduction, widget: text, hint: 'Shown in the About me notes on the desktop, and read by search engines. Wrap words in **double asterisks** to highlight them, or *single asterisks* to make them bold.' }
-          - { name: home_byline, label: Name and job title, widget: string, required: false, hint: 'Your name, a comma, then your title, for example: Zafran Zakaria, Creative Communicator. The title is shown on the sign-in screen, in About This Portfolio and on the Contacts card.' }
-          - { name: availability, label: Availability line, widget: string, required: false, hint: 'Shown as Status in About This Portfolio (the menu under your logo), for example "Open to junior roles across the UK". Leave empty to hide it.' }
-      - name: pages
-        label: Page introductions
-        fields:
-          - name: areas_of_focus
-            label: Areas of focus
-            widget: list
-            summary: '{{fields.label}}'
-            hint: 'Listed under "I can do..." in the About me notes.'
-            fields:
-              - { name: label, label: Label, widget: string }
-              # Kept as it is when you edit, but not shown: the current site does not use it.
-              - { name: category, widget: hidden }
-          - { name: projects_intro, label: Projects page introduction, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
-          - { name: publications_intro, label: Publications page introduction, widget: text, required: false, hint: 'Shown at the top of the Publications page. Wrap words in *single asterisks* to make them bold.' }
+          - { name: label, label: Label, widget: string }
+          # Kept as it is when you edit, but not shown: the current site does not use it.
+          - { name: category, widget: hidden }
+      - { name: projects_intro, label: Projects page introduction, widget: text, required: false, hint: 'Wrap words in *single asterisks* to make them bold.' }
+      - { name: publications_intro, label: Publications page introduction, widget: text, required: false, hint: 'Shown at the top of the Publications page. Wrap words in *single asterisks* to make them bold.' }
+      - { name: availability, label: Availability line, widget: string, required: false, hint: 'Shown as Status in About This Portfolio (the menu under your logo), for example "Open to junior roles across the UK". Leave empty to hide it.' }
       - name: clock
-        label: Clock and weather
+        label: Menu bar clock and weather
+        widget: object
+        required: false
+        hint: The local time and weather in the menu bar at the top of the desktop, and on the sign-in screen. The time follows daylight saving automatically.
         fields:
-          - name: clock
-            label: Menu bar clock and weather
-            widget: object
-            required: false
-            hint: The local time and weather in the menu bar at the top of the desktop, and on the sign-in screen. The time follows daylight saving automatically.
-            fields:
-              - { name: show, label: Show the clock, widget: boolean, default: true, required: false }
-              - { name: city, label: City, widget: string, hint: 'The place named after the time, for example Harrogate.' }
-              - name: time_zone
-                label: Time zone
-                widget: string
-                pattern: ['^[A-Za-z_]+(/[A-Za-z0-9_+-]+)+$', 'Use a time zone name such as Europe/London or Asia/Kuala_Lumpur.']
-                hint: 'The time zone of that city, for example Europe/London, Europe/Paris, America/New_York or Asia/Kuala_Lumpur. The website checks it before publishing.'
-              # Kept as it is when you edit, but not shown: the current site does not use it.
-              - { name: line, widget: hidden }
-              - { name: weather, label: Show the weather, widget: boolean, default: false, required: false, hint: 'Shows the current temperature and a small weather icon after the time. The weather comes from Open-Meteo, a free service, and is credited in the footer. If the service does not answer, the weather is simply left out and the clock carries on.' }
-              - { name: latitude, label: Latitude of the city, widget: number, value_type: float, min: -90, max: 90, required: false, hint: 'Where the weather is taken from, so it follows the city of the clock. For Harrogate it is 53.9921. You can find a place''s latitude and longitude on open-meteo.com or on a map. Change both numbers when you change the city.' }
-              - { name: longitude, label: Longitude of the city, widget: number, value_type: float, min: -180, max: 180, required: false, hint: 'For Harrogate it is -1.5418. Places west of Greenwich, in London, have a minus sign.' }
-      - name: contact
-        label: CV and contact links
-        fields:
-          - name: cv
-            label: CV (PDF)
-            widget: file
-            required: false
-            accept: application/pdf
-            media_folder: /public/files
-            public_folder: /files
-          - { name: email, label: Email, widget: string, type: email }
-          - { name: instagram, label: Instagram link, widget: string, type: url, required: false }
-          - { name: linkedin, label: LinkedIn link, widget: string, type: url, required: false }
-          - { name: credit_name, label: Website credit name, widget: string, required: false }
-          - { name: credit_url, label: Website credit link, widget: string, type: url, required: false }
+          - { name: show, label: Show the clock, widget: boolean, default: true, required: false }
+          - { name: city, label: City, widget: string, hint: 'The place named after the time, for example Harrogate.' }
+          - name: time_zone
+            label: Time zone
+            widget: string
+            pattern: ['^[A-Za-z_]+(/[A-Za-z0-9_+-]+)+$', 'Use a time zone name such as Europe/London or Asia/Kuala_Lumpur.']
+            hint: 'The time zone of that city, for example Europe/London, Europe/Paris, America/New_York or Asia/Kuala_Lumpur. The website checks it before publishing.'
+          # Kept as it is when you edit, but not shown: the current site does not use it.
+          - { name: line, widget: hidden }
+          - { name: weather, label: Show the weather, widget: boolean, default: false, required: false, hint: 'Shows the current temperature and a small weather icon after the time. The weather comes from Open-Meteo, a free service, and is credited in the footer. If the service does not answer, the weather is simply left out and the clock carries on.' }
+          - { name: latitude, label: Latitude of the city, widget: number, value_type: float, min: -90, max: 90, required: false, hint: 'Where the weather is taken from, so it follows the city of the clock. For Harrogate it is 53.9921. You can find a place''s latitude and longitude on open-meteo.com or on a map. Change both numbers when you change the city.' }
+          - { name: longitude, label: Longitude of the city, widget: number, value_type: float, min: -180, max: 180, required: false, hint: 'For Harrogate it is -1.5418. Places west of Greenwich, in London, have a minus sign.' }
+      - name: cv
+        label: CV (PDF)
+        widget: file
+        required: false
+        accept: application/pdf
+        media_folder: /public/files
+        public_folder: /files
+      - { name: email, label: Email, widget: string, type: email }
+      - { name: instagram, label: Instagram link, widget: string, type: url, required: false }
+      - { name: linkedin, label: LinkedIn link, widget: string, type: url, required: false }
+      - { name: credit_name, label: Website credit name, widget: string, required: false }
+      - { name: credit_url, label: Website credit link, widget: string, type: url, required: false }
   - name: desktop
     label: Desktop and Dock
     icon: desktop_mac
@@ -654,128 +592,113 @@ singletons:
     format: yaml
     media_folder: /public/media/desktop/dock
     public_folder: /media/desktop/dock
-    field_groups:
+    fields:
       - name: dock
-        label: Dock
+        label: Dock icons
+        label_singular: Dock icon
+        widget: list
+        collapsed: true
+        allow_add: false
+        allow_remove: false
+        allow_reorder: false
+        summary: '{{fields.label}}'
+        hint: 'One entry per Dock icon, left to right, named by the name shown above the icon (open an entry to check its name before uploading). The Bin has its own section below, with its full and empty images. Each icon is its own image. Click Replace on one icon and only that icon changes. Square PNG with a transparent background, at least 256 by 256 pixels (512 or 1024 is ideal). The editor may save it as WebP; the transparent background is kept. The website shows a small copy, so large files do not slow the Dock down.'
         fields:
-          - name: dock
-            label: Dock icons
-            label_singular: Dock icon
-            widget: list
-            collapsed: true
-            allow_add: false
-            allow_remove: false
-            allow_reorder: false
-            summary: '{{fields.label}}'
-            hint: 'One entry per Dock icon, left to right, named by the name shown above the icon (open an entry to check its name before uploading). The Bin has its own section below, with its full and empty images. Each icon is its own image. Click Replace on one icon and only that icon changes. Square PNG with a transparent background, at least 256 by 256 pixels (512 or 1024 is ideal). The editor may save it as WebP; the transparent background is kept. The website shows a small copy, so large files do not slow the Dock down.'
-            fields:
-              - { name: key, label: Slot, widget: hidden }
-              - { name: opens, label: Opens, widget: hidden }
-              - { name: group, label: Dock group (sets the dividers), widget: hidden }
-              - { name: label, label: Name shown above the icon, widget: string }
-              - { name: icon, label: Icon image, widget: image, required: false, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/dock, public_folder: /media/desktop/dock, hint: 'Click Upload or Replace to use your own icon; you see it here before you save. Click Remove to go back to the built-in default icon.' }
-          - name: bin
-            label: Bin (last icon in the Dock)
-            widget: object
-            required: false
-            hint: 'The Bin opens your Bin of References & Ideas. It has two images: Full shows when there is at least one reference, Empty when there are none. Click Remove on either to go back to the built-in default.'
-            fields:
-              - { name: label, label: Name shown above the icon, widget: string, required: false, default: Bin }
-              - { name: icon_full, label: Bin icon (full), widget: image, required: false, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/dock, public_folder: /media/desktop/dock }
-              - { name: icon_empty, label: Bin icon (empty), widget: image, required: false, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/dock, public_folder: /media/desktop/dock }
-      - name: icons
-        label: Wallpaper and icons
-        fields:
-          - name: wallpaper
-            label: Wallpaper
-            widget: object
-            fields:
-              - { name: desktop, label: Wallpaper for computers, widget: image, media_folder: /public/media/desktop, public_folder: /media/desktop, hint: 'Landscape photograph, at least 2880 by 1800 pixels.' }
-              - { name: phone, label: Wallpaper for phones, widget: image, media_folder: /public/media/desktop, public_folder: /media/desktop, hint: 'Upright photograph, at least 1170 by 2532 pixels.' }
-              - { name: alt, label: Description, widget: string, required: false }
-          - { name: publications_icon, label: Desktop icon for Publications, widget: image, required: false, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/dock, public_folder: /media/desktop/dock, hint: 'Square PNG or WebP with a transparent background, about 256 by 256 pixels. Leave empty (or click Remove) to use the Publications icon from the Dock.' }
-          - { name: photos_icon, label: Desktop icon for Photos, widget: image, required: false, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/dock, public_folder: /media/desktop/dock, hint: 'Square PNG or WebP with a transparent background, about 256 by 256 pixels. Leave empty (or click Remove) to use the Photos icon from the Dock.' }
-          - { name: document_icon, label: Desktop document icon (projects without an image), widget: image, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/dock, public_folder: /media/desktop/dock, hint: 'PNG with a transparent background, about 200 by 250 pixels.' }
-      - name: windows
-        label: Windows
-        fields:
-          - { name: interests, label: Interests (Notes window), widget: list, required: false, hint: One per line. }
-          - name: music
-            label: Music window
-            widget: object
-            required: false
-            collapsed: false
-            hint: 'The Music icon in the Dock opens a window like the Mac Music app, with your playlists in the sidebar. Songs play in YouTube''s official player, shown in Now Playing, so visitors hear full songs without an account (YouTube may show ads, and the odd song can only be played on YouTube). Nothing plays by itself, and closing the window stops the music. While the list is empty, the Music icon is left out of the live website''s Dock.'
-            fields:
-              - name: playlists
-                label: Playlists
-                label_singular: Playlist
-                widget: list
-                required: false
-                summary: '{{fields.name}}'
-                hint: 'Add as many as you like with Add Playlist, drag them to change the order, and Remove takes one out. The first one opens when a visitor opens Music. Each playlist must be Public or Unlisted on YouTube.'
-                fields:
-                  - { name: name, label: Name, widget: string, hint: 'Shown in the sidebar, for example On repeat.' }
-                  - { name: link, label: YouTube Music or YouTube playlist link, widget: string, pattern: ['^https://(www\.|m\.|music\.)?youtube\.com/(playlist|watch)\?([^#]*&)?list=[A-Za-z0-9_-]{10,}', 'Paste the playlist''s link, for example https://music.youtube.com/playlist?list=PL...'], hint: 'In YouTube Music, open the playlist, choose Share › Copy link, and paste it here. A youtube.com playlist link works too.' }
-                  - { name: description, label: Description, widget: string, required: false, hint: 'Optional. A short line shown beside the name, for example Songs I keep coming back to.' }
-          - name: error
-            label: Joke error message
-            widget: object
-            fields:
-              - { name: title, label: Title, widget: string }
-              - { name: text, label: Message, widget: text }
-              - { name: button, label: Button, widget: string }
-          - name: contact
-            label: Contacts assets
-            widget: object
-            required: false
-            collapsed: false
-            hint: 'Your own pictures for the Contacts window. Each one is separate: changing one leaves the others as they are. An empty field means nothing is uploaded yet, and the window shows its built-in default instead.'
-            fields:
-              - { name: email_icon, label: Email icon, widget: image, required: false, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/contacts, public_folder: /media/desktop/contacts, hint: 'Your own email icon. Transparent PNG, square, at least 256 x 256 pixels (512 x 512 is ideal). It is shown at the same size as the other two icons. The editor may turn it into a WebP file when you upload it; the transparent background is kept. Click Upload to add it, Replace to change it, or Remove to go back to the built-in envelope. If this field is empty, nothing is uploaded yet and the built-in envelope is shown.' }
-              - { name: instagram_icon, label: Instagram icon, widget: image, required: false, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/contacts, public_folder: /media/desktop/contacts, hint: 'Your own Instagram icon. Transparent PNG, square, at least 256 x 256 pixels (512 x 512 is ideal). It is shown at the same size as the other two icons. The editor may turn it into a WebP file when you upload it; the transparent background is kept. Click Upload to add it, Replace to change it, or Remove to go back to the built-in camera. If this field is empty, nothing is uploaded yet and the built-in camera is shown.' }
-              - { name: linkedin_icon, label: LinkedIn icon, widget: image, required: false, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/contacts, public_folder: /media/desktop/contacts, hint: 'Your own LinkedIn icon. Transparent PNG, square, at least 256 x 256 pixels (512 x 512 is ideal). It is shown at the same size as the other two icons. The editor may turn it into a WebP file when you upload it; the transparent background is kept. Click Upload to add it, Replace to change it, or Remove to go back to the built-in briefcase. If this field is empty, nothing is uploaded yet and the built-in briefcase is shown.' }
-              - { name: photo, label: Contact profile photograph, widget: image, required: false, choose_url: false, accept: 'image/jpeg,image/png,image/webp', media_folder: /public/media/desktop/contacts, public_folder: /media/desktop/contacts, hint: 'JPG, PNG or WebP, ideally square and at least 400 x 400 pixels, with your face near the centre. It is cropped to the circle automatically and never stretched. The editor may turn it into a WebP file when you upload it. Click Upload to add it, Replace to change it, or Remove to go back to your initial in a grey circle. If this field is empty, nothing is uploaded yet and your initial is shown.' }
-              - { name: descriptor, label: Line under your name, widget: string, required: false }
-      - name: photos
-        label: Photos
-        fields:
-          - name: photos
-            label: Photos window (your work archive)
-            label_singular: Photo
-            widget: list
-            required: false
-            collapsed: true
-            summary: '{{fields.album}} · {{fields.title}}'
-            hint: 'Your photo dump, laid out like the Mac Photos app. Add a photo with Add Photo, give it a year (and a month if you know it) and an album. Each year appears under Pinned in the sidebar; Years, Months and All Photos group photos by date. Within a year, photos show in the order of this list: drag them up or down to change it.'
-            fields:
-              - { name: image, label: Photo, widget: image, media_folder: /public/media/desktop/photos, public_folder: /media/desktop/photos, hint: 'JPG, PNG or WebP. Any shape; it is never cropped in the large view.' }
-              - { name: album, label: Album, widget: select, required: false, options: [INTI Subang, Sheffield Hallam University], hint: 'Where the photo is from. The sidebar lists both albums; photos without an album still show in Library and under their year.' }
-              - { name: title, label: Title, widget: string, required: false, hint: 'Shown under the photo, for example "Cancel Me, Not! launch event".' }
-              - { name: year, label: Year, widget: string, required: false, hint: 'For example 2022. The Years view groups photos by this.' }
-              - { name: month, label: Month, widget: select, required: false, options: [January, February, March, April, May, June, July, August, September, October, November, December], hint: 'Optional. The Months view groups photos by month and year. Leave empty if you are not sure.' }
-              - { name: project, label: Related project, widget: relation, required: false, collection: projects, value_field: '{{slug}}', search_fields: [title], display_fields: [title], hint: 'Optional. Adds an "Open the project" link under the photo.' }
-              - { name: alt, label: Description (for screen readers), widget: string }
-              - { name: credit, label: Credit, widget: string, required: false }
+          - { name: key, label: Slot, widget: hidden }
+          - { name: opens, label: Opens, widget: hidden }
+          - { name: group, label: Dock group (sets the dividers), widget: hidden }
+          - { name: label, label: Name shown above the icon, widget: string }
+          - { name: icon, label: Icon image, widget: image, required: false, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/dock, public_folder: /media/desktop/dock, hint: 'Click Upload or Replace to use your own icon; you see it here before you save. Click Remove to go back to the built-in default icon.' }
       - name: bin
-        label: Bin board
+        label: Bin (last icon in the Dock)
+        widget: object
+        required: false
+        hint: 'The Bin opens your Bin of References & Ideas. It has two images: Full shows when there is at least one reference, Empty when there are none. Click Remove on either to go back to the built-in default.'
         fields:
-          - name: references
-            label: Bin of References & Ideas (opened from the Bin)
-            label_singular: Reference
+          - { name: label, label: Name shown above the icon, widget: string, required: false, default: Bin }
+          - { name: icon_full, label: Bin icon (full), widget: image, required: false, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/dock, public_folder: /media/desktop/dock }
+          - { name: icon_empty, label: Bin icon (empty), widget: image, required: false, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/dock, public_folder: /media/desktop/dock }
+      - { name: publications_icon, label: Desktop icon for Publications, widget: image, required: false, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/dock, public_folder: /media/desktop/dock, hint: 'Square PNG or WebP with a transparent background, about 256 by 256 pixels. Leave empty (or click Remove) to use the Publications icon from the Dock.' }
+      - { name: photos_icon, label: Desktop icon for Photos, widget: image, required: false, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/dock, public_folder: /media/desktop/dock, hint: 'Square PNG or WebP with a transparent background, about 256 by 256 pixels. Leave empty (or click Remove) to use the Photos icon from the Dock.' }
+      - { name: document_icon, label: Desktop document icon (projects without an image), widget: image, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/dock, public_folder: /media/desktop/dock, hint: 'PNG with a transparent background, about 200 by 250 pixels.' }
+      - name: wallpaper
+        label: Wallpaper
+        widget: object
+        fields:
+          - { name: desktop, label: Wallpaper for computers, widget: image, media_folder: /public/media/desktop, public_folder: /media/desktop, hint: 'Landscape photograph, at least 2880 by 1800 pixels.' }
+          - { name: phone, label: Wallpaper for phones, widget: image, media_folder: /public/media/desktop, public_folder: /media/desktop, hint: 'Upright photograph, at least 1170 by 2532 pixels.' }
+          - { name: alt, label: Description, widget: string, required: false }
+      - name: photos
+        label: Photos window (your work archive)
+        label_singular: Photo
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.album}} · {{fields.title}}'
+        hint: 'Your photo dump, laid out like the Mac Photos app. Add a photo with Add Photo, give it a year (and a month if you know it) and an album. Each year appears under Pinned in the sidebar; Years, Months and All Photos group photos by date. Within a year, photos show in the order of this list: drag them up or down to change it.'
+        fields:
+          - { name: image, label: Photo, widget: image, media_folder: /public/media/desktop/photos, public_folder: /media/desktop/photos, hint: 'JPG, PNG or WebP. Any shape; it is never cropped in the large view.' }
+          - { name: album, label: Album, widget: select, required: false, options: [INTI Subang, Sheffield Hallam University], hint: 'Where the photo is from. The sidebar lists both albums; photos without an album still show in Library and under their year.' }
+          - { name: title, label: Title, widget: string, required: false, hint: 'Shown under the photo, for example "Cancel Me, Not! launch event".' }
+          - { name: year, label: Year, widget: string, required: false, hint: 'For example 2022. The Years view groups photos by this.' }
+          - { name: month, label: Month, widget: select, required: false, options: [January, February, March, April, May, June, July, August, September, October, November, December], hint: 'Optional. The Months view groups photos by month and year. Leave empty if you are not sure.' }
+          - { name: project, label: Related project, widget: relation, required: false, collection: projects, value_field: '{{slug}}', search_fields: [title], display_fields: [title], hint: 'Optional. Adds an "Open the project" link under the photo.' }
+          - { name: alt, label: Description (for screen readers), widget: string }
+          - { name: credit, label: Credit, widget: string, required: false }
+      - { name: interests, label: Interests (Notes window), widget: list, required: false, hint: One per line. }
+      - name: music
+        label: Music window
+        widget: object
+        required: false
+        collapsed: false
+        hint: 'The Music icon in the Dock opens a window like the Mac Music app, with your playlists in the sidebar. Songs play in YouTube''s official player, shown in Now Playing, so visitors hear full songs without an account (YouTube may show ads, and the odd song can only be played on YouTube). Nothing plays by itself, and closing the window stops the music. While the list is empty, the Music icon is left out of the live website''s Dock.'
+        fields:
+          - name: playlists
+            label: Playlists
+            label_singular: Playlist
             widget: list
             required: false
-            summary: '{{fields.type}} · {{fields.title}} · {{fields.by}}'
-            hint: 'Work by other people that inspires you. The window has six sections (Music, Fashion, Photography, Design, Culture, Other); each reference goes in one, under one of its types. Keep it separate from Photos, which is your own work. Add one with Add Reference, choose its category and type, and drag references up or down to change their order within a section. Remove takes one out. Only add images you may show, and always say whose work it is.'
+            summary: '{{fields.name}}'
+            hint: 'Add as many as you like with Add Playlist, drag them to change the order, and Remove takes one out. The first one opens when a visitor opens Music. Each playlist must be Public or Unlisted on YouTube.'
             fields:
-              - { name: image, label: Image, widget: image, choose_url: false, accept: 'image/jpeg,image/png,image/webp', media_folder: /public/media/desktop/references, public_folder: /media/desktop/references, hint: 'JPG, PNG or WebP. Any shape; it is never cropped in the large view.' }
-              - { name: title, label: Title, widget: string, hint: 'The name of the work, for example the album, campaign, film or typeface.' }
-              - { name: type, label: Category and type, widget: select, options: ['Music: Album artwork', 'Music: Music videos', 'Music: Visual eras', 'Fashion: Campaigns', 'Fashion: Editorials', 'Fashion: Styling', 'Photography: Composition', 'Photography: Lighting', 'Photography: Visual storytelling', 'Design: Typography', 'Design: Layouts', 'Design: Visual identities', 'Culture: Films', 'Culture: Art', 'Culture: Publications', 'Other: Interesting creative ideas', 'Other: Miscellaneous references and inspiration'], hint: 'The section it appears in (before the colon) and its type within that section.' }
-              - { name: by, label: By, widget: string, hint: 'Whose work it is: the artist, designer, photographer, studio or publication.' }
-              - { name: year, label: Year, widget: string, required: false }
-              - { name: note, label: Why it inspires you, widget: text, required: false, hint: 'Optional, a sentence or two (up to 300 characters).' }
-              - { name: link, label: Link to the source, widget: string, required: false, pattern: ['^https://', 'Start with https://'], hint: 'Optional. Where the work can be seen, for example the artist or brand page. Opens in a new tab.' }
-              - { name: alt, label: Description (for screen readers), widget: string, hint: 'What the image shows, in a few words.' }
+              - { name: name, label: Name, widget: string, hint: 'Shown in the sidebar, for example On repeat.' }
+              - { name: link, label: YouTube Music or YouTube playlist link, widget: string, pattern: ['^https://(www\.|m\.|music\.)?youtube\.com/(playlist|watch)\?([^#]*&)?list=[A-Za-z0-9_-]{10,}', 'Paste the playlist''s link, for example https://music.youtube.com/playlist?list=PL...'], hint: 'In YouTube Music, open the playlist, choose Share › Copy link, and paste it here. A youtube.com playlist link works too.' }
+              - { name: description, label: Description, widget: string, required: false, hint: 'Optional. A short line shown beside the name, for example Songs I keep coming back to.' }
+      - name: error
+        label: Joke error message
+        widget: object
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: text, label: Message, widget: text }
+          - { name: button, label: Button, widget: string }
+      - name: contact
+        label: Contacts assets
+        widget: object
+        required: false
+        collapsed: false
+        hint: 'Your own pictures for the Contacts window. Each one is separate: changing one leaves the others as they are. An empty field means nothing is uploaded yet, and the window shows its built-in default instead.'
+        fields:
+          - { name: email_icon, label: Email icon, widget: image, required: false, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/contacts, public_folder: /media/desktop/contacts, hint: 'Your own email icon. Transparent PNG, square, at least 256 x 256 pixels (512 x 512 is ideal). It is shown at the same size as the other two icons. The editor may turn it into a WebP file when you upload it; the transparent background is kept. Click Upload to add it, Replace to change it, or Remove to go back to the built-in envelope. If this field is empty, nothing is uploaded yet and the built-in envelope is shown.' }
+          - { name: instagram_icon, label: Instagram icon, widget: image, required: false, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/contacts, public_folder: /media/desktop/contacts, hint: 'Your own Instagram icon. Transparent PNG, square, at least 256 x 256 pixels (512 x 512 is ideal). It is shown at the same size as the other two icons. The editor may turn it into a WebP file when you upload it; the transparent background is kept. Click Upload to add it, Replace to change it, or Remove to go back to the built-in camera. If this field is empty, nothing is uploaded yet and the built-in camera is shown.' }
+          - { name: linkedin_icon, label: LinkedIn icon, widget: image, required: false, choose_url: false, accept: 'image/png,image/webp', media_folder: /public/media/desktop/contacts, public_folder: /media/desktop/contacts, hint: 'Your own LinkedIn icon. Transparent PNG, square, at least 256 x 256 pixels (512 x 512 is ideal). It is shown at the same size as the other two icons. The editor may turn it into a WebP file when you upload it; the transparent background is kept. Click Upload to add it, Replace to change it, or Remove to go back to the built-in briefcase. If this field is empty, nothing is uploaded yet and the built-in briefcase is shown.' }
+          - { name: photo, label: Contact profile photograph, widget: image, required: false, choose_url: false, accept: 'image/jpeg,image/png,image/webp', media_folder: /public/media/desktop/contacts, public_folder: /media/desktop/contacts, hint: 'JPG, PNG or WebP, ideally square and at least 400 x 400 pixels, with your face near the centre. It is cropped to the circle automatically and never stretched. The editor may turn it into a WebP file when you upload it. Click Upload to add it, Replace to change it, or Remove to go back to your initial in a grey circle. If this field is empty, nothing is uploaded yet and your initial is shown.' }
+          - { name: descriptor, label: Line under your name, widget: string, required: false }
+      - name: references
+        label: Bin of References & Ideas (opened from the Bin)
+        label_singular: Reference
+        widget: list
+        required: false
+        summary: '{{fields.type}} · {{fields.title}} · {{fields.by}}'
+        hint: 'Work by other people that inspires you. The window has six sections (Music, Fashion, Photography, Design, Culture, Other); each reference goes in one, under one of its types. Keep it separate from Photos, which is your own work. Add one with Add Reference, choose its category and type, and drag references up or down to change their order within a section. Remove takes one out. Only add images you may show, and always say whose work it is.'
+        fields:
+          - { name: image, label: Image, widget: image, choose_url: false, accept: 'image/jpeg,image/png,image/webp', media_folder: /public/media/desktop/references, public_folder: /media/desktop/references, hint: 'JPG, PNG or WebP. Any shape; it is never cropped in the large view.' }
+          - { name: title, label: Title, widget: string, hint: 'The name of the work, for example the album, campaign, film or typeface.' }
+          - { name: type, label: Category and type, widget: select, options: ['Music: Album artwork', 'Music: Music videos', 'Music: Visual eras', 'Fashion: Campaigns', 'Fashion: Editorials', 'Fashion: Styling', 'Photography: Composition', 'Photography: Lighting', 'Photography: Visual storytelling', 'Design: Typography', 'Design: Layouts', 'Design: Visual identities', 'Culture: Films', 'Culture: Art', 'Culture: Publications', 'Other: Interesting creative ideas', 'Other: Miscellaneous references and inspiration'], hint: 'The section it appears in (before the colon) and its type within that section.' }
+          - { name: by, label: By, widget: string, hint: 'Whose work it is: the artist, designer, photographer, studio or publication.' }
+          - { name: year, label: Year, widget: string, required: false }
+          - { name: note, label: Why it inspires you, widget: text, required: false, hint: 'Optional, a sentence or two (up to 300 characters).' }
+          - { name: link, label: Link to the source, widget: string, required: false, pattern: ['^https://', 'Start with https://'], hint: 'Optional. Where the work can be seen, for example the artist or brand page. Opens in a new tab.' }
+          - { name: alt, label: Description (for screen readers), widget: string, hint: 'What the image shows, in a few words.' }
   - name: spotlight
     label: Recruiter Spotlight
     icon: search
